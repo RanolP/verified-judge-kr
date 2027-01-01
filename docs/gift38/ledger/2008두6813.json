@@ -124,7 +124,8 @@
    "old_note": "파기환송. 아버지가 2003. 12. 29. 원고들이 주주인 법인에 부동산(시가 2,933,829,400원)을 증여하였고, 법인은 이월결손금이 없었으나 2003 사업연도에 1,886,316,736원의 결손금이 발생하였다. 원고들이 증여세를 신고·납부한 뒤 한 경정청구를 피고가 2005. 5. 25. 거부하였다. 원심은 이월결손금만 '결손금'이라고 보아 거부",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "year_loss"
+    "year_loss",
+    "loss_until_gift"
    ],
    "conclusion": {
     "src": "s16",
@@ -158,9 +159,13 @@
    ],
    "assessments": [],
    "status": "proved",
-   "goal": "SpecificLossCorp w",
-   "proof": "refine ⟨hf.f4, 20031229, hf.f3, by decide, ?_⟩\nrw [if_pos (by decide)]\nexact Or.inl (Or.inr hf.f2)",
+   "goal": "w.lossUntilGift = some true → SpecificLossCorp w",
+   "proof": "intro hl\nrefine ⟨hf.f4, 20031229, hf.f3, by decide, ?_⟩\nrw [if_pos (by decide)]\nexact Or.inl (Or.inr ⟨hf.f2, hl⟩)",
    "model": "carriedLoss := some false\nyearLoss := true\ngiftDate := some 20031229\nbasis := some .specificCorp",
+   "note": "뒤의 2014두5392가 이월결손금 없는 법인에는 개시일부터 증여일까지의 손금이 익금을 넘을 것을 더 요구했다. 이 판결은 그 점을 말하지 않아 조건으로 남겼다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "year_loss"
    ]

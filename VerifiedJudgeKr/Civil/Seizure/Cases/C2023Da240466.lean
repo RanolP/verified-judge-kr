@@ -43,8 +43,8 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심이 다툼 없는 사실로 인정했고(a20) 상고이유는 시행령 제6조 제1항 제3호 가목·나목의 해석만 다투었다. -/
   f5 : w.refund = some 18729250
 
-theorem holding (w : World) (hf : Findings w) : PartExempt w := by
-  exact ⟨1500000, ExemptScope.surrenderOther hf.f1 hf.f2 hf.f3 (Or.inr hf.f4) (by decide) (by decide) hf.f5 (by decide)⟩
+theorem holding (w : World) (hf : Findings w) : ExemptScope w (.upTo 1500000) := by
+  exact ExemptScope.surrenderOther hf.f1 hf.f2 hf.f3 (Or.inr hf.f4) (by decide) (by decide) hf.f5 (by decide)
 
 #assert_no_extra_axioms holding
 

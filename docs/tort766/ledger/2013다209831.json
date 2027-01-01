@@ -162,28 +162,49 @@
      "src": "s12",
      "quote": "2012. 2. 15.에 이 사건 소를 제기한 사실",
      "prop": "w.claimDate = some 20120215"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "소외 1에 대한 재심판결이 확정된 2011. 2. 24.까지는 원고들이 피고에 대해 이 사건 손해배상청구권을 행사할 것을 기대할 수 없는 객관적인 사실상의 장애가 있었다고 볼 수 있고",
-     "prop": "w.barLiftedOn 20110224",
-     "note": "같은 문장 뒤쪽에서 '그러한 장애사유가 소멸된 재심판결 확정일'이라고 했다."
+     "name": "f5",
+     "src": "m1",
+     "quote": "국가배상법 제2조 제1항",
+     "prop": "w.debtor ≠ .privateParty",
+     "note": "참조조문이 국가배상법 제2조 제1항이므로 채무자는 국가나 지방자치단체다. 이유 부분에는 피고가 국가라고 적은 사실 문장이 없고 당사자 표시(s2 대한민국)는 절차 문장이라 쓰지 않았다."
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "불법 체포·구금된 후 구타, 각종 고문 등의 가혹행위를 당하여 소외 1의 피의사실에 대하여 자백을 한 사실",
+     "prop": "w.illegalInvestigation = true"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "이러한 자백에 기초하여 소외 1은 1980. 10. 25. 북한지역으로 탈출하여 조선노동당에 입당한 후 다시 남한으로 잠입하고 진도군 임회면의 해안경비 상황을 북한에 보고하는 등의 간첩행위를 하였다는 등의 범죄사실로 국가보안법위반죄 등으로 공소가 제기되어",
+     "prop": "w.taintedEvidence = true"
+    },
+    {
+     "name": "f8",
+     "src": "s12",
+     "quote": "1982. 2. 2. 서울고등법원에서 사형판결이 선고되었고, 그에 대한 상고가 1982. 5. 25. 기각되어 위 판결이 확정되었으며",
+     "prop": "w.convicted = true"
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
     "reasonable_period",
-    "criminal_comp"
+    "criminal_comp",
+    "retrial_bar"
    ],
    "status": "proved",
-   "note": "옛 값(unlawful)과 같다. 불법행위일·시효기간 경과 여부(Lapsed)는 이 쟁점의 목표가 아니고, 재항변(신의칙에 따른 항변 배척)만 증명했다.",
-   "proof": "refine Or.inr (Or.inr ⟨20110224, 20120215, Or.inl ha.a1, hf.f4, ?_⟩)\nexact .criminalComp 20110314 20110927 hf.f1 hf.f2 (by decide) hf.f3 (by decide) (by decide)",
-   "model": "acquittalFinalDate := some 20110224\ncompClaimDate := some 20110314\ncompFinalDate := some 20110927\nclaimDate := some 20120215\nbarLiftedOn := fun d => d = 20110224",
-   "same_case_doctrine": []
+   "note": "재심 무죄판결 확정 때까지 장애가 있었다는 법원의 판단은 받지 않고 규칙 RuledRelief.retrial로 끌어냈다. 피고가 국가라는 것은 사실이나 참조조문(국가배상법 제2조 제1항)에서 옮겼다.",
+   "proof": "refine Or.inr (Or.inr ⟨20110224, 20120215, relief_of_ruled (.retrial hf.f5 hf.f6 hf.f7 hf.f8 hf.f1), hf.f4, ?_⟩)\nexact .criminalComp 20110314 20110927 hf.f1 hf.f2 (by decide) hf.f3 (by decide) (by decide)",
+   "model": "debtor := .state\nillegalInvestigation := true\ntaintedEvidence := true\nconvicted := true\nacquittalFinalDate := some 20110224\ncompClaimDate := some 20110314\ncompFinalDate := some 20110927\nclaimDate := some 20120215",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

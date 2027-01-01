@@ -204,7 +204,9 @@
    "old_note": "제40조 제1항 제2호 (다)목은 인수·취득자가 발행법인 최대주주의 특수관계인으로서 주주가 아닐 것을 요구하는 등 과세의 범위와 한계를 설정한 것이므로, 최대주주의 특수관계인이 아닌 자가 인수한 거래로 얻은 이익에는 제4조 제1항 제6호를 근거로도 증여세를 과세할 수 없다고 하였다. 이와 달리 처분이 적법하다고 본 원심을 파기환송하였다. 인수 당시 최대주주",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "complete_limit"
+    "complete_limit",
+    "limit_cb_da",
+    "limit_item6"
    ],
    "conclusion": {
     "src": "s30",
@@ -235,15 +237,21 @@
      "name": "a1",
      "src": "s26",
      "quote": "발행 법인 최대주주의 특수관계인이 아닌 자가 전환사채를 인수한 거래",
-     "prop": "¬ w.majorHolderRelated"
+     "prop": "¬ w.majorHolderRelated",
+     "disputed": false
     }
    ],
    "status": "proved",
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.generalLimit hf.f1).2.2.1 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, ha.a1⟩",
    "model": "basis := some .general\ncbItemDa := true\ngiftDate := some 20160906\nmajorHolderRelated := False",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "complete_limit"
+    "complete_limit",
+    "limit_cb_da",
+    "limit_item6"
    ]
   }
  ]

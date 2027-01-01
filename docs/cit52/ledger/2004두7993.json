@@ -606,26 +606,42 @@
       "quote": "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고"
      },
      "note": "원심 처분의 경위(다툼 없는 사실). 무상 대여이므로 약정 이자율 0. f1·f2와 같은 내용이다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
+     "src": "a12",
+     "quote": "그 직원 가운데 자택에서 출퇴근이 불가능한 원거리로 전출된 지점장, 차장, 과장, 소장들(이하 ‘이 사건 지점장 등’이라고 한다)에게 사택보조금을 지급하도록 한 원고의 사택보조금지급규정에 따라",
+     "prop": "w.relocationHousingLoan = some true",
+     "note": "무이자라는 점은 f2·f5가 말한다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고"
+     }
+    },
+    {
+     "name": "f7",
      "src": "s10",
-     "quote": "이 사건 사택보조금의 지급이 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 거래라고 할 수는 없다",
-     "prop": "w.rational",
-     "note": "원심 판단이고 s11에서 대법원이 정당하다고 받아들였다."
+     "quote": "사택보조금을 대여받은 지점장 등이 이를 다른 용도에 사용할 수 없도록 하는 한편, 지점장 등이 다시 연고지에서 근무하게 되는 경우에는 사택보조금을 즉시 회수하여",
+     "prop": "w.housingLoanControlled = some true"
     }
    ],
-   "goal": "¬ Denied w",
+   "assessments": [],
+   "goal": "Excepted w",
    "doctrines_used": [
-    "rationality"
+    "housing_aid"
    ],
    "status": "proved",
-   "proof": "have _ := hf\nexact not_denied_of_rational w ha.a1",
-   "model": "form := .lending\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
-   "same_case_doctrine": [],
-   "note": "하급심 보강: 대법원 판결문만으로 이미 증명된 쟁점이다. 판단 전제는 경제적 합리성(w.rational) 하나뿐이고 이를 끌어내는 규칙이 없으므로 그대로 둔다. 원심의 다툼 없는 사실(a12)에서 대여 상대방이 원고 직원이라는 점과 무상 대여라는 점을 인정사실로 더했다. 대여는 1996~2000년 5개 사업연도에 걸쳐 있어 fyStart·actDate 하나로 옮기지 않았다."
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f6, hf.f7⟩))))",
+   "model": "form := .lending\ntiesFromTaxpayer := [.officerOrEmployee]\nrelocationHousingLoan := some true\nhousingLoanControlled := some true",
+   "same_case_doctrine": [
+    "housing_aid"
+   ],
+   "note": "다툰 판단(합리성을 결했다고 할 수 없다)을 전제로 받던 증명을, 법원이 든 이유(부인 대상에서 빠지는 사택 제공과 실질이 같다)로 바꾸었다. 전제는 모두 인정사실이다. 사정을 종합한 판단에서 전보·무이자·통제라는 두 판결에 공통된 사정만 뽑은 규칙이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ],
  "lower_sources": [

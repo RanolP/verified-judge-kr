@@ -20,18 +20,20 @@ namespace I1
 ## 쟁점 2017도6229-1 — 검증용(사후 검증)
 
 법원의 결론: 채권 전부가 압류금지채권이다
-[s11] 원문: "원심의 위와 같은 판단은 정당하고"
+[s10] 원문: "휴업급여를 수령한 행위는 죄가 되지 않는다고 판단하여"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "산업재해보상보험법 제52조의 휴업급여를 받을 권리" -/
   f1 : w.kind = some .workersComp
   /-- [s10] 원문: "장차 지급될 휴업급여 수령계좌를" -/
   f2 : w.paidOut = some false
+  /-- [s10] 원문: "휴업급여 수령계좌를 기존의 압류된 예금계좌에서 압류가 되지 않은 다른 예금계좌로 변경하여 휴업급여를 수령한 행위" -/
+  f3 : w.actOnClaim = some true
 
-theorem holding (w : World) (hf : Findings w) : NotEvasionObject w := by
-  exact ⟨ExemptScope.workersComp hf.f1, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : NoEvasionCrime w := by
+  exact ⟨⟨ExemptScope.workersComp hf.f1, hf.f2⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : NotEvasionObject w := by
 def model : World :=
   { World.base with
     kind := some .workersComp
-    paidOut := some false }
+    paidOut := some false
+    actOnClaim := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

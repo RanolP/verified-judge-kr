@@ -189,15 +189,30 @@
    ],
    "assessments": [],
    "goal": "Heavy w",
-   "doctrines_used": [
-    "within5y_only"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "simp only [Heavy, hf.f1]\nrefine ⟨?_, ?_, ?_⟩\n· simp only [TriggerMet, hf.f3]\n  exact ⟨.capital, hf.f5, Or.inl ⟨hf.f1, hf.f2⟩⟩\n· exact ⟨.seoul, hf.f7, trivial, fun _ => rfl⟩\n· exact Or.inl (Or.inl ⟨⟨hf.f1, hf.f2⟩, 20110118, 20110331, hf.f4, hf.f6, by decide, by decide⟩)",
    "model": "tax := .acquisition\neventDate := some 20110118\neventPlace := some .capital\nacqDate := some 20110331\npropPlace := some .seoul",
-   "same_case_doctrine": [
-    "within5y_only"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제27조 제3항",
+      "quote": "설립ㆍ설치ㆍ전입 이후 5년 이내에 하는 업무용ㆍ비업무용 또는 사업용ㆍ비사업용의 모든 부동산 취득으로 한다",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "22586"
+     },
+     {
+      "law": "지방세법",
+      "article": "제13조 제2항 제1호",
+      "quote": "대도시의 부동산을 취득(그 설립ㆍ설치ㆍ전입 이후의 부동산 취득을 포함한다)하는 경우",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "10416"
+     }
+    ]
+   }
   }
  ]
 }

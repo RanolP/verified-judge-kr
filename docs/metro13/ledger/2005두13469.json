@@ -146,7 +146,7 @@
     {
      "name": "a1",
      "src": "s9",
-     "prop": "w.branchSubstance",
+     "prop": "Substance w",
      "quote": "원고의 지휘·감독하에 원고의 부동산 임대사업과 관련된 업무를 수행하는 등 실질적으로는 원고의 지점으로서의 업무를 처리하여 왔으므로",
      "note": "원심 판단(대법원 수긍 s10). 인적 설비는 당해 법인의 지휘·감독 아래 인원이 상주하는 것이라는 법리(s8)에 따른 판단이다."
     }
@@ -163,7 +163,9 @@
     "proof": "exact ⟨ha.a1, Or.inl hf.f9⟩"
    },
    "model": "lawBefore := some 6549\neventKind := .branch\nregDate := some 20010807\nacqDate := some 20010807\nbranchRegistered := some true\nbranchSubstance := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "branch_staff"
+   ]
   }
  ]
 }

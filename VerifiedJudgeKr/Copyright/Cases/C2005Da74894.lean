@@ -47,12 +47,14 @@ namespace I3
 
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s20] 원문: "저작재산권을 침해하는 것이라는 취지로 판단하였음은 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: producer_scope
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "저작재산권자인 원고의 이용허락 없이" -/
-  f1 : ¬ w.holderLicense
+  f1 : w.noDirectLicense
   /-- [s20] 원문: "그 원반을 제작하였던 음반제작자의 이용허락만을 받아" -/
   f2 : w.producerLicenseOnly
   /-- [s20] 원문: "편집음반’ 및 ‘순애보 편집음반’을 제작·판매한 것" -/
@@ -68,14 +70,14 @@ structure Assessments (w : World) : Prop where
   a3 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction ∧ Infringes w .distribution := by
-  exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .copied hf.f3, .producerOnlyNoSpecial hf.f2 ha.a1 hf.f1 (Or.inl rfl)⟩, ⟨.undisputed ha.a3, .undisputed ha.a2, .distributed hf.f3, .producerOnlyNoSpecial hf.f2 ha.a1 hf.f1 (Or.inr rfl)⟩⟩
+  exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .copied hf.f3, .producerOnly hf.f2 ha.a1 hf.f1 (Or.inl rfl)⟩, ⟨.undisputed ha.a3, .undisputed ha.a2, .distributed hf.f3, .producerOnly hf.f2 ha.a1 hf.f1 (Or.inr rfl)⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    holderLicense := False
+    noDirectLicense := True
     producerLicenseOnly := True
     copiedAndDistributed := True
     specialGrantRecognized := False

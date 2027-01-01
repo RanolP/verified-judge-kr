@@ -129,18 +129,32 @@
      "name": "f3",
      "src": "s10",
      "quote": "원고는 이 사건 건물의 양도 당시 이 사건 건물 이외에도 강원 양양군 현남면 원포리 81 위의 목조함석 주택 39.67㎡(이하 '원포리 주택'이라 한다)를 아울러 소유하고 있었던 사실이 인정되어",
-     "prop": "w.others = [{}]",
-     "note": "원심 인정사실이고 대법원이 s11('원심의 위와 같은 인정과 판단은 정당하고'), s14에서 수긍했다. 양도자 본인 소유의 주택 하나이고 취득일·취득 경위·처분일은 판결문에 없다(원고의 1979년경 매도 주장은 배척됨)."
+     "prop": "∃ o, o ∈ w.others ∧ o.kind = .house ∧ o.owner = .self ∧ ∀ t, w.transfer = some t → (∀ a, o.acquired = some a → a ≤ t) ∧ (∀ x, o.disposed = some x → t < x)",
+     "note": "원심 인정사실이고 대법원이 s11('원심의 위와 같은 인정과 판단은 정당하고'), s14에서 수긍했다. 양도 당시 가지고 있던 주택이다(원고의 1979년경 매도 주장은 배척됨). 취득일·취득 경위는 판결문에 없어 적지 않았다."
     }
    ],
    "assessments": [],
-   "goal": "¬ OneHouse w",
+   "goal": "¬ TwoHouseExcused w → ¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w {}\n· refine ⟨by simp [hf.f3], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt]\n  · intro o' ho' _\n    simpa [hf.f3] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk]",
+   "proof": "intro hx\nobtain ⟨o, ho, hk, hw, hh⟩ := hf.f3\nexact not_oneHouse_of_other w ho ⟨Or.inl hw, by simp [IsHouse, hk], fun t ht => heldAt_of (hh t ht).1 (hh t ht).2⟩ hx",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nothers := [{}]",
-   "note": "양도일은 '1993. 9.경'으로만 적혀 있어 날짜로 옮기지 않았다(옛 추출은 그 달의 첫날로 적었다). 원포리 주택은 취득일·처분일 없이 인정되었으므로 양도일이 언제든 양도 당시 보유한 것으로 세어진다. 취득일이 없어 일시적 2주택 특례가 성립할 수 없고, 혼인·합가·상속 등의 경위도 인정되지 않았다.",
-   "same_case_doctrine": []
+   "note": "양도 당시 원포리 주택도 소유한 사실에서 1주택이 아님을 끌어냈다. 원포리 주택의 취득일이 판결문에 없으므로, 일시적 2주택 등 특례에 해당하지 않는다는 것은 전에 값이 없다는 데서 나오던 것을 목표의 가정(¬ TwoHouseExcused)으로 드러냈다. 양도일은 '1993. 9.경'으로만 적혀 있어 날짜로 옮기지 않았다.",
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨?_, ?_, ⟨{}, ?_, rfl, rfl, ?_⟩⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 처분사유의 동일성과 원포리 주택을 이미 팔았다는 사실오인뿐이고(s8~s14), 일시적 2주택 등 특례는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제15조 제1항",
+      "quote": "생계를 같이하는 가족과 함께 구성하는 1세대가 국내에 1개의 주택을 소유하고 3년이상 거주하는 것으로 한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "13896"
+     }
+    ]
+   }
   }
  ]
 }

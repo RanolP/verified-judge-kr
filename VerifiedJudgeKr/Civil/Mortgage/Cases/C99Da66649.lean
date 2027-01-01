@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 회사정리절차개시결정 이후에 취득한 채권" -/
   f2 : w.arisenAfter .reorganization = some true
 
-theorem holding (w : World) (hf : Findings w) : ExcludedByFixing w := by
-  exact Or.inl ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.reorgKeepsOpen → ExcludedByFixing w := by
+  exact fun hn => Or.inl ⟨.reorganization, ⟨Or.inr hf.f1, hn⟩, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 

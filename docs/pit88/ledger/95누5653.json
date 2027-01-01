@@ -104,7 +104,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "division"
+    "partition"
    ],
    "model": "form := some .coOwnedPartition\nexcessSettled := false",
    "conclusion": {
@@ -115,7 +115,7 @@
    "goal": "¬ Transfer w",
    "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
    "same_case_doctrine": [
-    "division"
+    "partition"
    ]
   }
  ]

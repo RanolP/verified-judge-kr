@@ -21,20 +21,26 @@ namespace I1
 
 법원의 결론: 죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)
 [s9] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍되고"
+
+이 판결이 스스로 세운 법리로 증명함: blood_request
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "2000. 7. 6. 00:44경 도로상에서 피고인의 음주운전을 감지하고" -/
   f1 : w.actDate = some 20000706
   /-- [s8] 원문: "도로상에서 피고인의 음주운전을 감지하고" -/
   f2 : w.operation = some .drove ∧ w.place = some .road
   /-- [s8] 원문: "현장에서 호흡측정기에 의한 음주측정을 한 결과 혈중알콜농도 0.175%의 측정수치가 나오자" -/
-  f3 : w.bac = some 175
+  f3 : w.bac = some (.objected 175)
+  /-- [s8] 원문: "그로부터 약 1시간 상당이 지난 후에서야 비로소 단속경찰관에게 혈액채취에 의한 혈중알콜농도 측정을 요구하는 것" -/
+  f4 : ∃ a, w.bloodAsk = some a ∧ 60 ≤ a
 
-theorem holding (w : World) (hf : Findings w) : OverLimit w := by
-  refine overLimit_of_std05 w 175 ?_ hf.f3 (by decide)
-  simp [Std05, byVersion, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ w.bacDoubt → OverLimit w := by
+  intro hd
+  refine Or.inl ⟨by simp [Std05, byVersion, hf.f1], _, hf.f3, ?_, by decide, hd⟩
+  obtain ⟨a, ha, h⟩ := hf.f4
+  exact ⟨a, ha, by omega⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +50,11 @@ def model : World :=
     actDate := some 20000706
     operation := some .drove
     place := some .road
-    bac := some 175 }
+    bac := some (.objected 175)
+    bloodAsk := some 60 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

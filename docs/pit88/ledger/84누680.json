@@ -103,7 +103,7 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "평가하여 현물출자하고",
+     "quote": "원고는 판시 대지 2필을 66,570,000원으로 평가하여 현물출자하고 소외인들은 건축비를 86,976,000원에 평가하여 공동출자하여 연립주택의 신축 및 분양사업을 공동으로 하되",
      "prop": "w.form = some .partnershipContribution"
     }
    ],
@@ -118,8 +118,12 @@
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 조합 출자가 양도인지이고 해제·무효·명의신탁은 주장도 판단도 없다. 비과세 관행(s11)은 따로 판단한 다른 쟁점이다."
+   }
   }
  ]
 }

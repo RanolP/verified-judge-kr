@@ -229,7 +229,7 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "2016. 7. 29.",
+     "quote": "2016. 7. 29. 제3자 배정방식의 유상증자(발행가액 1주당 500원, 발행주식 수 40만 주, 이하 ‘이 사건 유상증자’라 한다)를 실시하였고, 원고와 소외 3은 이 사건 유상증자에 참여하여 주식대금을 납입하고",
      "prop": "w.giftDate = some 20160729"
     },
     {
@@ -241,17 +241,43 @@
     {
      "name": "f5",
      "src": "s29",
-     "quote": "2016. 12. 31. 이 사건 주식을",
+     "quote": "2016. 12. 31. 이 사건 주식을 이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실",
      "prop": "w.passedOn = some 20161231"
     }
    ],
    "assessments": [],
    "status": "proved",
    "model": "basis := some .capIncrease\nthirdPartyAllot := true\ngiftDate := some 20160729\npassedToDonor := some false\npassedOn := some 20161231",
-   "same_case_doctrine": [],
    "goal": "¬ ReturnExempt w",
-   "proof": "rintro ⟨h, _⟩\nrw [hf.f4] at h\ncases h",
-   "note": "요건 하나(증여자인 기존 주주에게 반환)가 없는 것만으로 선다. 넘긴 날(12. 31.)도 신고기한(10월 말)을 지났다. 2016. 10. 12. 합의로 이미 반환했다는 원고 주장은 대법원이 받아들이지 않았다. 주식 평가(보충적 평가방법)의 다툼은 목표에 없다."
+   "proof": "rintro ⟨_, d, r, h1, h2, h3⟩\nrw [hf.f3] at h1\nrw [hf.f5] at h2\ncases h1\ncases h2\nrevert h3\ndecide",
+   "note": "넘긴 날(12. 31.)이 신고기한(10월 말)을 지났다는 날짜만으로 선다. 넘겨받은 사람이 증여자(기존 주주)가 아니라는 사실도 있으나 증명에는 쓰지 않는다. 2016. 10. 12. 합의로 이미 반환했다는 원고 주장은 대법원이 받아들이지 않았다. 주식 평가(보충적 평가방법)의 다툼은 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제4조 제4항",
+      "quote": "증여세 과세표준 신고기한 이내에 증여자에게 반환하는 경우",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "13796"
+     },
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제68조 제1항",
+      "quote": "증여받은 날이 속하는 달의 말일부터 3개월 이내에",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "13796"
+     },
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제29조 제1항",
+      "quote": "제1호 외의 경우: 주식대금 납입일",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "26960"
+     }
+    ]
+   },
+   "same_case_doctrine": []
   }
  ]
 }

@@ -36,10 +36,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "법 제41조 제1항 등의 규정에 따라" -/
   f4 : w.basis = some .specificCorp
 
-theorem holding (w : World) (hf : Findings w) : SpecificLossCorp w := by
+theorem holding (w : World) (hf : Findings w) : w.lossUntilGift = some true → SpecificLossCorp w := by
+  intro hl
   refine ⟨hf.f4, 20031229, hf.f3, by decide, ?_⟩
   rw [if_pos (by decide)]
-  exact Or.inl (Or.inr hf.f2)
+  exact Or.inl (Or.inr ⟨hf.f2, hl⟩)
 
 #assert_no_extra_axioms holding
 

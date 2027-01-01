@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖췄다(또는 다툰 요건을 갖췄다)
 [s9] 원문: "개발부담금의 부과대상이 된다고 할 것인바"
+
+이 판결이 스스로 세운 법리로 증명함: no_physical_work, warehouse_listed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "그 건축으로 인하여 이 사건 토지의 지목이 사실상 대(垈)로 변경되었다면" -/
   f1 : w.kind = some .landCategory
@@ -33,14 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.built = some true
   /-- [s9] 원문: "그 건축으로 인하여 이 사건 토지의 지목이 사실상 대(垈)로 변경되었다면" -/
   f4 : w.categoryChanged = some true
+  /-- [s9] 원문: "이 사건 토지상에 창고를 건축하여" -/
+  f6 : w.buildingUse = some .warehouse
 
 theorem holding (w : World) (hf : Findings w) : KindMet w := by
-  simp only [KindMet, hf.f1]
-  refine ⟨hf.f3, hf.f4, ?_⟩
-  intro d hd
-  rw [hf.f2] at hd
-  cases hd
-  decide
+  simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hf.f4, hf.f6]
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +49,11 @@ def model : World :=
     kind := some .landCategory
     permitDate := some 19931106
     built := some true
-    categoryChanged := some true }
+    categoryChanged := some true
+    buildingUse := some .warehouse }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -66,9 +66,11 @@ namespace I2
 
 법원의 결론: 처분(또는 원심)이 삼은 부과 종료 시점이 옳다
 [s14] 원문: "부과종료시점이 그 사용검사일인 1994. 1. 24.이라고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: temp_use_decree_valid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "부과종료시점이 그 사용검사일인 1994. 1. 24.이라고" -/
   f1 : w.assumedEnd = some .approval
@@ -76,9 +78,15 @@ structure Findings (w : World) : Prop where
   f2 : w.projectEnd = some 19940124
   /-- [s14] 원문: "임시사용승인을 받은 바 없이 사용검사만을 받은" -/
   f3 : w.tempUseEarlier = some false
+  /-- [s9] 원문: "개발이익환수에관한법률(1993. 6. 11. 법률 제4563호로 개정된 법률" -/
+  f4 : w.oldActApplied = some false
+  /-- [s10] 원문: "건축법상의 건축허가를 받아 창고를 건축하면서 이 사건 토지의 형질을 변경하여" -/
+  f5 : w.works = some .landAndBuilding
 
-theorem holding (w : World) (hf : Findings w) : ¬ EndsEarlyBy w .tempUse := by
-  simp [EndsEarlyBy, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ApprovalEnd w := by
+  have ho : ¬ OldAct w := by simp [OldAct, hf.f2, hf.f4]
+  refine ⟨hf.f1, fun e => ?_⟩
+  cases e <;> simp [EndsEarlyBy, ho, hf.f3, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -87,10 +95,12 @@ def model : World :=
   { World.base with
     assumedEnd := some .approval
     projectEnd := some 19940124
-    tempUseEarlier := some false }
+    tempUseEarlier := some false
+    oldActApplied := some false
+    works := some .landAndBuilding }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

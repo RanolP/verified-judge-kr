@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s12] 원문: "증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것"
-
-이 판결이 스스로 세운 법리로 증명함: zero_floor
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -44,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeemedByRelief w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, ⟨674, ⟨_, _, hf.f3, hf.f4, by decide⟩, by decide⟩, _, hf.f5, by decide⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, ⟨_, _, hf.f3, hf.f4, by decide, by decide⟩, _, hf.f5, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -73,7 +71,7 @@ namespace I3
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s36] 원문: "674원으로 계산한 것은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: zero_floor
+이 판결이 스스로 세운 법리로 증명함: negative_floor
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -83,8 +81,8 @@ structure Findings (w : World) : Prop where
   /-- [s36] 원문: "(+)674원으로 증가된" -/
   f2 : w.valueAfter = some 674
 
-theorem holding (w : World) (hf : Findings w) : NegativePartExcluded w := by
-  exact negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)
+theorem holding (w : World) (hf : Findings w) : GainPerShare w 674 ∧ NegativePartExcluded w := by
+  exact ⟨⟨_, _, hf.f1, hf.f2, by decide⟩, negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)⟩
 
 #assert_no_extra_axioms holding
 

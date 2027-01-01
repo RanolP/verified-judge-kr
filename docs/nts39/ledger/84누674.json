@@ -129,15 +129,12 @@
      "quote": "원고는 1981.8.4 소외 주식회사 동양건재상사로부터 그 공장부지와 건물 및 기계설비만을 매수하였지",
      "prop": "w.transferDate = 19810804",
      "note": "원심 인정사실이고 대법원이 수긍했다(s11 \"원심의 위 사실인정은 정당하고\"). 증명에는 쓰이지 않는다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s9",
-     "quote": "그 이외에 위 소외회사의 인적, 물적 권리의무를 포괄적으로 인수한 바는 없는 사실이 인정되므로",
-     "prop": "¬ w.comprehensive",
-     "note": "원심이 인정한 것을 대법원이 수긍했다(s11). comprehensive가 평가적 술어라 판단 전제에 두었다."
+     "quote": "그 공장부지와 건물 및 기계설비만을 매수하였지, 그 이외에 위 소외회사의 인적, 물적 권리의무를 포괄적으로 인수한 바는 없는 사실",
+     "prop": "w.takenOnly = some [.facility]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -145,12 +142,15 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "결론 문장(s10)은 원심 판시를 소개한 것이고, 대법원은 s11(\"원심의 위 사실인정은 정당하고\")과 s15(\"같은 취지인 원심은 정당하고\")에서 이를 유지했다. 양수 대상(공장부지, 건물, 기계설비)은 World에 값 필드가 없어 옮기지 못했다. s12·s14는 문장 조각이다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "transferDate := 19810804",
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01).",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f2, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.facility]\ntransferDate := 19810804",
    "same_case_doctrine": [
     "comprehensive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

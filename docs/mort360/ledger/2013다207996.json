@@ -105,7 +105,8 @@
    "assessments": [],
    "model": "ownerA := some .debtor\nownerB := some .surety\njointLien := some true",
    "doctrines_used": [
-    "mixed_owner"
+    "mixed_seq",
+    "mixed_seq_added"
    ],
    "court_conclusion": "no_subrogation",
    "goal": "¬ JuniorReachesOther w",
@@ -113,8 +114,12 @@
    "status": "proved",
    "note": "선실행과 후순위 근저당권 소멸은 \"…라고 할지라도\"라는 양보절에만 있어 dist로 옮기지 않았다. 증명에 필요하지 않다.",
    "same_case_doctrine": [
-    "mixed_owner"
-   ]
+    "mixed_seq",
+    "mixed_seq_added"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

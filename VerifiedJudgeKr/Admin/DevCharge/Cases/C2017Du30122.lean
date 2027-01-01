@@ -25,12 +25,10 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: cash_out
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "현금청산분까지 포함하여 부담금을 부과하는 이 사건 제4처분을 한 사실" -/
   f1 : w.unitKind = some .renewalCashOut
-  /-- [s24] 원문: "2014. 9. 29. 원고에 대하여" -/
-  f2 : w.schoolImposed = some 20140929
 
 theorem holding (w : World) (hf : Findings w) : ¬ SchoolLevy w := by
   exact not_school_of_excluded w (Or.inr (Or.inr (Or.inr (Or.inl hf.f1))))
@@ -40,11 +38,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ SchoolLevy w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    unitKind := some .renewalCashOut
-    schoolImposed := some 20140929 }
+    unitKind := some .renewalCashOut }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

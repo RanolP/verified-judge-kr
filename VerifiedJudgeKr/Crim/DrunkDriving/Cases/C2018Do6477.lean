@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)
 [s24] 원문: "운전 당시 혈중알코올농도 수치는 0.05% 이상은 된다고 볼 수 있다"
+
+이 판결이 스스로 세운 법리로 증명함: prompt_reading
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고인은 2017. 3. 7. 23:38경까지 술을 마셨고, 이후 약 50m가량 자동차를 운전하다가 같은 날 23:45경부터 23:50경 음주운전 단속에 적발되었으며" -/
   f1 : w.actDate = some 20170307
@@ -31,16 +33,25 @@ structure Findings (w : World) : Prop where
   f2 : w.vehicle = some .automobile
   /-- [s15] 원문: "약 50m가량 자동차를 운전하다가" -/
   f3 : w.operation = some .drove
-  /-- [s24] 원문: "운전 당시 혈중알코올농도 수치는 0.05% 이상은 된다고 볼 수 있다" -/
-  f4 : ∃ b, w.bac = some b ∧ 50 ≤ b
+  /-- [s15] 원문: "23:55경 음주측정을 한 결과 혈중알코올농도 0.059%로 측정되었다" -/
+  f4 : w.bac = some (.later 59)
   /-- [m1] 원문: "구 도로교통법(2018. 3. 27. 법률 제15530호로 개정되기 전의 것)" -/
   f5 : w.lawBefore = some 15530
+  /-- [s17] 원문: "운전 종료 시점부터 불과 약 5분 내지 10분이 경과되어" -/
+  f6 : ∃ g, w.sinceDrive = some g ∧ g ≤ 10
 
-theorem holding (w : World) (hf : Findings w) : DrunkDriving w := by
-  obtain ⟨b, hb, h50⟩ := hf.f4
-  refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, overLimit_of_std05 w b ?_ hb h50⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s24] 원문: "비록 피고인의 음주측정 시점이 혈중알코올농도 상승기에 속해 있을 가능성이 있다는 사정을 감안하더라도, 운전 당시 혈중알코올농도 수치는 0.05% 이상은 된다고 볼 수 있다" -/
+  a1 : ¬ w.bacDoubt
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DrunkDriving w := by
+  refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, Or.inl ⟨?_, _, hf.f4, ?_, Or.inl ⟨?_, by decide, ha.a1⟩⟩⟩
   · simp [OffRoadIncluded, byVersion, hf.f1]
   · simp [Std05, byVersion, hf.f1]
+  · exact fun h => absurd h.2.2.1 (by decide)
+  · obtain ⟨g, hg, h⟩ := hf.f6
+    exact ⟨g, hg, by omega⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +62,11 @@ def model : World :=
     lawBefore := some 15530
     vehicle := some .automobile
     operation := some .drove
-    bac := some 50 }
+    bac := some (.later 59)
+    sinceDrive := some 10 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ⟨50, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

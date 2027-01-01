@@ -20,16 +20,16 @@ namespace I1
 ## 쟁점 84누552-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s10] 원문: "유상양도라고 할 수 없다고 판단"
+[s10] 원문: "다시 실지매수인들 명의로 소유권이전등기를 하여준 것은 양도소득세의 과세대상인 유상양도라고 할 수 없다고 판단하였는바, 원심의 이와 같은 인정과 판단은 정당"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "위 신탁해지를 원인으로 한 소유권이전등기" -/
+  /-- [s10] 원문: "위 명의신탁을 해지하고 1982.2.23 동인들 명의로 위 신탁해지를 원인으로 한 소유권이전등기절차를 경료한 사실" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

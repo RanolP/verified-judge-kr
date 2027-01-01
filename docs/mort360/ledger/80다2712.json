@@ -155,7 +155,10 @@
    ],
    "same_case_doctrine": [
     "pay_all"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

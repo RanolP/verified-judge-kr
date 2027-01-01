@@ -249,7 +249,7 @@
    ],
    "status": "proved",
    "note": "특수관계는 어느 호의 관계인지 사실이 적혀 있지 않아 법원의 판단(Related w)으로 받았다. 유형은 법원이 구 시행령 제46조 제2항 제9호(그 밖의 이익 분여)로 보았으므로 form = .other로 옮겼다.",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2",
    "model": "form := .other\nactDate := 19861231\ntiesFromTaxpayer := [.officerOrEmployee]\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
    "same_case_doctrine": []

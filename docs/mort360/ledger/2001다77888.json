@@ -128,7 +128,8 @@
      "src": "s10",
      "quote": "어음할인거래약정 및 신용카드거래약정에 의한 거래가 1998. 4. 27. 및 1998. 2. 12.에는 각 종료되어",
      "prop": "w.dealingsOver",
-     "note": "원심 판단. 거래 종료는 다투어지지 않았고 s12가 확정 판단을 옳다고 했다"
+     "note": "원심 판단. 거래 종료는 다투어지지 않았고 s12가 확정 판단을 옳다고 했다",
+     "disputed": false
     }
    ],
    "proof": "exact Or.inl ⟨.dealingsEnd, ha.a1⟩",
@@ -138,7 +139,11 @@
    ],
    "same_case_doctrine": [
     "fix_dealings_end"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12가 이 점에서 말한 것은 피담보채권이 확정되어 보통의 저당권으로 되었다는 것뿐이고 확정일은 정하지 않았다."
+   }
   },
   {
    "id": "2001다77888-2",
@@ -164,25 +169,30 @@
      "src": "s9",
      "quote": "근저당권이전등기는 하지 아니한 사실",
      "prop": "w.transferRegistered = some false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s12",
-     "quote": "피담보채권과 저당권을 함께 양도하기로 하였다고 봄이 상당한데",
-     "prop": "w.mortgageAssigned = some true",
-     "note": "당사자 의사의 해석이라 법원의 판단으로 받는다. 소멸 여부의 결론 자체는 아니다"
+     "quote": "원고와 원고보조참가인 사이에 이 사건 근저당권의 양도를 배제하는 특약이 있었다고 인정할 증거가 없는",
+     "prop": "w.detachProved = some false",
+     "note": "특약이 증명되지 않았다는 인정이다. 함께 양도했다는 결론은 규칙(AssignedTogether)에서 끌어낸다"
     }
    ],
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "model": "claimAssigned := some true\ntransferRegistered := some false\nmortgageAssigned := some true",
+   "assessments": [],
+   "proof": "exact ⟨hf.f1, Or.inr hf.f3⟩",
+   "model": "claimAssigned := some true\ntransferRegistered := some false\ndetachProved := some false",
    "doctrines_used": [
-    "assignor"
+    "accessoriness",
+    "assign_lag"
    ],
    "same_case_doctrine": [
-    "assignor"
-   ]
+    "accessoriness",
+    "assign_lag"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론은 피담보채권의 양도로 근저당권이 소멸하지 않는다는 것뿐이다(s12). 배당받을 지위는 쟁점 3이다."
+   }
   },
   {
    "id": "2001다77888-3",
@@ -208,17 +218,27 @@
      "src": "s9",
      "quote": "근저당권이전등기는 하지 아니한 사실",
      "prop": "w.transferRegistered = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "참가인이 이 사건 저당권을 이전받지 못할 아무런 장애도 없는데도",
+     "prop": "w.transferObstacle = some false"
     }
    ],
    "assessments": [],
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "claimAssigned := some true\ntransferRegistered := some false",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "model": "claimAssigned := some true\ntransferRegistered := some false\ntransferObstacle := some false",
    "doctrines_used": [
     "assignor"
    ],
    "same_case_doctrine": [
     "assignor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 채권을 양도한 등기명의인이 자신에게 배당하는 것으로 경정을 구할 지위가 없다는 것뿐이다."
+   }
   }
  ]
 }

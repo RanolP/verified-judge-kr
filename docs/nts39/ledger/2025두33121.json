@@ -215,32 +215,53 @@
     },
     {
      "name": "f5",
+     "src": "s13",
+     "quote": "2019. 3. 18. 법원으로부터 회생절차개시결정을 받았는데",
+     "prop": "w.rehabStart = some 20190318"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "2020. 3. 11. 회생계획인가결정이 내려지지 아니한 상황에서 회생절차폐지결정을 받았다",
+     "prop": "w.rehabEnd = some 20200311"
+    },
+    {
+     "name": "f7",
      "src": "s11",
      "quote": "2023. 7. 31. 원고가 체납법인의 과점주주라는 이유로 원고를 체납법인의 체납액에 대한 제2차 납세의무자로 지정하고, 749,391,070원을 납부하도록 원고에게 고지하였다",
      "prop": "w.noticeDate = 20230731"
     },
     {
-     "name": "f6",
+     "name": "f8",
      "src": "s11",
      "quote": "지정납부기한(2차 지정납부기한) 2023. 4. 30.으로 정하여 경정·고지하였는데",
      "prop": "w.primaryDue = 20230430"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s27",
-     "quote": "이로 인해 원고는 체납법인에 대해 그 보유주식에 기하여 경영상의 영향력을 행사할 수 없었다",
-     "prop": "¬ w.exercises"
-    }
+   "goal": "¬ w.rehabSpecial → ¬ Liable39 w",
+   "doctrines_used": [
+    "rehab_shareholder"
    ],
-   "goal": "¬ Liable39 w",
-   "doctrines_used": [],
    "status": "proved",
-   "note": "판단 전제 a1은 원심의 판단 구절(s27)이고, 대법원은 s28에서 원심의 결론을 정당하다고 하고 s29에서 '주식에 관한 권리를 실질적으로 행사하는 자'에 관한 법리오해가 없다고 했다. 다만 원심 구절의 표현은 '경영상의 영향력'이어서(대법원은 원심이 법률 제17650호 개정 조문을 전제로 언급한 것을 부적절하다고 했다) 이를 '보유주식에 관한 권리를 실질적으로 행사하지 못했다'(¬ exercises)로 읽은 것은 검토가 필요하다. 대법원 자신의 이유는 회생절차개시결정으로 주주권에 관한 권한이 관리인에게 전속한다는 법리(s21~s24)인데, 회생절차 사실(s13)과 이 법리는 World·규칙에 없다(rules_notes: 규칙으로 옮기지 않은 법리). f3의 지분 100% 보유는 구절에 날짜가 없고 성립일 현재라는 점은 판결 전체의 맥락에 기댄다(증명에는 쓰지 않았다). f4~f6도 증명에 쓰지 않았다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_2012_of_not_exercises w 17650 hf.f1 (by decide) (by decide) (by simp [hf.f2]) ha.a1",
-   "model": "lawBefore := some 17650\nrole := .shareholder\nholders := [{ rel := .self, bp := 10000 }]\naccrualDate := 20191231\nnoticeDate := 20230731\nprimaryDue := 20230430",
-   "same_case_doctrine": []
+   "note": "\"보유주식에 기하여 경영상의 영향력을 행사할 수 없었다\"는 다툰 판단(a1)을 전제에서 빼고, 대법원 자신의 이유(s20~s24)인 회생절차 법리를 규칙(UnderRehab)으로 넣어 개시결정일·성립일·폐지일에서 끌어냈다(2027-01). 예외인 특별한 사정은 목표의 가정으로 드러냈다. f2, f3, f7, f8은 증명에 쓰지 않는다.",
+   "proof": "intro hs\nrefine not_liable39_of_rehab w ⟨_, hf.f5, by rw [hf.f4]; decide, ?_⟩ hs\nintro e he\nrw [hf.f6] at he\ncases he\nrw [hf.f4]\ndecide",
+   "model": "lawBefore := some 17650\nrole := .shareholder\nholders := [{ rel := .self, bp := 10000 }]\naccrualDate := 20191231\nnoticeDate := 20230731\nprimaryDue := 20230430\nrehabStart := some 20190318\nrehabEnd := some 20200311",
+   "same_case_doctrine": [
+    "rehab_shareholder"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법리의 예외인 특별한 사정(s23)은 주장도 판단도 없다. 피고가 다툰 것은 원고가 법인이라는 점과 권리의 실질적 행사에 관한 법리였고(s29), 결론은 원고가 제2차 납세의무자 지위에 있지 않다는 것이다(s28).",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 국세의 납세의무 성립일 현재 다음 각 호의 어느 하나에 해당하는 자는",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "16097"
+     }
+    ]
+   }
   }
  ]
 }

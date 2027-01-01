@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s58] 원문: "이 사건 아파트는 사업계획승인일 현재 그 보유기간이 1년이 경과되지 아니하여 구 소득세법시행령 제154조 제1항이 정한 1세대 1주택의 요건을 갖추지 못하였다 할 것이므로 이 사건 입주권은 양도소득세가 비과세되는 1가구 1주택의 양도로 볼 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: first_approval
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것) 제89조 제3호" -/
   f1 : w.lawBefore = some 6781
@@ -33,24 +35,27 @@ structure Findings (w : World) : Prop where
   f3 : w.subject = .memberRight
   /-- [s12] 원문: "원고는 2002. 2. 14. 소외 2에게 위 삼성래미안 아파트의 입주자로 선정된 지위(이하 '이 사건 입주권'이라 한다)를 480,000,000원에 양도하면서" -/
   f4 : w.transfer = some 20020214
-  /-- [s9] 원문: "원고는 1999. 9. 2. 소외 1로부터 서울 송파구 문정동 1 문정주공아파트 (동, 호수 생략) 13평형 아파트(이하 '이 사건 아파트'라 한다)를 135,000,000원에 매수하기로 하는 매매계약을 체결한 후, 소외 1에게 같은 날 계약금으로 1,000만 원을" -/
-  f6 : w.contract = some 19990902
   /-- [s9] 원문: "원고는 1999. 9. 2. 소외 1로부터 서울 송파구 문정동 1 문정주공아파트 (동, 호수 생략) 13평형 아파트(이하 '이 사건 아파트'라 한다)를 135,000,000원에 매수하기로 하는 매매계약을 체결한 후" -/
   f7 : w.rebuilt = false
+  /-- [s10] 원문: "2000. 9. 6. 송파구청으로부터 그 사업계획의 승인을 받고" -/
+  f5 : w.approval = some 20000906
+  /-- [s9] 원문: "1999. 10. 9. 잔금으로 8,000만 원을 각 지급하였다" -/
+  f8 : w.settledIn = some 19991009
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s54] 원문: "원고가 위 아파트를 취득한 1999. 10. 9." -/
-  a1 : w.acquired = some 19991009
-  /-- [s54] 원문: "위 재건축조합의 재건축사업계획승인일인 2000. 9. 6. 현재" -/
-  a2 : w.approval = some 20000906
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
+theorem holding (w : World) (hf : Findings w) : PaidFirst w.settledIn w.regIn → ¬ OneHouse w.timedIn := by
+  intro hp
+  have hq : w.timedIn.acquired = some 19991009 := settleDate_of_paidFirst hf.f8 hp
+  have hd : w.timedIn.decreeBefore = some 17555 := hf.f2
+  have hs : w.timedIn.subject = .memberRight := hf.f3
+  have ht : w.timedIn.transfer = some 20020214 := hf.f4
+  have hap : w.timedIn.approval = some 20000906 := hf.f5
+  have hb : w.timedIn.rebuilt = false := hf.f7
+  generalize w.timedIn = v at *
   apply not_oneHouse_of_not_period
-  intro ⟨e, hr, hp⟩
-  simp [RefDate, On, Off, hf.f2, hf.f3, hf.f4, ha.a2] at hr
+  intro ⟨e, hr, hy⟩
+  simp [RefDate, On, Off, hd, hs, ht, hap] at hr
   subst hr
-  simp [PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f4, hf.f7, ha.a1] at hp
+  simp [PeriodBy, On, Off, HoldBy, plusYears, hd, ht, hb, hq] at hy
 
 #assert_no_extra_axioms holding
 
@@ -62,11 +67,10 @@ def model : World :=
     subject := .memberRight
     transfer := some 20020214
     approval := some 20000906
-    contract := some 19990902
-    acquired := some 19991009 }
+    settledIn := some 19991009 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

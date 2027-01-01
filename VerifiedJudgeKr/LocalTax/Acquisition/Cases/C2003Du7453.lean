@@ -25,17 +25,27 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: replot
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 토지를 각 인도받아" -/
   f1 : w.subject = .property
-  /-- [s15] 원문: "그 공사대금으로 이 사건 토지를 각 인도받아" -/
-  f2 : w.cause = .sale
+  /-- [s15] 원문: "원고가 토지구획정리조합으로부터 그 공사대금으로 이 사건 토지를 각 인도받아 체비지대장에 등재된" -/
+  f2 : w.cause = .replotLand
   /-- [s15] 원문: "이 사건 토지를 각 인도받아 체비지대장에 등재된 때" -/
   f3 : w.replotLandDelivered
+  /-- [s15] 원문: "원고가 토지구획정리조합으로부터 그 공사대금으로 이 사건 토지를 각 인도받아 체비지대장에 등재된" -/
+  f4 : w.timing = some .replotLand
+  /-- [s15] 원문: "체비지대장에 등재된 때인 1996. 7. 5." -/
+  f5 : w.replotDay = some 19960705
+  /-- [s15] 원문: "체비지대장에 등재된 때인 1996. 7. 5." -/
+  f6 : w.date = 19960705
 
-theorem holding (w : World) (hf : Findings w) : Acquired w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : Acquired w ∧ AcquiredOn w w.date := by
+  refine ⟨?_, ?_⟩
+  · simp only [Acquired, hf.f2]
+    exact Or.inr hf.f3
+  · simp only [AcquiredOn, hf.f4, hf.f6]
+    exact hf.f5
 
 #assert_no_extra_axioms holding
 
@@ -43,11 +53,14 @@ theorem holding (w : World) (hf : Findings w) : Acquired w := by
 def model : World :=
   { World.base with
     subject := .property
-    cause := .sale
-    replotLandDelivered := True }
+    cause := .replotLand
+    date := 19960705
+    replotLandDelivered := True
+    timing := some .replotLand
+    replotDay := some 19960705 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

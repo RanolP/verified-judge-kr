@@ -23,7 +23,7 @@ namespace I1
 [s15] 원문: "원심의 이러한 판단에 상고이유 주장과 같이 필요한 심리를 다하지 아니한 채 논리와 경험의 법칙을 위반하여 사실을 오인하거나, 헌법상 재산권보장 원칙과 사유재산제도, 시가에 포함되는 매매사례가액에 관한 법리 등을 오해한 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제60조 제1항, 제2항, 제3항" -/
   f1 : w.act = some .ietga
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f4 : w.method = .supplementary
   /-- [s13] 원문: "매매가액을 2005. 8. 9. 소외 2와 47억 원으로, 2008. 4. 26. 소외 3 등과 32억 원으로 각 약정한 적은 있으나" -/
   f5 : (∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.date = some 20050809 ∧ e.amount = 4700000000) ∧ (∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.date = some 20080426 ∧ e.amount = 3200000000)
+  /-- [s13] 원문: "피고가 이 사건 각 토지의 가액을 상증세법 제61조 제1항 제1호 본문에 따라 개별공시지가로 평가하여" -/
+  f6 : w.publicPriceUsed = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -43,7 +45,8 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "달리 이 사건 각 토지의 시가를 인정할 자료도 없으므로" -/
   a2 : ∀ e, e ∈ w.evidence → ¬ (e.date = some 20050809 ∨ e.date = some 20080426) → ¬ MarketValue w e
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HardToAssess w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LandPriceRight w := by
+  refine ⟨by simp [NewLaw, hf.f1], hf.f3, hf.f4, hf.f6, ?_⟩
   intro e he
   cases Classical.em (e.date = some 20050809 ∨ e.date = some 20080426) with
   | inl h => exact not_market_of_not_sound (ha.a1 e he h)
@@ -58,10 +61,11 @@ def model : World :=
     cause := .inheritance
     asset := .land
     method := .supplementary
-    evidence := [{ kind := .sale, amount := 4700000000, date := some 20050809, own := true }, { kind := .sale, amount := 3200000000, date := some 20080426, own := true }] }
+    evidence := [{ kind := .sale, amount := 4700000000, date := some 20050809, own := true }, { kind := .sale, amount := 3200000000, date := some 20080426, own := true }]
+    publicPriceUsed := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, rfl⟩, ⟨?_, ?_⟩⟩
   · intro e _ _ h
     exact h
   · intro e he hn hm

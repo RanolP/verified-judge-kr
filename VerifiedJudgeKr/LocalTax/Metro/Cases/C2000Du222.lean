@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: hq_business_place
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "은행 본점의 영업장 및 그 부대시설로 사용되고 있는 이 사건 건물의 제1, 2층 중 영업장과 탕비실, 창고 등의 그 부대시설 부분이 중과세 대상에 해당하지 아니한다고 판시한 것은 정당하고, 거기에 상고이유의 주장과 같은 취득세 중과대상에 관한 법리오해" -/
   f1 : w.basis = .headOffice
@@ -37,16 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.decreeAsOf = some 14481
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.decreeBefore = none
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "은행 본점의 영업장 및 그 부대시설로 사용되고 있는 이 사건 건물의 제1, 2층 중 영업장과 탕비실, 창고 등의 그 부대시설 부분" -/
-  a1 : ¬ w.hqOfficeUse
+  f6 : w.hqUse = some .salesFloor
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   intro h
   simp only [Heavy, hf.f1] at h
-  exact ha.a1 h.2.2.2.1
+  have h2 := h.2.2.2.1
+  simp [hf.f6] at h2
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +54,11 @@ def model : World :=
     basis := .headOffice
     tax := .acquisition
     lawBefore := some 5615
-    decreeAsOf := some 14481 }
+    decreeAsOf := some 14481
+    hqUse := some .salesFloor }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨by simp [model, World.base]⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

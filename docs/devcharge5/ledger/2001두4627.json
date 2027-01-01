@@ -118,27 +118,30 @@
      "src": "s13",
      "quote": "원고들이 이 사건 토지 중 위 부동산목록 ① 내지 ⑤ 기재 토지들을 ㉤란 기재와 같은 매입가액으로 각 매수한 사실을 인정하였는바, 기록에 비추어 살펴보니, 원심의 이러한 사실인정은 옳고",
      "prop": "w.priceShown = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 개발사업이 종료될 당시의 법률인 구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것, 이하 ‘구법’이라 한다)이라고 한 것은 정당하고",
-     "prop": "w.priceRegime = some .y1993",
-     "note": "적용할 법률에 관한 판단이다. 개시시점 지가를 매입가액으로 산정하는지와는 다른 점이지만 상고이유로 다투어 판단 전제로 받는다."
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것) 제10조 제3항",
+     "prop": "w.priceRegime = some .y1989 ∨ w.priceRegime = some .y1993",
+     "note": "참조조문이 적은 버전의 범위만 받는다. 1997. 8. 30. 개정 전후의 어느 법률인지는 다투었지만(s9), 각 호로 열거한 것은 1998. 9. 19. 제5572호라 매입가액 규정은 어느 쪽이든 같다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "price_unconstitutional"
+    "price_unconstitutional",
+    "price_old_decree_void"
    ],
    "goal": "ActualPriceBase w",
    "status": "proved",
-   "proof": "exact ⟨hf.f1, by simp [ha.a1]⟩",
+   "proof": "rcases hf.f2 with h | h <;> simp [ActualPriceBase, hf.f1, h]",
    "model": "priceRegime := some .y1993\npriceShown := some true",
    "same_case_doctrine": [
     "price_unconstitutional"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

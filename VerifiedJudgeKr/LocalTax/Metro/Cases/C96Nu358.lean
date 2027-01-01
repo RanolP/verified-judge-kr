@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "이 사건 부동산이 위 '대도시' 내에 소재하고 있는 이상, 원고가 이 사건 부동산의 등기에 관하여 감면받을 수 있는 세액은 위 일반세율의 5배를 중과하여 산정한 등록세의 50/100이라고 할 것임에도"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "구 지방세법(1993. 6. 11. 법률 제4561호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 4561
@@ -45,13 +45,11 @@ structure Findings (w : World) : Prop where
   f9 : w.regDate = some 19921231
   /-- [s10] 원문: "이 사건 부동산이 위 '대도시' 내에 소재하고 있는 이상" -/
   f10 : w.propPlace = some .capital
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s7] 원문: "원고가 당해 사업을 영위하기 위하여 창업일로부터 2년 이내에 취득한 사업용 재산인 이 사건 부동산" -/
-  a1 : w.related
+  f11 : w.acqLink = some .corpBusiness
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Exempt w → Heavy w := by
+  intro _
   have hon : ∀ n d, n < 13870 → d ≤ 19921231 → On w n d := by
     intro n d hn hd
     refine ⟨?_, Or.inl ⟨19921231, ?_, hd⟩⟩
@@ -59,7 +57,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
     · simp [taxDate, hf.f3, hf.f9]
   have hm : InMetro w .capital := Or.inr (hon 9274 19790101 (by decide) (by decide))
   simp only [Heavy, hf.f4]
-  refine ⟨?_, ⟨.capital, hf.f10, hm, ?_⟩, Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f3⟩, hon 11751 19850826 (by decide) (by decide), ⟨19910808, 19921230, hf.f6, hf.f8, by decide, by decide⟩, ha.a1⟩))⟩
+  refine ⟨?_, ⟨.capital, hf.f10, hm, ?_⟩, Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f3⟩, hon 11751 19850826 (by decide) (by decide), ⟨19910808, 19921230, hf.f6, hf.f8, by decide, by decide⟩, by simp [hf.f11, hf.f5]⟩))⟩
   · simp only [TriggerMet, hf.f5]
     exact ⟨.capital, hf.f7, hm⟩
   · intro h
@@ -79,10 +77,10 @@ def model : World :=
     acqDate := some 19921230
     regDate := some 19921231
     propPlace := some .capital
-    related := True }
+    acqLink := some .corpBusiness }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

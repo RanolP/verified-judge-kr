@@ -25,7 +25,7 @@ namespace I1
 **미증명** (rule_gap): 순환: 다툰 것이 착공신고일에 토지의 개발이 사실상 끝나 있었는지다. 규칙은 그 평가(developedThen)를 원시 술어로 두고 착공 뒤에도 절토·성토를 했다는 사실에서 끌어내지 못한다. 법원의 "사실상 완료되지 아니하였다"를 전제로 받으면 결론을 풀어 쓴 것이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "부과종료시점이 착공신고일인 1993. 8. 31.이라고 판단" -/
   f1 : w.assumedEnd = some .buildStart
@@ -35,11 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : w.kind = some .housing
   /-- [s12] 원문: "착공신고 이후에도 주택건축공사와 병행하여 상당한 정도의 절토 및 성토작업을 하였고" -/
   f4 : w.landWork = some true
+  /-- [s12] 원문: "위 착공신고 이후에도 주택건축공사와 병행하여 상당한 정도의 절토 및 성토작업을 하였고" -/
+  f5 : w.gradedBeforeStart = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ w.developedThen → EndWrong w := by
   intro h
-  exact ⟨.buildStart, hf.f1, Or.inr ⟨by decide, fun e => h e.2.1⟩⟩
+  refine ⟨.buildStart, hf.f1, Or.inr ⟨by decide, fun e => ?_⟩⟩
+  rcases e.2 with ⟨_, g | g⟩ | g
+  · exact h g
+  · rw [hf.f5] at g
+    cases g
+  · exact h g.2.2
 
 #assert_no_extra_axioms partial_holding
 
@@ -49,10 +56,11 @@ def model : World :=
     assumedEnd := some .buildStart
     permitDate := some 19930715
     kind := some .housing
-    landWork := some true }
+    landWork := some true
+    gradedBeforeStart := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

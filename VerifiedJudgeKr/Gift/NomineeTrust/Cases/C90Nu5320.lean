@@ -66,7 +66,7 @@ def model : World :=
     asset := .land
     record := .landRegistry
     ownerDiffers := True
-    avoidance := True
+    purposeOverall := True
     giftTaxAvoidance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by

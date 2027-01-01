@@ -431,17 +431,16 @@
      "note": "원심이 인정한 사실(s8: 완공 후 지목을 대로 변경)을 대법원이 그대로 받은 구절이다. 다툰 것은 물리적 개발행위가 필요한지다."
     },
     {
-     "name": "f5",
-     "src": "s8",
-     "quote": "잡종지 8,922㎡(이하 '이 사건 토지'라고 한다)",
-     "prop": "w.changedArea = some 892200",
-     "note": "같은 문장에서 이 사건 토지의 지목을 대로 변경했다고 인정했다."
+     "name": "f6",
+     "src": "s11",
+     "quote": "근린생활시설 건물인 이 사건 건물의 건축으로",
+     "prop": "w.buildingUse = some .neighborhood"
     }
    ],
    "assessments": [],
-   "model": "kind := some .landCategory\npermitDate := some 19950710\nbuilt := some true\ncategoryChanged := some true\nchangedArea := some 892200",
+   "model": "kind := some .landCategory\npermitDate := some 19950710\nbuilt := some true\ncategoryChanged := some true\nbuildingUse := some .neighborhood",
    "goal": "KindMet w",
-   "proof": "simp [KindMet, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hf.f4, hf.f6]",
    "doctrines_used": [
     "no_physical_work"
    ],
@@ -449,7 +448,11 @@
    "note": "도시계획구역인지 등 지역을 말하는 구절이 없어 규모 요건(SizeMet)과 Covered는 목표로 삼지 못했다. 다툰 것은 종류 요건이다. 파기환송이지만 개발사업 해당 여부는 대법원이 정했다. 보충의견·반대의견 문장은 other로 분류했다.",
    "same_case_doctrine": [
     "no_physical_work"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 물리적 개발행위 없이 건축으로 지목만 바뀌어도 제5조 제1항 제10호의 개발사업인지이고, 결론(s11)도 제10호의 개발사업이 이미 시행됐다는 것뿐이다. 규모는 다투지 않았다."
+   }
   }
  ]
 }

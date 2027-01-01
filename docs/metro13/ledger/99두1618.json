@@ -132,26 +132,30 @@
      "src": "s8",
      "quote": "1996. 1. 24. 관할세무서에 사업자등록을 하여",
      "prop": "w.branchRegistered = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f9",
      "src": "s8",
-     "quote": "이 사건 토지 및 건물의 취득과 지점의 설치 사이에 관련성을 인정할 수 없고",
-     "prop": "¬ w.related",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 했다"
+     "quote": "원고는 이 사건 토지 및 건물을 분양 목적으로 취득하였으나 그 중 이 사건 목욕장을 소외 1에게 분양할 수 없게 되자 그 목욕장시설을 유지하기 위하여 다른 사람에게 분양할 때까지 한시적으로 이 사건 목욕장에서 목욕장업을 운영하고자 지점을 설치한 것",
+     "prop": "w.acqLink = some .otherPurpose",
+     "note": "뒤에 이어지는 \"관련성을 인정할 수 없고\"라는 판단에서는 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
-    "related_before"
+    "other_purpose_acquisition"
    ],
    "status": "proved",
    "note": "토지의 대금 완납일(1995. 12. 20.)은 옮기지 않았다(증명에 쓰지 않는다). 관련성이 없으므로 구 시행령 제102조 제2항(대통령령 제11751호 이후, 제21498호 전)의 어느 범위에도 들지 않는다.",
-   "proof": "apply not_heavy_of_not_scope w hf.f3\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩ | ⟨_, hoff, _⟩) | ⟨_, hb⟩\n· rw [hf.f4] at ht\n  cases ht\n· exact ha.a1 hr\n· rcases hoff with hl | ⟨t, ht, hlt⟩\n  · simp [decreeLacks, hf.f2] at hl\n  · simp [taxDate, hf.f4, hf.f6] at ht\n    subst ht\n    exact absurd hlt (by decide)\n· rcases hoff with hl | ⟨t, ht, hlt⟩\n  · simp [decreeLacks, hf.f2] at hl\n  · simp [taxDate, hf.f4, hf.f6] at ht\n    subst ht\n    exact absurd hlt (by decide)\n· rcases hb with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩\n  · rw [hf.f4] at ht\n    cases ht\n  · rcases hon with ⟨hh, _⟩ | ⟨hh, _⟩ <;> simp [decreeHas, hf.f2] at hh\n  · exact ha.a1 hr\n  · rcases hoff with hl | ⟨_, e, he, hlt⟩\n    · simp [decreeLacks, hf.f2] at hl\n    · rw [hf.f7] at he\n      cases he\n      exact absurd hlt (by decide)",
-   "model": "lawBefore := some 5615\ndecreeBefore := some 15835\neventKind := .branch\nregDate := some 19951124\neventDate := some 19960116\nbranchRegistered := some true",
-   "same_case_doctrine": []
+   "proof": "apply not_heavy_of_not_scope w hf.f3\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩ | ⟨_, hoff, _⟩) | ⟨_, hb⟩\n· rw [hf.f4] at ht\n  cases ht\n· simp [hf.f9] at hr\n· rcases hoff with hl | ⟨t, ht, hlt⟩\n  · simp [decreeLacks, hf.f2] at hl\n  · simp [taxDate, hf.f4, hf.f6] at ht\n    subst ht\n    exact absurd hlt (by decide)\n· rcases hoff with hl | ⟨t, ht, hlt⟩\n  · simp [decreeLacks, hf.f2] at hl\n  · simp [taxDate, hf.f4, hf.f6] at ht\n    subst ht\n    exact absurd hlt (by decide)\n· rcases hb with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩\n  · rw [hf.f4] at ht\n    cases ht\n  · rcases hon with ⟨hh, _⟩ | ⟨hh, _⟩ <;> simp [decreeHas, hf.f2] at hh\n  · simp [hf.f9] at hr\n  · rcases hoff with hl | ⟨_, e, he, hlt⟩\n    · simp [decreeLacks, hf.f2] at hl\n    · rw [hf.f7] at he\n      cases he\n      exact absurd hlt (by decide)",
+   "model": "lawBefore := some 5615\ndecreeBefore := some 15835\neventKind := .branch\nregDate := some 19951124\neventDate := some 19960116\nbranchRegistered := some true\nacqLink := some .otherPurpose",
+   "same_case_doctrine": [
+    "other_purpose_acquisition"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -159,8 +159,12 @@
    "same_case_doctrine": [
     "post_price_cut"
    ],
-   "goal": "Acquired w ∧ ClaimStands w",
-   "proof": "refine ⟨?_, hf.f5, ?_⟩\n· simp only [Acquired, hf.f3]\n  exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩\n· simp only [hf.f4]\n  exact hf.f2"
+   "goal": "w.special ≠ some true → Acquired w ∧ ClaimStands w",
+   "proof": "intro hs\nrefine ⟨?_, hf.f5, ?_⟩\n· simp only [Acquired, hf.f3]\n  exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩\n· simp only [hf.f4]\n  exact ⟨hf.f2, hs⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론은 경정청구 거부처분이 적법하다는 것이고(s15), 증명한 것은 뒤의 대금 감액이 이미 성립한 납세의무에 영향이 없다는 데까지다."
   }
  ]
 }

@@ -150,13 +150,13 @@
      "note": "원심의 판단이고 s11이 수긍했다. 측정치 0.058%는 법원이 운전 당시 농도로 인정하지 않았으므로 bac로 옮기지 않았다."
     }
    ],
-   "goal": "¬ DrunkDriving w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
+   "status": "unproved",
    "model": "lawBefore := some 7545",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nintro ⟨b, hb, _⟩\nsimp [model, World.base] at hb",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]",
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 것은 측정치 0.058%로 0.05% 이상을 인정할 수 있는지 하나다(s10, s11). 물로 입을 헹구게 하지 않은 점, 불대 하나로 5회 연속 측정한 점, 두 수치가 0.021% 차이 난 점을 종합해 부족하다고 했는데, 기준치를 0.008% 넘는 수치에 대해 말하는 규칙이 없다(입 헹구기 규칙은 기준치 이하의 수치에만 선다). 그 판단(¬ OverLimit w)을 전제로 받으면 결론까지 규칙이 하는 일이 없다."
   }
  ]
 }

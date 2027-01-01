@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s18] 원문: "원심은 주택의 인도와 주민등록이 존속되어야 할 종기로서의 경락기일은 재경매가 되기 전의 제1차 경락기일을 의미한다고 판단하였으니, 거기에는 주택임대차보호법상 소액임차인의 우선변제권의 요건에 관한 법리를 오해한 위법이 있다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: requisites_until_cutoff
+이 판결이 스스로 세운 법리로 증명함: last_sale_date, requisites_until_cutoff
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -41,11 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.rival = .secured
   /-- [s12] 원문: "피고 1은 1997. 12. 26.에, 망 소외 2는 1997. 11. 21.에 각각 이 사건 건물로부터 다른 곳으로 가족과 함께 주민등록을 옮기고 이사하였다" -/
   f7 : w.lostDate = some 19971226
-  /-- [s12] 원문: "경락대금 납부 직전의 경락기일(제3차 경락기일)이 1998. 7. 8.이었음" -/
-  f8 : w.demandCutoff = some 19980708
+  /-- [s10] 원문: "1998. 7. 8. 경락기일 후에 경락대금이 완납되었다" -/
+  f8 : w.paidSaleDate = some 19980708
 
 theorem holding (w : World) (hf : Findings w) : SmallDefeated w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971226, 19980708, hf.f7, hf.f8, by decide⟩))))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971226, 19980708, hf.f7, Or.inr hf.f8, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +58,7 @@ def model : World :=
     site := some .seoul
     rival := .secured
     lostDate := some 19971226
-    demandCutoff := some 19980708 }
+    paidSaleDate := some 19980708 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -75,7 +75,7 @@ namespace I2
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s18] 원문: "원심은 주택의 인도와 주민등록이 존속되어야 할 종기로서의 경락기일은 재경매가 되기 전의 제1차 경락기일을 의미한다고 판단하였으니, 거기에는 주택임대차보호법상 소액임차인의 우선변제권의 요건에 관한 법리를 오해한 위법이 있다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: requisites_until_cutoff
+이 판결이 스스로 세운 법리로 증명함: last_sale_date, requisites_until_cutoff
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -94,11 +94,11 @@ structure Findings (w : World) : Prop where
   f6 : w.rival = .secured
   /-- [s12] 원문: "피고 1은 1997. 12. 26.에, 망 소외 2는 1997. 11. 21.에 각각 이 사건 건물로부터 다른 곳으로 가족과 함께 주민등록을 옮기고 이사하였다" -/
   f7 : w.lostDate = some 19971121
-  /-- [s12] 원문: "경락대금 납부 직전의 경락기일(제3차 경락기일)이 1998. 7. 8.이었음" -/
-  f8 : w.demandCutoff = some 19980708
+  /-- [s10] 원문: "1998. 7. 8. 경락기일 후에 경락대금이 완납되었다" -/
+  f8 : w.paidSaleDate = some 19980708
 
 theorem holding (w : World) (hf : Findings w) : SmallDefeated w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971121, 19980708, hf.f7, hf.f8, by decide⟩))))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971121, 19980708, hf.f7, Or.inr hf.f8, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -111,7 +111,7 @@ def model : World :=
     site := some .seoul
     rival := .secured
     lostDate := some 19971121
-    demandCutoff := some 19980708 }
+    paidSaleDate := some 19980708 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

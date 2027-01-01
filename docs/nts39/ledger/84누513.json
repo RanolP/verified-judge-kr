@@ -97,14 +97,13 @@
     "src": "s8",
     "quote": "원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단하고 있는 바, 원심의 이와 같은 사실인정과 판단은 정당하고"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s8",
-     "quote": "소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실을 확정하고, 위 대상목적물을 양수한 것만으로는 원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단",
-     "prop": "¬ w.comprehensive",
-     "note": "원심이 확정하고 대법원이 수긍한 사실(일체의 채권·채무 등을 인수하지 않음)이다. 그 사업에 관한 모든 권리와 의무를 포괄적으로 승계하지 않았다는 뜻으로 옮겼다. comprehensive가 평가적 술어라 판단 전제에 두었다."
+     "quote": "토목, 건축에 관한 건설업면허와 그에 따른 미결공사에 대한 권리의무 및 기술자등을 인수, 고용하였을 뿐이고 소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실",
+     "prop": "w.takenOnly = some [.license, .openContracts, .staff]",
+     "note": "미결공사에 대한 권리의무는 openContracts로 적었다. \"그 이외의 일체의 채권, 채무등은 인수하지 아니한\" 것이라 claims·debts는 목록에 없다."
     }
    ],
    "goal": "¬ Liable41 w",
@@ -112,10 +111,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "양수 대상(건설업면허, 미결공사에 대한 권리의무, 기술자)과 인수하지 않은 것의 목록은 World에 값 필드가 없어 따로 옮기지 못했다. s9는 s8에서 이어지는 문장 조각(조문 이름)이다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01). 82누311도 면허와 기술자, 진행 중인 공사의 권리의무를 넘겨받은 것만으로는 포괄적 승계가 아니라고 했다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license, .openContracts, .staff]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

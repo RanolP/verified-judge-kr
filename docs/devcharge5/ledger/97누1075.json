@@ -83,6 +83,13 @@
      "src": "s8",
      "quote": "시행일(1990. 1. 1.) 전에 이미 공장용지로 조성하여 공장의 부속토지로 사용하고 있었던 사실",
      "prop": "w.usedBeforeAct = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "1989. 10. 10. 산업기지개발촉진법",
+     "prop": "w.permitDate = some 19891010",
+     "note": "실시계획승인일이다."
     }
    ],
    "assessments": [],
@@ -91,12 +98,15 @@
     "used_before_act"
    ],
    "status": "proved",
-   "proof": "exact not_covered_of_done w (Or.inr hf.f1)",
-   "model": "usedBeforeAct := some true",
+   "proof": "refine not_covered_of_done w ⟨Or.inr hf.f1, fun d hd => ?_⟩\nrw [hf.f2] at hd\ncases hd\ndecide",
+   "model": "usedBeforeAct := some true\npermitDate := some 19891010",
    "note": "시행 전에 완료됐다는 평가가 아니라 공장용지로 조성해 쓰고 있었다는 인정사실만 전제로 받고, 완료는 규칙에서 끌어냈다. 이 규칙은 이 판결의 법리다.",
    "same_case_doctrine": [
     "used_before_act"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s11] 원문: "원심의 사실인정과 판단을 적법하게 채택된 증거들에 비추어 살펴보더라도 거기에 논리와 경험의 법칙에 반하여 자유심증주의의 한계를 벗어난 위법이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: avoidance_burden
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -37,7 +39,7 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 주식은 소외 1이 원고에게 그 명의를 신탁한 것으로 보아야 한다" -/
   a1 : w.ownerDiffers
   /-- [s16] 원문: "이 사건 명의신탁이 조세회피와 상관없는 다른 뚜렷한 목적에서 이루어졌음을 인정하기에 부족하다" -/
-  a2 : w.avoidance
+  a2 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_⟩
@@ -46,7 +48,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w �
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
   · intro h; rcases h with h | h
-    · exact h.2 ha.a2
+    · exact h.2 (by simp [ha.a2])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -58,7 +60,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     ownerDiffers := True
-    avoidance := True }
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

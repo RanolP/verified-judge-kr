@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s10] 원문: "위와 같은 원심의 판단은 옳은 것으로 수긍이 가고, 거기에 비상장주식의 평가 또는 '소송 중의 권리'의 가액의 평가에 관한 법리를 오해한 위법 등이 있다고 할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: suit_claim_confirmed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -34,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 후 이 사건 상속세부과처분 이전에 취득세부과처분에 대한 취소판결이 확정되어 기왕에 납부한 취득세를 모두 환급받았다면" -/
   f4 : w.suitConfirmed = some true
 
-theorem holding (w : World) (hf : Findings w) : SuitClaimCounts w := by
-  exact ⟨by simp [OldLaw, hf.f1], hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → SuitClaimCounts w := by
+  exact fun hs => ⟨by simp [OldLaw, hf.f1], hf.f3, hf.f4, hs⟩
 
 #assert_no_extra_axioms holding
 

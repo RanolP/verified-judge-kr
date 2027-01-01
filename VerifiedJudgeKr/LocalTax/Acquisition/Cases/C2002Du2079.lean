@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s8] 원문: "이 사건 처분이 적법하다고 판단한 것은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: partition_literal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,8 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고 명의로 소유권이전등기를 마친 이상" -/
   f3 : w.registeredOwn
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ NonTaxed w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w := by
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 

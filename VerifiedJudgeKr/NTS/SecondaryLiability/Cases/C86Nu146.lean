@@ -47,11 +47,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
     simp [hf.f2] at hm
     rcases hm with e | e <;> simp [e]
   have hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hh => by
-    rcases (hall h hh).2 with r | r
+    rcases (hall h hh).2 with r | r | ⟨p, q, hp, _⟩
     · rcases (hmem h hh).1 with e | e
       · exact Or.inl e
       · rw [e] at r; exact absurd r (by simp [RelOk])
-    · exact Or.inr r)
+    · exact Or.inr r.2
+    · rcases (hmem h hh).1 with e | e <;> rw [e] at hp <;> cases hp)
   have key : ∀ l : List Holder, (∀ h, h ∈ l → h.bp = 2000) → bpSum l = 2000 * l.length := by
     intro l
     induction l with

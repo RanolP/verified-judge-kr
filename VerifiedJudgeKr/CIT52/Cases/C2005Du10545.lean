@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s10] 원문: "법인세법 소정의 부당행위계산 부인의 대상에 해당한다고 보기는 어렵다고 판단하였는바, 관계 법령과 기록에 비추어 살펴보면 위와 같은 원심판단은 정당한 것으로 수긍이 가고"
+
+**미증명** (circular): 다툰 점은 부동산을 감정평가액의 약 95%로 매도한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 "제반 사정을 종합"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -40,12 +42,6 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ ¬ w.rational
   /-- [s10] 원문: "특수관계인인 대신증권 주식회사" -/
   a2 : Related w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  intro ⟨_, _, hn⟩
-  exact ha.a1 hn
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

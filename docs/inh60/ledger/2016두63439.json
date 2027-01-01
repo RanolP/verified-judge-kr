@@ -242,17 +242,27 @@
      "src": "s26",
      "quote": "‘양도일 이전ㆍ이후 각 2개월 동안 공표된 매일의 종가 평균액 9,565원에 최대주주 등 할증률 20%를 가산한 금액’인 1주당 11,478원을 이 사건 주식의 시가로 보아",
      "prop": "w.suppApplied",
-     "note": "대법원이 스스로 법 제63조 제1항 제1호·제3항을 적용한 가액이 피고가 산정한 11,478원(s12)과 같다고 판단했다. 이를 '보충적 평가방법을 법령대로 적용했다'로 옮겼다."
+     "note": "대법원이 스스로 법 제63조 제1항 제1호·제3항을 적용한 가액이 피고가 산정한 11,478원(s12)과 같다고 판단했다. 이를 '보충적 평가방법을 법령대로 적용했다'로 옮겼다.",
+     "disputed": false
     }
    ],
    "goal": "Lawful w ∧ ¬ CorpPriceExempt w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "corp_price_only",
+    "listed_deemed_market"
+   ],
    "status": "proved",
    "proof": "refine ⟨?_, ?_⟩\n· simp only [Lawful, hf.f3]\n  refine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\n  simp [NewLaw, hf.f1]\n· simp [CorpPriceExempt, hf.f6, hf.f7, hf.f8]",
    "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary\nbaseDate := 20120524\nevidence := [{ kind := .sale, amount := 5984000000, date := some 20120524, own := true }]\nsuppApplied := True\ntoCorporation := true\nunitPrice := some 8800\nclosingPrice := some 9200",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
-   "note": "쟁점의 중심은 구 소득세법 시행령 제167조 제6항(법인세법상 시가 거래 시 적용 배제)의 해석이고 이는 규칙 밖이다. 상고이유로 다툰 시행령 제167조 제6항 적용 배제를 CorpPriceExempt로 옮겨 목표에 넣었다.",
-   "same_case_doctrine": []
+   "note": "상고이유로 다툰 소득세법 시행령 제167조 제6항의 적용 배제를 CorpPriceExempt로 옮겨 목표에 넣었다. 대가(8,800원)가 거래일 종가(9,200원)와 다르다는 사실에서 나온다. 할증률 20%를 가르는 지분율이 판결문에 없어 suppApplied는 사실에서 끌어내지 못했다(그 계산은 다투어지지 않았다).",
+   "same_case_doctrine": [
+    "corp_price_only",
+    "listed_deemed_market"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

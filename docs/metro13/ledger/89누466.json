@@ -131,27 +131,30 @@
      "quote": "소외회사의 본점을 원고의 소공동지점으로 그대로 유지하기로 하여 지점설치등기를 한 후 그 부지 및 건물에 대하여 원고 앞으로 소유권이전등기를 마쳤다면",
      "prop": "w.eventKind = .branch",
      "note": "중과의 계기로 문제된 일은 지점설치(등기)다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f7",
      "src": "s8",
-     "quote": "종전부터 이미 존재하고 있던 소외회사의 본점사무실을 그 소속만 원고의 지점으로 바꾸어 그 대로 유지, 존속시킨 것에 불과하다 할 것이고",
-     "prop": "w.continuedExisting"
+     "quote": "재무부장관의 계약이전결정에 따라 그 판시와 같은 경위로 원고가 소외 대주상호신용금고의 모든 권리의무를 승계하고 소외회사의 본점을 원고의 소공동지점으로 그대로 유지하기로 하여 지점설치등기를 한 후 그 부지 및 건물에 대하여 원고 앞으로 소유권이전등기를 마쳤다면",
+     "prop": "w.officeTakenOver = some true",
+     "note": "\"원심이 적법하에 확정한 바\"로 받은 사실이다. \"소속만 바꾸어 유지, 존속시킨 것에 불과하다\"는 판단에서는 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "Excepted w",
    "doctrines_used": [
     "continued_office"
    ],
    "status": "proved",
    "note": "s8의 사실 부분은 '원심이 적법하에 확정한 바'로 대법원이 받아들인 것이다. 법원은 새로운 사무실 설치가 아니라는 판단에서 제3호의 중과세대상이 아니라고 했고, 규칙은 이 판결의 법리를 `Excepted`의 한 갈래(지점 설치 ∧ continuedExisting)로 옮겼다. 계약이전결정일(1987.9.29.)과 권리의무 승계는 World에 필드가 없다. 등기일·소재지 구절이 없어 `¬ Heavy w`는 목표로 삼지 않았다.",
-   "proof": "exact Or.inr ⟨hf.f4, Or.inr (Or.inr (Or.inr ⟨hf.f6, ha.a1⟩))⟩",
-   "model": "eventKind := .branch\ncontinuedExisting := True",
+   "proof": "exact Or.inr ⟨hf.f4, Or.inr (Or.inr (Or.inr ⟨hf.f6, by simp [hf.f7]⟩))⟩",
+   "model": "eventKind := .branch\nofficeTakenOver := some true",
    "same_case_doctrine": [
     "continued_office"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

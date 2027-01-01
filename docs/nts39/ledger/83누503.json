@@ -144,13 +144,20 @@
    ],
    "assessments": [],
    "goal": "¬ Liable39 w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "holding_burden"
+   ],
    "status": "proved",
-   "note": "원심 인정(s9)을 대법원이 s10에서 \"원심의 위와 같은 사실인정과 판단조치는 정당하게 시인되고\"라고 수긍했다. 계산: 원고들 소유 1,100,000,000원 ÷ 최종 증자 뒤 자본금 2,810,042,500원 = 39.145…%이므로 두 원고의 지분율 합계(만분율)는 3915 이하다. 원고별 지분율과 두 원고 사이 관계의 종류는 판결문에 없어 a, b, r을 존재양화로 두었다(\"상호 친족관계\"는 과세관청이 처분의 전제로 본 내용이라 옮기지 않았다). holders가 두 원고의 보유뿐이라는 것은 처분이 원고들의 소유주식 합계만을 근거로 했고 법원이 \"그밖에 기록상 원고들이 과점주주임을 인정할 자료를 찾아볼 수 없으니\"라고 한 데 기댄다. 합계가 50% 이하라 조문 버전(51% 이상/50% 초과)과 무관하게 증명된다. \"위 회사가 납부할 능력이 전혀 없다고 인정하고\"는 주어가 원심인지 피고인지 분명하지 않아 insufficient로 옮기지 않았다(증명에도 쓰이지 않는다). 옛 추출의 groupRatio 3915와 같은 계산이다.",
+   "note": "원심 인정(s9)을 대법원이 s10에서 \"원심의 위와 같은 사실인정과 판단조치는 정당하게 시인되고\"라고 수긍했다. 계산: 원고들 소유 1,100,000,000원 ÷ 최종 증자 뒤 자본금 2,810,042,500원 = 39.145…%이므로 두 원고의 지분율 합계(만분율)는 3915 이하다. 원고별 지분율과 두 원고 사이 관계의 종류는 판결문에 없어 a, b, r을 존재양화로 두었다(\"상호 친족관계\"는 과세관청이 처분의 전제로 본 내용이라 옮기지 않았다). holders가 두 원고의 보유뿐이라는 것은 처분이 원고들의 소유주식 합계만을 근거로 했고 법원이 \"그밖에 기록상 원고들이 과점주주임을 인정할 자료를 찾아볼 수 없으니\"라고 한 데 기댄다. 합계가 50% 이하라 조문 버전(51% 이상/50% 초과)과 무관하게 증명된다. \"위 회사가 납부할 능력이 전혀 없다고 인정하고\"는 주어가 원심인지 피고인지 분명하지 않아 insufficient로 옮기지 않았다(증명에도 쓰이지 않는다). 옛 추출의 groupRatio 3915와 같은 계산이다. [2027-01] holders를 두 원고의 보유로 닫는 근거를 과세관청의 증명책임(s11, holding_burden)으로 분명히 했다. 증자분이 원고들의 위장 분산이라는 피고의 주장이 배척된 것도 같은 법리다(s11~s14).",
    "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_total w ?_)\nobtain ⟨a, b, r, hh, hle⟩ := hf.f2\nrw [hh]\nintro h\nsimp [bpSum, ThresholdMet] at h\nomega",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 2000 }, { rel := .other, bp := 1914 }]",
    "consistent_proof": "exact ⟨by simp [model, World.base], ⟨2000, 1914, .other, rfl, by decide⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "holding_burden"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

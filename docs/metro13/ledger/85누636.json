@@ -98,9 +98,9 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "대지와 지상건물을 매수하여 지점이전절차를 밟고, 그 이전등기를 마친 사실",
-     "prop": "w.eventKind = .relocation",
-     "note": "원심이 인정한 사실은 지점의 이전이다. 대법원은 이 등기가 지점이전에 따른 것이고 지점설치에 따른 것이 아니라는 원심 인정·판단을 정당하다고 했다."
+     "quote": "이 사건 부동산등기는 원고의 지점이전에 따른 것으로서 지점설치에 따른 등기라고는 할 수 없다",
+     "prop": "w.eventKind = .branch",
+     "note": "다툰 계기가 지점설치라는 것만 옮겼다. 옮긴 기존 지점인지는 f7~f9와 규칙이 정한다."
     },
     {
      "name": "f4",
@@ -125,20 +125,38 @@
     {
      "name": "f7",
      "src": "s8",
-     "quote": "지점이전절차를 밟고, 그 이전등기를 마친 사실",
-     "prop": "w.moved = some true"
+     "quote": "대지와 지상건물을 매수하여 지점이전절차를 밟고, 그 이전등기를 마친 사실",
+     "prop": "w.branchMoved = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "서울지점을 1976.4.6 서울 용산구 한남동 76의 24에 설치하였다가",
+     "prop": "w.branchFirstDate = some 19760406"
+    },
+    {
+     "name": "f9",
+     "src": "s8",
+     "quote": "1982.12.18 이 사건 영등포구 영등포동 8가 86의 2의 대지와 지상건물을 매수하여",
+     "prop": "∃ a, w.acqDate = some a ∧ 19821218 ≤ a",
+     "note": "1982. 12. 18.이 매수일인지 등기일인지 문장상 가를 수 없어 취득이 그날보다 앞서지 않는다는 것만 옮겼다."
     }
    ],
    "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
-    "that_metro"
+    "moved_branch"
    ],
    "status": "proved",
-   "proof": "apply not_heavy_of_not_trigger w hf.f1\nintro h\nsimp only [TriggerMet, hf.f3] at h\nobtain ⟨⟨f, p, hfp, hep, _, hr⟩, _⟩ := h\nrw [hf.f4] at hfp\ncases hfp\nrw [hf.f5] at hep\ncases hep\nrcases hr with ⟨h1 | h1, _⟩ | ⟨h1, _⟩\n· exact h1 trivial\n· exact h1 rfl\n· cases h1",
-   "model": "eventKind := .relocation\nfromPlace := some .seoul\neventPlace := some .seoul\npropPlace := some .seoul\nmoved := some true",
-   "note": "s8은 원심 소개 문장이고 대법원이 '원심의 위 인정, 판단은 정당'하다고 수긍했다. 법원은 이 등기를 서울 안에서의 지점 이전에 따른 것으로 보았고, 규칙에서 같은 대도시 안의 이전은 전입이 아니므로(RouteOk 불성립) 중과 요건이 빠진다. 1982.12.18은 매수일인지 등기일인지 문장상 가를 수 없어 regDate·acqDate로 옮기지 않았다. 최초 지점 설치일(1976.4.6)을 기준으로 한 5년 경과는 법원이 판단하지 않아 쓰지 않았다.",
-   "same_case_doctrine": []
+   "proof": "apply not_heavy_of_not_trigger w hf.f1\nintro h\nsimp only [TriggerMet, hf.f3] at h\nobtain ⟨a, haq, hle⟩ := hf.f9\nexact h.2.2.2 ⟨hf.f7, ⟨.seoul, .seoul, hf.f4, hf.f5, trivial, rfl, fun h => by cases h.1⟩, 19760406, a, hf.f8, haq, Nat.lt_of_lt_of_le (by decide) hle⟩",
+   "model": "basis := .metroCorp\neventKind := .branch\nfromPlace := some .seoul\neventPlace := some .seoul\npropPlace := some .seoul\nbranchMoved := some true\nbranchFirstDate := some 19760406\nacqDate := some 19821218",
+   "note": "s8은 원심 소개 문장이고 대법원이 \"원심의 위 인정, 판단은 정당\"하다고 수긍했다. 예전에는 계기를 전입(relocation)으로 옮겨 다툰 점(지점 설치인가)이 가려졌으므로, 계기를 지점 설치로 바꾸고 옮긴 기존 지점이라는 사실과 처음 설치일에서 결론을 끌어낸다. 판결은 처음 설치부터 5년이 지났다는 점을 말하지 않았고, 그 조건은 같은 회사의 뒤 판결(90누127)이 말한 법리에 있다.",
+   "same_case_doctrine": [
+    "moved_branch"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

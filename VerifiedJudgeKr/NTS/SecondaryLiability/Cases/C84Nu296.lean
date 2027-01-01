@@ -23,21 +23,22 @@ namespace I1
 [s9] 원문: "따라서 원고는 소외 회사의 사업양수인이라 할 수 없을 것이다"
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고를 위 소외 회사의 사업에 관한 모든 권리의무를 포괄적으로 승계한 자라 할 수 없을 것이고" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "원심이 확정한 바와 같이 원고가 소외 서울기계설비주식회사로부터 위생 및 난방설비공사업에 대한 단종공사업 면허만을 양수받은 것" -/
+  f1 : w.takenOnly = some [.license]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.license] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

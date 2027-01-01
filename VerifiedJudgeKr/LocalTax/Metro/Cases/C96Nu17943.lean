@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건 건물은 등록세의 중과대상에서 제외되는 도·소매업진흥법의 규정에 의한 도·소매업의 하나인 대규모 소매점에 해당한다고 볼 수 없다고 판단하였음은 정당하고" -/
-  a1 : ¬ w.exemptIndustry
+  a1 : ¬ ExemptIndustry w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Exempt w := by

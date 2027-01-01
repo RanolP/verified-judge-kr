@@ -1179,22 +1179,16 @@
      "quote": "그 회수 지연을 비정상적인 행위로 보아 부당행위계산부인을 하여 인정이자를 익금산입한 처분",
      "prop": "w.form = .nonCollection",
      "note": "처분의 내용(문제 삼은 행위가 구상금채권의 회수 지연이라는 것)만 옮겼다. 그것이 비정상적이라는 피고의 평가는 옮기지 않았다."
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "소외 6에 대하여 그에 따른 구상금채권을 포기하였다고 보았음에도",
-     "prop": "w.claimHeld = false",
-     "note": "원심의 인정. 대법원은 이 인정을 배척하지 않고 s10에서 '포기함으로써 이를 보유하고 있지 않다면'이라고 가정형으로 받아 법리오해로 파기환송했다."
     }
    ],
    "assessments": [
     {
-     "name": "a1",
+     "name": "a2",
      "src": "s9",
-     "quote": "특수관계자인 소외 6을 제외한 채",
-     "prop": "Related w",
-     "note": "어느 호의 관계인지는 판결문에 없다."
+     "quote": "소외 6에 대하여 그에 따른 구상금채권을 포기하였다고 보았음에도",
+     "prop": "w.claimHeld = false",
+     "note": "여러 사실을 토대로 포기했다고 본 원심의 판단이라 사실에서 판단 전제로 옮겼다. 원심의 인정. 대법원은 이 인정을 배척하지 않고 s10에서 '포기함으로써 이를 보유하고 있지 않다면'이라고 가정형으로 받아 법리오해로 파기환송했다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
@@ -1202,13 +1196,16 @@
     "claim_held"
    ],
    "status": "proved",
-   "proof": "apply not_denied_of_not_type\nsimp [TypeMet, hf.f1, hf.f2]",
-   "model": "form := .nonCollection\nclaimHeld := false\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩",
+   "proof": "apply not_denied_of_not_type\nsimp [TypeMet, hf.f1, ha.a2]",
+   "model": "form := .nonCollection\nclaimHeld := false",
    "note": "파기환송 판결이다. 대법원의 판단은 '채권을 포기하여 보유하지 않는다면 인정이자 익금산입을 할 수 없다'는 가정형이고, 포기 사실은 원심 인정(f2)에 기댄다. 환송 후 포기 여부가 달리 인정되면 결론이 달라질 수 있다. 판결문에 '구 법인세법' 표기가 없으나 lawBefore·decreeBefore는 증명에 쓰이지 않아 옮기지 않았다. [하급심 보강] 원심(a…)·제1심(b…)에도 소외 6이 원고와 어느 호의 특수관계에 있는지(출자비율·임원 지위 등)를 말하는 인정사실은 없다(제1심 b19의 지분율은 소외 1 은행에 대한 것이고, b39·b182는 \"특수관계자인 소외 6\"이라고만 한다). 그래서 Related w는 판단 전제로 그대로 둔다. 채권 포기는 원심 a19(\"구상권을 포기하거나 면제한 이상\")에도 있으나 f2와 같은 사실이어서 더하지 않았다.",
    "same_case_doctrine": [
     "claim_held"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ],
  "lower_sources": [

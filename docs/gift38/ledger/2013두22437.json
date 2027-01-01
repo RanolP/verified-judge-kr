@@ -442,17 +442,31 @@
       "note": "원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다"
      },
      "note": "이의신청 결정의 내용이고 b16에 따라 피고들이 그대로 재산정했다"
+    },
+    {
+     "name": "f4",
+     "src": "b12",
+     "quote": "2005. 12. 2. 1주당 1,750원을 납입하고",
+     "prop": "w.giftDate = some 20051202",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다"
+     }
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate",
+   "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate\ngiftDate := some 20051202",
+   "goal": "PaymentDateRight w",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inl ⟨_, Or.inl hf.f4, by decide⟩⟩⟩",
+   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14~s16은 시가의 평가기준일이 주금납입일인지만 판단했다"
+   },
    "same_case_doctrine": [
     "payment_date"
-   ],
-   "goal": "PaymentDateRight w",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다."
+   ]
   }
  ],
  "lower_sources": [

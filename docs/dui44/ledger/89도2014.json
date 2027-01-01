@@ -158,20 +158,34 @@
      "src": "s16",
      "quote": "피고인이 대통령령에서 정한 한계수치를 초과한 알콜을 체내에 보유하고 있는 상태에 있음을 인정할 증거가 없다고 하여",
      "prop": "¬ OverLimit w",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 했다."
+     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 했다. 상고이유는 법리오해(주체의 뜻)이고 이 점은 다투지 않았다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Refusal w",
-   "doctrines_used": [
-    "art109_subject"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "refine not_refusal_of_not_subject w ?_\nintro h\ncases h with\n| inl h => exact ha.a1 h.2\n| inr h => simp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3] at h",
    "model": "penalty := some .art109",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "same_case_doctrine": [
-    "art109_subject"
-   ]
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "도로교통법",
+      "article": "제109조 제3호",
+      "quote": "제41조 제1항에 해당하는 술에 취한 상태에 있는 자로서",
+      "via": "89도2014 s9"
+     },
+     {
+      "law": "도로교통법",
+      "article": "제41조 제3항",
+      "quote": "제1항의 규정에 의하여 운전이 금지되는 술에 취한 상태의 기준은 대통령령으로 정한다",
+      "via": "89도2014 s12"
+     }
+    ]
+   }
   }
  ]
 }

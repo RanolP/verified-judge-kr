@@ -247,7 +247,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "max_deduct"
+    "max_deduct",
+    "max_deduct_reorg"
    ],
    "model": "kind := some .keun,\njointLien := some true,\nreceipt := some .reorganizationPlan,\nmaxAmount := some 7150000000,\nreceived := some 4109272480",
    "status": "proved",
@@ -255,8 +256,12 @@
    "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
    "note": "7,150,000,000 − 4,109,272,480 = 3,040,727,520",
    "same_case_doctrine": [
-    "max_deduct"
-   ]
+    "max_deduct",
+    "max_deduct_reorg"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

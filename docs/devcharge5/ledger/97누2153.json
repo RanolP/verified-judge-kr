@@ -162,18 +162,31 @@
      "quote": "그 건축으로 인하여 이 사건 토지의 지목이 사실상 대(垈)로 변경되었다면",
      "prop": "w.categoryChanged = some true",
      "note": "문장 첫머리가 \"원심판결 이유에 의하여 확정된 사실과 같이\"이다. 다툰 것은 물리적 개발행위가 필요한지이지 지목이 바뀐 사실이 아니다."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "이 사건 토지상에 창고를 건축하여",
+     "prop": "w.buildingUse = some .warehouse"
     }
    ],
    "assessments": [],
-   "model": "kind := some .landCategory\npermitDate := some 19931106\nbuilt := some true\ncategoryChanged := some true",
+   "model": "kind := some .landCategory\npermitDate := some 19931106\nbuilt := some true\ncategoryChanged := some true\nbuildingUse := some .warehouse",
    "goal": "KindMet w",
    "doctrines_used": [
-    "no_physical_work"
+    "no_physical_work",
+    "warehouse_listed"
    ],
    "status": "proved",
-   "proof": "simp only [KindMet, hf.f1]\nrefine ⟨hf.f3, hf.f4, ?_⟩\nintro d hd\nrw [hf.f2] at hd\ncases hd\ndecide",
+   "proof": "simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hf.f4, hf.f6]",
    "note": "판결문이 토지의 면적과 지역을 적지 않아 규모 요건은 끌어낼 수 없고, 다툰 종류 요건만 증명했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "no_physical_work",
+    "warehouse_listed"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "97누2153-2",
@@ -203,16 +216,44 @@
      "src": "s14",
      "quote": "임시사용승인을 받은 바 없이 사용검사만을 받은",
      "prop": "w.tempUseEarlier = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "개발이익환수에관한법률(1993. 6. 11. 법률 제4563호로 개정된 법률",
+     "prop": "w.oldActApplied = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "건축법상의 건축허가를 받아 창고를 건축하면서 이 사건 토지의 형질을 변경하여",
+     "prop": "w.works = some .landAndBuilding"
     }
    ],
    "assessments": [],
-   "model": "assumedEnd := some .approval\nprojectEnd := some 19940124\ntempUseEarlier := some false",
-   "goal": "¬ EndsEarlyBy w .tempUse",
-   "doctrines_used": [],
+   "model": "assumedEnd := some .approval\nprojectEnd := some 19940124\ntempUseEarlier := some false\noldActApplied := some false\nworks := some .landAndBuilding",
+   "goal": "ApprovalEnd w",
+   "doctrines_used": [
+    "temp_use_decree_valid"
+   ],
    "status": "proved",
-   "proof": "simp [EndsEarlyBy, hf.f3]",
-   "note": "사용검사일을 종료 시점으로 본 이유, 곧 그보다 앞선 임시사용승인이 없었다는 점을 증명했다.",
-   "same_case_doctrine": []
+   "proof": "have ho : ¬ OldAct w := by simp [OldAct, hf.f2, hf.f4]\nrefine ⟨hf.f1, fun e => ?_⟩\ncases e <;> simp [EndsEarlyBy, ho, hf.f3, hf.f5]",
+   "note": "토지의 개발과 건축을 함께 하는 사업이면 준공 전의 종료 시점은 임시사용승인일뿐이라는 규칙(1993. 8. 12. 이후)에서, 그 승인이 없었으므로 사용검사일이 종료 시점이라는 결론이 나온다.",
+   "same_case_doctrine": [
+    "temp_use_decree_valid"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "개발이익환수에관한법률시행령",
+      "article": "제8조 제1항 제2호",
+      "quote": "주택건설사업등 토지의 개발과 건축물의 건축을 함께 행하는 개발사업의 경우에는 관계행정청의 인가등을 받아 건축물의 사용을 개시하는 경우",
+      "file": "kr/개발이익환수에관한법률/시행령.md",
+      "promulgation": "13956"
+     }
+    ]
+   }
   }
  ]
 }

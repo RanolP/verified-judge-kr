@@ -141,7 +141,10 @@ structure Holding where
   acquired : Option Date := none
   /-- 처분일(양도·증여·멸실). 판결문에 처분 사실이 없으면 `none`. -/
   disposed : Option Date := none
-  /-- 조합원입주권이면 관리처분계획 인가일. -/
+  /-- 헐고 다시 지은(재건축조합에 제공하고 받은) 주택(`.rebuiltOwn`)이면, 헐린 종전 주택의 취득일. -/
+  priorAcquired : Option Date := none
+  /-- 조합원입주권이면 관리처분계획 인가일(구 주택건설촉진법의 재건축이면 사업계획 승인일).
+  재건축조합에 제공된 재건축 대상 건물(`.building`)이면 그 인가일·승인일. -/
   approval : Option Date := none
   /-- 매매계약을 맺고 계약금을 낸 날. -/
   contract : Option Date := none
@@ -167,6 +170,12 @@ structure Holding where
   registeredHeritage : Bool := false
   /-- 제155조 장기임대주택(거주주택 특례의 다른 주택)이라고 판결문이 인정했다. -/
   longRental : Bool := false
+  /-- 주택인지가 다투어진 건물이면, 공부(건축물대장 등)상 용도가 주택인지. 판결문에 없으면 `none`. -/
+  registeredHouse : Option Bool := none
+  /-- 조합원입주권이면, 그 신축주택의 분양대금을 다 낸(거의 전부 이행한) 날. -/
+  paidUp : Option Date := none
+  /-- 조합원입주권이면, 그 신축주택의 소유권 등기를 한 날. -/
+  newTitle : Option Date := none
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -199,7 +208,8 @@ structure World where
   rebuilt : Bool
   /-- 헐린 종전 주택의 취득일. -/
   priorAcquired : Option Date
-  /-- 조합원입주권 양도에서 관리처분계획 인가일·사업계획 승인일(그 전에 철거되면 철거일). -/
+  /-- 조합원입주권 양도에서 관리처분계획 인가일·사업계획 승인일(그 전에 철거되면 철거일).
+  [법리 first_approval] 승인 뒤에 세부 계획의 변경승인이 있었어도 최초의 승인일이다(2004구단5945 s57). -/
   approval : Option Date
   /-- 쟁점 토지 위의 주택이 수용·협의매수된 날(잔존 부수토지 양도). -/
   takenOn : Option Date
@@ -285,6 +295,33 @@ structure World where
   estate : Option Estate
   /-- 쟁점 토지(주택의 부수토지)의 취득일. `acquired`는 주택의 취득일이다. -/
   landAcquired : Option Date
+  -- 2027-01 강도 점검에서 더한 필드
+  /-- 양도 자산의 양도대금을 청산받은 날. -/
+  settledOut : Option Date
+  /-- 양도 자산의 소유권이전등기(양수인 앞) 접수일. -/
+  regOut : Option Date
+  /-- 양도 주택(조합원입주권이면 기존주택)의 취득대금을 청산한 날. -/
+  settledIn : Option Date
+  /-- 양도 주택의 소유권이전등기(양도자 앞) 접수일. -/
+  regIn : Option Date
+  /-- 양도자 본인이 양도 주택을 소유한 동안 그 주택에 거주한 기간(개월). -/
+  ownRes : Option Nat
+  /-- 양도자 아닌 가족만 양도 주택에 거주한 기간(개월). -/
+  kinRes : Option Nat
+  /-- 그 가족은 양도 주택에 거주하는 동안 양도자와 다른 주소에서 따로 살았다. -/
+  kinApart : Bool
+  /-- 귀농 뒤 이 양도보다 먼저 양도한 일반주택마다, 그 양도 당시 세대가 가진 주택의 수(양도한 주택 포함).
+  판결문이 앞선 양도를 모두 적지 않았으면 `none`. -/
+  priorSales : Option (List Nat)
+  /-- [평가] 주택인지가 다투어진 건물이 본래 주거용으로서 주거용에 적합한 구조·기능·시설을 갖추고 유지되어 언제든지 주택으로
+  쓸 수 있는 상태에 있다. -/
+  livable : Holding → Prop
+  /-- [평가] 재건축으로 철거를 앞두고 비운 아파트가 주거용으로서의 잠재적 기능을 여전히 보유한다. -/
+  latent : Holding → Prop
+  /-- [평가] 그 건물을 사실상 주거용으로 쓰는지 분명하지 않다(법 제88조 제7호 후문, 법률 제14389호). -/
+  useUnclear : Holding → Prop
+  /-- [평가] 제155조 제7항 제3호·제10항의 귀농주택 요건을 갖춘 농어촌주택이다. -/
+  returnFarm : Holding → Prop
 
 /-! ## 조문 버전
 
@@ -339,22 +376,55 @@ def Holding.heldAt (o : Holding) (d : Date) : Prop :=
 
 /-- 소유자가 양도자의 1세대에 속한다(구 시행령 제15조 제1항, 시행령 제154조 제1항·제6항, 2017년부터 법 제88조 제6호:
 거주자 및 그 배우자가 동일한 주소·거소에서 생계를 같이하는 가족과 함께 구성하는 1세대).
-[법리] 배우자는 법률상 배우자만을 말한다(2016두35083). -/
+[법리 legal_spouse] 배우자는 법률상 배우자만을 말한다(2016두35083).
+[법리 spouse_same_household] 배우자는 그 사실만으로 1세대를 구성한다(97누19465). -/
 def InHousehold (w : World) (o : Holding) : Prop :=
   o.owner = .self ∨ o.owner = .spouse ∨ (o.owner = .family ∧ w.coLiving o)
 
+/-- 재건축조합에 제공된 건물이 구 주택건설촉진법의 사업계획승인으로 이미 부동산을 취득할 수 있는 권리로 바뀌었다.
+[법리 rebuild_right] 사업계획승인이 있으면 종전 주택에 대한 권리는 신축주택을 분양받을 권리로 변환되고, 기존주택이 철거되기 전이어도 같다
+(2005두5369). 구 주택건설촉진법의 재건축(도시 및 주거환경정비법 시행일 2003. 7. 1. 전의 승인)에만 둔다. -/
+def TurnedRight (w : World) (o : Holding) : Prop :=
+  ∃ ap t, o.approval = some ap ∧ w.transfer = some t ∧ ap ≤ t ∧ ap < 20030701
+
+/-- 주택인지가 다투어진 건물이 주택이다.
+* 법률 제14389호(2017. 1. 1.) 제88조 제7호: 허가 여부나 공부상의 용도구분에 관계없이 사실상 주거용으로 사용하는 건물.
+  그 용도가 분명하지 않으면 공부상의 용도에 따른다.
+* 그 전: 사실상 주거에 쓰는 건물(`dwelling`)이거나, [법리 dwelling_structure] 일시적으로 다른 용도로 쓰여도 언제든지 주택으로
+  쓸 수 있는 상태의 건물(`livable`, 2004두14960·2005두4304)이다.
+  [법리 rebuild_pending] 재건축으로 철거를 앞두고 비운 아파트도 관리처분계획 인가 전에 주거용으로서의 잠재적 기능을 보유하면
+  주택이다(2008두11310).
+* 사업계획승인으로 권리가 된 건물(`TurnedRight`)은 주택으로 세지 않는다. -/
+def BuildingHouse (w : World) (o : Holding) : Prop :=
+  ¬ TurnedRight w o ∧
+  ((LawOn w 14389 20170101 ∧
+      ((w.useUnclear o ∧ o.registeredHouse = some true) ∨ (¬ w.useUnclear o ∧ w.dwelling o))) ∨
+   (¬ LawOn w 14389 20170101 ∧
+      (w.dwelling o ∨ w.livable o ∨
+        (w.latent o ∧ ∀ ap t, o.approval = some ap → w.transfer = some t → t < ap))))
+
+/-- 조합원입주권이 양도일까지 신축주택이 되었다. [법리 right_until_owned] 조합원이 신축주택을 분양받을 권리는 그 주택의 소유권을
+취득할 때까지 부동산을 취득할 수 있는 권리이고, 소유권의 취득은 등기를 하거나 분양대금을 거의 전부 낸 때다. 사용검사필증 교부일
+(시행령 제162조 제1항 제4호)로 보지 않는다(2009두6537 s8·s16·s17). -/
+def TurnedHouse (w : World) (o : Holding) : Prop :=
+  ∃ t, w.transfer = some t ∧
+    ((∃ p, o.paidUp = some p ∧ p ≤ t) ∨ (∃ r, o.newTitle = some r ∧ r ≤ t))
+
 /-- 그 자산이 주택 수에 들어가는 종류다.
 * 조합원입주권: 법 제89조 제2항(법률 제7837호, 2006. 1. 1. 이후 양도분), 부칙 제12조 제1항(2006. 1. 1. 이후 관리처분계획
-  인가분)·제2항(그 전 인가분을 2006. 1. 1. 이후 매매·상속 등으로 승계취득한 것). 2009두13702, 2009두6537.
+  인가분)·제2항(그 전 인가분·구 주택건설촉진법의 사업계획승인분을 2006. 1. 1. 이후 매매·상속 등으로 승계취득한 것). 2009두13702.
+  [법리 right_not_counted] 여기에 들지 않는 입주권은 부동산을 취득할 수 있는 권리일 뿐 주택이 아니어서 세지 않는다(2004두9456, 2009두6537).
+  신축주택을 취득했으면(`TurnedHouse`) 주택이다.
 * 분양권: 법 제89조 제2항(법률 제17477호, 2021. 1. 1. 이후 양도분), 부칙 제4조(2021. 1. 1. 이후 취득한 분양권). -/
 def IsHouse (w : World) (o : Holding) : Prop :=
   match o.kind with
   | .house => True
-  | .building => w.dwelling o
+  | .building => BuildingHouse w o
   | .memberRight =>
-    LawOn w 7837 20060101 ∧
+    (LawOn w 7837 20060101 ∧
       ((∃ ap, o.approval = some ap ∧ 20060101 ≤ ap) ∨
-       ((o.how = .bought ∨ o.how = .inherited ∨ o.how = .gift) ∧ ∃ a, o.acquired = some a ∧ 20060101 ≤ a))
+       ((o.how = .bought ∨ o.how = .inherited ∨ o.how = .gift) ∧ ∃ a, o.acquired = some a ∧ 20060101 ≤ a))) ∨
+    TurnedHouse w o
   | .presale => LawOn w 17477 20210101 ∧ ∃ a, o.acquired = some a ∧ 20210101 ≤ a
 
 /-- 양도일 현재 세대의 주택 수에 들어간다. 양도일이 판결문에 없으면 취득일·처분일 없이 적힌 자산만 센다. -/
@@ -472,6 +542,11 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
             ((e ≤ plusYears a 2 ∧ t ≤ e ∧ MovedBy o e) ∨
              (plusYears a 2 < e ∧ t ≤ plusYears a 2 ∧ MovedBy o (plusYears a 2))))))))
 
+/-- "다른 주택을 취득한 날"로 보는 날. 헐고 다시 지은 주택은 종전 주택과 별개의 주택을 새로 취득한 것이 아니므로 헐린 종전 주택의
+취득일이다([법리 rebuild_not_other] 98두13508, [법리 rebuild_union_not_other] 2007두8973). -/
+@[simp] def Holding.tempAcquired (o : Holding) : Option Date :=
+  if o.how = .rebuiltOwn then o.priorAcquired else o.acquired
+
 /-- 일시적 2주택 특례가 적용된다. `o`가 신규(다른) 주택이다.
 * 문언: "국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득함으로써 일시적으로 2주택이 된 경우".
   양도 주택이 먼저 가진 종전 주택이어야 하고(`Earlier`), 신규 주택 취득 당시 세대에 다른 주택이 없어야 한다
@@ -481,15 +556,20 @@ def TempWindow (w : World) (o : Holding) (a t : Date) : Prop :=
 * 신규 자산이 분양권이어도 적용하지 않는다. 분양권은 2021. 1. 1. 이후 취득분부터 주택과 함께 보유하면 배제 사유이고
   (법 제89조 제2항, 법률 제17477호), 예외는 시행령 제156조의3(대통령령 제31442호, 2021. 2. 17.~)이 따로 정한다.
   제155조 제1항의 "신규 주택"은 어느 판에서도 분양권을 포함하지 않는다(`SpecialOk`).
-* [법리] 재건축조합에 제공한 기존 주택·대지로 받은 신축 주택은 '다른 주택의 취득'이 아니다(2007두8973, 98두13508). -/
+* 혼인·동거봉양 합가로 세대에 들어온 주택은 세대가 "다른 주택을 취득"한 것이 아니다. 제4항·제5항이 따로 정한다.
+  [법리 temp_one_house_text] 이 항은 1주택 세대가 2주택이 된 경우에만 문언대로 적용한다(2007두26544, 2024두55426).
+* [법리 rebuild_not_other] 기존 주택을 헐고 그 자리에 지은 주택은 '다른 주택의 취득'이 아니다(98두13508).
+  [법리 rebuild_union_not_other] 재건축조합에 제공한 기존 주택·대지로 받은 신축 주택도 같다(2007두8973).
+  그래서 신축일이 아니라 헐린 주택의 취득일부터 센다(`tempAcquired`). 헐린 주택을 취득한 날부터 기간 안이면 특례를 막지 않는다. -/
 def TempOk (w : World) (o : Holding) : Prop :=
-  (o.how ≠ .rebuiltOwn ∧ o.kind ≠ .memberRight ∧ o.kind ≠ .presale) ∧
-  ∃ a t, o.acquired = some a ∧ w.transfer = some t ∧ Earlier w a ∧ SoleAt w o a ∧ TempWindow w o a t
+  (o.kind ≠ .memberRight ∧ o.kind ≠ .presale ∧ o.how ≠ .atMarriage ∧ o.how ≠ .atMerge) ∧
+  ∃ a t, o.tempAcquired = some a ∧ w.transfer = some t ∧ Earlier w a ∧ SoleAt w o a ∧ TempWindow w o a t
 
 /-! ## 혼인·동거봉양 합가: 구 시행령 제15조 제12항·제13항, 시행령 제155조 제4항·제5항 -/
 
 /-- 혼인 합가 특례. `o`는 배우자가 혼인 전부터 가진 주택이다.
-"1주택을 보유하는 자가 1주택을 보유하는 자와 혼인함으로써 1세대가 2주택을 보유하게 되는 경우"(2007두26544: 문언대로).
+"1주택을 보유하는 자가 1주택을 보유하는 자와 혼인함으로써 1세대가 2주택을 보유하게 되는 경우"
+([법리 marriage_one_house_text] 문언대로, 2007두26544. 시행령 제155조 제5항).
 영 제13896호(1993. 5. 27.) 1년, 영 제16664호(2000. 1. 1.) 2년(영 제17751호 전에는 보유 3년 이상 주택에 한함),
 영 제21301호(2009. 2. 4.) 5년, 영 제34990호(2024. 11. 12.) 10년. -/
 def MarriageOk (w : World) (o : Holding) : Prop :=
@@ -518,10 +598,10 @@ def MergeOk (w : World) (o : Holding) : Prop :=
 * 다른 자산이 조합원입주권인데 양도 자산도 조합원입주권이면 적용될 특례가 없다. 시행령 제156조의2는 "그 주택을 양도하는 경우"만
   정한다(제2항~제11항). 입주권 양도에는 구 제155조 제16항·제17항(현행 법 제89조 제1항 제4호)만 있다.
 * 상속개시 당시 피상속인과 상속인이 1세대였으면 상속주택(제155조 제2항)·공동상속주택(제3항) 특례를 적용하지 않는다:
-  영 제22034호(2010. 2. 18.)가 더한 제2항 단서와 이를 준용하는 제3항, [법리] 2023두53799 s14.
+  영 제22034호(2010. 2. 18.)가 더한 제2항 단서와 이를 준용하는 제3항, [법리 inherit_same_household] 2023두53799 s14.
   - 단서의 예외는 직계존속을 동거봉양하려고 합친 경우다. 그래서 피상속인이 직계존속이거나 누구인지 모르면 `specialApplies`에 맡긴다.
     2023두53799는 그 밖의 "특별한 사정"도 유보했으나 내용을 말하지 않아 옮기지 않았다.
-  - 배우자는 그 사실만으로 1세대를 구성한다([법리] 97누19465).
+  - 배우자는 그 사실만으로 1세대를 구성한다([법리 spouse_same_household] 97누19465).
   - 상속과 무관한 다른 특례(농어촌주택 제7항, 장기임대, 문화재, 부득이한 사유의 주택, 입주권·분양권)가 문제되는 자산은 배제하지 않는다. -/
 @[simp] def SpecialGate (w : World) (o : Holding) : Prop :=
   match o.kind, o.decedent with
@@ -535,9 +615,17 @@ def MergeOk (w : World) (o : Holding) : Prop :=
         o.unavoidableHouse = true)
   | _, _ => w.specialApplies o
 
+/-- 귀농주택과 일반주택을 1개씩 가진 세대가 일반주택을 양도한다(제155조 제7항 제3호). 귀농 후 최초로 양도하는 1개의 일반주택에 한한다
+(같은 조 제11항).
+[법리 return_first_sale] 귀농주택 1개·일반주택 1개를 가져 제7항의 요건이 갖추어진 상태가 아니었던(예: 3주택) 앞선 양도는 '귀농 후 최초의
+양도'로 세지 않는다(2004두10869 s8). 귀농 뒤 3년 영농의 사후 요건(제12항)은 옮기지 않았다. -/
+@[simp] def RuralReturnOk (w : World) (o : Holding) : Prop :=
+  (o.how = .rural ∨ o.ruralHouse = true) ∧ On w 14860 19960101 ∧ w.subject = .house ∧ w.returnFarm o ∧
+    ∃ l, w.priorSales = some l ∧ ∀ n, n ∈ l → n ≠ 2
+
 /-- 이 파일이 요건을 옮기지 않은 특례(상속·공동상속·농어촌·귀농주택, 입주권·분양권 특례).
 판결문이 그 자산을 상속·귀농주택이나 입주권·분양권으로 인정한 경우에만 문제된다. 적용 여부는 `specialApplies`(평가)이고,
-조문·판례가 적용을 배제하는 경우는 `SpecialGate`가 뺀다. -/
+조문·판례가 적용을 배제하는 경우는 `SpecialGate`가 뺀다. 귀농주택(제7항 제3호)은 `RuralReturnOk`가 요건을 나눈다. -/
 def SpecialOk (w : World) (o : Holding) : Prop :=
   (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
     -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
@@ -549,13 +637,18 @@ def SpecialOk (w : World) (o : Holding) : Prop :=
     -- 등록문화재 주택: 영 제17825호로 추가(부칙 제4조: 2003. 1. 1. 이후 양도분).
     (o.registeredHeritage = true ∧ On w 17825 20030101) ∨
     -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
-    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ SpecialGate w o
+    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ (SpecialGate w o ∨ RuralReturnOk w o)
 
 /-- 양도일 현재 1주택이거나, 특례로 1주택으로 본다.
 조합원입주권 양도에는 "양도일 현재 다른 주택이 없는 경우"(구 제155조 제16항)와
-[법리] 일시적 2주택(2004두9456, 2007두10501; 영 제19254호부터 제16항 제2호)만 둔다. -/
+[법리 member_right_temp] 일시적 2주택(2004두9456, 2007두10501; 영 제19254호부터 제16항 제2호)만 둔다. -/
 def Single (w : World) : Prop :=
   Alone w ∨
+  ∃ o, OnlyOther w o ∧
+    (TempOk w o ∨ SpecialOk w o ∨ (w.subject ≠ .memberRight ∧ (MarriageOk w o ∨ MergeOk w o)))
+
+/-- 양도일 현재 다른 주택이 하나 있지만 특례(제155조, 제156조의2·3)로 1주택으로 본다. -/
+def TwoHouseExcused (w : World) : Prop :=
   ∃ o, OnlyOther w o ∧
     (TempOk w o ∨ SpecialOk w o ∨ (w.subject ≠ .memberRight ∧ (MarriageOk w o ∨ MergeOk w o)))
 
@@ -584,7 +677,7 @@ def Excused (w : World) : Prop :=
 /-- 2002~2011년 거주요건(시행령 제154조 제1항 본문 괄호): 서울·과천·5대 신도시 주택.
 영 제17751호(부칙 제3조 제1항으로 2003. 10. 2. 양도분부터) 1년, 영 제18127호(2004. 1. 1.) 2년, 영 제22950호(2011. 6. 3.) 삭제.
 부칙의 종전 규정 적용(영 제17751호 부칙 제3조, 영 제18127호 부칙 제3조)은 `transitional`이다.
-[법리] 거주요건 도입 전에 취득한 주택에도 양도일 기준으로 적용한다(2008두2736). -/
+[법리 residence_at_transfer] 거주요건 도입 전에 취득한 주택에도 양도일 기준으로 적용한다(2008두2736; 영 제18127호 부칙 제2조). -/
 def ResArea (w : World) : Prop :=
   Off w 17751 20031002 ∨ w.inResArea = false ∨ On w 22950 20110603 ∨
   (On w 17751 20031002 ∧ Off w 18127 20040101 ∧ (Res w 12 ∨ w.transitional)) ∨
@@ -636,6 +729,8 @@ opaque UnknownDateRef : World → Date → Prop
 /-- 기간 요건을 판단하는 기준일.
 주택은 양도일. 조합원입주권은 구 제155조 제16항(영 제15969호, 1999. 1. 1.)부터 관리처분계획 인가일·사업계획 승인일
 (그 전에 철거되면 철거일), 그 전에는 [법리] 양도일(98두3051, 93누17324).
+[법리 right_no_single_at_approval] 인가일·승인일 현재에는 기존주택의 기간 요건만 보고, 그날 세대가 1주택일 것은 요구하지 않는다
+(2007두10501 s16·s17). 1주택인지는 `Single`이 양도일 현재로 본다.
 기준이 되는 날짜를 판결문이 말하지 않으면(`none`) 성립 여부를 정하지 않는다(`UnknownDateRef`): '모름'에서 긍정도 부정도
 나오지 않게 한다. -/
 def RefDate (w : World) (e : Date) : Prop :=
@@ -673,7 +768,7 @@ def RemnantOk (w : World) : Prop :=
 /-- 양도 자산이 1세대1주택 비과세의 대상이 되는 종류다.
 * 주택과 그 부수토지(법 제89조 제1항 제3호, 구 법 제5조 제6호 (자)목).
 * 조합원입주권: 구 시행령 제155조 제16항(영 제15969호)·제17항, 법 제89조 제1항 제4호(법률 제14389호).
-  [법리] 그 전에도 조합원이 받은 분양권·조합원 지위는 1세대1주택과 부수토지로 본다(90누10346, 93누17324, 98두3051).
+  [법리 member_right_house] 그 전에도 조합원이 받은 분양권·조합원 지위는 1세대1주택과 부수토지로 본다(90누10346, 93누17324, 98두3051).
 * 그 밖의 부동산을 취득할 수 있는 권리는 주택이 아니다(95누17007).
 * 주택 없는 토지는 부수토지여야 한다(`appurtenant`, 평가). -/
 def SubjectOk (w : World) : Prop :=
@@ -695,7 +790,7 @@ def OneHouse (w : World) : Prop :=
   SubjectOk w ∧ Single w ∧ PeriodOk w
 
 /-- 기간 제한을 받지 않는 단서에 해당하여 1세대1주택으로 비과세한다(구 시행령 제15조 제1항 각 호, 시행령 제154조 제1항 단서).
-양도 자산과 양도일 현재 1주택 요건은 그대로다(2007두8973, 2006두798).
+[법리 excuse_needs_single] 양도 자산과 양도일 현재 1주택 요건은 그대로다(2007두8973, 2006두798; 제154조 제1항 단서).
 [법리] 조합원입주권은 인가일 현재 기간을 채우지 못했어도 양도 당시 단서 사유가 있으면 된다(2006두16397). -/
 def OneHouseExcused (w : World) : Prop :=
   SubjectOk w ∧ Single w ∧ Excused w
@@ -703,7 +798,8 @@ def OneHouseExcused (w : World) : Prop :=
 /-! ## 제외 사유와 고가주택 -/
 
 /-- 겸용주택에서 주택 면적이 주택 외 면적보다 크다: 전부를 주택으로 본다
-(구 시행령 제15조 제3항 본문, 시행령 제154조 제3항 본문). -/
+(구 시행령 제15조 제3항 본문, 시행령 제154조 제3항 본문).
+[법리 whole_house_high_price] 고가주택의 양도차익을 계산할 때도 같다(2015두37235 s15). -/
 def WholeHouse (w : World) : Prop :=
   ∃ d o, w.dwellingArea = some d ∧ w.otherArea = some o ∧ o < d
 
@@ -740,7 +836,7 @@ def Luxury (w : World) : Prop :=
 
 /-- 고가주택이다(법률 제6781호, 2003. 1. 1. 이후 양도분; 시행령 제156조).
 실지거래가액 6억 원 초과, 영 제21062호(2008. 10. 7.) 9억 원 초과, 법률 제18578호(2021. 12. 8.) 12억 원 초과.
-주택으로 보는 조합원입주권도 같다(2006두16854). -/
+[법리 high_price_right] 주택으로 보는 조합원입주권도 같다(2006두16854, 2017두52504). -/
 def HighPrice (w : World) : Prop :=
   ∃ p, w.price = some p ∧
     ((LawOn w 6781 20030101 ∧ Off w 21062 20081007 ∧ 600000000 < p) ∨
@@ -799,14 +895,14 @@ def RightDenied (w : World) : Prop :=
   w.subject = .house ∧ LawOn w 7837 20060101 ∧ ∃ o, o ∈ w.others ∧ o.kind = .memberRight ∧ Counts w o
 
 /-- 양도일 현재 다른 조합원입주권이 있어, 구 제155조 제16항으로 조합원입주권의 양도를 1세대1주택으로 볼 수 없다.
-[법리] 제16항의 "양도일 현재 다른 주택이 없는 경우"는 다른 주택뿐 아니라 다른 조합원입주권도 없는 경우를 말한다(2010두13807 s39).
+[법리 right_sale_other_right] 제16항의 "양도일 현재 다른 주택이 없는 경우"는 다른 주택뿐 아니라 다른 조합원입주권도 없는 경우를 말한다(2010두13807 s39).
 그 판결이 해석한 판(영 제15969호 신설부터 영 제18850호, 2005. 5. 31. 개정 전)에만 둔다. 부칙 제4조로 종전 규정이 적용되는 양도는
 `decreeBefore`가 18850이다. 다른 입주권의 인가일은 묻지 않는다(법 제89조 제2항으로 주택 수에 넣는 `IsHouse`와 다른 규칙이다). -/
 def RightSaleDenied (w : World) : Prop :=
   On w 15969 19990101 ∧ Off w 18850 20050531 ∧ w.subject = .memberRight ∧
     ∃ o t, o ∈ w.others ∧ o.kind = .memberRight ∧ InHousehold w o ∧ w.transfer = some t ∧ o.heldAt t
 
-/-- 상속개시 당시 상속인의 1세대가 가진 주택의 수. 배우자는 그 사실만으로 1세대를 구성하므로([법리] 97누19465) 피상속인이 배우자면
+/-- 상속개시 당시 상속인의 1세대가 가진 주택의 수. 배우자는 그 사실만으로 1세대를 구성하므로([법리 spouse_same_household] 97누19465) 피상속인이 배우자면
 그의 주택도 센다. 그 밖의 피상속인은 같은 세대였는지를 여기서 정하지 않고 세지 않는다. -/
 def Estate.householdHouses (e : Estate) : Nat :=
   match e.decedent with
@@ -828,7 +924,88 @@ def LandShort (w : World) : Prop :=
   On w 11156 19830701 ∧ Off w 12509 19880825 ∧ w.subject = .land ∧
     ∃ a t, w.landAcquired = some a ∧ w.transfer = some t ∧ t < plusYears a 1
 
+/-! ## 낮은 사실에서 양도·취득일과 거주기간을 정하는 규칙 (2027-01 강도 점검)
+
+법원이 양도시기·취득시기나 거주기간을 다투어 정한 사건에서, 그 값을 전제로 받지 않고 대금청산일·등기일이나 누가 살았는지에서 정한다.
+이 값을 적은 사건은 `w` 대신 아래 변환을 거친 세계에 대해 결론을 말한다. -/
+
+/-- 대금을 청산한 날과 등기접수일에서 정한 양도·취득시기: 대금을 청산한 날이고, 그 전에 소유권이전등기를 했으면 등기접수일이다
+(구 법 제98조, 시행령 제162조 제1항 본문·제2호. 1995년까지 구 법 제27조, 구 시행령 제53조 제1항). 대금청산일이 분명하지 않은 경우(제1호)와
+장기할부조건(제3호) 등 나머지 호는 옮기지 않았다. -/
+def settleDate : Option Date → Option Date → Option Date
+  | some p, some r => if r < p then some r else some p
+  | some p, none => some p
+  | none, _ => none
+
+/-- 대금을 청산하기 전에 소유권이전등기를 하지 않았다(시행령 제162조 제1항 제2호에 해당하지 않는다). -/
+def PaidFirst (paid reg : Option Date) : Prop :=
+  ∀ p r, paid = some p → reg = some r → p ≤ r
+
+theorem settleDate_of_paidFirst {p : Date} {paid reg : Option Date} (hp : paid = some p) (h : PaidFirst paid reg) :
+    settleDate paid reg = some p := by
+  cases reg with
+  | none => simp [settleDate, hp]
+  | some r =>
+    have := h p r hp rfl
+    simp [settleDate, hp, Nat.not_lt.mpr this]
+
+/-- 양도일을 대금청산일·등기접수일로 정한 세계.
+[법리 transfer_timing] 1세대1주택 요건의 양도일·취득일에도 소득세법 제98조, 시행령 제162조 제1항이 그대로 적용된다(84누144, 95누10150). -/
+def World.timedOut (w : World) : World := { w with transfer := settleDate w.settledOut w.regOut }
+
+/-- 취득일을 대금청산일·등기접수일로 정한 세계.
+[법리 transfer_timing] 1세대1주택 요건의 양도일·취득일에도 소득세법 제98조, 시행령 제162조 제1항이 그대로 적용된다(84누144, 95누10150). -/
+def World.timedIn (w : World) : World := { w with acquired := settleDate w.settledIn w.regIn }
+
+/-- 세대의 거주기간을 누가 살았는지에서 정한 세계. 1세대는 거주자·배우자와 "동일한 주소 또는 거소에서 생계를 같이하는 가족"이 구성하므로
+(시행령 제154조 제1항), 다른 주소에서 따로 산 가족이 양도 주택에 산 기간은 넣지 않는다
+([법리 kin_residence] 2008두2736 s33~s35). -/
+def World.housed (w : World) : World :=
+  { w with resMonths := w.ownRes.map fun n => n + if w.kinApart then 0 else w.kinRes.getD 0 }
+
 /-! ## 규칙에 관한 일반 정리 -/
+
+/-- 취득일이 있으면 그날 이전, 처분일이 있으면 그날 뒤라면 그날 현재 보유한다. -/
+theorem heldAt_of {o : Holding} {d : Date} (h1 : ∀ a, o.acquired = some a → a ≤ d)
+    (h2 : ∀ x, o.disposed = some x → d < x) : o.heldAt d := by
+  constructor
+  · cases h : o.acquired with
+    | none => trivial
+    | some a => exact h1 a h
+  · cases h : o.disposed with
+    | none => trivial
+    | some x => exact h2 x h
+
+/-- 다른 주택의 취득일로 보는 날부터 3년이 지난 1995년 이후 양도에는 어느 판의 일시적 2주택 기간도 맞지 않는다. -/
+theorem not_temp_of_late {w : World} {o : Holding} {a t : Date} (ha : o.tempAcquired = some a)
+    (ht : w.transfer = some t) (h95 : 19950101 ≤ t) (h6 : plusMonths a 6 < t) (h3 : plusYears a 3 < t) :
+    ¬ TempOk w o := by
+  rintro ⟨-, a', t', ha', ht', -, -, hw⟩
+  rw [ha] at ha'; rw [ht] at ht'
+  cases ha'; cases ht'
+  have e18 : plusMonths 19880825 18 = 19900225 := by decide
+  have l2 : ¬ t ≤ plusYears a 2 := fun h =>
+    Nat.lt_irrefl _ (Nat.lt_of_le_of_lt (Nat.le_trans h (Nat.add_le_add_left (by decide) a)) h3)
+  have l1 : ¬ t ≤ plusYears a 1 := fun h =>
+    Nat.lt_irrefl _ (Nat.lt_of_le_of_lt (Nat.le_trans h (Nat.add_le_add_left (by decide) a)) h3)
+  have l3 : ¬ t ≤ plusYears a 3 := Nat.not_le.mpr h3
+  have l6 : ¬ t ≤ plusMonths a 6 := Nat.not_le.mpr h6
+  have m1 : ¬ t < 19820217 := Nat.not_lt.mpr (Nat.le_trans (by decide) h95)
+  have m2 : ¬ t < 19860404 := Nat.not_lt.mpr (Nat.le_trans (by decide) h95)
+  have m3 : ¬ t < 19880825 := Nat.not_lt.mpr (Nat.le_trans (by decide) h95)
+  have m4 : ¬ t ≤ 19900225 := Nat.not_le.mpr (Nat.lt_of_lt_of_le (by decide) h95)
+  have m5 : ¬ t ≤ plusYears 19880825 1 := Nat.not_le.mpr (Nat.lt_of_lt_of_le (by decide) h95)
+  simp only [TempWindow, TempTransitional1988, e18, l1, l2, l3, l6, m1, m2, m3, m4, m5, false_and, and_false,
+    false_or, or_false] at hw
+  obtain ⟨_, _, _, _, _, e, _, _, he, hte, _⟩ := hw
+  exact l2 (Nat.le_trans hte he)
+
+/-- 양도일 현재 세대에 다른 주택이 있고 특례에도 해당하지 않으면 본문 요건을 갖추지 못한다. -/
+theorem not_oneHouse_of_other (w : World) {o : Holding} (ho : o ∈ w.others) (hc : Counts w o)
+    (hx : ¬ TwoHouseExcused w) : ¬ OneHouse w := by
+  rintro ⟨_, h | h, _⟩
+  · exact h o ho hc
+  · exact hx h
 
 /-- 다른 자산이 인정되지 않았으면 양도일 현재 1주택이다. -/
 theorem alone_of_nil (w : World) (h : w.others = []) : Alone w := by
@@ -853,6 +1030,11 @@ theorem not_oneHouse_of_not_single (w : World) (h : ¬ Single w) : ¬ OneHouse w
 theorem not_oneHouse_of_not_period (w : World) (h : ¬ PeriodOk w) : ¬ OneHouse w :=
   fun d => h d.2.2
 
+/-- 2017년 전의 법에서, 권리로 바뀌지 않은 건물이 주택이라고 보는 한 가지 길. -/
+theorem buildingHouse_of_old {w : World} {o : Holding} (h1 : ¬ TurnedRight w o) (h2 : ¬ LawOn w 14389 20170101)
+    (h : w.dwelling o ∨ w.livable o ∨ (w.latent o ∧ ∀ ap t, o.approval = some ap → w.transfer = some t → t < ap)) :
+    BuildingHouse w o := ⟨h1, Or.inr ⟨h2, h⟩⟩
+
 /-- 다른 주택이 `o` 하나로 정해지면, 1주택 여부는 `o`에 대한 특례 적용 여부로 정해진다. -/
 theorem not_single_of_only (w : World) (o : Holding) (ho : OnlyOther w o)
     (h : ¬ (TempOk w o ∨ SpecialOk w o ∨ (w.subject ≠ .memberRight ∧ (MarriageOk w o ∨ MergeOk w o)))) :
@@ -876,10 +1058,6 @@ theorem not_single_of_two (w : World) (o₁ o₂ : Holding) (h₁ : o₁ ∈ w.o
   | inr hx =>
     obtain ⟨o, ho, _⟩ := hx
     exact hne ((ho.2.2 o₁ h₁ c₁).trans (ho.2.2 o₂ h₂ c₂).symm)
-
-/-- 재건축으로 다시 받은 주택에는 일시적 2주택 특례가 적용되지 않는다(2007두8973). -/
-theorem rebuild_not_temp (w : World) (o : Holding) (h : o.how = .rebuiltOwn) : ¬ TempOk w o :=
-  fun t => t.1.1 h
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -931,6 +1109,18 @@ def World.base : World where
   coHeirs := []
   estate := none
   landAcquired := none
+  settledOut := none
+  regOut := none
+  settledIn := none
+  regIn := none
+  ownRes := none
+  kinRes := none
+  kinApart := false
+  priorSales := none
+  livable := fun _ => False
+  latent := fun _ => False
+  useUnclear := fun _ => False
+  returnFarm := fun _ => False
 
 /-! ## 경계일 검사: 영 제12509호 부칙 제3항(시행일 1988. 8. 25.부터 6월 이내) -/
 

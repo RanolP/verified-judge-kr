@@ -128,7 +128,9 @@
    "status": "proved",
    "goal": "¬ Transfer w",
    "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "security"
+   ]
   }
  ]
 }

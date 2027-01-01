@@ -116,15 +116,15 @@
      "note": "법원은 s9 첫머리에서 부당행위계산 해당 여부를 경제적 합리성 결여 여부로 판단한다고 한 뒤 ①~④ 사정(변제자력 없음 등)을 들어 이 구절로 맺었다. 결론(¬ Denied)보다 낮은 단계인 경제적 합리성 판단으로 받았다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf\nexact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "model": "lawBefore := some 5581\ndecreeBefore := some 14080\nform := .nonCollection\nrational := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 공사미수금을 기한 안에 받지 않은 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ]
 }

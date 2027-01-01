@@ -138,7 +138,20 @@
    "assessments": [],
    "same_case_doctrine": [
     "overlap_at_service"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 \"유효하다고 본 원심판결은 정당\"이지만 다툰 무효 사유가 압류의 경합 하나뿐이고(s8), s9의 판단도 경합이 되지 않는다는 것이다.",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제563조 제5항",
+      "quote": "전부명령이 제3채무자에게 송달될 때까지 그 금전채권에 관하여 다른 채권자가 압류ㆍ가압류 또는 배당요구를 한 때에는 전부명령은 효력이 없다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "4423"
+     }
+    ]
+   }
   }
  ]
 }

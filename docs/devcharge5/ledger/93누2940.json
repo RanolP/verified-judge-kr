@@ -191,17 +191,20 @@
     }
    ],
    "assessments": [],
-   "goal": "NotLiableByPosition w",
+   "goal": "¬ w.specialCircumstance → ¬ Liable w",
    "doctrines_used": [
     "gain_accrues"
    ],
    "status": "proved",
-   "proof": "exact ⟨.contractor, hf.f1, rfl⟩",
+   "proof": "exact fun hs => not_liable_of_position w ⟨.contractor, hf.f1, rfl⟩ hs",
    "model": "position := some .contractor",
    "note": "특별한 사정이 없다는 전제는 다툰 평가(개발이익의 귀속)와 겹쳐 받지 않고 약한 목표로 증명했다.",
    "same_case_doctrine": [
     "gain_accrues"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

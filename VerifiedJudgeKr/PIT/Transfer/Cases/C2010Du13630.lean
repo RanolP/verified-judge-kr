@@ -21,19 +21,21 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 있다
 [s10] 원문: "원심의 위와 같은 판단은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: heir_owner
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 각 부동산" -/
   f1 : w.asset = some .realEstate
-  /-- [s9] 원문: "임의경매절차가 진행되어" -/
+  /-- [s9] 원문: "근저당권의 실행을 위한 임의경매절차가 진행되어" -/
   f2 : w.form = some .auction
-  /-- [s9] 원문: "그 피상속인으로부터 상속받은 이 사건 각 부동산" -/
-  f3 : w.taxpayerOwned = true
+  /-- [s9] 원문: "한정승인을 한 원고들을 비롯한 상속인들(이하 ‘원고 등’이라 한다)이 그 피상속인으로부터 상속받은 이 사건 각 부동산" -/
+  f3 : w.inheritedFromOwner = true
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +44,7 @@ def model : World :=
   { World.base with
     asset := some .realEstate
     form := some .auction
-    taxpayerOwned := true }
+    inheritedFromOwner := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

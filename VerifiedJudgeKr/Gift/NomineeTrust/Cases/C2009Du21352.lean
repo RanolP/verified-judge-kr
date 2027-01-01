@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s10] 원문: "무상주에 대하여는 구 상증세법 제45조의2 제1항 본문에 의한 증여의제 규정이 적용되지 아니한다고 보아 피고들의 이 사건 증여세 과세처분이 위법하다고 판단하였는바, 앞서 본 규정과 법리에 비추어 보면 원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: bonus_issue
+이 판결이 스스로 세운 법리로 증명함: bonus_issue_earnings
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "금호개발상사 주식회사가 이익잉여금을 자본에 전입함에 따라 원고들이 소외인 등 실제주주들로부터 명의신탁받은 위 회사의 주식에 그 주식 수의 비율에 따라 배정된 무상주" -/
   f3 : w.origin = .bonusIssue
 
-theorem holding (w : World) (hf : Findings w) : Repeated w := by
-  simp [Repeated, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ w.severed → Repeated w := by
+  intro hs
+  exact Or.inl (by simpa [hf.f3] using hs)
 
 #assert_no_extra_axioms holding
 

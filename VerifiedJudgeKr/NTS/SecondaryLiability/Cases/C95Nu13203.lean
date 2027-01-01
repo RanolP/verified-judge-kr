@@ -36,9 +36,9 @@ structure Assessments (w : World) : Prop where
   a1 : ∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Oligo w → Obligor39 w := by
-  intro h
-  exact .pre1993 (by simp [Pre1993, hf.f1]) h
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Oligo w → ¬ w.extraordinary → Obligor39 w := by
+  intro h hx
+  exact .pre1993 (by simp [Pre1993, hf.f1]) h hx
 
 #assert_no_extra_axioms partial_holding
 

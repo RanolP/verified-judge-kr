@@ -345,7 +345,9 @@
    "doctrines_used": [
     "trustee_license"
    ],
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "trustee_license"
+   ],
    "act": {
     "acts": [
      "reproduction"

@@ -188,11 +188,15 @@
    "proof": "rintro ⟨_, _, r, hr, h⟩\nrw [hf.f3] at hr\ncases hr\nrcases h with h | ⟨_, _, hb⟩ | ⟨_, hn⟩\n· simp [ByPriority] at h\n· rw [hf.f4] at hb\n  cases hb\n· exact hn ⟨hf.f5, hf.f4⟩",
    "model": "kind := some .keun\njointLien := some true\nreceipt := some .voluntarySale\nownerB := some .debtor\nownerA := some .debtor",
    "doctrines_used": [
-    "max_deduct"
+    "voluntary_free"
    ],
    "same_case_doctrine": [
-    "max_deduct"
-   ]
+    "voluntary_free"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 판단은 임의변제받은 금액을 채권최고액에서 공제하는가뿐이다(s10, s15). 변제충당의 순서(s13, s14)는 다른 다툼이다."
+   }
   }
  ]
 }

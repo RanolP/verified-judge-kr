@@ -153,7 +153,19 @@
    "status": "proved",
    "same_case_doctrine": [
     "title_cancelled"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민사집행법",
+      "article": "제49조 제1호",
+      "quote": "집행할 판결 또는 그 가집행을 취소하는 취지나, 강제집행을 허가하지 아니하거나 그 정지를 명하는 취지 또는 집행처분의 취소를 명한 취지를 적은 집행력 있는 재판의 정본",
+      "file": "kr/민사집행법/법률.md",
+      "promulgation": "6627"
+     }
+    ]
+   }
   }
  ]
 }

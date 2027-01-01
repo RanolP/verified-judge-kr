@@ -27,13 +27,15 @@ namespace I5_1
 **미증명** (no_facts): 판결문에 저가전대가 경제적 합리성을 결여했다는 판단 구절이 없다(원심이 인용한 제1심 b193도 '특수관계자에 대한 저가 임대로 부당행위계산에 해당한다'고만 했다). 특수관계: 제1심 인정사실(b183)에 전차인이 원고의 계열회사라는 사실은 있으나, 1999년 거래에서 계열회사가 특수관계인이 되려면 대규모기업집단이어야 하는데 그 사실이나 출자비율은 하급심에도 없어 Related w를 끌어낼 수 없다. 판단 전제로 둔다. 저가: 제1심에 평당 전대료(756,000원·324,000원)와 원고의 임차단가가 있으나 전차인별로 값이 둘이고, 비교 기준인 원고의 임차료가 특수관계인 아닌 자와의 거래라는 인정이 없어 시가(Market)를 규칙으로 끌어낼 수 없다. Below w도 판단 전제로 둔다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "임차건물을 전대한 것" -/
   f1 : w.form = .lending
   /-- [제1심 서울행정법원 2006-08-18 선고 2003구합31692 · b183] 원문: "자신의 계열회사인 JMI와 중앙방송에게"
   상급심이 수긍함: [s28] "원심의 위와 같은 판단은 정당하고" -/
   f2 : w.tiesFromTaxpayer = [.groupAffiliate none]
+  /-- [s28] 원문: "임차건물을 전대한 것" -/
+  f3 : w.moneyLoan = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -46,7 +48,7 @@ structure Assessments (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ TypeMet w := by
   refine ⟨ha.a1, ?_⟩
   simp only [TypeMet, hf.f1]
-  exact ha.a2
+  exact Or.inr (Or.inr ⟨by simp [hf.f3], ha.a2⟩)
 
 #assert_no_extra_axioms partial_holding
 
@@ -58,10 +60,11 @@ def model : World :=
     tiesFromTaxpayer := [.groupAffiliate none]
     price := 0
     comparables := [{ amount := 1 }]
-    comparableFit := fun _ => True }
+    comparableFit := fun _ => True
+    moneyLoan := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.groupAffiliate none, by simp [model, World.base], by simp [TieQualifies, NewDecree, AnyGroup, decreeHas, model, World.base]⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩⟩⟩
+  refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.groupAffiliate none, by simp [model, World.base], by simp [TieQualifies, NewDecree, AnyGroup, decreeHas, model, World.base]⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

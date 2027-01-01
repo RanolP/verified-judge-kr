@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s20] 원문: "지방세법 제138조 제1항 제3호 소정의 등록세 중과세대상이 되는 부동산등기에 해당하는 것이라 할 것이다."
+
+이 판결이 스스로 세운 법리로 증명함: sale_business_use
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -49,18 +51,17 @@ structure Findings (w : World) : Prop where
   f11 : w.regDate = some 19820910
   /-- [s19] 원문: "1982.8.31 원판시 이건 토지들을 매수하여" -/
   f12 : w.acqDate = some 19820831
+  /-- [s19] 원문: "그 목적사업인 상가 및 사무실을 신축하여 분양할 목적으로 1982.8.31 원판시 이건 토지들을 매수하여" -/
+  f13 : w.usePurpose = some .buildAndSell
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여" -/
-  a1 : w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ Scope w := by
+theorem holding (w : World) (hf : Findings w) : TriggerMet w ∧ Scope w := by
   have ht : taxDate w = some 19820910 := by simp [taxDate, hf.f5, hf.f11]
   refine ⟨?_, ?_⟩
   · simp only [TriggerMet, hf.f6]
     refine ⟨⟨.outside, .seoul, hf.f8, hf.f9, by simp [InMetro], Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩⟩, Or.inl hf.f10⟩
-  · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820910, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, ⟨19800315, 19820831, hf.f7, hf.f12, by decide, by decide⟩, ha.a1⟩)))
+  · refine Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820910, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, ⟨19800315, 19820831, hf.f7, hf.f12, by decide, by decide⟩, ?_⟩)))
+    simp only [OwnUse, hf.f13, UseQualifies]
+    exact ⟨⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, Or.inl (Or.inr ⟨19820910, ht, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -75,10 +76,10 @@ def model : World :=
     moved := some true
     regDate := some 19820910
     acqDate := some 19820831
-    ownUse := True }
+    usePurpose := some .buildAndSell }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

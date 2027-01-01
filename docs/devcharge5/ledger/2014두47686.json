@@ -145,7 +145,10 @@
    "model": "schoolAct := some .publicHousing\nschoolImposed := some 20130110",
    "same_case_doctrine": [
     "no_deeming"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -297,29 +297,35 @@
      "name": "a1",
      "src": "s28",
      "quote": "달리 이를 인정할 증거가 없다는 이유로 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 조치는 옳다고 여겨지고",
-     "prop": "¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .affinity 2, bp := 3500, status := .registered } : Holder)",
-     "note": "배척된 주장은 '원고등은 명목상의 주주에 불과할 뿐 실제 주주가 아니라는 취지'(s24)다. 명의만의 주주라는 사정은 명의자가 증명해야 하므로(register_proof) 그 주장의 배척을 ¬nominal로 옮겼다."
+     "prop": "¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder)",
+     "note": "배척된 주장은 '원고등은 명목상의 주주에 불과할 뿐 실제 주주가 아니라는 취지'(s24)다. 명의만의 주주라는 사정은 명의자가 증명해야 하므로(register_proof) 그 주장의 배척을 ¬nominal로 옮겼다. 증명에 쓰는 원고와 처의 보유만 적었다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s29",
      "quote": "원고등이 소외 회사의 발생주식총액의 100분의 51 이상의 주식에 관한 권리를 실질적으로 행사한 과점주주에 해당한다는 이유로",
      "prop": "w.exercises",
-     "note": "원심의 판단이다. 대법원은 적용 법령(개정 전 법, 체납액 전부)만 파기 사유로 삼았고, 스스로 개정 국세기본법 제39조 제1항 제2호 (가)목에 의한 책임을 전제로 한도를 말했다(s36). 실질적 행사 판단 자체는 파기되지 않았다."
+     "note": "원심의 판단이다. 대법원은 적용 법령(개정 전 법, 체납액 전부)만 파기 사유로 삼았고, 스스로 개정 국세기본법 제39조 제1항 제2호 (가)목에 의한 책임을 전제로 한도를 말했다(s36). 실질적 행사 판단 자체는 파기되지 않았다.",
+     "disputed": true
     }
    ],
    "goal": "Obligor39 w",
    "doctrines_used": [
     "register_proof",
-    "law_at_accrual"
+    "law_at_accrual",
+    "joint_exercise"
    ],
    "status": "proved",
-   "note": "법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 적용 버전(Y1999)은 납부기한 1999. 7. 15.에서 끌어냈다. 과점주주 집단은 원고(35%)와 처(30%)만으로 기준을 채운다.",
-   "proof": "have hY : Y1999 w := by\n  simp only [Y1999, hf.f1]\n  refine ⟨by simp [hf.f2], ?_⟩\n  rcases hf.f3 with h | h <;> simp [h]\nhave key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 6500 := by\n  refine Or.inl ⟨?_, by decide⟩\n  simp only [Thr51, hf.f1]\n  rcases hf.f3 with h | h <;> simp [h]\nrefine .exercise1999 hY ⟨Or.inl hf.f4, ?_⟩ ha.a2\nrcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩",
+   "note": "법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 적용 버전(Y1999)은 납부기한 1999. 7. 15.에서 끌어냈다. 과점주주 집단은 원고(35%)와 처(30%)만으로 기준을 채운다. [2027-01] 상고이유 제2점은 명목상의 주주일 뿐이라는 것이어서 a1은 다툰 판단이다. 대법원은 원고등이 든 증거를 믿기 어렵다는 원심의 배척을 수긍했을 뿐 출자 경위를 말하지 않아 사실로 풀지 못했다. a2도 같은 다툼에 걸려 있다.",
+   "proof": "have hY : Y1999 w := by\n  simp only [Y1999, hf.f1]\n  refine ⟨by simp [hf.f2], ?_⟩\n  rcases hf.f3 with h | h <;> simp [h]\nhave hT : ThresholdMet w 6500 := by\n  refine Or.inl ⟨?_, by decide⟩\n  simp only [Thr51, hf.f1]\n  rcases hf.f3 with h | h <;> simp [h]\nhave hM : Majority w := by\n  rcases pair_sublist hf.f5 hf.f6 (by decide) with h | h\n  all_goals\n    refine ⟨_, h, ⟨{ rel := .self, bp := 3500, status := .registered }, by simp, rfl⟩, ?_, hT⟩\n    intro x hx\n    simp at hx\n    rcases hx with rfl | rfl\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩\nexact .exercise1999 hY ⟨Or.inl hf.f4, hM⟩ ha.a2",
    "model": "primaryDue := 19990715\naccrualDate := 19971231\nrole := .shareholder\nholders := [{ rel := .self, bp := 3500, status := .registered }, { rel := .spouse, bp := 3000, status := .registered }, { rel := .affinity 2, bp := 3500, status := .registered }]\nexercises := True",
    "same_case_doctrine": [
     "law_at_accrual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2004두3656-3",
@@ -384,8 +390,9 @@
      "name": "a1",
      "src": "s28",
      "quote": "달리 이를 인정할 증거가 없다는 이유로 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 조치는 옳다고 여겨지고",
-     "prop": "¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .affinity 2, bp := 3500, status := .registered } : Holder)",
-     "note": "배척된 주장은 '원고등은 명목상의 주주에 불과할 뿐 실제 주주가 아니라는 취지'(s24)다. 명의만의 주주라는 사정은 명의자가 증명해야 하므로(register_proof) 그 주장의 배척을 ¬nominal로 옮겼다."
+     "prop": "¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder)",
+     "note": "배척된 주장은 '원고등은 명목상의 주주에 불과할 뿐 실제 주주가 아니라는 취지'(s24)다. 명의만의 주주라는 사정은 명의자가 증명해야 하므로(register_proof) 그 주장의 배척을 ¬nominal로 옮겼다. 증명에 쓰는 원고와 처의 보유만 적었다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -398,8 +405,21 @@
     "law_at_accrual"
    ],
    "goal": "ShareCapped w",
-   "proof": "have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 6500 := by\n  cases hl : w.lawBefore with\n  | none =>\n    rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n  | some n =>\n    rcases Nat.lt_or_ge 8139 n with h | h\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\nrefine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f4, ?_⟩\nrcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩",
-   "note": "주된 부가가치세의 납부기한이 1999. 7. 15.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되고, 원고등의 책임은 각 소유주식 비율에 따른 금액으로 제한된다고 보아, 개정 전 법을 적용해 체납액 전부 책임을 인정한 원심을 파기환송하였다. 개정법이 적용된다는 결론(s34)은 받지 않고 납부기한에서 끌어냈고, 법원이 인용한 법률의 표기도 전제로 받지 않았다. 이 쟁점의 다툼은 적용 법률과 책임의 범위다. 명의만의 주주가 아니라는 판단(a1)은 쟁점 1·2에서 판단된 것을 받았다."
+   "proof": "have hT : ThresholdMet w 6500 := by\n  cases hl : w.lawBefore with\n  | none =>\n    rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n  | some n =>\n    rcases Nat.lt_or_ge 8139 n with h | h\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\nhave hM : Majority w := by\n  rcases pair_sublist hf.f5 hf.f6 (by decide) with h | h\n  all_goals\n    refine ⟨_, h, ⟨{ rel := .self, bp := 3500, status := .registered }, by simp, rfl⟩, ?_, hT⟩\n    intro x hx\n    simp at hx\n    rcases hx with rfl | rfl\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩\nexact ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f4, hM⟩",
+   "note": "주된 부가가치세의 납부기한이 1999. 7. 15.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되고, 원고등의 책임은 각 소유주식 비율에 따른 금액으로 제한된다고 보아, 개정 전 법을 적용해 체납액 전부 책임을 인정한 원심을 파기환송하였다. 개정법이 적용된다는 결론(s34)은 받지 않고 납부기한에서 끌어냈고, 법원이 인용한 법률의 표기도 전제로 받지 않았다. 이 쟁점의 다툼은 적용 법률과 책임의 범위다. 명의만의 주주가 아니라는 판단(a1)은 쟁점 1·2에서 판단된 것을 받았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s36)은 원고등의 책임이 각 그 소유주식 비율에 따른 금액을 한도로 제한된다는 것뿐이고, 파기 사유도 그 점이다.",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "다만, 제2호의 규정에 의한 과점주주의 경우에는 그 부족액을 그 법인의 발행주식총수(議決權이 없는 株式을 제외한다. 이하 이 條에서 같다) 또는 출자총액으로 나눈 금액에 과점주주의 소유주식수",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "5579"
+     }
+    ]
+   }
   }
  ]
 }

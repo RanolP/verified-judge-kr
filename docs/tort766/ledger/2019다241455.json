@@ -182,7 +182,7 @@
     "src": "s27",
     "quote": "가혹행위 및 전역처분으로 인한 국가배상청구권의 단기 소멸시효는 그때부터 기산된다"
    },
-   "note": "대법원은 단기시효 완성을 인정한 원심을 기산점 법리오해로 파기환송했다. '완성되지 않았다'는 문장은 없고 기산점(전역처분무효확인 승소판결 확정 시)만 판단했다. 그 기산점과 인정된 소 제기일에서 단기 기간이 지나지 않았음이 나오므로 요건 목표 ¬ ShortLapsed w로 옮겼다. 검토가 필요하다.",
+   "note": "대법원은 단기시효 완성을 인정한 원심을 기산점 법리오해로 파기환송했다. '완성되지 않았다'는 문장은 없고 기산점(전역처분 무효확인 승소판결 확정 때)만 판단했다. 그 기산점과 소 제기일에서 단기시효 미완성(ShortInTime)이 나온다.",
    "findings": [
     {
      "name": "f1",
@@ -192,29 +192,27 @@
     },
     {
      "name": "f2",
-     "src": "s21",
-     "quote": "불법체포, 고문, 폭행 등 가혹행위와 위법한 전역처분으로 인하여 원고들이 입은 손해에 대하여 위자료의 지급을 청구하는 이 사건 소",
-     "prop": "w.basis = .tort",
-     "note": "증명에는 쓰이지 않는다."
+     "src": "s20",
+     "quote": "전역처분은 절대적 강박 상태에서 작성된 전역지원서에 기초한 것이므로 그 하자가 중대하고 명백하여 무효’라는 이유로 청구인용판결을 선고하였고, 그 판결은 2017. 9. 23. 확정되었다",
+     "prop": "w.voidedOn = some 20170923"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s27",
-     "quote": "원고들은 원고 1의 전역처분무효확인소송의 승소판결이 확정되었을 때 비로소 전역처분과 관련하여 이루어진 가혹행위 및 무효인 전역처분이라는 불법행위의 요건사실을 현실적이고도 구체적으로 인식하였고 이를 원인으로 국가배상을 소로써 청구할 수 있음을 알았다고 보는 것이 타당하므로",
-     "prop": "∀ k, w.knewOn k → 20170923 ≤ k",
-     "note": "승소판결 확정일 2017. 9. 23.은 인정사실 s20('그 판결은 2017. 9. 23. 확정되었다')의 날짜다. '확정되었을 때 비로소 알았다'를 '그 전에는 알지 못했다'로 옮겼다."
-    }
-   ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "void_disposition"
    ],
    "status": "proved",
-   "proof": "refine not_short_of_knew w 20180313 hf.f1 (fun k hk => ?_)\nhave h : (20170923 : Nat) ≤ k := ha.a1 k hk\nshow (20180313 : Nat) ≤ k + 3 * 10000\nomega",
-   "model": "claimDate := some 20180313\nknewOn := fun d => d = 20170923",
-   "same_case_doctrine": []
+   "proof": "exact ⟨20180313, hf.f1, not_done_of_unknown (n := 20170923) (fun e he => .voidDisposition _ hf.f2 he) (by decide)⟩",
+   "model": "claimDate := some 20180313\nvoidedOn := some 20170923",
+   "same_case_doctrine": [
+    "void_disposition"
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원은 단기시효의 기산점만 판단하고 파기환송했고(s27, s28) 장기시효는 다루지 않았다. 목표는 그 기산점부터 3년 안에 제소했다는 것이다"
+   }
   }
  ]
 }

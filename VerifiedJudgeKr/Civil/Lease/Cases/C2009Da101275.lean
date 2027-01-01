@@ -64,9 +64,11 @@ namespace I2
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s12] 원문: "위 2005. 3. 21.을 기준으로 3,000만 원 이하의 임차인 중 1,200만 원을 소액임차인으로서 우선하여 변제받을 수 있다고 판단한 것은 위 법리에 따른 것으로 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: new_building_base
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "이 사건 태영아파트에 관한 피고 명의의 근저당권 설정일인 2005. 3. 21." -/
   f1 : w.rival = .secured
@@ -82,9 +84,17 @@ structure Findings (w : World) : Prop where
   /-- [원심 대전고등법원 2009-11-20 선고 2009나2024 · a121] 원문: "임대차보증금 1,300만 원으로 하는 각 임대차계약을 체결하고"
   상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실)로 인정했고, 피고의 상고이유는 소액임차인 범위의 기준 시점, 임차권 양도·전대의 적법성을 다투었을 뿐 최초 임차인의 임대차계약과 보증금은 다투지 않았다. 대법원은 상고를 기각했다. -/
   f6 : w.deposit = some 13000000
+  /-- [원심 대전고등법원 2009-11-20 선고 2009나2024 · a105] 원문: "가. 피고는 1994. 7. 25."
+  상급심에서 파기·배척되지 않음: 원심의 다툼 없는 기초사실이고 상고이유로 다투지 않았다. 대법원은 상고를 기각했다. -/
+  f7 : w.landMortgage = some 19940725
+  /-- [원심 대전고등법원 2009-11-20 선고 2009나2024 · a288] 원문: "1994. 7. 25. 피고가 그 대지에 근저당권을 설정한 이후에 건축된 사실"
+  상급심이 수긍함: [s11] "신축건물에 대하여 담보물권을 취득한 때를 기준으로 소액임차인 및 소액보증금의 범위를 정하여야 할 것이다" -/
+  f8 : ∃ b : Nat, w.builtOn = some b ∧ 19940725 < b
 
-theorem holding (w : World) (hf : Findings w) : SmallTenant w := by
-  exact smallTenant_intro w 20050321 .other 13000000 30000000 hf.f1 hf.f2 (locIs_plain w .other .other hf.f3 rfl) hf.f6 (by decide) rfl (by decide)
+theorem holding (w : World) (hf : Findings w) : SmallTenant w ∧ NewBuildingLien w := by
+  obtain ⟨b, hb, hlt⟩ := hf.f8
+  exact ⟨smallTenant_intro w 20050321 .other 13000000 30000000 hf.f1 hf.f2 (locIs_plain w .other .other hf.f3 rfl) hf.f6 (by decide) rfl (by decide),
+    hf.f1, 19940725, b, 20050321, hf.f7, hb, hf.f2, hlt, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -94,10 +104,12 @@ def model : World :=
     rival := .secured
     rivalDate := some 20050321
     site := some .other
-    deposit := some 13000000 }
+    deposit := some 13000000
+    landMortgage := some 19940725
+    builtOn := some 19960101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

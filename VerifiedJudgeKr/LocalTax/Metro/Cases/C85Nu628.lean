@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고가 그 사업에 계속적으로 사용하기 위하여 취득한 것이라고 볼 수 없으므로" -/
-  a1 : ¬ w.ownUse
+  a1 : ¬ OwnUse w
   /-- [s11] 원문: "불량채권의 회수방편으로 그 담보권을 실행하여 경락으로 이 사건 부동산을 일시" -/
   a2 : w.creditPurpose
 

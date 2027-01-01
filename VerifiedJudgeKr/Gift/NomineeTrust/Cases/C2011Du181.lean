@@ -36,17 +36,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "제1주식의 명의신탁에는 다음과 같은 이유로 조세회피의 목적이 있었다고 보기 어렵다" -/
-  a1 : ¬ w.avoidance
-  /-- [s17] 원문: "소외 1과 소외 2가 이 사건 제1주식을 위 원고들에게 명의신탁한 것은" -/
-  a2 : w.ownerDiffers
+  /-- [s17] 원문: "소외 1과 소외 2가 이 사건 제1주식을 위 원고들에게 명의신탁한 것은 소외 6 회사 발행주식인 이 사건 제2주식을 취득하기 위한 것이었음이 인정되고" -/
+  a1 : w.reason = .other
+  /-- [s15] 원문: "소외 1, 소외 2가 위 주식을 그들 명의로 취득하더라도 간주취득세 등을 부담하는 과점주주에는 해당하지 아니하였고, 소외 7 회사는 적자로 인하여 2002년 이후 이익배당을 한 적이 없으며, 소외 6 회사와의 합병을 앞두고 있어 이익배당을 할 계획도 없었던" -/
+  a2 : w.saving = .minor
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
-  have _ := hf.f3
-  have _ := hf.f4
-  have _ := ha.a2
-  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1
+  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])
 
 #assert_no_extra_axioms holding
 
@@ -57,7 +53,8 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20051231
-    ownerDiffers := True }
+    reason := .other
+    saving := .minor }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
@@ -73,6 +70,8 @@ namespace I2
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s19] 원문: "이 사건 제2주식의 명의신탁은 다음과 같은 이유로 이 사건 제1주식의 명의신탁과는 별도의 명의신탁으로서 조세회피의 목적도 있었다고 볼 수밖에 없다"
+
+이 판결이 스스로 세운 법리로 증명함: avoidance_mixed, new_trust
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -84,26 +83,15 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "위 원고들 명의로 이 사건 제2주식이 발행되었으며" -/
   f3 : w.asset = .share
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "이 사건 제2주식의 명의신탁에는 조세회피의 목적도 있었다고 봄이 타당하다" -/
-  a1 : w.avoidance
-  /-- [s20] 원문: "이 사건 제2주식의 명의신탁은 이 사건 제1주식의 명의신탁과는 별도의 명의신탁으로 볼 수밖에 없다" -/
-  a2 : w.ownerDiffers
-  /-- [s20] 원문: "위 원고들이 이 사건 제2주식을 그들 명의로 인수하는 것에 대하여 위 원고들과 소외 1, 소외 2 사이에 별도의 의사합치도 있었다고 보아야 할 것이므로" -/
-  a3 : w.consent = some true
+  a1 : w.saving = .alsoIntended
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w ∧ ¬ NoAvoidance w := by
-  refine ⟨?_, ?_⟩
-  · have _ := hf.f1
-    have _ := hf.f3
-    have _ := ha.a1
-    have _ := ha.a2
-    have _ := ha.a3
-    exact Or.inr (Or.inl hf.f2)
-  · intro h; rcases h with h | h
-    · exact h.2 ha.a1
-    · simp [Lacks, hf.f1] at h
+  refine ⟨Or.inr (Or.inl hf.f2), not_noAvoidance_of_avoidance w ?_ ?_⟩
+  · simp [Lacks, hf.f1]
+  · cases h : w.reason <;> simp [h, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -113,12 +101,10 @@ def model : World :=
     lawBefore := some 9916
     origin := .paidInIncrease
     asset := .share
-    consent := some true
-    avoidance := True
-    ownerDiffers := True }
+    saving := .alsoIntended }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

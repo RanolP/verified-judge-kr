@@ -80,7 +80,7 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "같은 달 31일 원고 4로 명의수탁자를 변경하는 한편" -/
   f3 : w.returnKind = .assetToThirdParty
   /-- [s15] 원문: "소외인은 2007. 1. 12. 원고 5에게 유시디파크 주식 12,000주를 명의신탁하였다가" -/
-  f4 : w.regDate = some 20070112
+  f4 : w.trustDate = some 20070112
   /-- [s15] 원문: "소외인은 2007. 1. 12. 원고 5에게 유시디파크 주식 12,000주를 명의신탁하였다가 같은 달 31일 원고 4로 명의수탁자를 변경하는 한편" -/
   f5 : w.returnDate = some 20070131
   /-- [원심 부산고등법원 2011-04-06 선고 2009누7233 · a53] 원문: "피고 진주세무서장은 2008. 1. 11."
@@ -88,7 +88,7 @@ structure Findings (w : World) : Prop where
   f6 : w.assessedBeforeReturn = false
 
 theorem holding (w : World) (hf : Findings w) : Returned w := by
-  exact ⟨by simp [Has, hf.f1], Or.inr hf.f3, hf.f6, 20070112, 20070131, hf.f4, hf.f5, by decide, by decide⟩
+  exact ⟨by simp [Has, hf.f1], Or.inr hf.f3, hf.f6, 20070112, 20070131, Or.inr hf.f4, hf.f5, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -98,9 +98,9 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     returnKind := .assetToThirdParty
-    regDate := some 20070112
     returnDate := some 20070131
-    assessedBeforeReturn := false }
+    assessedBeforeReturn := false
+    trustDate := some 20070112 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

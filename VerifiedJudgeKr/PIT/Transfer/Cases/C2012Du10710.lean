@@ -22,32 +22,29 @@ namespace I1
 법원의 결론: 과세대상인 양도가 아니다
 [s13] 원문: "원고들은 양도소득세의 납세의무자가 될 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: trustee_disposal
+이 판결이 스스로 세운 법리로 증명함: late_recovery, trustee_disposal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "제3자들에게 이 사건 토지 등을 합계 1,780,000,000원에 매도" -/
-  f1 : w.form = some .sale
-  /-- [s9] 원문: "원고들의 위임이나 승낙 없이 임의로" -/
-  f2 : w.disposer = .trusteeUnauthorized
-  /-- [s12] 원문: "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라" -/
-  f3 : w.returnedPromptly = false
+  /-- [s9] 원문: "명의수탁자인 소외 3이 원고들의 위임이나 승낙 없이 임의로 이 사건 토지 중 15필지를 처분" -/
+  f1 : w.disposer = .trusteeUnauthorized
+  /-- [s12] 원문: "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라 양도대가 상당액을 지급한 것" -/
+  f2 : w.proceedsBack = some .lateByLawsuit
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ w.lateRecoveryExcused → ¬ Transfer w := by
+  intro hx h; exact h.2.2.2 ⟨hf.f1, Or.inr ⟨hf.f2, hx⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    form := some .sale
     disposer := .trusteeUnauthorized
-    returnedPromptly := false }
+    proceedsBack := some .lateByLawsuit }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

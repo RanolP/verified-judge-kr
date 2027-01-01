@@ -162,7 +162,7 @@
      "name": "f6",
      "src": "s14",
      "quote": "토지상에 아파트를 건설하여 완공과 동시에 입주자들에게 양도하기 위한 부동산 취득에 관한 등기",
-     "prop": "w.builtToSell = some true",
+     "prop": "w.usePurpose = some .buildAndSell",
      "note": "취득 목적을 적은 구절이다. 고정재산적 부동산이 아니라는 뒤의 판단은 옮기지 않았다"
     }
    ],
@@ -172,12 +172,15 @@
    ],
    "status": "proved",
    "note": "판결문은 원고 법인의 설립일·설립지, 부동산 소재지, 등기일을 적지 않았다('대도시 내에서 … 설치된 원고 법인'이라고만 했다). 옮기지 않았다.",
-   "model": "decreeAsOf := some 9274\nbuiltToSell := some true",
+   "model": "decreeAsOf := some 9274\nusePurpose := some .buildAndSell",
    "same_case_doctrine": [
     "resale_building"
    ],
    "goal": "Removed w",
-   "proof": "exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨9274, hf.f3, by decide⟩, hf.f6⟩)"
+   "proof": "exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨9274, hf.f3, by decide⟩, hf.f6⟩)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

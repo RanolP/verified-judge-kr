@@ -107,13 +107,12 @@
     "src": "s10",
     "quote": "위 법 제41조 소정의 “사업의 양도, 양수”에 해당하지 않는다고 하여 이 사건 제2차 납세의무자 지정에 따른 과세납부고지처분을 취소하고 있는바, 기록에 의하면 원심의 위와 같은 인정은 옳다 할 것이고"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s8",
-     "quote": "원고가 소외 회사의 사업 그 자체 또는 그 사업에 관한 모든 권리, 의무를 포괄적으로 승계한 것이 아니고",
-     "prop": "¬ w.comprehensive"
+     "quote": "사실상 양수한 것은 그 건설업면허(단종)뿐인 사실",
+     "prop": "w.takenOnly = some [.license]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -121,10 +120,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "a1은 원심의 판단을 소개한 문장(s8)에 있고, 대법원이 s10 \"원심의 위와 같은 인정은 옳다 할 것이고\", s12 \"같은 견해에서 한 원심의 판단조치는 정당하게 수긍이 가고\"로 수긍했다. 사실상 양수한 것은 건설업면허뿐이라는 인정사실은 World의 값 필드로 옮길 수 없다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01). 원심 인정(s8)을 대법원이 s10 \"원심의 위와 같은 인정은 옳다 할 것이고\"로 수긍했다. \"면허만 있고 재산이 전무한 경우의 면허의 양수는 포괄적 승계\"라는 피고의 주장(s13)은 배척됐다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

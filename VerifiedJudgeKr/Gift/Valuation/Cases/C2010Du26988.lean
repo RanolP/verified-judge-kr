@@ -86,9 +86,11 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s22] 원문: "이러한 원심의 판단에는 비상장주식의 보충적 평가방법에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: atypical_profit_barred, short_period_profit_barred
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제60조 제1항" -/
   f1 : w.act = some .ietga
@@ -100,14 +102,19 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s11] 원문: "상증세법 제60조, 제63조 등에 따라 1주당 순손익가치와 순자산가치의 가중평균액을 기초로 산정한 1주당 가액 376,646원(제1심판결 3면 3행의 ‘376,464원’은 ‘376,646원’의 오기로 보인다)을 바탕으로 증여재산가액을 계산하여" -/
   f5 : w.method = .supplementary
+  /-- [s20] 원문: "소외 회사는 2002. 4. 29. 사업을 개시한 법인으로서" -/
+  f6 : w.businessStart = some 20020429
+  /-- [s20] 원문: "피고들이 이 사건 각 증여세 부과처분에 관한 증여재산가액을 계산하는 데에 기초로 사용한 1주당 가액 376,646원 및 177,133원은 모두 1주당 최근 2년간의 순손익액의 가중평균액을 토대로 산정된 사실" -/
+  f7 : w.profitBasis = some .underThreeYears
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "‘1주당 최근 2년간의 순손익액의 가중평균액’을 기초로 1주당 순손익가치를 산정하는 것이 객관적이고 합리적이라고 볼 특별한 사정이 있다고 볼 수도 없으므로 위 가액을 기초로 1주당 순손익가치를 산정한 것도 위법하다" -/
-  a1 : ¬ w.suppApplied
+  /-- [s21] 원문: "‘1주당 최근 2년간의 순손익액의 가중평균액’을 기초로 1주당 순손익가치를 산정하는 것이 객관적이고 합리적이라고 볼 특별한 사정이 있다고 볼 수도 없으므로" -/
+  a1 : w.special ≠ some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f5 ha.a1
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ProfitBasisMisused w := by
+  have hb := hf.f3
+  refine ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f4, Or.inl ⟨by rw [hb]; decide, _, hf.f6, by rw [hb]; decide⟩, Or.inr hf.f7, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -118,10 +125,12 @@ def model : World :=
     cause := .gift
     baseDate := 20040309
     asset := .unlistedShare
-    method := .supplementary }
+    method := .supplementary
+    businessStart := some 20020429
+    profitBasis := some .underThreeYears }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

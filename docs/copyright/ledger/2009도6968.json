@@ -433,14 +433,16 @@
      "src": "s14",
      "quote": "컴퓨터프로그램저작물",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 다투어지지 않았다."
+     "note": "저작물성은 다투어지지 않았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s14",
      "quote": "컴퓨터프로그램저작물을 무단 복제",
      "prop": "w.holderUndisputed",
-     "note": "권리자가 있는 타인의 프로그램이라는 점은 다투어지지 않았다(상고이유는 사실인정과 양형)."
+     "note": "권리자가 있는 타인의 프로그램이라는 점은 다투어지지 않았다(상고이유는 사실인정과 양형).",
+     "disputed": false
     }
    ],
    "model": "copiedProgramToWorkComputer := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
@@ -456,6 +458,18 @@
     ],
     "src": "s14",
     "quote": "컴퓨터프로그램저작물을 무단 복제"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11~s15가 이 쟁점에서 판단한 것은 피고인 1이 업무용 컴퓨터에 프로그램을 무단 복제해 사용했다는 사실인정이 정당하다는 것뿐이다. 양형은 적법한 상고이유가 아니라고 했다(s17).",
+    "basis_law": [
+     {
+      "law": "컴퓨터프로그램 보호법",
+      "article": "제29조 제1항",
+      "quote": "누구든지 정당한 권원 없이 다른 사람의 프로그램저작권을 복제·개작·번역·배포·발행 및 전송의 방법으로 침해하여서는 아니 된다",
+      "via": "2015도1877 s9"
+     }
+    ]
    }
   }
  ]

@@ -203,10 +203,10 @@
     },
     {
      "name": "f4",
-     "src": "s19",
-     "quote": "경찰관 공소외 1 등이 피고인을 봉담지구대로 데려간 행위는 위법한 체포에 해당한다",
+     "src": "s18",
+     "quote": "피고인을 제압한 이후에는 가족인 피고인의 처에게 피고인을 인계하였어야 하는데도, 피고인의 처에게 봉담지구대로 데려간다고 말한 다음 피고인 처의 의사에 반하여 그대로 봉담지구대로 데려간 점",
      "prop": "w.inCustody = true",
-     "note": "체포되어 지구대에 있던 상태에서 측정 요구를 받았다는 사실 부분만 옮겼다. 위법하다는 평가는 a1."
+     "note": "제압해 지구대로 데려간 사실만 옮겼다. 측정 요구는 그 지구대에서 있었다(s25). 위법하다는 평가는 a1."
     },
     {
      "name": "f5",
@@ -220,7 +220,8 @@
      "name": "a1",
      "src": "s19",
      "quote": "경찰관 공소외 1 등이 피고인을 봉담지구대로 데려간 행위는 위법한 체포에 해당한다고 보아야 한다",
-     "prop": "¬ w.custodyLawful"
+     "prop": "¬ w.custodyLawful",
+     "disputed": true
     }
    ],
    "goal": "RefusalExcepted w",
@@ -232,7 +233,10 @@
    "model": "lawBefore := some 10790\nvehicle := some .automobile\noperation := some .drove\ninCustody := true\nrequest := some .breathalyzer\nresponse := some .refused\ncustodyLawful := False",
    "same_case_doctrine": [
     "unlawful_arrest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

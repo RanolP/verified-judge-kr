@@ -23,7 +23,7 @@ namespace I1
 [s36] 원문: "특수관계자인 계열회사에 이 사건 주식을 액면가로 양도한 행위를 부당행위계산으로 보아 이를 부인하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정 되기 전의 것, 이하 '법'이라 한다) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -34,11 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 주식을 주당 5,000원에 양도하였고" -/
   f4 : w.price = 5000
   /-- [s21] 원문: "태평양그룹의 계열사들이 보유하고 있던 위 야구단의 주식은 같은 해 9. 15.부터 같은 해 10. 31.까지 사이에 각 1주당 375,000원(450억 원/120,000주)의 가격으로 현대전자에 66,000주, 현대자동차 주식회사에 30,000주, 현대자동차서비스 주식회사에 24,000주가 분할 양도되었는데" -/
-  f5 : ({ amount := 375000 } : Comparable) ∈ w.comparables
+  f5 : ∃ u, ({ amount := 375000, unrelated := u } : Comparable) ∈ w.comparables
   /-- [s9] 원문: "비상장발행주식 120,000주 중 62,800주를 보유하고 있던 중" -/
   f6 : w.asset = .unlistedShare
   /-- [s20] 원문: "태평양그룹 내의 계열회사 중 태평양패션 및 유미코스메틱에" -/
   f7 : Tie.groupAffiliate none ∈ w.tiesFromTaxpayer
+  /-- [s34] 원문: "태평양그룹과 현대그룹 사이에 자유로운 거래에 의하여" -/
+  f8 : ∀ c ∈ w.comparables, c.amount = 375000 → c.unrelated = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -50,9 +52,12 @@ structure Assessments (w : World) : Prop where
   a3 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  obtain ⟨u, hu⟩ := hf.f5
+  have hu' : u = true := hf.f8 _ hu rfl
+  subst hu'
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
-  refine ⟨375000, .comparable { amount := 375000 } ⟨hf.f5, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩
+  refine ⟨375000, .comparable { amount := 375000 } ⟨hu, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩
   simp [GapOk, ThresholdOff, decreeLacks, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -70,7 +75,7 @@ def model : World :=
     comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], rfl, by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨true, by simp [model, World.base]⟩, rfl, by simp [model, World.base], by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -85,7 +90,7 @@ namespace I2
 [s36] 원문: "특수관계자인 계열회사에 이 사건 주식을 액면가로 양도한 행위를 부당행위계산으로 보아 이를 부인하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정 되기 전의 것, 이하 '법'이라 한다) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -96,11 +101,13 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 주식을 주당 5,000원에 양도하였고" -/
   f4 : w.price = 5000
   /-- [s21] 원문: "태평양그룹의 계열사들이 보유하고 있던 위 야구단의 주식은 같은 해 9. 15.부터 같은 해 10. 31.까지 사이에 각 1주당 375,000원(450억 원/120,000주)의 가격으로 현대전자에 66,000주, 현대자동차 주식회사에 30,000주, 현대자동차서비스 주식회사에 24,000주가 분할 양도되었는데" -/
-  f5 : ({ amount := 375000 } : Comparable) ∈ w.comparables
+  f5 : ∃ u, ({ amount := 375000, unrelated := u } : Comparable) ∈ w.comparables
   /-- [s9] 원문: "비상장발행주식 120,000주 중 62,800주를 보유하고 있던 중" -/
   f6 : w.asset = .unlistedShare
   /-- [s20] 원문: "태평양그룹 내의 계열회사 중 태평양패션 및 유미코스메틱에" -/
   f7 : Tie.groupAffiliate none ∈ w.tiesFromTaxpayer
+  /-- [s34] 원문: "태평양그룹과 현대그룹 사이에 자유로운 거래에 의하여" -/
+  f8 : ∀ c ∈ w.comparables, c.amount = 375000 → c.unrelated = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -112,9 +119,12 @@ structure Assessments (w : World) : Prop where
   a3 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  obtain ⟨u, hu⟩ := hf.f5
+  have hu' : u = true := hf.f8 _ hu rfl
+  subst hu'
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
-  refine ⟨375000, .comparable { amount := 375000 } ⟨hf.f5, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩
+  refine ⟨375000, .comparable { amount := 375000 } ⟨hu, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩
   simp [GapOk, ThresholdOff, decreeLacks, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -132,7 +142,7 @@ def model : World :=
     comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], rfl, by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨true, by simp [model, World.base]⟩, rfl, by simp [model, World.base], by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
 
 #assert_no_extra_axioms consistent
 

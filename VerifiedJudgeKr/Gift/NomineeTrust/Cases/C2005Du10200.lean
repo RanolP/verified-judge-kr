@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s10] 원문: "위 명의개서된 주식에 대하여만 명의신탁 주식의 증여의제 규정이 적용된다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: share_register
+이 판결이 스스로 세운 법리로 증명함: proceeds_not_return, share_register
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것) 제41조의2 제1항" -/
   f1 : w.lawBefore = some 6780
@@ -35,14 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .shareRegister
   /-- [s10] 원문: "2000. 12. 31.자로 위 각 회사의 실질 주주명부상 원고 명의로 명의개서된 사실" -/
   f4 : w.regDate = some 20001231
+  /-- [s12] 원문: "원고의 이 사건 명의신탁주식 매도대금의 반환" -/
+  f5 : w.returnKind = .proceeds
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "이 사건 명의신탁주식 매수대금이 아닌 이 사건 명의신탁주식 자체" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Returned w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_returned_of_proceeds w hf.f5⟩
   · simp [Has, hf.f1]
   · simp [Target, hf.f2]
   · simp [Recorded, hf.f3]
@@ -56,10 +58,11 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20001231
-    ownerDiffers := True }
+    ownerDiffers := True
+    returnKind := .proceeds }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

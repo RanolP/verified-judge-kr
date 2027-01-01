@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s12] 원문: "법리를 오해한 위법을 저질러"
 
-이 판결이 스스로 세운 법리로 증명함: repurchase_new
+이 판결이 스스로 세운 법리로 증명함: no_private_undo
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "법정화해를 하였고" -/
   f4 : w.undo = .laterAgreement
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ Undone w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ w.takingFlawed → TransferMet w ∧ ¬ Undone w := by
+  intro hx; exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩, by simp [Undone, hf.f4, hx]⟩
 
 #assert_no_extra_axioms holding
 

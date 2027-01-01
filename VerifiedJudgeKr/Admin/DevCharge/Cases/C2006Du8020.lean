@@ -31,9 +31,9 @@ structure Findings (w : World) : Prop where
   f1 : w.sameEntity = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.permitDate = some d → 19930812 ≤ d → ¬ SplitProject w := by
+theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.permitDate = some d → 19970625 ≤ d → ¬ SplitProject w := by
   intro d hd h h2
-  have := (h2.2.2 d hd h).1
+  have := (h2.2.2 d hd).2 h
   rw [hf.f1] at this
   cases this
 

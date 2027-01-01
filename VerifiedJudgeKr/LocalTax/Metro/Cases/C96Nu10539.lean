@@ -52,7 +52,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   rcases h with h | h | h
   · simp [hf.f5] at h
   · exact ha.a1 h
-  · exact hoff h
+  · exact hoff h.1
 
 #assert_no_extra_axioms partial_holding
 

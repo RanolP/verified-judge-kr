@@ -180,13 +180,17 @@
     }
    ],
    "assessments": [],
-   "goal": "Acquired w",
+   "goal": "¬ Excepted w → Liable w",
    "doctrines_used": [
     "substance"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩\n· simp [NonTaxed, hf.f2]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "등기 없이도 대금을 다 낸 원고에게 납세의무가 성립한다는 부분만 증명했다. 지하 1층 주차장·승강기 등이 공용 부분이 아니라 원고의 전유 부분이라는 판단(s20)은 끌어내지 못했다."
   }
  ]
 }

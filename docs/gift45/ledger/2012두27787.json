@@ -233,15 +233,29 @@
      "name": "a1",
      "src": "s31",
      "quote": "소외인이 원고 1 등 앞으로 명의개서한 최초의 명의신탁 주식이므로",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": false
     }
    ],
    "goal": "Deemed w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
+   "proof": "refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
    "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\norigin := .paidInIncrease\nownerDiffers := True",
    "note": "명의개서일은 판결문에 없다(2005. 11. 24.은 유상증자 실시일).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s31)은 최초의 명의신탁 주식인 스타엠 주식에 이 조항을 적용해 과세할 수 있다는 것이고, 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s28~s32)",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7580"
+     }
+    ]
+   },
    "same_case_doctrine": []
   },
   {
@@ -282,14 +296,18 @@
     }
    ],
    "assessments": [],
-   "goal": "Repeated w",
+   "goal": "¬ w.severed → Repeated w",
    "doctrines_used": [
     "merger_exchange_conversion"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact Or.inl hf.f3",
+   "proof": "intro hs\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact ⟨Or.inl hf.f3, hs⟩",
    "model": "lawBefore := some 8828\norigin := .shareExchange\npriorTaxed := true\nasset := .share",
-   "note": "‘특별한 사정’(severed)에 관한 판단은 판결문에 없어 옮기지 않았다. Repeated는 그 부존재를 요구하지 않는다. 반포텍 신주의 명의개서를 인정한 사실 구절은 없다(s28은 법리 문장).",
+   "note": "법원은 \"원칙적으로 위 법리가 그대로 적용된다\"고 했다(s29). 그 법리의 특별한 사정(severed)은 가정으로 드러냈다. 스타엠 주식에 증여세가 과세된 사실(s30)과 과세할 수 있다는 판단(s31)이 있다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s31)은 다시 과세할 수 없다는 것이고, 법리(s29)가 유보한 특별한 사정은 주장도 판단도 없다(s30~s32)"
+   },
    "same_case_doctrine": [
     "merger_exchange_conversion"
    ]

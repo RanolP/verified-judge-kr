@@ -447,27 +447,77 @@
    ],
    "assessments": [
     {
+     "name": "a1",
      "src": "s10",
      "quote": "이 사건 주식이 원고의 수익파생에 공헌하지 못하였다거나 원고의 수익과 관련이 없는 자산으로서 그 자산의 운용으로 수익을 얻을 가망성이 희박한 무수익자산에 해당한다고 보기는 어렵다",
      "prop": "¬ w.noYield",
-     "name": "a1"
+     "note": "상고이유 제1점의 판단.",
+     "disputed": true
     },
     {
-     "src": "s13",
-     "quote": "시행령 제46조 제2항 제4호 소정의 자산을 시가를 초과하여 매입한 것에 해당한다고 보기는 어렵다",
-     "prop": "¬ Above w",
      "name": "a2",
-     "note": "같은 판결의 상고이유 제2점 가.에서 한 판단이다. 매입(form = .purchase)은 고가매입이거나 무수익 자산 매입이면 유형에 해당하므로 두 판단이 모두 있어야 유형 불해당이 나온다."
+     "src": "s13",
+     "quote": "특수관계 없는 제3자들 사이에서 이루어진 거래가격보다 낮은 것이어서",
+     "prop": "(∃ c, ComparableOk w c) ∧ ∀ c, ComparableOk w c → w.price < c.amount",
+     "note": "비교할 만한 제3자 거래가격이 있고 매입가액이 그보다 낮다는 판단(상고이유 제2점 가.). 고가매입이 아니라는 것은 여기서 규칙(비교가격이 있으면 감정가액·보충적 평가로 가지 않는다)으로 끌어낸다.",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s16",
+     "quote": "원고의 이 사건 주식매입 및 담보제공 행위로 인하여 소외 2가 위 주식 매매대금 상당의 이익을 분여받았다고 보기는 어렵고",
+     "prop": "¬ Benefit w",
+     "note": "상고이유 제2점 나.의 판단(제9호). 원심 판단이고 s17이 수긍했다.",
+     "disputed": true
+    },
+    {
+     "name": "a4",
+     "src": "a49",
+     "quote": "이 사건 주식을 상속세및증여세법에 규정된 비상장주식의 평가방법에 따라 평가한",
+     "prop": "w.asset = .unlistedShare",
+     "note": "비상장주식이라고 직접 인정한 문장은 없고, 피고의 평가 방법을 말하는 구절에서 읽은 것이라 사실이 아니라 판단 전제로 둔다. 상장 여부는 다투지 않았다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "원심의 판단은 정당하고"
+     },
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have hrel : Related w := by\n  obtain ⟨h, p, hmem, hp, hlo, _⟩ := hf.f6\n  refine Or.inl ⟨.shareholder h, hmem, ?_⟩\n  simp only [TieQualifies, NotSmall, hp]\n  exact Or.inr (Or.inr (by omega))\nintro ⟨_, ht, _⟩\nsimp only [TypeMet, hf.f3] at ht\nexact ht.elim ha.a2 ha.a1",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .purchase\nactDate := 19970523\nprice := 19310000000\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨{ permille := some 80 }, 80, ?_, rfl, by decide, by decide⟩⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· intro ⟨m, hm, _, _⟩\n  cases hm <;> simp_all [model, World.base, ComparableOk]",
+   "proof": "intro ⟨_, ht, _⟩\nsimp only [TypeMet, hf.f3] at ht\nobtain ⟨⟨c0, h0⟩, hall⟩ := ha.a2\nrcases ht with ⟨m, hm, hlt, _⟩ | h | h\n· cases hm with\n  | comparable c hc => have := hall c hc; omega\n  | listedClose _ h _ _ => simp [ha.a4] at h\n  | listedCloseControl _ h _ _ _ _ _ => simp [ha.a4] at h\n  | appraisal _ hn _ _ => exact hn c0 h0\n  | appraisalAvg _ _ hn _ _ _ _ _ => exact hn c0 h0\n  | supplementary _ hn _ _ _ => exact hn c0 h0\n  | rate _ hr _ => simp [hf.f3] at hr\n· exact ha.a1 h\n· exact ha.a3 h",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nactDate := 19970523\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]\nform := .purchase\nprice := 19310000000\nasset := .unlistedShare\ncomparables := [{ amount := 23062165000 }]\ncomparableFit := fun _ => True",
    "same_case_doctrine": [],
-   "note": "보강: 원심(2003누2689) 인정사실 (1)의 지분율(f6)에서 특수관계(Related w)가 규칙으로 나오므로(증명의 hrel) 판단 전제 a3(Related w, \"특수관계자인 소외 2\")을 뺐다. 결론(¬ Denied w)은 유형 불해당(a1, a2)에서 나온다. 재검토: f6의 accepted를 affirmed에서 undisturbed로 바꿨다(s10은 지분 보유 인정을 직접 수긍한 구절이 아니다)."
+   "note": "매입이 부인 대상이 되는 세 길(무수익자산, 고가매입, 제9호의 이익 분여)을 이 판결이 상고이유별로 모두 판단했으므로 세 쟁점의 증명이 같은 전제를 쓴다. 특수관계는 원심이 인정한 지분율에서 나오지만 이 증명에는 쓰지 않는다. 합리성이 결여되지 않았다는 판단은 결론과 같은 말이어서 전제로 받지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "로부터 무수익 자산을 매입하거나 그 자산에 대한 비용을 부담한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "출자자 등으로부터 자산을 싯가를 초과하여 매입하거나 출자자 등에게 자산을 시가에 미달하게 양도한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     }
+    ]
+   },
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨{ permille := some 80 }, 80, by simp [model, World.base], rfl, by decide, by decide⟩⟩, ⟨by simp [model, World.base], ⟨⟨{ amount := 23062165000 }, by simp [ComparableOk, model]⟩, fun c hc => ?_⟩, by simp [Benefit, model, World.base], rfl⟩⟩\nhave := hc.1\nsimp [model] at this\nsimp [this, model]"
   },
   {
    "id": "2003두13267-2-가",
@@ -511,13 +561,6 @@
      "prop": "w.price = 19310000000"
     },
     {
-     "name": "f6",
-     "src": "s13",
-     "quote": "소외 7 회사가 소외 4 회사로부터 역시 이 사건 주식 전부를 230억 6,216만 5,000원에 일괄 매수하였으며",
-     "prop": "({ amount := 23062165000 } : Comparable) ∈ w.comparables",
-     "note": "같은 문장이 이 거래를 '특수관계 없는 제3자들 사이에서 이루어진 거래가격'이라고 한다(unrelated의 기본값 true)."
-    },
-    {
      "name": "f7",
      "src": "a30",
      "quote": "박용학은 1996. 12. 31. 이래 1997. 6. 30.까지 원고가 발행한 보통주식 1,194,355주(발행주식총수의 약 8.3% 내지 8.0%)를 보유하고 있었다",
@@ -531,28 +574,77 @@
    ],
    "assessments": [
     {
+     "name": "a1",
      "src": "s10",
      "quote": "이 사건 주식이 원고의 수익파생에 공헌하지 못하였다거나 원고의 수익과 관련이 없는 자산으로서 그 자산의 운용으로 수익을 얻을 가망성이 희박한 무수익자산에 해당한다고 보기는 어렵다",
      "prop": "¬ w.noYield",
-     "name": "a1",
-     "note": "같은 판결의 상고이유 제1점에서 한 판단이다. 매입은 고가매입이거나 무수익 자산 매입이면 유형에 해당하므로 두 판단이 모두 있어야 유형 불해당이 나온다."
+     "note": "상고이유 제1점의 판단.",
+     "disputed": true
     },
     {
-     "src": "s13",
-     "quote": "시행령 제46조 제2항 제4호 소정의 자산을 시가를 초과하여 매입한 것에 해당한다고 보기는 어렵다",
-     "prop": "¬ Above w",
      "name": "a2",
-     "note": "비교 거래가격(f6)이 매입가액보다 높다는 사실만으로는 규칙상 다른 시가 산정 경로(상장주식 종가, 감정가액, 보충적 평가)를 배제할 구절이 없어 법원의 판단을 전제로 받았다."
+     "src": "s13",
+     "quote": "특수관계 없는 제3자들 사이에서 이루어진 거래가격보다 낮은 것이어서",
+     "prop": "(∃ c, ComparableOk w c) ∧ ∀ c, ComparableOk w c → w.price < c.amount",
+     "note": "비교할 만한 제3자 거래가격이 있고 매입가액이 그보다 낮다는 판단(상고이유 제2점 가.). 고가매입이 아니라는 것은 여기서 규칙(비교가격이 있으면 감정가액·보충적 평가로 가지 않는다)으로 끌어낸다.",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s16",
+     "quote": "원고의 이 사건 주식매입 및 담보제공 행위로 인하여 소외 2가 위 주식 매매대금 상당의 이익을 분여받았다고 보기는 어렵고",
+     "prop": "¬ Benefit w",
+     "note": "상고이유 제2점 나.의 판단(제9호). 원심 판단이고 s17이 수긍했다.",
+     "disputed": true
+    },
+    {
+     "name": "a4",
+     "src": "a49",
+     "quote": "이 사건 주식을 상속세및증여세법에 규정된 비상장주식의 평가방법에 따라 평가한",
+     "prop": "w.asset = .unlistedShare",
+     "note": "비상장주식이라고 직접 인정한 문장은 없고, 피고의 평가 방법을 말하는 구절에서 읽은 것이라 사실이 아니라 판단 전제로 둔다. 상장 여부는 다투지 않았다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "원심의 판단은 정당하고"
+     },
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have hrel : Related w := by\n  obtain ⟨h, p, hmem, hp, hlo, _⟩ := hf.f7\n  refine Or.inl ⟨.shareholder h, hmem, ?_⟩\n  simp only [TieQualifies, NotSmall, hp]\n  exact Or.inr (Or.inr (by omega))\nintro ⟨_, ht, _⟩\nsimp only [TypeMet, hf.f3] at ht\nexact ht.elim ha.a2 ha.a1",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .purchase\nactDate := 19970523\nprice := 19310000000\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]\ncomparables := [{ amount := 23062165000 }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ?_, ⟨{ permille := some 80 }, 80, ?_, rfl, by decide, by decide⟩⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· intro ⟨m, hm, _, _⟩\n  cases hm <;> simp_all [model, World.base, ComparableOk]",
+   "proof": "intro ⟨_, ht, _⟩\nsimp only [TypeMet, hf.f3] at ht\nobtain ⟨⟨c0, h0⟩, hall⟩ := ha.a2\nrcases ht with ⟨m, hm, hlt, _⟩ | h | h\n· cases hm with\n  | comparable c hc => have := hall c hc; omega\n  | listedClose _ h _ _ => simp [ha.a4] at h\n  | listedCloseControl _ h _ _ _ _ _ => simp [ha.a4] at h\n  | appraisal _ hn _ _ => exact hn c0 h0\n  | appraisalAvg _ _ hn _ _ _ _ _ => exact hn c0 h0\n  | supplementary _ hn _ _ _ => exact hn c0 h0\n  | rate _ hr _ => simp [hf.f3] at hr\n· exact ha.a1 h\n· exact ha.a3 h",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nactDate := 19970523\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]\nform := .purchase\nprice := 19310000000\nasset := .unlistedShare\ncomparables := [{ amount := 23062165000 }]\ncomparableFit := fun _ => True",
    "same_case_doctrine": [],
-   "note": "보강: 원심 인정사실 (1)의 지분율(f7)에서 특수관계(Related w)가 규칙으로 나오므로(증명의 hrel) 판단 전제 a3(Related w)을 뺐다. 고가매입 불해당(a2)은 그대로 판단 전제다. 원심 인정사실에도 감정가액·보충적 평가액을 인정한 구절은 없고(주당 1,399원은 피고의 평가다, a24·a49), 과거 주당 5,000원 거래(a40)는 원고·대농·박용학 사이의 거래라 비교가격으로 옮기지 않았다."
+   "note": "매입이 부인 대상이 되는 세 길(무수익자산, 고가매입, 제9호의 이익 분여)을 이 판결이 상고이유별로 모두 판단했으므로 세 쟁점의 증명이 같은 전제를 쓴다. 특수관계는 원심이 인정한 지분율에서 나오지만 이 증명에는 쓰지 않는다. 합리성이 결여되지 않았다는 판단은 결론과 같은 말이어서 전제로 받지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "로부터 무수익 자산을 매입하거나 그 자산에 대한 비용을 부담한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "출자자 등으로부터 자산을 싯가를 초과하여 매입하거나 출자자 등에게 자산을 시가에 미달하게 양도한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     }
+    ]
+   },
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨{ permille := some 80 }, 80, by simp [model, World.base], rfl, by decide, by decide⟩⟩, ⟨by simp [model, World.base], ⟨⟨{ amount := 23062165000 }, by simp [ComparableOk, model]⟩, fun c hc => ?_⟩, by simp [Benefit, model, World.base], rfl⟩⟩\nhave := hc.1\nsimp [model] at this\nsimp [this, model]"
   },
   {
    "id": "2003두13267-2-나",
@@ -588,33 +680,93 @@
       "quote": "원심의 위와 같은 증거취사와 사실인정 및 판단은 정당한 것으로 수긍이 가고"
      },
      "note": "박용학(소외 2)이 거래일(1997. 5. 23.)을 포함하는 기간에 원고 발행주식의 약 8.0~8.3%를 보유했다. \"약\"이라 지분율을 한 값으로 적지 않고 75‰ 이상 85‰ 이하의 범위로만 옮겼다. 원고의 상장 여부는 구절에 없어 Holding의 다른 필드는 말하지 않는다."
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "원고는 1997. 5. 23. 소외 2로부터 이 사건 주식 전부를 193억 1,000만 원에 매수하였고",
+     "prop": "w.form = .purchase"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "193억 1,000만 원에 매수",
+     "prop": "w.price = 19310000000"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s16",
-     "quote": "원고의 이 사건 주식매입 및 담보제공 행위로 인하여 소외 2가 위 주식 매매대금 상당의 이익을 분여받았다고 보기는 어렵고",
-     "prop": "¬ w.benefitConferred"
+     "src": "s10",
+     "quote": "이 사건 주식이 원고의 수익파생에 공헌하지 못하였다거나 원고의 수익과 관련이 없는 자산으로서 그 자산의 운용으로 수익을 얻을 가망성이 희박한 무수익자산에 해당한다고 보기는 어렵다",
+     "prop": "¬ w.noYield",
+     "note": "상고이유 제1점의 판단.",
+     "disputed": true
     },
     {
      "name": "a2",
+     "src": "s13",
+     "quote": "특수관계 없는 제3자들 사이에서 이루어진 거래가격보다 낮은 것이어서",
+     "prop": "(∃ c, ComparableOk w c) ∧ ∀ c, ComparableOk w c → w.price < c.amount",
+     "note": "비교할 만한 제3자 거래가격이 있고 매입가액이 그보다 낮다는 판단(상고이유 제2점 가.). 고가매입이 아니라는 것은 여기서 규칙(비교가격이 있으면 감정가액·보충적 평가로 가지 않는다)으로 끌어낸다.",
+     "disputed": true
+    },
+    {
+     "name": "a3",
      "src": "s16",
-     "quote": "원고의 위와 같은 일련의 행위가 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 행위로서 부당행위계산 부인의 대상에 해당한다고 보기는 어렵다",
-     "prop": "¬ ¬ w.rational",
-     "note": "원심 판단이고 s17에서 대법원이 정당하다고 했다. '결여했다고 보기 어렵다'이므로 이중부정으로 받았다."
+     "quote": "원고의 이 사건 주식매입 및 담보제공 행위로 인하여 소외 2가 위 주식 매매대금 상당의 이익을 분여받았다고 보기는 어렵고",
+     "prop": "¬ Benefit w",
+     "note": "상고이유 제2점 나.의 판단(제9호). 원심 판단이고 s17이 수긍했다.",
+     "disputed": true
+    },
+    {
+     "name": "a4",
+     "src": "a49",
+     "quote": "이 사건 주식을 상속세및증여세법에 규정된 비상장주식의 평가방법에 따라 평가한",
+     "prop": "w.asset = .unlistedShare",
+     "note": "비상장주식이라고 직접 인정한 문장은 없고, 피고의 평가 방법을 말하는 구절에서 읽은 것이라 사실이 아니라 판단 전제로 둔다. 상장 여부는 다투지 않았다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "원심의 판단은 정당하고"
+     },
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
-   "doctrines_used": [
-    "rationality"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "have hrel : Related w := by\n  obtain ⟨h, p, hmem, hp, hlo, _⟩ := hf.f3\n  refine Or.inl ⟨.shareholder h, hmem, ?_⟩\n  simp only [TieQualifies, NotSmall, hp]\n  exact Or.inr (Or.inr (by omega))\nintro ⟨_, _, hn⟩\nexact ha.a2 hn",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nrational := True\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]",
-   "note": "주식 매입과 담보제공을 묶은 일련의 행위를 제9호(그 밖의 이익 분여)로 본 쟁점이라 form을 하나로 정하지 않았다. 증명은 합리성 판단(a2)만 쓴다. 보강: 원심 인정사실 (1)의 지분율(f3)을 더했다. 이 쟁점에는 원래 특수관계 판단 전제가 없어 뺀 것은 없다.",
+   "proof": "intro ⟨_, ht, _⟩\nsimp only [TypeMet, hf.f4] at ht\nobtain ⟨⟨c0, h0⟩, hall⟩ := ha.a2\nrcases ht with ⟨m, hm, hlt, _⟩ | h | h\n· cases hm with\n  | comparable c hc => have := hall c hc; omega\n  | listedClose _ h _ _ => simp [ha.a4] at h\n  | listedCloseControl _ h _ _ _ _ _ => simp [ha.a4] at h\n  | appraisal _ hn _ _ => exact hn c0 h0\n  | appraisalAvg _ _ hn _ _ _ _ _ => exact hn c0 h0\n  | supplementary _ hn _ _ _ => exact hn c0 h0\n  | rate _ hr _ => simp [hf.f4] at hr\n· exact ha.a1 h\n· exact ha.a3 h",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\ntiesFromTaxpayer := [.shareholder { permille := some 80 }]\nform := .purchase\nprice := 19310000000\nasset := .unlistedShare\ncomparables := [{ amount := 23062165000 }]\ncomparableFit := fun _ => True",
+   "note": "매입이 부인 대상이 되는 세 길(무수익자산, 고가매입, 제9호의 이익 분여)을 이 판결이 상고이유별로 모두 판단했으므로 세 쟁점의 증명이 같은 전제를 쓴다. 특수관계는 원심이 인정한 지분율에서 나오지만 이 증명에는 쓰지 않는다. 합리성이 결여되지 않았다는 판단은 결론과 같은 말이어서 전제로 받지 않는다.",
    "same_case_doctrine": [],
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨{ permille := some 80 }, 80, ?_, rfl, by decide, by decide⟩⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]"
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "로부터 무수익 자산을 매입하거나 그 자산에 대한 비용을 부담한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "출자자 등으로부터 자산을 싯가를 초과하여 매입하거나 출자자 등에게 자산을 시가에 미달하게 양도한 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제46조",
+      "quote": "기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15192"
+     }
+    ]
+   },
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨{ permille := some 80 }, 80, by simp [model, World.base], rfl, by decide, by decide⟩, rfl, rfl⟩, ⟨by simp [model, World.base], ⟨⟨{ amount := 23062165000 }, by simp [ComparableOk, model]⟩, fun c hc => ?_⟩, by simp [Benefit, model, World.base], rfl⟩⟩\nhave := hc.1\nsimp [model] at this\nsimp [this, model]"
   }
  ],
  "lower_sources": [

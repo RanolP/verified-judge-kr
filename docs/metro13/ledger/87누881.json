@@ -241,7 +241,7 @@
      "name": "a1",
      "src": "s23",
      "quote": "위 시행령 제102조 제2항 소정의 지점에 해당하고",
-     "prop": "w.branchSubstance",
+     "prop": "Substance w",
      "note": "원심의 판단('원고회사의 위 예식장의 설치는 … 지점에 해당하고')이고 s24에서 대법원이 수긍했다. 지점에 해당한다는 판단 가운데 실질 요건(직원을 상주시켜 영업을 경영하는 사업장) 부분만 받았다. 사업자등록 요건까지 포함한 BranchOk 전체는 받지 않았다(그것을 받으면 결론 TriggerMet을 거의 그대로 받는 셈이 된다)."
     }
    ],
@@ -250,7 +250,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "(1) 지점: 등기일(1984. 8. 20.)이 대통령령 제11399호 시행 후여서 규칙의 BranchOk는 세법상 등록된 사업장(또는 비과세·면제대상 사업장)일 것을 요구하는데, 판결문에는 예식장의 사업자등록에 관한 구절이 없다(영업허가와 직원 상주만 인정). (2) 범위: 설치 이전 취득분(1984. 4. 6. 이후)에 규칙은 설치와 관련하여 취득했다는 판단(related, 2005두4205 등의 법리)을 요구하는데, 이 판결은 '사업에 사용되는 부분인가 아닌가를 불문하고' 설치 이전에 취득하는 일체의 등기를 중과할 수 있다고 했을 뿐 관련성을 말하는 구절이 없다(임대 부분까지 중과를 인정했다). (3) 지점 설치일도 따로 적혀 있지 않다(영업허가일 1984. 10. 12.만 있다).",
    "partial": {
-    "goal": "(∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ w.branchSubstance ∧ PropOk w ∧ On w 11399 19840406",
+    "goal": "(∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ Substance w ∧ PropOk w ∧ On w 11399 19840406",
     "proof": "refine ⟨⟨.seoul, hf.f4, by simp [InMetro]⟩, ha.a1, ⟨.seoul, hf.f5, by simp [InMetro], fun _ => rfl⟩, by simp [decreeHas, hf.f8], Or.inl ⟨19840820, by simp [taxDate, hf.f2, hf.f7], by decide⟩⟩"
    },
    "note": "지점 설치일(eventDate)은 옮기지 않았다. 판결문은 1984. 10. 12. 예식장영업허가를 얻었다고만 하고 그날 설치했다고 하지 않았다.",

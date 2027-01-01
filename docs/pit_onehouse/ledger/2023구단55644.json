@@ -480,7 +480,8 @@
      "src": "s64",
      "quote": "이 사건 시행령 조항에 따라 위 임대차계약 종료일인 2021. 7. 29.까지로 전입신고 및 이사 기한이 연장되었다고 보아야 한다",
      "prop": "∀ o, o ∈ w.others → o.bothAdjusted = true",
-     "note": "검토 필요. 판결문에는 종전주택과 신규주택이 조정대상지역에 있다는 사실 문장이 없다. 법원은 구 시행령 제155조 제1항 제2호 (가)목(종전 주택이 조정대상지역에 있는 상태에서 조정대상지역의 신규 주택을 취득한 경우의 1년 내 이사·전입 요건)이 원고들에게 적용된다고 판단했고(s64, s49, s69), 그 적용 판단을 판단 전제로 받았다. 인정사실이 아니다."
+     "note": "검토 필요. 판결문에는 종전주택과 신규주택이 조정대상지역에 있다는 사실 문장이 없다. 법원은 구 시행령 제155조 제1항 제2호 (가)목(종전 주택이 조정대상지역에 있는 상태에서 조정대상지역의 신규 주택을 취득한 경우의 1년 내 이사·전입 요건)이 원고들에게 적용된다고 판단했고(s64, s49, s69), 그 적용 판단을 판단 전제로 받았다. 인정사실이 아니다.",
+     "disputed": false
     }
    ],
    "goal": "¬ OneHouse w",
@@ -489,7 +490,19 @@
    "proof": "obtain ⟨mv, tu, ba, ho⟩ := hf.f6\nhave h7 := hf.f7 _ (by rw [ho]; exact List.Mem.head _)\nhave h8 := hf.f8 _ (by rw [ho]; exact List.Mem.head _)\nhave h9 := ha.a1 _ (by rw [ho]; exact List.Mem.head _)\nsimp only at h7 h8 h9\nsubst h7 h9\napply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 20200623, movedIn := mv, tenantUntil := some 20210729, bothAdjusted := true }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [ho] using ho'\n· cases mv with\n  | none =>\n    simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f3]\n  | some m =>\n    have hm : 20210729 < (m : Nat) := h8 m rfl\n    simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f3]\n    intro _ _ _\n    exact ⟨Nat.lt_trans (by decide) hm, hm⟩",
    "model": "lawBefore := some 17477\ndecreeBefore := some 31442\ntransfer := some 20200730\nacquired := some 20170118\nothers := [{ acquired := some 20200623, tenantUntil := some 20210729, bothAdjusted := true }]",
    "note": "신규주택 취득(2020. 6. 23.) 뒤 37일 만에 종전주택을 양도했으나, 기존 임대차 종료일(2021. 7. 29.)까지 신규주택으로 이사·전입하지 못해 구 시행령 제155조 제1항 제2호 (가)목의 요건을 갖추지 못했고, 양도일 현재 2주택이다. 가산세(납부지연가산세 일부 취소)는 이 영역의 쟁점이 아니다. 결론 문장은 비과세 특례 배제가 적법하다는 직접 문장이 없어, 원고들의 주장(시행령 조항 무효, 기한 연장, 사회통념상 일시적)을 모두 배척한 s61로 잡았다(s75에서 본세 부분은 유지).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제1항 제2호",
+      "quote": "다음 각 목의 기간을 전 소유자와 임차인간의 임대차계약 종료일까지로 하되, 신규 주택의 취득일부터 최대 2년을 한도로 하고, 신규 주택 취득일 이후 갱신한 임대차계약은 인정하지 않는다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "30395"
+     }
+    ]
+   }
   }
  ]
 }

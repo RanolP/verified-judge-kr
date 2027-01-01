@@ -267,7 +267,10 @@
    ],
    "goal": "CollectionDismissed w",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "order := some .collect\nkind := some .deposit\nexcessUnproven := some true"
+   "model": "order := some .collect\nkind := some .deposit\nexcessUnproven := some true",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

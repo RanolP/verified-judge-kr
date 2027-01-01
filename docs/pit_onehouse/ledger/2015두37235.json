@@ -167,12 +167,29 @@
    ],
    "assessments": [],
    "goal": "WholeHouse w ∧ HighPrice w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "whole_house_high_price"
+   ],
    "status": "proved",
    "proof": "refine ⟨hf.f5, 1600000000, hf.f4, Or.inr (Or.inl ⟨?_, ?_, by decide⟩)⟩\n· simp [On, hf.f2, hf.f3]\n· simp [LawOff, hf.f1, hf.f3]",
    "model": "lawBefore := some 12169\ndecreeBefore := some 25193\ntransfer := some 20110221\nprice := some 1600000000\ndwellingArea := some 2\notherArea := some 1",
    "note": "대법원은 고가주택인 겸용주택에도 제154조 제3항 본문이 적용되어 전부를 주택으로 본다고 판단하고 파기환송했다. '원고는 양도 당시 1세대 1주택자에 해당하였던 사실'은 평가(사실상 OneHouse w)여서 전제로 받지 않았고, 다른 주택·거주기간에 관한 원자 사실이 없어 ExcessOnly w가 아니라 약한 목표를 증명했다(서울 소재 주택의 2년 거주 요건을 채웠는지 말하는 구절이 없다).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "whole_house_high_price"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대법원이 판단한 것은 고가주택인 겸용주택에도 제154조 제3항 본문이 적용되어 전체를 주택으로 본다는 것뿐이고(s15, s16, s18), 1세대1주택이라는 것은 다툼 없는 전제였다(s16)",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제154조 제3항",
+      "quote": "그 전부를 주택으로 본다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "22034"
+     }
+    ]
+   }
   }
  ]
 }

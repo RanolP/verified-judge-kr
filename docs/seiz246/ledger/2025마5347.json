@@ -230,7 +230,10 @@
    "proof": "exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f9, hf.f8, by simp [hf.f10]⟩",
    "same_case_doctrine": [
     "rehab_suspend"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

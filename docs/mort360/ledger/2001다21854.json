@@ -140,7 +140,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "자기의 책임분담액을 초과하여 소외 회사에 대위변제를 한 이상",
-     "prop": "w.overShare"
+     "prop": "w.overShare",
+     "disputed": true
     }
    ],
    "model": "jointLien := some true\ndist := some .sequential\nownerA := some .surety\nownerB := some .surety\nsameSurety := some false\noverShare := True",
@@ -154,7 +155,11 @@
    "note": "원심의 사실인정과 판단은 s12에서 수긍되었다. 공동저당이라는 말은 s11에 없다. 소외 회사가 ○○아파트의 경매로 변제받았고 이 사건 부동산에도 1순위 근저당권을 가졌으며, 소외인이 \"자기의 책임분담액\"을 넘어 대위변제했다는 구절에서 두 부동산이 공동담보였다고 읽은 추론이다. 구상권이 있는지(noRecourse)는 판결문이 말하지 않아 goal의 조건으로 남겼다.",
    "same_case_doctrine": [
     "via_surety"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 원고들이 1순위 근저당권에 물상대위할 수 있다는 것이고(s11), 구상권이 없다는 예외 사정은 주장도 판단도 없다(s11~s13). 법리(s8)는 물상보증인이 구상권을 얻는다고 전제한다."
+   }
   },
   {
    "id": "2001다21854-2",
@@ -186,7 +191,10 @@
    "note": "변제한 소외인은 다른 공동담보물(○○아파트)의 물상보증인이고 피고는 말소된 근저당권의 목적물 소유자다. 채무 전액이 소멸했다는 것은 \"소멸하였다 하더라도\"라는 가정으로만 적혀 있어 paid로 옮기지 않았다. 말소등기의 회복청구 자체(등기 절차, 채권자대위)는 규칙의 범위 밖이고, 말소할 권한이 없다는 부분만 증명했다.",
    "same_case_doctrine": [
     "subrogee_paid"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

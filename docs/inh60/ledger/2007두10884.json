@@ -192,25 +192,36 @@
      "quote": "피고가 이 사건 토지의 증여재산가액을 이 사건 안분규정에 의하여 산정한",
      "prop": "w.method = .supplementary",
      "note": "이 사건 안분규정은 법 제61조 제7항의 임대료 환산가액을 토지·건물 기준시가 비율로 안분하는 기본통칙이다(s20, s21). 법 제61조 제7항은 제61조의 보충적 평가 조문이고, 대법원도 그 가액을 '본래의 보충적 평가방법에 따라 산정한 가액'과 견주었다(s23). 그래서 과세관청이 법 제61조의 보충적 평가방법으로 평가했다는 사실로 옮겼다. 원심 판단 문장이고 대법원이 s23에서 수긍했다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s22",
-     "quote": "법 제61조 제7항 규정의 해석방법으로 받아들일 수 없으므로",
-     "prop": "¬ w.suppApplied",
-     "note": "원심 판단이고 대법원이 s23에서 수긍했다. 과세관청이 쓴 안분 방식이 법 제61조 제7항이 정한 방법이 아니라는 판단이므로 '보충적 평가방법을 법령대로 적용하지 않았다'로 옮겼다."
+     "quote": "피고가 이 사건 토지의 증여재산가액을 이 사건 안분규정에 의하여 산정한",
+     "prop": "w.rentSplit = true",
+     "note": "이 사건 안분규정은 토지와 건물의 총 임대료 등을 기준으로 환산한 가액을 토지와 건물의 기준시가 비율로 안분하라는 기본통칙이다(s20, s21)."
+    },
+    {
+     "name": "f6",
+     "src": "m2",
+     "quote": "구 상속세 및 증여세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제50조 제7항",
+     "prop": "w.decreeBefore = some 20720"
     }
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "RentSplitMisused w",
+   "doctrines_used": [
+    "rent_split_not_statutory"
+   ],
    "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f4 ha.a1",
-   "model": "act := some .ietga\ncause := .gift\nasset := .land\nmethod := .supplementary",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro h\nexact h",
-   "note": "판결문에 증여일이 없어 baseDate는 옮기지 않았다(증명에 쓰이지 않는다).",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [NewLaw, hf.f1], hf.f4, hf.f5, _, hf.f6, by decide⟩",
+   "model": "act := some .ietga\ncause := .gift\nasset := .land\nmethod := .supplementary\nrentSplit := true\ndecreeBefore := some 20720",
+   "note": "안분규정이 법 제61조 제7항의 해석방법이 아니라는 판단(다툰 점)을 전제로 받던 것을 지우고, 안분해 산정했다는 사실과 규칙(시행령 제50조 제7항의 문언, 안분 조항은 2010. 2. 18. 신설)에서 끌어냈다. 다만 그 규칙을 말한 판결은 이것뿐이다. 판결문에 증여일이 없어 baseDate는 옮기지 않았다.",
+   "same_case_doctrine": [
+    "rent_split_not_statutory"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

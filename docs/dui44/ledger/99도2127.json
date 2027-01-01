@@ -127,18 +127,29 @@
     {
      "name": "a1",
      "src": "s8",
-     "quote": "불특정 다수의 사람이나 차량 등의 통행을 위하여 공개된 장소로서 경찰권이 미치는 공공성이 있는 장소라고 인정되지 아니한다고 하여",
-     "prop": "¬ w.openToPublic",
-     "note": "원심의 판단이고 s9 '원심의 판단 역시 정당하며'로 수긍했다."
+     "quote": "위 아파트 구내에 위치하여 위 아파트 주민들 또는 그들과 관련된 특정한 용건이 있는 자들만이 사용할 수 있으면서 위 아파트 주민들이 자주적으로 관리하는 장소로서",
+     "prop": "ClosedPremises w",
+     "note": "원심의 판단 부분에 있는 말이고 s9가 수긍했다. 출입 통제 같은 근거 사실은 적혀 있지 않아 인정사실로 받지 않았다. 도로가 아니라는 결론은 법리로 끌어낸다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "closed_premises",
+    "refusal_needs_road"
+   ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, ha.a1]",
-   "model": "lawBefore := some 5712\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nplace := some .premises",
+   "proof": "have ho : ¬ OpenPlace w := fun h => h.2 ha.a1\nrefine not_refusal_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, ho]",
+   "model": "lawBefore := some 5712\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nplace := some .premises\nusersLimited := true\nselfManaged := true",
    "note": "'경찰관의 주취측정 요구에 불응하여'는 무죄가 된 공소사실을 소개하는 구절이어서 request·response로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "closed_premises",
+    "refusal_needs_road"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClosedPremises]"
   }
  ]
 }

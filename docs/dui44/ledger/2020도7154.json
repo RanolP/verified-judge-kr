@@ -178,15 +178,18 @@
    "assessments": [],
    "goal": "RepeatSubject w",
    "doctrines_used": [
-    "prior_count"
+    "prior_before_law"
    ],
    "status": "proved",
    "proof": "refine Or.inr ⟨Or.inl ?_, Or.inl ?_⟩\n· simp [Era16037, byVersion, hf.f1]\n· obtain ⟨n, hn, h2⟩ := hf.f2\n  exact ⟨n, hn, by omega⟩",
    "model": "actDate := some 20190804\npriorDrunk := some 2\nrequest := some .breathalyzer\nresponse := some .insufficient",
    "note": "대법원이 판단한 것은 개정법 시행(2019. 6. 25.) 전의 위반 전과가 '2회 이상 위반한 사람'에 포함되는지뿐이어서 목표를 RepeatSubject w(요건 하나)로 했다. Repeat w 전체는 증명하지 못한다: 피고인이 어떤 차를 어디서 운전했는지 인정한 구절이 없어 Driver w가 나오지 않고, 호흡측정이 불가능·곤란하지 않았다는 판단 구절이 없어 NotComplied w도 나오지 않는다. '의심할 만한 상당한 이유가 있어'(s15)는 w.suspicion에 해당하는 판단이지만 이 목표에 쓰이지 않아 전제로 넣지 않았다.",
    "same_case_doctrine": [
-    "prior_count"
-   ]
+    "prior_before_law"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

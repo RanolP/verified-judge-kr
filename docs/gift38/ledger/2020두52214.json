@@ -864,7 +864,8 @@
    "old_note": "원심은 이 사건 거래가 제45조의3의 과세요건을 충족하였고, 주식을 간접 보유하는 원고도 지배주주로서 납세의무자이며, 자기증여·기여 부존재·변칙증여 의도 부존재 주장과 시행령 무효 주장을 모두 배척하였다. 대법원은 원심이 제45조의3을 완전포괄주의의 개별적 예시규정이라고 설시한 부분은 다소 부적절하나 결론이 정당하다고 하여 원고의 상고를 기각하였다(신고·과",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "corp_not_holder"
+    "corp_not_holder",
+    "indirect_dominant"
    ],
    "conclusion": {
     "src": "s23",
@@ -939,12 +940,17 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .relatedSales\ngiftDate := some 20121231\ntopDirectIsCorp := some true\ntopTotalIsTaker := some true\nholdingBp := some 2674\ntakerIsHolder := some true\ntakerPctInRelated := some 50\nrelatedSalesBp := some 9456",
-   "same_case_doctrine": [
-    "corp_not_holder"
-   ],
    "goal": "w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w)",
    "proof": "by_cases hx : w.counterpartyExcluded\n· exact Or.inl hx\n· obtain ⟨p, hp, h50⟩ := hf.f7\n  exact Or.inr ⟨⟨⟨hf.f1, hf.f3, hf.f4, _, _, hf.f2, by decide, by decide, hf.f5, by decide⟩, ⟨_, hf.f2, by decide⟩, ⟨p, hp, Nat.le_trans (by decide) h50⟩, ⟨_, hf.f8, by decide⟩, hx⟩, ⟨Or.inl hf.f1, hf.f6⟩⟩",
-   "note": "다툰 점: 간접보유만으로 지배주주인가, 거래의 일방성·변칙증여 의도 같은 요건이 더 필요한가, 자기증여인가. 앞의 둘은 조문의 요건을 다 적어 답하고, 셋째는 법인과 주주가 별개라는 법리로 답한다. 정상거래비율·자기증여 계산을 정한 시행령이 유효하다는 판단은 규칙에 전제로 들어 있다. 이익의 액수는 말하지 않는다. 헬스케어가 시행령 제34조의2 제3항 단서로 특수관계법인에서 빠지는 법인이 아니라는 구절은 없어 그 조건(counterpartyExcluded)을 목표에 남겼다."
+   "note": "다툰 점: 간접보유만으로 지배주주인가, 거래의 일방성·변칙증여 의도 같은 요건이 더 필요한가, 자기증여인가. 앞의 둘은 조문의 요건을 다 적어 답하고, 셋째는 법인과 주주가 별개라는 법리로 답한다. 정상거래비율·자기증여 계산을 정한 시행령이 유효하다는 판단은 규칙에 전제로 들어 있다. 이익의 액수는 말하지 않는다. 헬스케어가 시행령 제34조의2 제3항 단서로 특수관계법인에서 빠지는 법인이 아니라는 구절은 없어 그 조건(counterpartyExcluded)을 목표에 남겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23~s30은 지배주주인지, 다른 요건이 더 필요한지, 자기증여인지를 판단했다. 상대방이 시행령이 뺀 법인이라는 것은 주장되지도 판단되지도 않았다"
+   },
+   "same_case_doctrine": [
+    "corp_not_holder",
+    "indirect_dominant"
+   ]
   },
   {
    "id": "2020두52214-2",
@@ -953,7 +959,8 @@
    "old_note": "원심은 이 사건 거래가 제45조의3의 과세요건을 충족하였고, 주식을 간접 보유하는 원고도 지배주주로서 납세의무자이며, 자기증여·기여 부존재·변칙증여 의도 부존재 주장과 시행령 무효 주장을 모두 배척하였다. 대법원은 원심이 제45조의3을 완전포괄주의의 개별적 예시규정이라고 설시한 부분은 다소 부적절하나 결론이 정당하다고 하여 원고의 상고를 기각하였다(신고·과",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "corp_not_holder"
+    "corp_not_holder",
+    "indirect_dominant"
    ],
    "conclusion": {
     "src": "s23",
@@ -1016,12 +1023,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .relatedSales\ngiftDate := some 20131231\ntopDirectIsCorp := some true\ntopTotalIsTaker := some true\nholdingBp := some 2122\ntakerIsHolder := some true",
-   "same_case_doctrine": [
-    "corp_not_holder"
-   ],
    "goal": "IndirectDominant w ∧ NotSelfGift w",
    "proof": "exact ⟨⟨hf.f1, hf.f3, hf.f4, _, _, hf.f2, by decide, by decide, hf.f5, by decide⟩, ⟨Or.inl hf.f1, hf.f6⟩⟩",
-   "note": "2013년 증여분은 과세제외매출액(제25195호)을 빼고 거래비율을 셈해야 하는데 그 액수가 없어 거래비율은 목표에 넣지 않았다. 지배주주인지와 자기증여인지만 증명했다."
+   "note": "2013년 증여분은 과세제외매출액(제25195호)을 빼고 거래비율을 셈해야 하는데 그 액수가 없어 거래비율은 목표에 넣지 않았다. 지배주주인지와 자기증여인지만 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "corp_not_holder",
+    "indirect_dominant"
+   ]
   }
  ],
  "lower_sources": [

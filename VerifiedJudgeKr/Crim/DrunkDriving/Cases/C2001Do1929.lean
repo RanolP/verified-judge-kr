@@ -21,22 +21,28 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s11] 원문: "피고인의 사고 당시 혈중알코올농도가 0.05%를 넘는다는 점에 대한 증명이 없다는 취지에서 도로교통법위반의 점에 대하여는 무죄를 선고하고, 교통사고처리특례법위반의 점에 대하여는 공소를 기각한 결론에 있어서 정당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: rising_open, slight_excess
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "제107조의2" -/
   f1 : w.penalty = some .art107_2
   /-- [s6] 원문: "피고인이 운전한 승용차가" -/
   f2 : w.vehicle = some .automobile ∧ w.operation = some .drove
+  /-- [s6] 원문: "피고인이 1999. 2. 17. 01:30경 혈중알코올농도 0.06%의 주취상태로 승용차를 운전하다가" -/
+  f3 : w.actDate = some 19990217
+  /-- [s9] 원문: "0.054%{≒ 0.045% + (0.008% x 68/60)}가 되어 도로교통법상 처벌기준인 0.05%를 넘는 결과가 됨" -/
+  f4 : w.bac = some (.later 54)
+  /-- [s10] 원문: "음주시각(00:00경)과 사고발생 시각과의 시간적 간격(1시간 30분)" -/
+  f5 : w.sinceDrink = some 90
+  /-- [s6] 원문: "사고발생 후 68분이 경과한 같은 날 02:38경" -/
+  f6 : w.sinceDrive = some 68
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "사고시점의 혈중알코올농도가 처벌기준치를 초과한 것이라고 단정할 수는 없는 것이다" -/
-  a1 : ¬ OverLimit w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
+  refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f3]) ?_
+  exact not_bacAtLeast_of_late w 54 50 hf.f4 ⟨⟨90, hf.f5, by decide⟩, ⟨68, hf.f6, by decide⟩, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +51,14 @@ def model : World :=
   { World.base with
     penalty := some .art107_2
     vehicle := some .automobile
-    operation := some .drove }
+    operation := some .drove
+    actDate := some 19990217
+    bac := some (.later 54)
+    sinceDrink := some 90
+    sinceDrive := some 68 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

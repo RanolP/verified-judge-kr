@@ -99,18 +99,33 @@
      "name": "f3",
      "src": "s8",
      "quote": "현장에서 호흡측정기에 의한 음주측정을 한 결과 혈중알콜농도 0.175%의 측정수치가 나오자",
-     "prop": "w.bac = some 175",
-     "note": "단속 현장에서 바로 잰 호흡측정치다. 원심이 이 측정결과 등을 근거로 음주운전 사실을 유죄로 인정했고 대법원이 s9에서 그 사실인정과 판단을 수긍했다."
+     "prop": "w.bac = some (.objected 175)",
+     "note": "단속 현장에서 바로 잰 수치다. 채혈 요구를 경찰이 거부한 사실은 같은 문장의 \"피고인의 위 혈액채취 요구를 거부한 사실\"이다."
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "그로부터 약 1시간 상당이 지난 후에서야 비로소 단속경찰관에게 혈액채취에 의한 혈중알콜농도 측정을 요구하는 것",
+     "prop": "∃ a, w.bloodAsk = some a ∧ 60 ≤ a",
+     "note": "\"그로부터\"는 측정치를 확인시킨 뒤인 적발보고서 서명 요구 때부터라, 확인을 구한 때부터는 약 1시간 이상이다. 다투지 않은 시각(00:44경 측정, 02:00경 요구)과 맞는다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "blood_request"
+   ],
    "status": "proved",
-   "model": "actDate := some 20000706\noperation := some .drove\nplace := some .road\nbac := some 175",
-   "same_case_doctrine": [],
-   "goal": "OverLimit w",
-   "proof": "refine overLimit_of_std05 w 175 ?_ hf.f3 (by decide)\nsimp [Std05, byVersion, hf.f1]",
-   "note": "검토에서 약한 목표로 바꿨다. 이 판결이 다룬 것은 호흡측정 결과만으로 주취운전 사실을 증명할 수 있는지(술에 취한 상태의 증명)뿐이다. 피고인이 운전한 차의 종류를 말하는 구절이 없어('음주운전', '운전자', '운전면허'라고만 한다) CoveredVehicle w, 따라서 DrunkDriving w 전체는 끌어낼 수 없고, 술에 취한 상태(OverLimit w)까지만 증명했다. 운전(f2)과 장소(f2)는 인정사실로 옮겨 두었다."
+   "model": "actDate := some 20000706\noperation := some .drove\nplace := some .road\nbac := some (.objected 175)\nbloodAsk := some 60",
+   "same_case_doctrine": [
+    "blood_request"
+   ],
+   "goal": "¬ w.bacDoubt → OverLimit w",
+   "proof": "intro hd\nrefine Or.inl ⟨by simp [Std05, byVersion, hf.f1], _, hf.f3, ?_, by decide, hd⟩\nobtain ⟨a, ha, h⟩ := hf.f4\nexact ⟨a, ha, by omega⟩",
+   "note": "이 판결이 다룬 것은 채혈 요구를 거절당한 호흡측정 결과만으로 주취운전 사실을 증명할 수 있는지다. 채혈 요구가 늦었다는 사실에서 그것을 끌어냈다. 피고인이 운전한 차의 종류를 말하는 구절이 없어 DrunkDriving w 전체는 끌어낼 수 없고, 술에 취한 상태(OverLimit w)까지만, 측정치를 믿지 못할 다른 사정이 없다는 조건을 단 채로 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   }
  ]
 }

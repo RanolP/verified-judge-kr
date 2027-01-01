@@ -256,16 +256,17 @@
      "name": "a1",
      "src": "s30",
      "quote": "더 이상 주거 용도로 사용하는 것이 불가능한 상태에 있다고 보여지므로",
-     "prop": "¬ w.dwelling { kind := .building }"
+     "prop": "¬ w.dwelling { kind := .building }",
+     "disputed": true
     }
    ],
-   "goal": "Single w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "apply single_of_alone\nintro o ho hc\nsimp [hf.f6] at ho\nsubst ho\nexact ha.a1 hc.2.1",
+   "status": "unproved",
    "model": "transfer := some 20060320\nacquired := some 20010813\ninResArea := true\napartment := true\nothers := [{ kind := .building }]\ndwelling := fun _ => False",
    "note": "약한 목표 Single w(양도일 현재 1주택)만 증명했다. 법원이 판단한 것은 재건축아파트가 주택도 조합원입주권도 아니라는 점뿐이다. OneHouse w 전체는 증명하지 않았다: 양도 주택이 서울(송파구)에 있고 2006. 3. 20. 양도여서 규칙의 2년 거주요건(ResArea)이 걸리는데, 양도 아파트의 거주기간을 인정한 구절이 없다. 조합원입주권이 아니라는 판단(s31)은 자산을 .building으로 적어 반영했다(관리처분계획인가가 없다).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 사건의 상고심 2008두11310(2009. 11. 26.)이 이 판단을 뒤집었다. 대법원은 퇴거·단전·단수된 이 재건축아파트가 주거용으로서의 잠재적 기능을 여전히 보유하여 주택에 해당한다고 하고, 주택이 아니라고 보아 비과세한 원심을 파기했다. 이 증명은 뒤집힌 바로 그 판단(주택이 아니다)을 전제로 받아 1주택을 끌어낸 것이어서 내렸다."
   }
  ]
 }

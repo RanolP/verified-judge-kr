@@ -252,8 +252,8 @@
      "name": "f5",
      "src": "s21",
      "quote": "태평양그룹의 계열사들이 보유하고 있던 위 야구단의 주식은 같은 해 9. 15.부터 같은 해 10. 31.까지 사이에 각 1주당 375,000원(450억 원/120,000주)의 가격으로 현대전자에 66,000주, 현대자동차 주식회사에 30,000주, 현대자동차서비스 주식회사에 24,000주가 분할 양도되었는데",
-     "prop": "({ amount := 375000 } : Comparable) ∈ w.comparables",
-     "note": "1주당 가액(원). 파는 쪽은 태평양그룹 계열사들, 사는 쪽은 현대그룹 회사들이라 특수관계인 아닌 자와의 거래(unrelated 기본값 true)로 옮겼다. 법원도 s34에서 '태평양그룹과 현대그룹 사이에 자유로운 거래'라고 했다. 판결문에 현대 쪽이 특수관계인이 아니라고 직접 말한 문장은 없다."
+     "prop": "∃ u, ({ amount := 375000, unrelated := u } : Comparable) ∈ w.comparables",
+     "note": "1주당 가액(원). 이 구절은 가격과 매수인만 말하므로 특수관계 없는 자 사이인지(u)는 정하지 않고 f8로 따로 받는다."
     },
     {
      "name": "f6",
@@ -267,6 +267,13 @@
      "quote": "태평양그룹 내의 계열회사 중 태평양패션 및 유미코스메틱에",
      "prop": "Tie.groupAffiliate none ∈ w.tiesFromTaxpayer",
      "note": "구 시행령에서는 계열회사라는 사실만으로 특수관계가 되지 않는다. 증명에 쓰지 않았다."
+    },
+    {
+     "name": "f8",
+     "src": "s34",
+     "quote": "태평양그룹과 현대그룹 사이에 자유로운 거래에 의하여",
+     "prop": "∀ c ∈ w.comparables, c.amount = 375000 → c.unrelated = true",
+     "note": "서로 다른 두 기업집단 사이의 거래였다는 사실."
     }
    ],
    "assessments": [
@@ -275,19 +282,22 @@
      "src": "s30",
      "quote": "누적결손금이 발생하고 있던 특수관계자인 계열회사",
      "prop": "Related w",
-     "note": "출자비율 등 원자 사실이 판결문에 없어(s9는 구 시행령 제46조 제1항 제3호 소정이라고만 한다) 법원의 판단으로 받았다."
+     "note": "출자비율 등 원자 사실이 판결문에 없어(s9는 구 시행령 제46조 제1항 제3호 소정이라고만 한다) 법원의 판단으로 받았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s34",
      "quote": "원고 회사와 그 계열회사가 현대그룹에 이 사건 프로야구단을 매각하고 그 발행주식을 양도한 가액을 객관적인 교환가치가 적정하게 반영된 시가로 봄이 상당하다",
-     "prop": "w.comparableFit { amount := 375000 }"
+     "prop": "w.comparableFit { amount := 375000 }",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s30",
      "quote": "경제적 합리성을 무시한 부자연스럽고 불합리한 행위계산",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -296,11 +306,14 @@
     "comparable_fit"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨375000, .comparable { amount := 375000 } ⟨hf.f5, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
+   "proof": "obtain ⟨u, hu⟩ := hf.f5\nhave hu' : u = true := hf.f8 _ hu rfl\nsubst hu'\nrefine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨375000, .comparable { amount := 375000 } ⟨hu, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .transfer\nprice := 5000\ncomparables := [{ amount := 375000 }]\nasset := .unlistedShare\ntiesFromTaxpayer := [.groupAffiliate none, .officerOrEmployee]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], rfl, by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨true, by simp [model, World.base]⟩, rfl, by simp [model, World.base], by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩",
    "note": "경제적 합리성 쟁점(s28~s30). 특수관계는 원자 사실이 없어 법원의 판단(a1)으로 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2000구4667-2",
@@ -342,8 +355,8 @@
      "name": "f5",
      "src": "s21",
      "quote": "태평양그룹의 계열사들이 보유하고 있던 위 야구단의 주식은 같은 해 9. 15.부터 같은 해 10. 31.까지 사이에 각 1주당 375,000원(450억 원/120,000주)의 가격으로 현대전자에 66,000주, 현대자동차 주식회사에 30,000주, 현대자동차서비스 주식회사에 24,000주가 분할 양도되었는데",
-     "prop": "({ amount := 375000 } : Comparable) ∈ w.comparables",
-     "note": "1주당 가액(원). 파는 쪽은 태평양그룹 계열사들, 사는 쪽은 현대그룹 회사들이라 특수관계인 아닌 자와의 거래(unrelated 기본값 true)로 옮겼다. 법원도 s34에서 '태평양그룹과 현대그룹 사이에 자유로운 거래'라고 했다. 판결문에 현대 쪽이 특수관계인이 아니라고 직접 말한 문장은 없다."
+     "prop": "∃ u, ({ amount := 375000, unrelated := u } : Comparable) ∈ w.comparables",
+     "note": "1주당 가액(원). 이 구절은 가격과 매수인만 말하므로 특수관계 없는 자 사이인지(u)는 정하지 않고 f8로 따로 받는다."
     },
     {
      "name": "f6",
@@ -357,6 +370,13 @@
      "quote": "태평양그룹 내의 계열회사 중 태평양패션 및 유미코스메틱에",
      "prop": "Tie.groupAffiliate none ∈ w.tiesFromTaxpayer",
      "note": "구 시행령에서는 계열회사라는 사실만으로 특수관계가 되지 않는다. 증명에 쓰지 않았다."
+    },
+    {
+     "name": "f8",
+     "src": "s34",
+     "quote": "태평양그룹과 현대그룹 사이에 자유로운 거래에 의하여",
+     "prop": "∀ c ∈ w.comparables, c.amount = 375000 → c.unrelated = true",
+     "note": "서로 다른 두 기업집단 사이의 거래였다는 사실."
     }
    ],
    "assessments": [
@@ -365,19 +385,22 @@
      "src": "s30",
      "quote": "누적결손금이 발생하고 있던 특수관계자인 계열회사",
      "prop": "Related w",
-     "note": "출자비율 등 원자 사실이 판결문에 없어(s9는 구 시행령 제46조 제1항 제3호 소정이라고만 한다) 법원의 판단으로 받았다."
+     "note": "출자비율 등 원자 사실이 판결문에 없어(s9는 구 시행령 제46조 제1항 제3호 소정이라고만 한다) 법원의 판단으로 받았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s34",
      "quote": "원고 회사와 그 계열회사가 현대그룹에 이 사건 프로야구단을 매각하고 그 발행주식을 양도한 가액을 객관적인 교환가치가 적정하게 반영된 시가로 봄이 상당하다",
-     "prop": "w.comparableFit { amount := 375000 }"
+     "prop": "w.comparableFit { amount := 375000 }",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s30",
      "quote": "경제적 합리성을 무시한 부자연스럽고 불합리한 행위계산",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -386,11 +409,14 @@
     "comparable_fit"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨375000, .comparable { amount := 375000 } ⟨hf.f5, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
+   "proof": "obtain ⟨u, hu⟩ := hf.f5\nhave hu' : u = true := hf.f8 _ hu rfl\nsubst hu'\nrefine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨375000, .comparable { amount := 375000 } ⟨hu, rfl, ha.a2⟩, by simp [hf.f4], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .transfer\nprice := 5000\ncomparables := [{ amount := 375000 }]\nasset := .unlistedShare\ntiesFromTaxpayer := [.groupAffiliate none, .officerOrEmployee]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], rfl, by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨true, by simp [model, World.base]⟩, rfl, by simp [model, World.base], by simp [model, World.base]⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩",
    "note": "시가 쟁점(s32~s34). 시가 판단 자체는 s34에 있고, 부인 결론은 s36에 있다. 제3자 일괄매각가를 비교가격으로 써서 저가 양도를 끌어냈다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

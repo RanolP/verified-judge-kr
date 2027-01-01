@@ -240,7 +240,8 @@
      "name": "a1",
      "src": "s31",
      "quote": "원고가 신청일까지의 부대채권액만 배당받겠다는 의사를 명확하게 표시하였다는 등의 특별한 사정이 있다고 보기 어렵다",
-     "prop": "¬ w.accessoryWaived"
+     "prop": "¬ w.accessoryWaived",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -258,7 +259,10 @@
     "accessory_priority"
    ],
    "goal": "FullAccessoryPriority w",
-   "proof": "exact ⟨hf.f4, hf.f5, hf.f6, ha.a1⟩"
+   "proof": "exact ⟨hf.f4, hf.f5, hf.f6, ha.a1⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

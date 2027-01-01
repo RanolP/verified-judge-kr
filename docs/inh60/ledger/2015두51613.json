@@ -250,7 +250,8 @@
      "name": "f8",
      "src": "s23",
      "quote": "이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상",
-     "prop": "w.annuityLower = some true"
+     "prop": "w.annuityLower = some true",
+     "note": "정기금으로 추산한 가액이 환급권의 가액보다 적다는 금액 비교다. 원고들이 신고한 정기금 평가액은 납입보험료보다 적다(s17)."
     }
    ],
    "assessments": [],
@@ -259,12 +260,16 @@
    ],
    "status": "proved",
    "model": "act := some .ietga\ncause := .gift\nbaseDate := 20110110\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\nwithdrawEnd := some 20110112\nannuityLower := some true",
-   "note": "과세관청이 납입보험료(청약철회로 인한 보험료 환급권의 가액)로 평가했다는 사실(s18, s25)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 요건 하나(HardToAssess w)는 판단 전제 a1과 같은 말이어서 목표로 삼지 않았다(순환). 계약자 변경일 2011. 1. 10.에 철회기간이 지나지 않았다는 것은 원심 인정이고 s22·s25가 받아들였다.",
+   "note": "계약자 변경일 2011. 1. 10.에 철회기간이 지나지 않았다는 것은 원심 인정이고 s22·s25가 받아들였다.",
    "same_case_doctrine": [
     "policy_highest_right"
    ],
-   "goal": "PolicyValuedRight w",
-   "proof": "obtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, hf.f7, hf.f5, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩\nrw [hf.f3]\nexact h1"
+   "goal": "w.special ≠ some true → PolicyValuedRight w",
+   "proof": "intro hs\nobtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, hf.f7, hf.f5, hs, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩\nrw [hf.f3]\nexact h1",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s25가 정당하다고 한 것은 납입보험료 상당액을 보험계약상 지위의 가액으로 본 것이 적법하다는 판단이고 목표도 그것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

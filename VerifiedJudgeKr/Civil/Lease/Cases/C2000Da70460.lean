@@ -25,27 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: transferee_final, trustee_full_owner
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 주식회사 대승으로부터, 위 회사가 신축한 임대아파트 중 1세대를 임차하여" -/
   f1 : w.leased = true
   /-- [s9] 원문: "위 회사가 신축한 임대아파트 중 1세대를 임차하여" -/
   f2 : w.premises = .dwelling
-  /-- [s9] 원문: "임차주택의 인도와 전입신고를 마침으로써" -/
-  f3 : ∃ x : Nat, w.delivered = some x
-  /-- [s9] 원문: "임차주택의 인도와 전입신고를 마침으로써" -/
-  f4 : ∃ y : Nat, w.registered = some y
+  /-- [s9] 원문: "임차주택의 인도와 전입신고를 마침으로써 주택임대차보호법 제3조 제1항 소정의 대항요건을 갖춘 후" -/
+  f3 : ∃ x y r : Nat, w.delivered = some x ∧ w.registered = some y ∧ w.rivalDate = some r ∧ x < r ∧ y < r
   /-- [s9] 원문: "위 아파트를 신탁법에 따라 신탁하여 신탁을 원인으로 한 소유권이전등기를 마쳤는데" -/
   f5 : w.acquired = some .trust
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "임차주택의 인도와 전입신고를 마침으로써 주택임대차보호법 제3조 제1항 소정의 대항요건을 갖춘 후" -/
-  a1 : ∃ r : Nat, w.rivalDate = some r ∧ EffectiveBefore w r
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LessorSucceeds w := by
-  obtain ⟨r, hr, he⟩ := ha.a1
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], he⟩
+theorem holding (w : World) (hf : Findings w) : LessorSucceeds w := by
+  obtain ⟨x, y, r, hx, hy, hr, hxr, hyr⟩ := hf.f3
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], effective_intro w r x y hx hy hxr hyr⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,8 +50,8 @@ def model : World :=
     acquired := some .trust
     rivalDate := some 19950601 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl⟩, ⟨19950601, rfl, 19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, ⟨19950101, 19950101, 19950601, rfl, rfl, rfl, by decide, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

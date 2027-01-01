@@ -82,13 +82,13 @@
      "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍되고'라고 받아들였다. 운전 당시 농도가 기준치를 넘는다고 인정할 증거가 없다는 판단을 ¬ OverLimit w로 받았다(Rules.lean 머리말)."
     }
    ],
-   "goal": "¬ DrunkDriving w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
+   "status": "unproved",
    "model": "",
-   "consistent_proof": "refine ⟨?_⟩\nintro ⟨b, hb, _⟩\nsimp [model, World.base] at hb",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨?_⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]",
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "상고심에서 다툰 것은 운전 당시 농도가 0.05%를 넘는다고 인정할 수 있는지 하나다(채증법칙·법리오해, s7). 판결문은 측정치도 계산값도 적지 않고 \"위드마크 공식을 적용하여 계산해 보더라도 0.05%가 넘는다는 결과는 산출되지 않고\"라고만 하므로, 그 판단(¬ OverLimit w)을 전제로 받으면 결론까지 규칙이 하는 일이 없다."
   }
  ]
 }

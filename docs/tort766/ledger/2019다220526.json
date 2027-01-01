@@ -227,36 +227,27 @@
     },
     {
      "name": "f2",
-     "src": "s32",
-     "quote": "피고 소속 공무원들의 위법한 직무집행으로 인하여 사망한 망 소외 1과 그 유족인 망 소외 2, 망 소외 3, 원고가 입은 정신적 손해에 대한 배상을 구하는 이 사건 소",
-     "prop": "w.basis = .tort",
-     "note": "공무원의 위법한 직무집행(불법행위)으로 인한 손해의 배상청구다. 증명에는 쓰이지 않는다."
-    },
-    {
-     "name": "f3",
-     "src": "s30",
-     "quote": "2009. 8. 18. 망 소외 1을 보도연맹 사건 관련 희생자로 확인하는 진실규명결정을 하였다",
-     "prop": "w.truthFindingDate = some 20090818",
-     "note": "증명에는 쓰이지 않는다."
+     "src": "s31",
+     "quote": "진실규명결정통지서는 2009. 9. 8. 우편으로 발송되어 2009. 9. 11. 원고에게 도달하였다",
+     "prop": "w.findingNoticeOn = some 20090911"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s33",
-     "quote": "손해 발생 및 가해자를 안 날은 이 사건 진실규명결정일인 2009. 8. 18.이 아니라 그 진실규명결정통지서를 송달받은 2009. 9. 11.이고",
-     "prop": "∀ k, w.knewOn k → 20090911 ≤ k",
-     "note": "원심의 판단이고 대법원이 s34에서 수긍했다. '안 날은 2009. 9. 11.이다'를 '그 전에는 알지 못했다'로(구절보다 약하게) 옮겼다."
-    }
-   ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "finding_notice"
    ],
    "status": "proved",
-   "proof": "refine not_short_of_knew w 20120822 hf.f1 (fun k hk => ?_)\nhave h : (20090911 : Nat) ≤ k := ha.a1 k hk\nshow (20120822 : Nat) ≤ k + 3 * 10000\nomega",
-   "model": "claimDate := some 20120822\ntruthFindingDate := some 20090818\nknewOn := fun d => d = 20090911",
-   "same_case_doctrine": []
+   "proof": "exact ⟨20120822, hf.f1, not_done_of_unknown (n := 20090911) (fun e he => .findingNotice _ hf.f2 he) (by decide)⟩",
+   "model": "claimDate := some 20120822\nfindingNoticeOn := some 20090911",
+   "same_case_doctrine": [
+    "finding_notice"
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 상고이유는 단기소멸시효에 관한 법리오해 주장뿐이고(s21), 결론(s34)도 단기시효의 기산점과 미완성에 관한 원심 판단을 수긍한 것뿐이다"
+   }
   }
  ]
 }

@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "실권주를 1주당 10,000원에 인수함에 따른 증여의제가액" -/
   f1 : w.basis = some .capIncrease
-  /-- [s10] 원문: "증자전의 1주당 평가가액으로 보아 한 이 사건 각 증여세 부과처분" -/
+  /-- [s10] 원문: "1999. 6. 14. 자 제1차 증자에 관하여는 그 후 같은 달 17.부터 같은 달 26.까지 이루어진 매매시의 1주당 거래가액을, 1999. 7. 30. 자 제3차 증자에 관하여는 그 후 같은 해 8. 2. 이루어진 제4차 증자시의 1주당 인수가액을 각 증자전의 1주당 평가가액으로 보아 한 이 사건 각 증여세 부과처분" -/
   f2 : w.valBase = some .afterIncreaseTrade
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by

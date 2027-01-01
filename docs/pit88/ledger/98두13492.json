@@ -119,7 +119,7 @@
    "model": "form := some .sale\nundo := .disputedRescission",
    "same_case_doctrine": [],
    "goal": "¬ Transfer w",
-   "proof": "intro h\nexact h.2.1 (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))",
+   "proof": "intro h\nexact h.2.1 (Or.inr (Or.inr (Or.inl ⟨hf.f2, ha.a1⟩)))",
    "note": "약한 목표다. 다툰 점(합의해제가 매수인 지위를 바꾸기 위한 방편인가)이 평가 전제 a1(¬ shamRescission) 하나에 담겨 있고, 그 전제에서 결론까지는 `Undone` 규칙 한 걸음이다. 인정사실만으로는 닫히지 않는다(가장해제라면 양도가 선다)."
   }
  ]

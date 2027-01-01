@@ -151,7 +151,7 @@
    "unproved_reason": "경제적 합리성이 없다는 판단(¬ w.rational)을 따로 말하는 구절이 없다. '조세의 부담을 부당히 감소시킨 경우에 해당한다'는 결론 문장 자체라 전제로 쓰지 않았다. 특수관계와 유형 해당은 증명했다.",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f3, by simp [TieQualifies]⟩, ?_⟩\nsimp only [TypeMet, hf.f4]\nexact ha.a1"
+    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f3, by simp [TieQualifies]⟩, ?_⟩\nsimp only [TypeMet, hf.f4]\nexact Or.inl ha.a1"
    },
    "model": "form := .other\ntiesFromTaxpayer := [.officerOrEmployee]\nbenefitConferred := True",
    "same_case_doctrine": []

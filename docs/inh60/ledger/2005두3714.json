@@ -290,7 +290,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "위 주식 거래의 1주당 가격 3,000원은 신한생명 주식의 객관적인 교환가치를 적정하게 반영하는 가액이라고 보기 어렵다",
-     "prop": "∀ e, e ∈ w.used → e.kind = .sale → e.amount = 3000 → ¬ w.sound e"
+     "prop": "∀ e, e ∈ w.used → e.kind = .sale → e.amount = 3000 → ¬ w.sound e",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
@@ -301,7 +302,10 @@
    "proof": "obtain ⟨e, hu, hk, hamt⟩ := hf.f4\nexact not_lawful_market_of_not_market hf.f3 hu (not_market_of_not_sound (ha.a1 e hu hk hamt))",
    "model": "act := some .ietga\ncause := .inheritance\nmethod := .market\nused := [{ kind := .sale, amount := 3000, date := some 19990312, own := true }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ _ h\nexact h",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2005두3714-3",

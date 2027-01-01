@@ -23,21 +23,22 @@ namespace I1
 [s8] 원문: "원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단하고 있는 바, 원심의 이와 같은 사실인정과 판단은 정당하고"
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실을 확정하고, 위 대상목적물을 양수한 것만으로는 원고회사가 위 소외 회사의 사업을 포괄적으로 양수한 사업양수인이라 볼 수 없다고 판단" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "토목, 건축에 관한 건설업면허와 그에 따른 미결공사에 대한 권리의무 및 기술자등을 인수, 고용하였을 뿐이고 소외 회사의 건설공제조합 출자증권, 토목건축업 이외의 사업에 관한 권리, 이미 발생한 제세공과금, 기성공사에 대한 하자책임 및 그 이외의 일체의 채권, 채무등은 인수하지 아니한 사실" -/
+  f1 : w.takenOnly = some [.license, .openContracts, .staff]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.license, .openContracts, .staff] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

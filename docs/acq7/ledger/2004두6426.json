@@ -83,21 +83,47 @@
     {
      "name": "f2",
      "src": "s7",
+     "quote": "자동차 36대(이하 ‘이 사건 차량’이라 한다)를 10억 33,052,203원에 수입하여",
+     "prop": "w.cause = .vehicleImport"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
      "quote": "수입하여 시험용 차량으로 사용하면서",
      "prop": "w.vehicleUse = some .ownUse"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "수입하여 시험용 차량으로 사용하면서",
+     "prop": "w.vehicleDelivered = some true",
+     "note": "들여와 자기 시험에 썼으므로 인도받았다"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "vehicle_end_user"
    ],
-   "model": "subject := .property\nvehicleUse := some .ownUse",
+   "model": "subject := .property\ncause := .vehicleImport\nvehicleUse := some .ownUse\nvehicleDelivered := some true",
    "same_case_doctrine": [
     "vehicle_end_user"
    ],
-   "goal": "¬ VehicleNotEndUser w",
-   "proof": "rintro (h | h) <;> rw [hf.f2] at h <;> cases h",
-   "note": "다툰 쟁점(시험용으로 산 차량이 실수요자의 취득이 아니어서 빠지는가)만 증명했다."
+   "goal": "¬ Excepted w → Liable w",
+   "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact ⟨hf.f3, hf.f4⟩\n· simp [NonTaxed, hf.f2]",
+   "note": "다툰 쟁점(시험용으로 산 차량이 실수요자의 취득이 아니어서 빠지는가)만 증명했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s7의 결론은 이 차량의 취득에 대한 처분이 적법하다는 것이고, 다툰 것은 시험용 차량이 과세객체에서 빠지는지뿐이다. 가정이 든 사정(이미 취득함, 등기·계약의 무효, 해제, 기부채납 조건, 조합원 간주, 국가 등의 취득)은 이 판결에 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제73조 제9항",
+      "quote": "수입에 의한 차량 또는 기계장비의 취득은 실수요자가 인도받는 날 또는 계약상의 잔금을 지급하는 날중 먼저 도래하는 날을 최초의 승계취득일로 보며",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "16751"
+     }
+    ]
+   }
   }
  ]
 }

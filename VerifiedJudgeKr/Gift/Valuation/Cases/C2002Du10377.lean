@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s10] 원문: "원심의 위와 같은 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: market_proved_in_suit
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -42,18 +44,14 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2개 감정평가법인의 감정평가액의 평균액을 증여가액으로 계산하여 증여세를 신고·납부한" -/
   f8 : ∃ e, e ∈ w.evidence ∧ e.kind = .appraisal ∧ e.own = true ∧ e.appraisers = 2
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "적정한 비교표준지를 선정하고 당시의 부동산시세의 하락추세를 적절히 반영하고 있으며 비교표준지와의 품등비교 등도 적정한 것으로 보여" -/
-  a1 : ∀ e, e ∈ w.evidence → e.asOf = some 19981230 → w.sound e
   /-- [s9] 원문: "증여일 무렵인 1998. 12. 30.을 기준으로 증여재산을 감정평가한 가격은 적정한 비교표준지를 선정하고 당시의 부동산시세의 하락추세를 적절히 반영하고 있으며 비교표준지와의 품등비교 등도 적정한 것으로 보여 이를 시가로 봄이 상당하다" -/
-  a2 : ∀ e, e ∈ w.evidence → e.asOf = some 19981230 → MarketValue w e
-  /-- [s9] 원문: "이들 감정평가들은 그 판시와 같은 점에서 객관적이고 합리적으로 평가된 것으로 볼 수 없고" -/
-  a3 : ∀ e, e ∈ w.evidence → e.appraisers = 2 → ¬ w.sound e
+  a1 : ∀ e, e ∈ w.evidence → e.asOf = some 19981230 → MarketValue w e
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
   obtain ⟨e, he, hk, ho, hd⟩ := hf.f6
-  refine not_lawful_supp_of_market hf.f5 (not_hard_of_market he (ha.a2 e he hd)) ?_
+  refine not_lawful_supp_of_market hf.f5 (not_hard_of_market he (ha.a1 e he hd)) ?_
   intro h
   have h2 := h.2
   rw [hf.f4] at h2
@@ -75,19 +73,12 @@ def model : World :=
     stable := fun e => e.asOf = some 19981230 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, rfl, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_, ?_⟩⟩
-  · intro e _ h
-    exact h
-  · intro e he h
-    simp [model, World.base] at he
-    rcases he with rfl | rfl
-    · exact .general _ rfl rfl (Or.inr rfl)
-    · simp at h
-  · intro e he h2 hs
-    simp [model, World.base] at he hs
-    rcases he with rfl | rfl
-    · simp at h2
-    · simp at hs
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, rfl, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩
+  intro e he h
+  simp [model, World.base] at he
+  rcases he with rfl | rfl
+  · exact .general _ rfl rfl (Or.inr rfl)
+  · simp at h
 
 #assert_no_extra_axioms consistent
 

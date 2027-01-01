@@ -105,6 +105,15 @@ structure World where
   counterAcquittedOn : Option Date
   /-- 이 청구가 종전 소송 등에서 예측된 여명기간을 지나 생존해 생긴 추가손해의 배상청구일 때, 그 예측된 여명기간이 끝나는 날. -/
   predictedLifeEnd : Option Date
+  /-- 이 청구가 피고 소속 군인·경찰이 민간인(주민, 보도연맹원 등)을 집단으로 살해한 일로 생긴 손해의 배상청구일 때, 그 살해가 있은 날. -/
+  killedOn : Option Date
+  /-- 이 손해가 파면·면직·전역처분과 그 처분을 받아내는 과정의 가혹행위로 생긴 손해일 때, 그 처분이 무효라는 판결이 확정된 날. -/
+  voidedOn : Option Date
+  /-- 이 청구가 공정거래위원회의 시정명령을 받은 부당한 공동행위로 생긴 손해의 배상청구이고 공동행위자들이 그 처분을 행정소송으로 다투었을 때,
+  공동행위자 가운데 처음으로 그 행정소송 판결이 확정된 날. -/
+  cartelFinalOn : Option Date
+  /-- 이 손해가 수사기관이 몰수하여야 할 압수물을 폐기해 생긴 손해일 때, 그 형사사건의 무죄판결이 확정된 날. -/
+  seizedAcquittalOn : Option Date
   /-- 고엽제법에 따른 고엽제후유증환자 등록일. -/
   registeredOn : Option Date
   -- 공동광업권자의 손해배상청구권(96다1733)
@@ -129,11 +138,30 @@ structure World where
   -- 위헌결정(헌법재판소 2018. 8. 30. 2014헌바148 등)
   /-- 위헌결정 당시(2018. 8. 30.) 이 소송이 법원에 계속되어 있었다. -/
   pendingAtUnconst : Bool
+  /-- 이 소송이 그 위헌결정을 받은 헌법소원(헌법재판소법 제68조 제2항)의 전제가 된 당해 사건이다. -/
+  unconstPetitioner : Bool
   -- 과거사정리법에 따른 진실규명결정(2012다202819)
   /-- 진실·화해를 위한 과거사정리위원회가 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 한 날. -/
   truthFindingDate : Option Date
-  /-- 진실규명결정 뒤 이 권리행사 때까지 국가가 피해회복을 위한 입법 등 적극적 조치를 하지 않았다. -/
+  /-- 진실규명결정(한센인 사건에서는 피해자 결정) 뒤 이 권리행사 때까지 국가가 피해회복을 위한 입법 등 적극적 조치를 하지 않았다. -/
   noRedress : Bool
+  /-- 과거사정리법 제2조 제1항 제3호·제4호 사건에 관해 그 위원회가 진실규명결정을 한 날. 희생자를 확인·추정한 결정(`truthFindingDate`)에 한하지 않는다. -/
+  findingOn : Option Date
+  /-- 그 진실규명결정통지서가 권리자에게 송달된 날. -/
+  findingNoticeOn : Option Date
+  -- 한센인피해사건법에 따른 피해자 결정(2014다230535)
+  /-- 한센인피해사건법에 따라 이 권리자를 한센인피해사건 피해자로 결정한 날. -/
+  hansenDecidedOn : Option Date
+  -- 일제강점기 강제동원(2018다303653)
+  /-- 일제강점기 강제동원 피해자(또는 그 상속인)가 일본 기업에 대하여 갖는, 강제동원의 불법행위를 이유로 한 위자료청구권이다. -/
+  forcedLabor : Bool
+  -- 위법한 수사와 유죄판결(2013다201844, 2019다276307)
+  /-- 국가기관이 수사과정에서 불법 체포·구금, 고문 등 위법행위를 했고, 이 청구는 그 위법행위로 생긴 손해의 배상청구다. -/
+  illegalInvestigation : Bool
+  /-- 그 사건에서 유죄판결이 확정되었다. -/
+  convicted : Bool
+  /-- 그 유죄판결의 공소는 그 위법행위로 얻은 자백 등 증거에 기초해 제기되었다. -/
+  taintedEvidence : Bool
   -- 재심 무죄판결 뒤의 형사보상(2013다201844)
   /-- 재심 무죄판결이 확정된 날. -/
   acquittalFinalDate : Option Date
@@ -260,11 +288,26 @@ inductive Barred (w : World) (e : Date) : Prop
 * `lifeOverrun`: [법리 life_overrun] 예측된 여명기간을 지나 생존해 생긴 추가손해는, 그 전에 예상할 수 있었던 사정이 없는 이상 예측된
   여명기간이 지난 때 예견할 수 있었던 것이다(2016다11257 s25, 2001다9496 s10).
 * `wrongdoerUnknown`: [법리 knew_concrete] '안 날'은 손해가 그 가해자의 불법행위로 생겼다는 것까지 안 날이므로, 채무자가 가해행위에
-  가담했음을 알지 못한 날은 안 날이 아니다(98다30285, 2000다22249 s9). -/
+  가담했음을 알지 못한 날은 안 날이 아니다(98다30285, 2000다22249 s9).
+* `retrial`: [법리 retrial_known] 수사과정에서 위법행위를 당하고 유죄판결이 확정된 사건에서는 재심으로 그 유죄판결이 취소되어 무죄판결이
+  확정된 이후에야 불법행위의 요건사실을 현실적·구체적으로 인식했다고 본다(2019다276307 s18, 2019다231625 s12, 2020다206564).
+* `findingNotice`·`findingPending`: [법리 finding_notice] 과거사정리법 제2조 제1항 제3호·제4호 사건에 진실규명결정이 있으면 안 날은 결정일이
+  아니라 그 통지서가 송달된 날이다(2020다205455 s17, 2019다220526 s33). 통지는 결정 뒤에 하므로 송달일이 분명하지 않아도 결정 전의 날은
+  안 날이 아니다(2020다205455 s20).
+* `voidDisposition`: [법리 void_disposition] 무효인 파면·면직·전역처분으로 생긴 손해는 그 무효확인 판결이 확정된 때에 비로소 알았다고 본다
+  (80다1713, 92다22831, 2019다241455 s27).
+* `cartelSuit`: [법리 cartel_suit] 공정거래위원회의 처분이 행정소송으로 다투어지는 동안에는 부당한 공동행위로 인한 손해의 발생을 현실적·구체적으로
+  알았다고 볼 수 없고, 공동행위자 가운데 1인의 행정소송 판결이 확정된 때에야 안다(2013다215843 s22). -/
 inductive NotYetKnown (w : World) (e : Date) : Prop
   | counterProsecuted (x : Date) : w.counterAcquittedOn = some x → e < x → NotYetKnown w e
   | lifeOverrun (p : Date) : w.predictedLifeEnd = some p → e < p → ¬ w.overrunForeseen e → NotYetKnown w e
   | wrongdoerUnknown : ¬ w.knewWrongdoer e → NotYetKnown w e
+  | retrial (d : Date) : w.illegalInvestigation = true → w.convicted = true → w.acquittalFinalDate = some d → e < d →
+      NotYetKnown w e
+  | findingNotice (n : Date) : w.findingNoticeOn = some n → e < n → NotYetKnown w e
+  | findingPending (d : Date) : w.findingOn = some d → e < d → NotYetKnown w e
+  | voidDisposition (d : Date) : w.voidedOn = some d → e < d → NotYetKnown w e
+  | cartelSuit (d : Date) : w.cartelFinalOn = some d → e < d → NotYetKnown w e
 
 /-- `d`일에 단기시효가 진행하고 있다: 그날까지 손해 및 가해자를 알았고, 그날 아직 알았다고 볼 수 없는 사유(`NotYetKnown`)나
 권리를 행사할 수 없는 사유(`Barred`)가 없다. -/
@@ -281,15 +324,26 @@ def NotRunFromTort (w : World) : Prop := ∃ t, w.actDate = some t ∧ ¬ ShortR
 `¬ ShortLapsed`와 달리 안 날을 평가로 받지 않고도, 안 날이 될 수 없는 날(`NotYetKnown`)과 행사할 수 없던 날(`Barred`)에서 말할 수 있다. -/
 def ShortInTime (w : World) : Prop := ∃ c, w.claimDate = some c ∧ ¬ ShortDone w c
 
+/-- [법리 life_overrun] 예측된 여명기간을 지나 생존해 생긴 손해의 배상청구권은, 늦어도 예측된 여명기간이 지난 때부터 단기시효가 진행한다
+(2016다11257 s15·s25). 그 앞에 예상할 수 있는 사정이 생겼으면 더 일찍 진행할 뿐이다. 그래서 그 기간이 끝난 날부터 3년이 지난 뒤에 권리를
+행사했으면 단기시효가 완성된 뒤다(민법 제766조 제1항).
+[법리 insurer_direct] 가해자의 보험자에 대한 직접청구권(상법 제724조 제2항)도 손해배상청구권이어서 제766조 제1항이 적용되므로
+`Basis.tort`에 든다(2003다6774, 98다40466). -/
+def OverrunLapsed (w : World) : Prop :=
+  w.basis = .tort ∧ ∃ p c, w.predictedLifeEnd = some p ∧ w.claimDate = some c ∧ addYears p 3 < c
+
 /-! ## 장기시효의 진행: 손해의 현실화 -/
 
 /-- `e`일에는 아직 민법 제766조 제2항의 '불법행위를 한 날'이 왔다고 볼 수 없다.
 * `beforeAct`: 가해행위가 있기 전의 날은 '불법행위를 한 날'이 될 수 없다(민법 제766조 제2항의 문언).
 * `taxSuit`: [법리 tax_loss_final] 부과처분 취소소송에서 져 조세를 부과징수할 수 없게 된 손해는, 부과징수할 수 없는지가 그 소송의 결과로
-  비로소 가려지므로 취소판결이 확정된 때 현실화한다(2010다54566 s14). 소유권 상실이 등기말소 소송의 결과에 달린 경우에 같은 취지: 2007다36445. -/
+  비로소 가려지므로 취소판결이 확정된 때 현실화한다(2010다54566 s14). 소유권 상실이 등기말소 소송의 결과에 달린 경우에 같은 취지: 2007다36445.
+* `seizedDestroyed`: [법리 seized_destroyed] 수사기관의 위법한 압수물 폐기로 피압수자가 입은 손해는 형사재판 결과에 달려 있어, 무죄판결이
+  확정된 때 현실화한다(2019다282197 s55). -/
 inductive HarmUnrealized (w : World) (e : Date) : Prop
   | beforeAct (a : Date) : w.actDate = some a → e < a → HarmUnrealized w e
   | taxSuit (x : Date) : w.taxLostOn = some x → e < x → HarmUnrealized w e
+  | seizedDestroyed (x : Date) : w.seizedAcquittalOn = some x → e < x → HarmUnrealized w e
 
 /-- `d`일에 장기시효가 진행하고 있다: 그날까지 불법행위를 한 날이 왔고, 그날 손해가 아직 현실화하지 않았다고 볼 사유가 없다.
 [법리 realized] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 때가 기산점이다(2005다55312, 97다36613).
@@ -374,13 +428,27 @@ def MinorTolled (w : World) : Prop :=
 
 /-! ## 재항변 3: 위헌결정에 따른 장기시효 배제 -/
 
+/-- [법리 mass_killing] 과거사정리법 제2조 제1항 제3호의 민간인 집단 희생사건(1945. 8. 15.부터 한국전쟁 전후의 시기에 불법적으로 이루어진 것)에서
+국가의 군인·경찰이 민간인을 집단으로 살해해 생긴 손해의 배상청구권이다(2019다216879: 군인이 1951년에 주민 수백 명을 사살한 거창사건이 제3호에 해당한다).
+'전후'가 언제까지인지는 조문이 말하지 않아 정전협정일(1953. 7. 27.)까지만 옮긴다. -/
+def MassKilling (w : World) : Prop :=
+  w.debtor = .state ∧ ∃ t, w.killedOn = some t ∧ 19450815 ≤ t ∧ t ≤ 19530727
+
 /-- 장기 시효(민법 제766조 제2항, 국가재정법 제96조 제2항·구 예산회계법 제96조 제2항의 5년)가 적용되지 않는다.
 헌법재판소 2018. 8. 30. 2014헌바148 등 결정: 민법 제166조 제1항, 제766조 제2항 중 과거사정리법 제2조 제1항
 제3호·제4호 사건에 적용되는 부분은 위헌이다.
-[법리] 위헌결정의 효력은 결정 당시 법원에 계속된 사건에도 미치고, 5년 시효도 객관적 기산점을 전제로 하는 한
-적용되지 않는다(2018다233686, 2019다231625). 결정문 원문은 저장소에 없다(판결문이 인용한 범위에서만 확인). -/
+[법리 unconst] 그 위헌결정의 효력이 미치면 제3호·제4호 사건의 국가배상청구권에는 민법 제766조 제2항이 적용되지 않고, 5년 시효도 객관적
+기산점을 전제로 하는 한 적용되지 않는다(2018다233686, 2019다231625).
+[법리 unconst_effect] 위헌결정의 효력은 그 당해 사건(`unconstPetitioner`)과 결정 당시 법원에 계속된 사건(`pendingAtUnconst`)에 미친다
+(2018다233686 s21, 2019다231625 s10). 결정문 원문은 저장소에 없다(판결문이 인용한 범위에서만 확인). -/
 def LongExcluded (w : World) : Prop :=
-  w.pastHistory34 ∧ (w.pendingAtUnconst = true ∨ w.unconstApplies)
+  (w.pastHistory34 ∨ MassKilling w) ∧ (w.pendingAtUnconst = true ∨ w.unconstPetitioner = true ∨ w.unconstApplies)
+
+/-- [법리 killing_5y] 한국전쟁 전후 희생사건의 국가에 대한 손해배상청구권은 희생자에게 피해가 생긴 날부터 5년이 지난 때 시효가 완성되고,
+진실규명결정이 있었어도 같다(2012다202819 s56, 2013다203529 s12). 그 뒤 2018. 8. 30. 위헌결정으로 이 장기시효가 배제되는 사건(`LongExcluded`)에는
+이 법리가 서지 않으므로 조건으로 둔다. -/
+def KillingLapsed (w : World) : Prop :=
+  ¬ LongExcluded w → w.debtor = .state ∧ ∃ t c, w.killedOn = some t ∧ 19450815 ≤ t ∧ t ≤ 19530727 ∧ w.claimDate = some c ∧ addYears t 5 < c
 
 /-! ## 재항변 4: 신의성실의 원칙에 따른 시효 항변의 배척 (민법 제2조) -/
 
@@ -388,27 +456,44 @@ def LongExcluded (w : World) : Prop :=
 * `within6`: 특별한 사정이 없는 한 민법상 시효정지에 준하는 단기간(6개월) 안이어야 한다(2012다202819, 2013다201844).
   어느 경로든 3년을 넘을 수 없다는 조건을 함께 적는다(올바른 날짜에서는 6개월 조건이 3년 조건을 포함한다).
 * `special`: 매우 특수한 사정이 있어 기간을 늘리더라도 민법 제766조 제1항의 3년을 넘을 수 없다(2012다202819).
-* `criminalComp`: 재심 무죄판결 확정일(`d`)부터 6개월 안에 형사보상을 청구했으면 형사보상결정 확정일부터 6개월 안에
+* `criminalComp`: [법리 criminal_comp] 재심 무죄판결 확정일(`d`)부터 6개월 안에 형사보상을 청구했으면 형사보상결정 확정일부터 6개월 안에
   소를 제기하면 된다. 이때도 재심 무죄판결 확정일부터 3년을 넘을 수 없다(2013다201844).
   이 경로는 `d`가 재심 무죄판결 확정일일 때만 쓸 수 있다(진실규명결정일 등 다른 날에는 이 법리가 없다).
 * `awaitedRedress`: [법리 await_redress] 진실규명결정(`d`) 뒤 국가가 피해회복을 위한 입법 등 적극적 조치를 하지 않자 결정일부터 3년이 지나기 전에
   소를 제기했으면 상당한 기간 안의 권리행사다(2013다23464 s28, 2012다202819 s75·s76). 과거사정리법의 진실규명결정일에만 쓸 수 있다.
-  군의문사 진상규명결정 등에는 3년 안이면 당연히 상당한 기간이라는 법리가 없다(2013다206429 s12, 2013다212646 s9). -/
+  군의문사 진상규명결정 등에는 3년 안이면 당연히 상당한 기간이라는 법리가 없다(2013다206429 s12, 2013다212646 s9).
+* `hansenRedress`: [법리 hansen_decision] 한센인피해사건법의 피해자 결정(`d`) 뒤 국가가 적극적 조치를 하지 않자 결정일부터 3년이 지나기 전에
+  소를 제기했으면 상당한 기간 안의 권리행사다(2014다230535 s44·s45, 2016다267920, 2017다202166). -/
 inductive Timely (w : World) (d c : Date) : Prop
   | within6 : c ≤ addMonths d 6 → c ≤ addYears d 3 → Timely w d c
   | special : w.specialDelay → c ≤ addYears d 3 → Timely w d c
   | criminalComp (q f : Date) : w.acquittalFinalDate = some d → w.compClaimDate = some q → q ≤ addMonths d 6 →
       w.compFinalDate = some f → c ≤ addMonths f 6 → c ≤ addYears d 3 → Timely w d c
   | awaitedRedress : w.truthFindingDate = some d → w.noRedress = true → c ≤ addYears d 3 → Timely w d c
+  | hansenRedress : w.hansenDecidedOn = some d → w.noRedress = true → c ≤ addYears d 3 → Timely w d c
+
+/-- 판례가 어떤 사실이 있으면 `d`일까지 권리행사를 기대할 수 없는 객관적 장애가 있었다고(또는 `d`일에 신뢰를 주었다고) 일반적으로 말한 것이다.
+* `retrial`: [법리 retrial_bar] 수사과정의 위법행위로 수집한 증거에 기초해 공소가 제기되고 유죄판결이 확정되었다가 재심에서 무죄판결이 확정되면,
+  그 확정 때까지 국가에 대한 손해배상청구를 기대할 수 없는 사실상의 장애가 있었다고 본다(2013다201844 s21, 2016다258148).
+* `hansen`: [법리 hansen_decision] 한센인피해사건법에 따른 피해자 결정을 받은 사람에게는 그 결정 때까지 객관적 장애가 있었거나, 그 결정에 기초해
+  상당한 기간 안에 권리를 행사하면 국가가 시효 완성을 주장하지 않으리라는 신뢰를 가질 특별한 사정이 있다(2014다230535 s44·s45, 2016다267920).
+* `forcedLabor`: [법리 forced_labor_bar] 강제동원 피해자나 그 상속인에게는 대법원이 2018. 10. 30. 전원합의체 판결로 그 위자료청구권이 청구권협정의
+  적용 대상이 아니라고 밝힐 때까지 일본 기업을 상대로 권리를 사실상 행사할 수 없는 객관적 장애가 있었다(2018다303653 s29, 2018다47533 s31). -/
+inductive RuledRelief (w : World) (d : Date) : Prop
+  | retrial : w.debtor ≠ .privateParty → w.illegalInvestigation = true → w.taintedEvidence = true → w.convicted = true →
+      w.acquittalFinalDate = some d → RuledRelief w d
+  | hansen : w.debtor = .state → w.hansenDecidedOn = some d → RuledRelief w d
+  | forcedLabor : w.forcedLabor = true → d = 20181030 → RuledRelief w d
 
 /-- [법리 truth_finding_trust] `d`일에 권리행사의 장애가 해소되었거나 채무자가 시효를 원용하지 않을 것이라는 신뢰를 주었다.
 * 객관적 장애사유의 해소(`barLiftedOn`), 신뢰 부여(`trustGivenOn`)는 법원의 판단으로 받는다.
 * 국가가 과거사정리법의 적용 대상인 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 했으면, 피해자나 유족이
   상당한 기간 안에 권리를 행사할 때 국가가 시효 완성을 주장하지 않을 것이라고 신뢰할 만한 특별한 사정이 있다
   (2012다202819, 2012다204273). 이 경우는 채무자가 국가라는 사실과 결정일에서 바로 나온다.
-  [법리 ex_officio_finding] 신청이 아니라 직권으로 한 진실규명결정도 같다(2013다16602, 2012다203652). -/
+  [법리 ex_officio_finding] 신청이 아니라 직권으로 한 진실규명결정도 같다(2013다16602, 2012다203652).
+* 그 밖에 판례가 일반적으로 말한 경우(`RuledRelief`). -/
 def ReliefOn (w : World) (d : Date) : Prop :=
-  w.barLiftedOn d ∨ w.trustGivenOn d ∨ (w.debtor = .state ∧ w.truthFindingDate = some d)
+  w.barLiftedOn d ∨ w.trustGivenOn d ∨ (w.debtor = .state ∧ w.truthFindingDate = some d) ∨ RuledRelief w d
 
 /-- [법리 abuse_types] 채무자의 시효완성 주장이 신의성실의 원칙에 반하는 권리남용이어서 허용되지 않는다(민법 제2조).
 판례가 드는 네 유형이다(2011다36091).
@@ -434,6 +519,13 @@ def NoBarGround (w : World) : Prop :=
 이때는 상당한 기간 안의 권리행사가 아니어서 그 사정으로는 시효 항변을 막지 못한다(2012다202819). -/
 def LateAfterRelief (w : World) : Prop :=
   ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ addYears d 3 < c
+
+/-- 진실규명결정 말고는 시효 항변을 막을 사정이 없다: 권리행사를 곤란하게 하지도, 이행 거절이 현저히 부당하지도 않았고, 다른 장애 해소나
+신뢰 부여가 있었더라도 진실규명결정일보다 늦지 않다. 판결이 다루지 않은 사정을 목표의 조건으로 드러낼 때 쓴다.
+[법리 late_not_abuse] 이때 진실규명결정부터 3년을 넘긴 권리행사에 시효 완성을 주장하는 것은 권리남용이 아니다
+(2013다203529 s15, 2013다210220 s8). 규칙에서는 `not_barred_of_late`가 끌어낸다. -/
+def NoOtherBar (w : World) : Prop :=
+  ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ReliefOn w d → ∃ t, w.truthFindingDate = some t ∧ d ≤ t
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -522,10 +614,27 @@ theorem not_timely_of_late (w : World) (d c : Date) (h : addYears d 3 < c) : ¬ 
   | special _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
   | criminalComp _ _ _ _ _ _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
   | awaitedRedress _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
+  | hansenRedress _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
 
 /-- 국가가 진실규명결정을 한 날은 신뢰가 부여된 날이다. -/
 theorem relief_of_truth_finding (w : World) (d : Date) (hs : w.debtor = .state)
-    (ht : w.truthFindingDate = some d) : ReliefOn w d := Or.inr (Or.inr ⟨hs, ht⟩)
+    (ht : w.truthFindingDate = some d) : ReliefOn w d := Or.inr (Or.inr (Or.inl ⟨hs, ht⟩))
+
+/-- 판례가 일반적으로 말한 장애·신뢰의 날은 장애가 해소되거나 신뢰가 부여된 날이다. -/
+theorem relief_of_ruled {w : World} {d : Date} (h : RuledRelief w d) : ReliefOn w d := Or.inr (Or.inr (Or.inr h))
+
+/-- 진실규명결정일부터 3년을 넘겨 권리를 행사했고 다른 사정이 없으면 시효 항변은 권리남용이 아니다. -/
+theorem not_barred_of_late {w : World} {t c : Date} (ht : w.truthFindingDate = some t) (hc : w.claimDate = some c)
+    (hlt : addYears t 3 < c) : NoOtherBar w → ¬ DefenseBarred w := by
+  intro ⟨ho, hg, hr⟩ hb
+  rcases hb with h | h | ⟨d, c', hd, hc', htm⟩
+  · exact ho h
+  · exact hg h
+  · obtain ⟨t', ht', hle⟩ := hr d hd
+    have e1 : t' = t := by rw [ht] at ht'; exact (Option.some.inj ht').symm
+    have e2 : c' = c := by rw [hc] at hc'; exact (Option.some.inj hc').symm
+    subst e1 e2
+    exact not_timely_of_late w d c' (addYears_lt_of_le hle hlt) htm
 
 /-- 권리를 행사할 수 없었던 날은 단기시효가 진행하지 않는다. -/
 theorem not_runs_of_barred {w : World} {d : Date} (h : Barred w d) : ¬ ShortRuns w d := fun hr => hr.2.2.1 h
@@ -582,6 +691,10 @@ def World.base : World where
   taxLostOn := none
   counterAcquittedOn := none
   predictedLifeEnd := none
+  killedOn := none
+  voidedOn := none
+  cartelFinalOn := none
+  seizedAcquittalOn := none
   registeredOn := none
   jointMiningClaim := false
   holdersSuit := none
@@ -592,8 +705,16 @@ def World.base : World where
   minorSexual := false
   majorityDate := none
   pendingAtUnconst := false
+  unconstPetitioner := false
   truthFindingDate := none
   noRedress := false
+  findingOn := none
+  findingNoticeOn := none
+  hansenDecidedOn := none
+  forcedLabor := false
+  illegalInvestigation := false
+  convicted := false
+  taintedEvidence := false
   acquittalFinalDate := none
   compClaimDate := none
   compFinalDate := none
@@ -671,6 +792,7 @@ example : ¬ Timely { World.base with debtor := .state, truthFindingDate := some
   | special h _ => exact h
   | criminalComp _ _ h _ _ _ _ _ => simp [World.base] at h
   | awaitedRedress _ h _ => simp [World.base] at h
+  | hansenRedress h _ _ => simp [World.base] at h
 
 /-- 진실규명결정일부터 3년을 넘기면 국가가 아무 조치를 하지 않았어도 상당한 기간 안이 아니다. -/
 example : ¬ Timely { World.base with debtor := .state, truthFindingDate := some 20090818, noRedress := true } 20090818 20121030 :=
@@ -688,6 +810,11 @@ example : ShortDone { World.base with counterAcquittedOn := some 20040924, knewO
     | counterProsecuted x hx hlt => simp [World.base] at hx; subst hx; exact Nat.lt_irrefl _ hlt
     | lifeOverrun _ h _ _ => simp [World.base] at h
     | wrongdoerUnknown h => exact h trivial
+    | retrial _ h _ _ _ => simp [World.base] at h
+    | findingNotice _ h _ => simp [World.base] at h
+    | findingPending _ h _ => simp [World.base] at h
+    | voidDisposition _ h _ => simp [World.base] at h
+    | cartelSuit _ h _ => simp [World.base] at h
 
 /-- 예측된 여명기간이 지나기 전이라도 더 살 것을 예상할 수 있었으면 그때부터 진행한다(99다42797). -/
 example : ShortRuns { World.base with predictedLifeEnd := some 19980430, overrunForeseen := (fun _ => True), knewOn := (fun d => d = 19950101) } 19950101 := by
@@ -701,6 +828,11 @@ example : ShortRuns { World.base with predictedLifeEnd := some 19980430, overrun
     | counterProsecuted _ h _ => simp [World.base] at h
     | lifeOverrun _ _ _ h => exact h trivial
     | wrongdoerUnknown h => exact h trivial
+    | retrial _ h _ _ _ => simp [World.base] at h
+    | findingNotice _ h _ => simp [World.base] at h
+    | findingPending _ h _ => simp [World.base] at h
+    | voidDisposition _ h _ => simp [World.base] at h
+    | cartelSuit _ h _ => simp [World.base] at h
 
 /-- 가해행위가 있은 날 손해도 현실화했으면 그날부터 5년이 지나 완성된다(국가 채무자). -/
 example : LongDone { World.base with debtor := .state, actDate := some 19801126, tortOn := (fun d => d = 19801126) } 20090605 := by
@@ -709,6 +841,46 @@ example : LongDone { World.base with debtor := .state, actDate := some 19801126,
   cases h with
   | beforeAct a ha hlt => simp [World.base] at ha; subst ha; exact Nat.lt_irrefl _ hlt
   | taxSuit _ h _ => simp [World.base] at h
+  | seizedDestroyed _ h _ => simp [World.base] at h
+
+/-- 재심 무죄판결이 확정되었어도 유죄판결의 증거가 위법한 수사로 얻은 것이라는 사실이 없으면 이 규칙으로는 장애가 서지 않는다(2013다217962와 같은 방향). -/
+example : ¬ ReliefOn { World.base with debtor := .state, illegalInvestigation := true, convicted := true, acquittalFinalDate := some 20110127 } 20110127 := by
+  rintro (h | h | ⟨_, h⟩ | h)
+  · exact h
+  · exact h
+  · simp [World.base] at h
+  · cases h with
+    | retrial _ _ h _ _ => simp [World.base] at h
+    | hansen _ h => simp [World.base] at h
+    | forcedLabor h _ => simp [World.base] at h
+
+/-- 진실규명결정통지서가 송달된 날부터는 진행한다(결정일부터 세면 3년이 지났어도 송달일부터 세면 지나지 않을 수 있다). -/
+example : ShortInTime { World.base with claimDate := some 20120822, findingNoticeOn := some 20090911, knewOn := (fun _ => True) } ∧
+    ShortDone { World.base with findingNoticeOn := some 20090911, knewOn := (fun _ => True) } 20120912 := by
+  refine ⟨⟨20120822, rfl, not_done_of_unknown (n := 20090911) (fun e he => .findingNotice _ rfl he) (by decide)⟩,
+    20090911, ⟨rfl, ⟨20090911, trivial, Nat.le_refl _⟩, ?_, ?_⟩, by decide⟩
+  · intro h
+    cases h with
+    | abducted _ h _ _ _ => simp [World.base] at h
+    | serviceComp _ _ h _ _ _ => exact h rfl
+  · intro h
+    cases h with
+    | counterProsecuted _ h _ => simp [World.base] at h
+    | lifeOverrun _ h _ _ => simp [World.base] at h
+    | wrongdoerUnknown h => exact h trivial
+    | retrial _ h _ _ _ => simp [World.base] at h
+    | findingNotice n h hlt => simp [World.base] at h; subst h; exact Nat.lt_irrefl _ hlt
+    | findingPending _ h _ => simp [World.base] at h
+    | voidDisposition _ h _ => simp [World.base] at h
+    | cartelSuit _ h _ => simp [World.base] at h
+
+/-- 위헌결정의 효력이 미친다는 사정이 없으면 민간인 집단 희생사건이라는 것만으로 장기시효가 배제되지 않는다. -/
+example : ¬ LongExcluded { World.base with debtor := .state, killedOn := some 19501001 } := by
+  simp [LongExcluded, World.base]
+
+/-- 진실규명결정 뒤에 따로 장애가 해소되었으면 결정일부터 3년이 지났다는 것만으로 항변이 허용되지 않는다. -/
+example : DefenseBarred { World.base with debtor := .state, truthFindingDate := some 20090105, claimDate := some 20120116, barLiftedOn := (fun d => d = 20111201) } :=
+  Or.inr (Or.inr ⟨20111201, 20120116, Or.inl rfl, rfl, .within6 (by decide) (by decide)⟩)
 
 end Tests
 

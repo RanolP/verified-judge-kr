@@ -287,12 +287,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .relatedSales\ntakerIsHolder := some true",
-   "same_case_doctrine": [
-    "corp_not_holder"
-   ],
    "goal": "NotSelfGift w",
    "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩",
-   "note": "자기증여라는 다툼에만 답한다. 시행령의 계산방법(가공이익·미실현이익·이중과세·정상거래비율)이 유효하다는 다툼은 목표에 없다. 법리는 2017두52795·2020두52214(2022. 11. 10.)에 먼저 나온다."
+   "note": "자기증여라는 다툼에만 답한다. 시행령의 계산방법(가공이익·미실현이익·이중과세·정상거래비율)이 유효하다는 다툼은 목표에 없다. 법리는 2017두52795·2020두52214(2022. 11. 10.)에 먼저 나온다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18~s24는 자기증여여서 과세대상에서 빠진다는 주장을 배척했을 뿐이다"
+   },
+   "same_case_doctrine": [
+    "corp_not_holder"
+   ]
   }
  ]
 }

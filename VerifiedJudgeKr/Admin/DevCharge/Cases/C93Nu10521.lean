@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고는 토지를 임차하여 사업을 시행한 데 불과하여" -/
   f1 : w.position = some .borrowerOperator
 
-theorem holding (w : World) (hf : Findings w) : NotLiableByPosition w := by
-  exact ⟨_, hf.f1, rfl⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialCircumstance → ¬ Liable w := by
+  exact fun hs => not_liable_of_position w ⟨_, hf.f1, rfl⟩ hs
 
 #assert_no_extra_axioms holding
 

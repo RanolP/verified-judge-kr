@@ -129,7 +129,10 @@
    "note": "재항고이유는 교비회계 수입을 예치한 예금은 학교교육에 직접 사용할 재산이어서 압류가 금지된다는 것이고, 그 답은 96마1302·86다카2389·91마229의 법리(단속규정)에서 끌어낸다. 기본재산 편입의 자료가 없다는 것은 원심의 인정사실이다.",
    "same_case_doctrine": [],
    "goal": "NotExempt w",
-   "proof": "exact ExemptScope.schoolDeposit hf.f1 hf.f5 (Or.inl ⟨_, hf.f2, by decide⟩)"
+   "proof": "exact ExemptScope.schoolDeposit hf.f1 hf.f5 (Or.inl ⟨_, hf.f2, by decide⟩)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

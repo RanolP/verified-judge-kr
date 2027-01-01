@@ -165,6 +165,12 @@
      "quote": "이 사건 매매계약에 따른 매매대금 30억 원",
      "prop": "∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.own = true ∧ e.amount = 3000000000",
      "note": "원고들이 시가라고 내세운 이 사건 토지의 매매대금이다. 매매계약일은 옮기지 않았다(원심은 상속개시일 전에 계약이 체결되었음을 인정하기에 부족하다고 했고, 등기원인일 2005. 5. 13.은 계약일로 인정된 것이 아니다)."
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "보충적 평가방법에 따라 개별공시지가로 산정한 10,303,349,998원",
+     "prop": "w.publicPriceUsed = true"
     }
    ],
    "assessments": [
@@ -173,27 +179,50 @@
      "src": "s13",
      "quote": "이 사건 매매계약에 따른 매매대금 30억 원은 불특정 다수인 사이에 자유로이 거래가 이루어지는 경우에 통상 성립된다고 인정되는 가액으로 볼 수 없고",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .sale → e.amount = 3000000000 → ¬ w.sound e",
-     "note": "원심 판단이고 대법원이 s15에서 수긍했다."
+     "note": "원심 판단이고 대법원이 s15에서 수긍했다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s13",
      "quote": "달리 이 사건 토지의 시가를 산정하기 어려워서",
      "prop": "∀ e, e ∈ w.evidence → ¬ (e.kind = .sale ∧ e.amount = 3000000000) → ¬ MarketValue w e",
-     "note": "원심 판단이고 대법원이 s15에서 수긍했다. \"달리\"는 위 매매대금 말고는 시가로 볼 자료가 없다는 판단이므로, 닫힌 목록이 아니라 매매대금 외의 자료에 대한 판단 전제로 받았다(2003두5723 시범과 같은 꼴). s13의 \"그 후의 감정평가액\"은 가격시점·금액이 적혀 있지 않아 가액 자료로 옮기지 않았다."
+     "note": "원심 판단이고 대법원이 s15에서 수긍했다. \"달리\"는 위 매매대금 말고는 시가로 볼 자료가 없다는 판단이므로, 닫힌 목록이 아니라 매매대금 외의 자료에 대한 판단 전제로 받았다(2003두5723 시범과 같은 꼴). s13의 \"그 후의 감정평가액\"은 가격시점·금액이 적혀 있지 않아 가액 자료로 옮기지 않았다.",
+     "disputed": true
     }
    ],
-   "goal": "HardToAssess w",
+   "goal": "LandPriceRight w",
    "doctrines_used": [
-    "objective_value",
-    "supplementary_only_if_hard"
+    "objective_value"
    ],
    "status": "proved",
-   "proof": "intro e he\ncases Classical.em (e.kind = .sale ∧ e.amount = 3000000000) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h.1 h.2)\n| inr h => exact ha.a2 e he h",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20050520\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 3000000000, date := none, own := true }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ _ h\n  exact h\n· intro e _ _ hm\n  exact not_market_of_not_sound (fun h => h) hm",
-   "note": "보충적 평가방법(개별공시지가)을 법령대로 적용했다는 판단을 따로 말하는 구절이 없다(s13의 \"보충적 평가방법에 따라 개별공시지가로 산정한 … 가액으로 볼 수 있다\"는 결론 자체다). 그래서 결론 전체(Lawful w)가 아니라 \"시가를 산정하기 어려운 경우\"(HardToAssess w)만 증명했다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨by simp [NewLaw, hf.f1], hf.f4, hf.f5, hf.f7, ?_⟩\nintro e he\ncases Classical.em (e.kind = .sale ∧ e.amount = 3000000000) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h.1 h.2)\n| inr h => exact ha.a2 e he h",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20050520\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 3000000000, date := none, own := true }]\npublicPriceUsed := true",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ _ h\n  exact h\n· intro e _ _ hm\n  exact not_market_of_not_sound (fun h => h) hm",
+   "note": "\"시가를 산정하기 어려운 경우\"(HardToAssess w) 하나만 말하던 목표를, 법 제61조 제1항 제1호 본문의 방법(개별공시지가)으로 평가한 것이 옳다는 데까지 올렸다. 매매대금이 시가가 아니고 달리 시가를 산정하기 어렵다는 판단은 다툰 점이고 전제로 남는다.",
+   "same_case_doctrine": [
+    "objective_value"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법",
+      "article": "제60조 제3항",
+      "quote": "시가를 산정하기 어려운 경우에는 당해 재산의 종류ㆍ규모ㆍ거래상황등을 감안하여 제61조 내지 제65조에 규정된 방법에 의하여 평가한 가액에 의한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7335"
+     },
+     {
+      "law": "상속세및증여세법",
+      "article": "제61조 제1항 제1호",
+      "quote": "개별공시지가(이하 \"個別公示地價\"라 한다)",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7335",
+      "note": "토지의 평가방법이다(본문)"
+     }
+    ]
+   }
   }
  ]
 }

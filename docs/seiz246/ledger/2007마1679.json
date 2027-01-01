@@ -136,13 +136,16 @@
     "rehab_suspend"
    ],
    "model": "final := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true\ninEstate := some true",
-   "note": "원심이 인가 전에 재판을 정지했다가 인가 뒤 취소·기각한 것을 정당하다고 했다. 다툰 최종 처분이 취소·기각이므로 cancel로 적었다. World의 planApproved는 한 시점만 담으므로 인가 전의 정지 부분은 목표에 들어 있지 않다. 피압류채권(급료채권)이 개인회생재단에 속한다는 것도 법원이 인정했으나 World에 칸이 없다. 변제계획이 다르게 정한 것이 있는지는 일반 법리 문장에만 나오고 이 사건에 관한 표기는 없다.",
-   "goal": "MustCancel w",
-   "proof": "exact ⟨hf.f3, hf.f1, hf.f2, hf.f4, hf.f6, hf.f5, by simp [hf.f7]⟩",
+   "note": "원심이 인가 전에 재판을 정지했다가 인가 뒤 취소·기각한 것을 정당하다고 했다. 다툰 최종 처분이 취소·기각이므로 cancel로 적었다. World의 planApproved는 한 시점만 담으므로 인가 전의 정지 부분은 목표에 들어 있지 않다. 피압류채권(급료채권)이 개인회생재단에 속한다는 것도 법원이 인정했으나 World에 칸이 없다. 변제계획이 다르게 정한 것이 있는지는 일반 법리 문장에만 나오고 이 사건에 관한 표기는 없다. 2027-01 점검: 결론 문장이 \"정지하였다가 … 인가된 후 취소하고 기각한 것\"이므로 인가 전의 정지까지 목표에 넣었다.",
+   "goal": "SuspendThenCancel w",
+   "proof": "exact ⟨⟨hf.f3, hf.f1, Or.inr ⟨hf.f2, hf.f4, hf.f6, rfl⟩⟩, hf.f3, hf.f1, hf.f2, hf.f4, hf.f6, hf.f5, by simp [hf.f7]⟩",
    "status": "proved",
    "same_case_doctrine": [
     "rehab_suspend"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

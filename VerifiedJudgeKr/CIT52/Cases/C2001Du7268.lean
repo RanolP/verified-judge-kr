@@ -38,8 +38,8 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "특수관계 있는 자인 소외인" -/
   a1 : Related w
-  /-- [s15] 원문: "시가 19억여 원의 광업권을 540억 원에 매입하고" -/
-  a2 : AboveAny w
+  /-- [s15] 원문: "시가 19억여 원의 광업권" -/
+  a2 : ∃ m, Market w m ∧ m < 2000000000
   /-- [s15] 원문: "모두 경제적 합리성이 없는 비정상적인 거래" -/
   a3 : ¬ w.rational
 
@@ -47,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   obtain ⟨m, hm, hlt⟩ := ha.a2
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
-  exact Or.inl ⟨m, hm, hlt, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩
+  exact Or.inl ⟨m, hm, by rw [hf.f4]; omega, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩
 
 #assert_no_extra_axioms holding
 
@@ -107,7 +107,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   obtain ⟨h, hh, hlt⟩ := hf.f6
   refine ⟨ha.a1, ?_, ha.a2⟩
   simp only [TypeMet, hf.f3]
-  refine ⟨h, .rate h (Or.inl hf.f3) (.higher h ?_ ?_ ?_ hh (Int.le_of_lt hlt) ?_ ?_), by rw [hf.f5]; exact hlt, ?_⟩
+  refine Or.inl ⟨h, .higher h ?_ ?_ ?_ hh (Int.le_of_lt hlt) ?_ ?_, by rw [hf.f5]; exact hlt, ?_⟩
   · simp [Rate2011Off, decreeLacks, hf.f2]
   · simp [Rate2009Off, decreeLacks, hf.f2]
   · simp [Rate2007Off, decreeLacks, hf.f2]

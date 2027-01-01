@@ -149,27 +149,27 @@
     {
      "name": "f4",
      "src": "s14",
-     "quote": "지목변경이 이루어진 것은 이 사건 토지뿐",
+     "quote": "잡종지 331㎡(이하 ‘이 사건 토지’라 한다)",
      "prop": "w.changedArea = some 33100",
-     "note": "이 사건 토지는 같은 문장에 잡종지 331㎡로 적혀 있다."
-    },
-    {
-     "name": "f5",
-     "src": "s14",
-     "quote": "서울 마포구 상수동 156-2",
-     "prop": "w.capitalRegion = some true"
+     "note": "같은 문장이 지목변경이 이루어진 것은 이 사건 토지뿐이라고 한다."
     }
    ],
    "assessments": [],
-   "model": "kind := some .landCategory\npermitDate := some 20021223\nzone := some .metroUrban\nchangedArea := some 33100\ncapitalRegion := some true",
-   "goal": "BelowAlone w",
+   "model": "kind := some .landCategory\npermitDate := some 20021223\nzone := some .metroUrban\nchangedArea := some 33100",
+   "goal": "¬ Combined w → ¬ Covered w",
    "doctrines_used": [
     "changed_area"
    ],
    "status": "proved",
-   "proof": "exact ⟨66000, 33100, ⟨20021223, hf.f2, Or.inr ⟨.metroUrban, hf.f3, by simp [threshold, ordinaryThreshold]⟩⟩, by simp [baseArea, hf.f1, hf.f4], by decide⟩",
-   "note": "법원의 결론 이유 그대로 지목이 바뀐 토지의 면적이 660㎡에 못 미친다는 점을 증명했다. 합산할 다른 사업이 있는지는 판결문이 말하지 않아 ¬ SizeMet까지는 가지 않았다.",
-   "same_case_doctrine": []
+   "proof": "exact not_covered_of_below w ⟨66000, 33100, ⟨20021223, hf.f2, Or.inr ⟨.metroUrban, hf.f3, by simp [threshold, ordinaryThreshold]⟩⟩, by simp [baseArea, hf.f1, hf.f4], by decide⟩",
+   "note": "여러 필지에 걸쳐 건축했어도 지목이 바뀐 토지만 센다는 것이 다툰 점이다. 합산할 다른 사업(Combined)이 없다는 것은 가정으로 드러냈다.",
+   "same_case_doctrine": [
+    "changed_area"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "연접 사업의 합산이나 공동시행은 주장도 판단도 없고, 결론은 지목이 바뀐 331㎡만으로 660㎡에 못 미쳐 부과대상이 아니라는 것이다(s14)."
+   }
   }
  ]
 }

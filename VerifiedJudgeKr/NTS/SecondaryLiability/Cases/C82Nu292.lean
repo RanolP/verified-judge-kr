@@ -23,21 +23,22 @@ namespace I1
 [s10] 원문: "위 법 제41조 소정의 “사업의 양도, 양수”에 해당하지 않는다고 하여 이 사건 제2차 납세의무자 지정에 따른 과세납부고지처분을 취소하고 있는바, 기록에 의하면 원심의 위와 같은 인정은 옳다 할 것이고"
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "원고가 소외 회사의 사업 그 자체 또는 그 사업에 관한 모든 권리, 의무를 포괄적으로 승계한 것이 아니고" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "사실상 양수한 것은 그 건설업면허(단종)뿐인 사실" -/
+  f1 : w.takenOnly = some [.license]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.license] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

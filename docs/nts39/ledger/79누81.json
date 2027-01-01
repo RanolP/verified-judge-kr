@@ -140,31 +140,47 @@
    "findings": [
     {
      "name": "f1",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.lawBefore = none"
-    },
-    {
-     "name": "f2",
      "src": "s14",
      "quote": "1975.12.31 현재 원고들 소유 주식금액의 합계액이 금 6,099,000원",
      "prop": "w.role = .shareholder"
     },
     {
+     "name": "f2",
+     "src": "s14",
+     "quote": "1975 사업연도가 1975.1.1 부터 그해 12.31까지 간이고",
+     "prop": "w.periodEnd = some 19751231",
+     "note": "이 사건 과세처분은 그 사업연도분 법인소득에 관한 것이다(s14 \"이 사건 과세처분이 위 사업연도분 법인소득에 관한 것이니\")."
+    },
+    {
      "name": "f3",
      "src": "s14",
      "quote": "1975.12.31 현재 원고들 소유 주식금액의 합계액이 금 6,099,000원으로서 위 회사의 발행주식 총액 금 15,950,000원의 약 38.2퍼센트에 지나지 아니하는 사실",
-     "prop": "w.holders = [{ rel := .self, bp := 3820 }]",
-     "note": "원고 3인의 보유를 합쳐 본인 보유 하나로 적었다(같은 처지의 여럿). 지분율은 구절의 '약 38.2퍼센트'를 그대로 썼다(6,099,000 ÷ 15,950,000 = 38.24%)."
+     "prop": "w.accrualDate = 19751231 → ∃ a b c r s, w.holders = [{ rel := .self, bp := a }, { rel := r, bp := b }, { rel := s, bp := c }] ∧ a + b + c ≤ 3824",
+     "note": "holders는 성립일 현재의 보유라서, 구절이 말하는 1975.12.31이 성립일일 때의 값으로 적었다. 원고 3인의 개별 지분율과 관계는 판결문에 없다. 값의 계산: 6,099,000 ÷ 15,950,000 = 0.38238… → 합계의 상한 3824(올려 잡음)."
     }
    ],
    "goal": "¬ Liable39 w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "holding_burden"
+   ],
    "status": "proved",
-   "note": "원심 인정(s14)을 대법원이 s17에서 '원심의 위와 같은 사실인정에 의한 판단조처는 정당하다'고 수긍했다. f3은 원고들의 합계가 집단 전부라는 데 기댄다: 법원이 원고들 소유 합계 38.2%만으로 과점주주가 아니라고 판단했으므로 그렇게 옮겼다(원고들 밖의 특수관계 주주가 있는지는 판결문에 없다). 1975.12.31이 납세의무 성립일이라는 점은 원심의 법률 판단(사업연도 종료일, 피고의 1976.9.17 주장 배척)으로 대법원이 수긍했으나 accrualDate로 따로 옮기지는 않았다(증명에 필요 없다). 51% 기준 어느 쪽으로도 3820은 미달이라 조문 버전은 쓰지 않았다. [검토자] f3은 '원고들 합계가 과점주주 집단의 전부'라는 점을 구절 밖에서 더한다. 원심과 대법원이 원고들 합계 38.2%만으로 과점주주가 아니라고 판단했고(다툼은 기준일뿐이었다) 그 합계는 피고가 자인한 사실이어서 그대로 두었으나, 사람 검토 때 다시 볼 점이다.",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f2]) (not_majority_of_total w ?_)\nrw [hf.f3]\nintro h\nrcases h with ⟨_, h⟩ | ⟨_, h⟩ <;> simp [bpSum] at h",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 3820 }]",
-   "same_case_doctrine": []
+   "note": "상고심의 다툼은 성립일이 사업연도 종료일(1975.12.31)인지 결정고지일(1976.9.17)인지였다. 전에는 \"성립일 현재 38.2%\"를 사실로 적어 그 다툰 점이 사실 속에 숨어 있었다. 이제 사업연도 종료일만 사실로 적고 성립일은 국세기본법 제21조 제1항 제1호(AccrualOk)에서 끌어낸다(2027-01). 원고들 밖의 특수관계 주주가 있는지는 판결문에 없고, 드러나지 않은 보유는 과세관청의 증명책임(holding_burden)으로 세지 않는다. 원심 인정(s14)은 피고가 자인한 사실이고 대법원이 s17에서 수긍했다.",
+   "proof": "intro hl\nhave hacc := hl.2.2.2.2.1.1 _ hf.f2\nobtain ⟨a, b, c, r, s, hh, hle⟩ := hf.f3 hacc\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_total w ?_) hl.2.2.2.1\nrw [hh]\nintro h\nsimp [bpSum, ThresholdMet] at h\nomega",
+   "model": "role := .shareholder\naccrualDate := 19751231\nperiodEnd := some 19751231\nholders := [{ rel := .self, bp := 1274 }, { rel := .other, bp := 1275 }, { rel := .other, bp := 1275 }]",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨rfl, rfl, fun _ => ⟨1274, 1275, 1275, .other, .other, rfl, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제21조",
+      "quote": "소득세ㆍ법인세 또는 영업세에 있어서는 과세기간이 종료하는 때",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "2679"
+     }
+    ]
+   }
   }
  ]
 }

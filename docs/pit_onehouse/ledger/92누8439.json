@@ -133,7 +133,7 @@
    "goal": "¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building, how := .built, acquired := a }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩\n  · simpa [IsHouse] using ha.a1 a\n  · intro t ht\n    simp [hf.f3] at ht\n  · intro o' ho' _\n    simpa [ho] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f3]",
+   "proof": "obtain ⟨a, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building, how := .built, acquired := a }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩\n  · exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl (ha.a1 a))\n  · intro t ht\n    simp [hf.f3] at ht\n  · intro o' ho' _\n    simpa [ho] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f3]",
    "model": "others := [{ kind := .building, how := .built }]",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ⟨none, ?_⟩, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
    "note": "세대(원고 본인)가 양도 주택 말고 주택인 연립주택을 계속 보유하므로 1주택이 아니다. 일시적 2주택 등 특례의 부정은 판결문에 양도일이 없다는 점(w.transfer = none)에 기대어 닫혔다: 판결문은 특례를 다루지 않았다. 검토자가 볼 것. 판결문 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'으로 구별해 적었다.",

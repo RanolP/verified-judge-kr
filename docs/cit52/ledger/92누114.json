@@ -199,7 +199,7 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2",
    "model": "form := .other\ntiesFromTaxpayer := [.shareholder {}]\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨Or.inl ⟨.shareholder {}, by simp [model], ?_⟩, ?_, ?_⟩⟩\n· simp [TieQualifies, NotSmall, UnlistedSmallOff, Art2Off, decreeLacks, model, World.base]\n· simp [model]\n· simp [model, World.base]",
    "same_case_doctrine": []

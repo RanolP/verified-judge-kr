@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s12] 원문: "피고들은 원고에 대하여 우선변제권을 주장할 수 있다고 판단하였는바, 이러한 원심의 판단에는 임차인의 우선변제권 구비요건으로서의 주민등록에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: report_as_accepted
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고 1은 1996. 12. 27. 소외 1로부터 위 아파트 403호를 임차하여" -/
   f1 : w.leased = true
@@ -37,14 +39,15 @@ structure Findings (w : World) : Prop where
   f5 : w.rival = .secured
   /-- [s10] 원문: "1997. 4. 17. 위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고, 같은 날 파산자 주식회사 명의로 근저당권설정등기가 경료된 사실" -/
   f6 : w.rivalDate = some 19970417
+  /-- [s10] 원문: "위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고" -/
+  f7 : w.unitHouse = true
+  /-- [s10] 원문: "피고들은 담당공무원의 요구에 따라 지번을 ‘흥덕동 (지번 3 생략)’으로 수정하거나 호수 표시를 삭제한 후 전입신고서를 다시 제출하여 결국 피고들의 주민등록표상 주소는 모두 ‘문경시 흥덕동 (지번 3 생략)’으로만 등재된 사실" -/
+  f8 : w.unitEntry = some .struckOut
+  /-- [s10] 원문: "피고 1은 1999. 3. 11." -/
+  f9 : w.unitOnRecord = some 19990311
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "피고들의 주민등록이 주택임대차보호법 제3조 제1항의 요건을 구비하게 된 시점은 각 특수주소변경신청을 통하여 해당 주택의 호수가 등재된 일자를 기준으로 해야 할 것이고" -/
-  a1 : ∀ d : Nat, d < 19990311 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19970417, hf.f6, fun d hd => ha.a1 d (by omega)⟩))
+theorem holding (w : World) (hf : Findings w) : PriBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19970417, hf.f6, Or.inl ⟨hf.f7, Or.inr hf.f8, 19990311, hf.f9, by decide⟩⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +58,12 @@ def model : World :=
     registered := some 19970217
     rival := .secured
     rivalDate := some 19970417
-    regPublic := fun d => 19990311 ≤ d }
+    unitHouse := true
+    unitEntry := some .struckOut
+    unitOnRecord := some 19990311 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -71,9 +76,11 @@ namespace I2
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s12] 원문: "피고들은 원고에 대하여 우선변제권을 주장할 수 있다고 판단하였는바, 이러한 원심의 판단에는 임차인의 우선변제권 구비요건으로서의 주민등록에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: report_as_accepted
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고 2는 1996. 12. 20. 소외 1로부터 위 아파트 404호를 임차하여" -/
   f1 : w.leased = true
@@ -87,14 +94,15 @@ structure Findings (w : World) : Prop where
   f5 : w.rival = .secured
   /-- [s10] 원문: "1997. 4. 17. 위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고, 같은 날 파산자 주식회사 명의로 근저당권설정등기가 경료된 사실" -/
   f6 : w.rivalDate = some 19970417
+  /-- [s10] 원문: "위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고" -/
+  f7 : w.unitHouse = true
+  /-- [s10] 원문: "피고들은 담당공무원의 요구에 따라 지번을 ‘흥덕동 (지번 3 생략)’으로 수정하거나 호수 표시를 삭제한 후 전입신고서를 다시 제출하여 결국 피고들의 주민등록표상 주소는 모두 ‘문경시 흥덕동 (지번 3 생략)’으로만 등재된 사실" -/
+  f8 : w.unitEntry = some .struckOut
+  /-- [s10] 원문: "피고 2는 1997. 4. 18." -/
+  f9 : w.unitOnRecord = some 19970418
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "피고들의 주민등록이 주택임대차보호법 제3조 제1항의 요건을 구비하게 된 시점은 각 특수주소변경신청을 통하여 해당 주택의 호수가 등재된 일자를 기준으로 해야 할 것이고" -/
-  a1 : ∀ d : Nat, d < 19970418 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19970417, hf.f6, fun d hd => ha.a1 d (by omega)⟩))
+theorem holding (w : World) (hf : Findings w) : PriBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19970417, hf.f6, Or.inl ⟨hf.f7, Or.inr hf.f8, 19970418, hf.f9, by decide⟩⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -105,10 +113,12 @@ def model : World :=
     registered := some 19970116
     rival := .secured
     rivalDate := some 19970417
-    regPublic := fun d => 19970418 ≤ d }
+    unitHouse := true
+    unitEntry := some .struckOut
+    unitOnRecord := some 19970418 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -121,9 +131,11 @@ namespace I3
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s12] 원문: "피고들은 원고에 대하여 우선변제권을 주장할 수 있다고 판단하였는바, 이러한 원심의 판단에는 임차인의 우선변제권 구비요건으로서의 주민등록에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: report_as_accepted
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고 3은 1996. 3. 6. 소외 1로부터 미등기 상태인 문경시 흥덕동 (지번 1, 2 생략) 양지상 철근콘크리트조 슁글지붕 5층 아파트 501호를 임차하여" -/
   f1 : w.leased = true
@@ -137,14 +149,15 @@ structure Findings (w : World) : Prop where
   f5 : w.rival = .secured
   /-- [s10] 원문: "1997. 4. 17. 위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고, 같은 날 파산자 주식회사 명의로 근저당권설정등기가 경료된 사실" -/
   f6 : w.rivalDate = some 19970417
+  /-- [s10] 원문: "위 아파트의 각 전유부분에 관하여 소유권보존등기가 경료되었고" -/
+  f7 : w.unitHouse = true
+  /-- [s10] 원문: "피고들은 담당공무원의 요구에 따라 지번을 ‘흥덕동 (지번 3 생략)’으로 수정하거나 호수 표시를 삭제한 후 전입신고서를 다시 제출하여 결국 피고들의 주민등록표상 주소는 모두 ‘문경시 흥덕동 (지번 3 생략)’으로만 등재된 사실" -/
+  f8 : w.unitEntry = some .struckOut
+  /-- [s10] 원문: "피고 3은 1997. 5. 16." -/
+  f9 : w.unitOnRecord = some 19970516
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "피고들의 주민등록이 주택임대차보호법 제3조 제1항의 요건을 구비하게 된 시점은 각 특수주소변경신청을 통하여 해당 주택의 호수가 등재된 일자를 기준으로 해야 할 것이고" -/
-  a1 : ∀ d : Nat, d < 19970516 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19970417, hf.f6, fun d hd => ha.a1 d (by omega)⟩))
+theorem holding (w : World) (hf : Findings w) : PriBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19970417, hf.f6, Or.inl ⟨hf.f7, Or.inr hf.f8, 19970516, hf.f9, by decide⟩⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -155,10 +168,12 @@ def model : World :=
     registered := some 19960325
     rival := .secured
     rivalDate := some 19970417
-    regPublic := fun d => 19970516 ≤ d }
+    unitHouse := true
+    unitEntry := some .struckOut
+    unitOnRecord := some 19970516 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

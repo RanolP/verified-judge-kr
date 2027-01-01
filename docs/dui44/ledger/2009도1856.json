@@ -125,25 +125,30 @@
      "src": "m1",
      "quote": "구 도로교통법(2009. 4. 1. 법률 제9580호로 개정되기 전의 것) 제44조 제1항, 제150조 제1호",
      "prop": "w.penalty = some .art150"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "피고인이 혈중알코올 농도 0.05% 이상의 술에 취한 상태에서 자동차를 운전하였다는 공소사실을 인정하기 부족하다",
-     "prop": "¬ OverLimit w",
-     "note": "구절은 공소사실 전체를 인정하기 부족하다고 적었으나, 그 이유(s11)는 모두 호흡측정 수치가 실제 혈중알코올 농도보다 높게 나왔을 가능성에 관한 것이어서 농도 요건에 대한 판단으로 옮겼다. 검토 필요. 호흡측정 수치 0.05%는 법원이 운전 당시 농도로 인정하지 않았으므로 bac로 옮기지 않았다."
+     "name": "f4",
+     "src": "s11",
+     "quote": "물로 입 안을 헹구지 아니한 채 음주측정을 하였기 때문에 피고인의 입 안에 잔존해 있던 알코올로 인해 호흡측정기에 의한 측정수치가 혈중알코올 농도보다 높게 나올 가능성을 배제할 수 없는 점, 피고인에 대한 호흡측정기에 의한 음주측정 결과 측정수치는 처벌 한계수치인 0.05%에 불과한 점",
+     "prop": "w.bac = some (.unrinsed 50)",
+     "note": "헹구지 않았다는 사실과 수치만 옮겼다."
     }
    ],
    "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "unrinsed_breath"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "model": "lawBefore := some 9580\npenalty := some .art150",
+   "proof": "refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1, hf.f2]) (not_bacAtLeast w 50 _ hf.f4 ?_)\nexact fun p => absurd p.1 (by decide)",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "model": "lawBefore := some 9580\npenalty := some .art150\nbac := some (.unrinsed 50)",
    "note": "유죄 원심을 파기환송했다(유죄 판단을 파기 → unlawful).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unrinsed_breath"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

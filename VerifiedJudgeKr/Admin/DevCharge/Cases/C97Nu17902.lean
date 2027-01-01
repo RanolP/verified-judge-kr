@@ -37,13 +37,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "개정 전 시행령 제4조 제1항 제2호에서 규정하는" -/
-  a1 : w.zone = some .otherUrban ∨ w.zone = some .nonUrban
+  a1 : w.zone = some .nonUrban
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BelowAlone w := by
-  have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]
-  rcases ha.a1 with hz | hz
-  · exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩
-  · exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Combined w → ¬ Covered w := by
+  exact not_covered_of_below w ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨.nonUrban, ha.a1, by simp [threshold]⟩⟩, by simp [baseArea, hf.f1, hf.f3], by decide⟩
 
 #assert_no_extra_axioms holding
 

@@ -99,23 +99,25 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "수령 즉시 명의신탁의 취지에 따라 원고에게 반환한 것이 아니라",
-     "prop": "w.returnedPromptly = false"
+     "quote": "강제적인 방법을 통하여 이를 추심한 것으로서 경락대금 완납일로부터 2년 이상이 경과한 뒤에야",
+     "prop": "w.proceedsBack = some .lateByLawsuit"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "trustee_disposal"
+    "trustee_disposal",
+    "late_recovery"
    ],
-   "model": "form := some .auction\ndisposer := .trusteeUnauthorized\nreturnedPromptly := false",
+   "model": "form := some .auction\ndisposer := .trusteeUnauthorized\nproceedsBack := some .lateByLawsuit",
    "conclusion": {
     "src": "s10",
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법"
    },
    "status": "proved",
-   "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "goal": "¬ w.lateRecoveryExcused → ¬ Transfer w",
+   "proof": "intro hx h; exact h.2.2.2 ⟨hf.f2, Or.inr ⟨hf.f3, hx⟩⟩",
    "same_case_doctrine": [
+    "late_recovery",
     "trustee_disposal"
    ]
   }

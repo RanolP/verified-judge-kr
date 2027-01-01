@@ -21,12 +21,14 @@ namespace I2
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s13] 원문: "원고들의 손해배상청구권의 소멸시효는 망인들이 사망한 날로부터 5년이 경과한 때에 이미 완성되었다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: killing_5y, late_not_abuse
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "망인들이 1950. 10.경 양평 부역혐의 희생사건에서 희생되었음은 앞에서 본 바와 같으므로, 이러한 사실관계를 위 법리에 비추어 살펴보면, 원고들의 손해배상청구권의 소멸시효는 망인들이 사망한 날로부터 5년이 경과한 때에" -/
-  f1 : w.basis = .tort
+  /-- [s9] 원문: "피고 소속 군경 등이 1950. 10.경 경기도 양평군 일대에서 인민군 점령기에 부역을 하였다는 혐의로 망 소외 4의 처, 아들, 딸(이하 ‘망인들’이라고 한다) 등 상당수의 민간인을 연행·감금하여 집단 학살하였다" -/
+  f1 : ∃ t, w.killedOn = some t ∧ 19500101 ≤ t ∧ t ≤ 19501231
   /-- [s9] 원문: "피고 소속 군경 등이" -/
   f2 : w.debtor = .state
   /-- [s16] 원문: "원고들이 2012. 3. 7. 피고를 상대로 이 사건 소를 제기함으로써 자신들의 권리를 행사한 사실" -/
@@ -34,17 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "정리위원회가 2009. 2. 16. 망인들에 대한 이 사건 진실규명결정을 하였고" -/
   f4 : w.truthFindingDate = some 20090216
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "망인들이 1950. 10.경 양평 부역혐의 희생사건에서 희생되었음은 앞에서 본 바와 같으므로" -/
-  a1 : ∃ t, w.tortOn t ∧ t ≤ 19501231
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ LateAfterRelief w := by
-  refine ⟨?_, ⟨20090216, 20120307, Or.inr (Or.inr ⟨hf.f2, hf.f4⟩), hf.f3, by decide⟩⟩
-  obtain ⟨t, ht, hle⟩ := ha.a1
-  refine lapsed_of_long w (long_lapsed_intro w t 20120307 hf.f1 ht hf.f3 ?_)
-  rw [longYears_of_public_debtor w (by simp [hf.f2])]
-  exact addYears_lt_of_le hle (by decide)
+theorem holding (w : World) (hf : Findings w) : KillingLapsed w ∧ (NoOtherBar w → ¬ DefenseBarred w) := by
+  obtain ⟨t, ht, h1, hle⟩ := hf.f1
+  exact ⟨fun _ => ⟨hf.f2, t, 20120307, ht, Nat.le_trans (by decide) h1, Nat.le_trans hle (by decide), hf.f3, addYears_lt_of_le hle (by decide)⟩, not_barred_of_late hf.f4 hf.f3 (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +48,10 @@ def model : World :=
     debtor := .state
     claimDate := some 20120307
     truthFindingDate := some 20090216
-    tortOn := fun d => d = 19501015 }
+    killedOn := some 19501015 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨19501015, rfl, by decide⟩⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨⟨19501015, rfl, by decide, by decide⟩, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

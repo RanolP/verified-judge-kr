@@ -212,7 +212,8 @@
      "src": "s26",
      "quote": "이미 존재하는 아파트 평면도 및 배치도 형식을 다소 변용한 것에 불과한 것",
      "prop": "w.restCommonplace",
-     "note": "독특하다는 일부 표현에 관한 판단. 기존 형식과의 관계를 말한다."
+     "note": "독특하다는 일부 표현에 관한 판단. 기존 형식과의 관계를 말한다.",
+     "disputed": true
     }
    ],
    "model": "partsInEarlierWorks := True\nrestCommonplace := True",
@@ -230,6 +231,9 @@
     ],
     "src": "s20",
     "quote": "불법으로 복사한 아파트 평면도"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   }
  ]

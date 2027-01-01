@@ -63,6 +63,10 @@ inductive Cause
   | beneficiary
   /-- 연부 취득 -/
   | installment
+  /-- 토지구획정리사업 시행자로부터 체비지를 양수함(공사대금에 갈음해 넘겨받은 것을 포함한다) -/
+  | replotLand
+  /-- 차량의 수입 -/
+  | vehicleImport
 
 /-- 취득 뒤에 생긴 일. -/
 inductive PostEvent
@@ -83,6 +87,8 @@ inductive TimingKind
   | renewalFacility
   /-- 점유취득시효 -/
   | prescription
+  /-- 토지구획정리사업 시행자로부터 양수한 체비지 -/
+  | replotLand
 
 /-- 주식 소유자로 합산할지가 문제된 사람과 그 주주의 관계(구 시행령 제6조). -/
 inductive HolderTie
@@ -123,7 +129,7 @@ inductive UnionSource
 inductive PermitState
   /-- 허가가 필요 없는 토지다 -/
   | notNeeded
-  /-- 대금 지급 뒤에 허가를 받았거나 허가구역에서 해제되었다 -/
+  /-- 허가받을 것을 전제로 계약해 대금을 지급했고, 그 뒤에 허가를 받았거나 허가구역에서 해제되었다 -/
   | laterCured
   /-- 허가도 해제도 없다 -/
   | pending
@@ -132,7 +138,7 @@ inductive PermitState
 inductive VehicleUse
   /-- 제조회사가 팔려고 제조했다 -/
   | madeForSale
-  /-- 판매회사가 되팔려고 취득했다 -/
+  /-- 판매회사가 되팔려고, 또는 실수요자에게 공급하려고 취득했다 -/
   | resale
   /-- 판매가 아닌 자기 용도(시험·연구·운행 등) -/
   | ownUse
@@ -154,9 +160,9 @@ structure World where
   paidInFull : Prop
   /-- 거래 관념상 대금의 거의 전부를 지급했다고 볼 만하다(평가) -/
   almostAllPaid : Prop
-  /-- 원고가 다툼이 된 행위 전에 대금 지급으로 이미 같은 물건을 사실상 취득했다 -/
+  /-- 매수인인 원고가 다툼이 된 행위(등기 등) 전에 그 물건의 매매대금을 모두 지급했다 -/
   paidEarlier : Prop
-  /-- 원고가 다툼이 된 시점 전에 다른 원인(신탁 이전 등)으로 이미 같은 물건을 넘겨받아 취득했다 -/
+  /-- 원고가 다툼이 된 시점 전에 이미 같은 물건을 사서 자기 명의로 소유권이전등기를 마쳤다 -/
   registeredEarlier : Prop
   /-- 상대방(전 등기명의자)이 무권리자여서 등기가 원인 없이 마쳐졌다 -/
   sellerNoTitle : Prop
@@ -199,7 +205,7 @@ structure World where
   /-- 과점주주 집단 지분율(0.01% 단위). 취득 전과 후 -/
   ratioBefore : Nat
   ratioAfter : Nat
-  /-- 이전 일정 기간의 집단 최고 지분율(0.01% 단위) -/
+  /-- 이전 일정 기간의 집단 최고 지분율(0.01% 단위). 명의신탁한 주식도 실질 주주의 것으로 센다([법리 real_shares]) -/
   priorMax : Nat
   /-- 간주취득 대상인 법인 부동산등이 있다(수탁자 명의 신탁재산은 따로) -/
   corpHasProperty : Prop
@@ -209,8 +215,8 @@ structure World where
   holderExempt : Prop
   /-- 법인의 대상 부동산이 국가 등 기부채납 조건 취득이어서 비과세되었다 -/
   corpPropertyDonation : Prop
-  /-- 법인의 대상 부동산 매수계약이 소급적 소멸을 목적으로 합의해제되었다(평가) -/
-  corpPropertyRescinded : Prop
+  /-- 과점주주가 그 기부채납 등의 효력을 부인할 수 없다(평가) -/
+  donationBinding : Prop
   -- 지목변경
   /-- 지목이 사실상 변경되어 가액이 증가했다 -/
   valueIncreased : Prop
@@ -281,6 +287,35 @@ structure World where
   denseStand : Option Bool := none
   /-- 나무만 토지와 따로 사고팔았다 -/
   treesSoldApart : Option Bool := none
+  -- 2027-01 강도 점검에서 더한 것
+  /-- 판례 법리가 "특별한 사정이 없는 한"으로 남겨 둔 사정이 있다 -/
+  special : Option Bool := none
+  /-- 「가등기담보 등에 관한 법률」 제3조·제4조의 청산절차를 모두 거쳤다 -/
+  securitySettled : Option Bool := none
+  /-- 다툼이 된 등기가 대금을 지급한 당초 매매에 따른 것이다(새로 산 것이 아니다) -/
+  sameDeal : Option Bool := none
+  /-- 분양보증회사인 원고가 그 토지를 분양보증을 위한 신탁계약을 원인으로 위탁자에게서 이전받았다 -/
+  trustTransferred : Option Bool := none
+  /-- 처분이 새 취득으로 본 것이 분양보증의 이행으로 수분양자들에게 분양대금을 환급한 것이다 -/
+  guaranteeRefund : Option Bool := none
+  /-- 법인이 매수인으로 등기를 넘겨받은 부동산의 매매계약을 매도인과 합의해제한 날 -/
+  corpRescindDay : Option Date := none
+  /-- 그 합의해제에서 법인 앞으로 된 소유권이전등기를 말소하기로(원상회복하기로) 했다 -/
+  corpReturnAgreed : Option Bool := none
+  /-- 상속받은 과세대상 주택마다 (대지면적 ㎡, 건물 시가표준액 원) -/
+  houses : List (Nat × Nat) := []
+  /-- 상속인 가구가 국내에 1개의 주택을 소유하게 된 것이다(고급주택인지는 따로 본다) -/
+  oneHouse : Prop := False
+  /-- 구 지방세법 제261조 제1항의 감면대상 농지에 해당한다 -/
+  farmExempt : Prop := False
+  /-- 피상속인은 소유자의 명의신탁으로 그 건물의 보존등기 명의만 받았다 -/
+  decedentNominee : Option Bool := none
+  /-- 그 등기에 「부동산 실권리자명의 등기에 관한 법률」이 적용되었다 -/
+  registryActApplies : Option Bool := none
+  /-- 수입한 차량을 인도받았다 -/
+  vehicleDelivered : Option Bool := none
+  /-- 양수한 체비지를 인도받거나 체비지대장에 등재된 날 -/
+  replotDay : Option Date := none
 
 /-! ## 물건의 취득 -/
 
@@ -306,34 +341,70 @@ def ByPayment (w : World) : Prop :=
 def Undone (w : World) : Prop :=
   20010101 ≤ w.date ∧ ¬ w.registeredOwn ∧ w.timelyRescissionProven
 
-/-- [법리] 전에 이미 취득한 물건은 다시 취득하지 않는다(2010두28151, 2014두43110, 2014두43554). -/
-def AlreadyAcquired (w : World) : Prop := w.paidEarlier ∨ w.registeredEarlier
+/-- 전에 이미 취득한 물건은 다시 취득하지 않는다.
+* [법리 later_registration] 매매대금을 모두 지급하면 그때 사실상 취득하고, 그 매매에 따른 등기를 뒤에 마쳐도 새 취득이 아니다
+  (2010두28151, 2014두43110).
+* [법리 union_money_land] 자기 명의로 사서 등기한 토지를 사용검사일에 다시 취득하는 것이 아니다(2011두532).
+* [법리 trust_refund] 분양보증회사가 신탁계약을 원인으로 토지를 이전받는 것이 이미 취득이고, 뒤에 분양대금을 환급한 것은 별도의
+  취득이 아니다(2014두43554, 2015두44363, 2015두49696, 2015두60808). -/
+def AlreadyAcquired (w : World) : Prop :=
+  (w.paidEarlier ∧ w.sameDeal = some true) ∨ w.registeredEarlier ∨
+    (w.trustTransferred = some true ∧ w.guaranteeRefund = some true)
+
+/-- 상속 개시 때 그 물건이 피상속인의 것이었다. 소유자의 명의신탁으로 보존등기 명의만 받은 사람은, 부동산실명법 제4조 제1항·제2항에 따라
+명의신탁약정과 그 등기에 의한 물권변동이 무효이므로 소유자가 아니다(같은 항 단서는 계약의 상대방이 있는 계약명의신탁에 관한 것이다).
+같은 법 제8조의 특례(종교단체 명의로 산하 조직이 보유한 부동산 등)는 다루지 않는다. -/
+def DecedentHeld (w : World) : Prop :=
+  w.decedentOwned ∧ ¬ (w.decedentNominee = some true ∧ w.registryActApplies = some true)
 
 /-- 원인별 취득 경로. 유상승계 밖의 등기 필요 원인은 등기로만 취득한다.
-    [법리] 대물변제는 등기를 마쳐야 한다(98두17067). 담보 목적은 청산 전 등기 없이는 취득이 아니다(2000두499).
-    [법리] 명의신탁 해지는 승소판결만으로는 취득이 아니다(2000두9311). -/
+    [법리] 대물변제는 등기를 마쳐야 한다(98두17067).
+    [법리 security_settlement] 채권 담보로 가등기를 하고 본등기 서류를 받아 두었어도 「가등기담보 등에 관한 법률」 제3조·제4조의 청산절차를
+    모두 거치기 전에는 사실상 취득이 없다(2000두499).
+    [법리] 명의신탁 해지는 승소판결만으로는 취득이 아니다(2000두9311).
+    [법리 replot] 시행자로부터 체비지를 양수한 사람은 인도받거나 체비지대장에 등재된 때 취득한다(2003두7453).
+    차량은 승계취득에 한해 과세하고(제105조 제2항 단서), 수입한 차량은 실수요자가 인도받는 날(또는 계약상 잔금지급일)에 처음 승계취득한다
+    (시행령 제73조 제9항). [법리 vehicle_end_user] 실수요자란 제조자·판매회사에 대응하는 수요자다(2004두6426, 2011두22198).
+    상속인은 상속받는 물건을 취득한 것으로 본다(제105조 제9항, 제7조 제7항). -/
 def Acquired (w : World) : Prop :=
   match w.cause with
-  | .sale => ByTitle w ∨ ByPayment w ∨ w.replotLandDelivered
+  | .sale => ByTitle w ∨ ByPayment w
   | .gift => ByTitle w ∨ w.buyerParty
+  | .security => ByTitle w ∨ w.securitySettled = some true
   -- 상속인은 "상속받는 물건"을 취득한 것으로 본다(제105조 제9항, 제7조 제7항). 피상속인의 것이 아니면 상속받는 물건이 아니다.
-  | .inheritance => w.decedentOwned
+  -- 상속등기를 마쳤으면 소유권이전의 형식에 의한 취득이다([법리] 84누52, 2005두9491).
+  | .inheritance => ByTitle w ∨ DecedentHeld w
   | .prescription => ByTitle w ∨ w.prescriptionDone
   -- [법리] 2025두33790: 수익권이 부동산 이전청구권이 아니라 금전청구권이면 부동산을 취득한 것이 아니다.
   | .beneficiary => ByTitle w ∨ w.canClaimConveyance
   -- 연부 취득은 연부금 지급일에 지급분만큼 취득한다(시행령 제73조 제5항, 85누10).
   | .installment => ByTitle w ∨ w.installmentPaid
+  | .replotLand => ByTitle w ∨ w.replotLandDelivered
+  | .vehicleImport => w.vehicleUse = some .ownUse ∧ w.vehicleDelivered = some true
   | _ => ByTitle w
+
+/-- 상속받은 과세대상 주택이 모두 고급주택이다: 대지면적 662㎡ 초과이고 건물 시가표준액 2,500만원 초과(시행령 제84조의3 제2항 제2호,
+대통령령 제16673호~제16928호, 2000. 1. 1.~2000. 12. 31.의 문언만 확인했다). 주거용이 아니면 애초에 주택이 아니다. -/
+def AllLuxuryHouses (w : World) : Prop :=
+  20000101 ≤ w.date ∧ w.date < 20010101 ∧ w.houses ≠ [] ∧ ∀ h ∈ w.houses, 662 < h.1 ∧ 25000000 < h.2
+
+/-- 1995년부터 2010년까지의 상속 비과세(제110조 제3호): 1가구 1주택(시행령 제79조의5: 고급주택은 뺀다)과 제261조 제1항의 감면대상 농지. -/
+def InheritExempt (w : World) : Prop :=
+  19950101 ≤ w.date ∧ w.date < 20110101 ∧
+    ((w.oneHouse ∧ ¬ AllLuxuryHouses w) ∨ (w.farmExempt ∧ w.farmland ≠ some false))
 
 /-- 비과세 (구 제110조, 현행 제9조). 조문에 열거된 것만이다(91누10411). `Cause`로 가를 수 있는 것만 담는다.
     * 신탁: 「신탁법」 신탁에만 적용하고 명의신탁에는 넓히지 않는다(84누52, 88누919). 주택조합의 조합원 취득 간주분은
       빠진다(제110조 제1호 단서, 2006두15929). 2009. 1. 1. 이후 성립분은 비조합원용 부동산 취득도 빠진다
       (제9302호 부칙 제3조).
-    * 상속: 1994. 12. 31.까지 전부 비과세. 1995년부터의 1가구 1주택·자경농지 한정 비과세는 담지 않았다.
-    * 공유물 분할: 2010. 12. 31.까지. 2011년부터는 세율특례(제15조)라 과세다.
+      [법리 union_trust] 주택조합의 신탁취득 가운데 조합원용이 아닌 부분은 단서(조합원 간의 신탁재산 취득)에 들지 않는다(2006두9320, 2006두15929, 2011두532).
+    * 상속: 1994. 12. 31.까지 전부 비과세. 1995년부터 2010년까지는 1가구 1주택(고급주택 제외)과 감면대상 농지만 비과세다(제110조 제3호).
+    * 공유물 분할: 2010. 12. 31.까지. 2011년부터는 세율특례(제15조)라 과세다. [법리 partition_literal] 구분소유적 공유관계를
+      풀려고 명의신탁 해지를 원인으로 마친 지분이전등기는 "공유권의 분할로 인한 취득"이 아니다(91누10411, 2002두2079).
     * 재산분할: 2008. 1. 1.(제8835호)부터 2010. 12. 31.까지. 2011년부터는 세율특례다.
     환매·합병·건축물 이전·토지 환매권 비과세는 해당 `Cause`가 없어 담지 않았다. -/
 def NonTaxed (w : World) : Prop :=
+  (w.cause = .inheritance ∧ InheritExempt w) ∨
   (w.cause = .statutoryTrust ∧ ¬ w.memberShare ∧ ¬ (20090101 ≤ w.date ∧ w.nonMemberShare))
     ∨ (w.cause = .inheritance ∧ w.date < 19950101)
     ∨ (w.cause = .partition ∧ w.date < 20110101)
@@ -345,6 +416,11 @@ def PropertyLiable (w : World) : Prop :=
   ¬ AlreadyAcquired w ∧ Acquired w ∧ ¬ Void w ∧ ¬ Undone w ∧ ¬ NonTaxed w ∧ ¬ w.donationConditioned ∧ ¬ w.memberShare ∧
   ¬ w.stateAcquirer
 
+/-- 취득이 있어도 그 취득에 취득세를 매기지 못하게 하는 그 밖의 사정(이미 취득함, 등기·계약의 무효, 법정 기간 안의 해제, 기부채납 조건,
+조합원 취득 간주, 국가 등의 취득). `¬ Excepted w → Liable w`는 이런 사정이 없으면 납세의무가 성립한다는 뜻이다. -/
+def Excepted (w : World) : Prop :=
+  AlreadyAcquired w ∨ Void w ∨ Undone w ∨ w.donationConditioned ∨ w.memberShare ∨ w.stateAcquirer
+
 /-! ## 건축·재개발 -/
 
 /-- 건축에 의한 취득 (시행령 제73조 제4항, 제20조 제6항).
@@ -352,7 +428,7 @@ def PropertyLiable (w : World) : Prop :=
 def BuildingLiable (w : World) : Prop :=
   (w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ w.vestsInState ∧ ¬ w.donationConditioned
 
-/-- [법리] 재개발 아파트는 분양처분 고시 전에는 취득 대상이 아니다(2001두11090, 2002두12762). -/
+/-- [법리 redevelopment] 재개발 아파트는 분양처분 고시 전에는 취득 대상이 아니다(2001두11090, 2002두12762, 2003두4515). -/
 def RedevelopmentLiable (w : World) : Prop := w.allotmentNotified
 
 /-! ## 과점주주 -/
@@ -362,7 +438,8 @@ def Majority (d : Date) (r : Nat) : Prop :=
   if d < 20080101 then 5100 ≤ r else 5000 < r
 
 /-- 새로 과점주주가 되었거나 비율이 늘었고, 어느 쪽이든 이전 최고비율을 넘는다
-    (시행령 제78조 제2항·제3항, 현행 제11조; [법리] 집단 전체 비율로 판단한다, 2002두1144·2007두10297).
+    (시행령 제78조 제2항·제3항, 현행 제11조; [법리 group_ratio] 집단 전체 비율로 판단한다, 2002두1144·2007두10297·2012두12495).
+    [법리 real_shares] 비율은 명의가 아니라 주주권을 실질적으로 행사하는 주식으로 센다(2011두26046, 2014두13706).
     제3항(다시 과점주주가 된 경우) 때문에 새로 과점주주가 된 쪽에도 `priorMax` 요건이 붙는다. -/
 def Increased (w : World) : Prop :=
   w.priorMax < w.ratioAfter ∧ (¬ Majority w.date w.ratioBefore ∨ w.ratioBefore < w.ratioAfter)
@@ -374,20 +451,28 @@ def SourceOk (w : World) : Prop :=
 /-- 설립 시 발행 주식 제외(1997. 10. 1.부터). -/
 def IncorporationExcluded (w : World) : Prop := 19971001 ≤ w.date ∧ w.atIncorporation
 
-/-- [법리] 과점주주가 되기 전에 소급 해제된 부동산은 소유권이 매도인에게 돌아가 법인 재산이 아니다(85누1008, 2011두28714).
-    [법리] 신탁한 부동산은 법인 보유 부동산이 아니다(2014두36266, 2011두28714). 2016. 1. 1.부터는 포함(제13636호). -/
+/-- 과점주주가 지분을 취득하기 전에 법인 앞으로 된 부동산이 매도인에게 복귀했다. [법리 rescission_reverts] 매수인 앞으로 등기한 뒤 매매계약을
+합의해제하고 원상회복하기로 했으면 계약의 소급적 소멸을 목적으로 한 것이고, 소유권은 말소등기를 하지 않았어도 당연히 매도인에게 복귀한다
+(85누1008, 2011두28714). -/
+def Reverted (w : World) : Prop :=
+  w.corpReturnAgreed = some true ∧ ∃ r s, w.corpRescindDay = some r ∧ w.shareDay = some s ∧ r < s
+
+/-- 간주취득의 대상인 "당해 법인의 부동산"(구 제105조 제6항).
+    [법리 trust_property] 수탁자에게 소유권이 이전된 신탁 부동산은 특별한 사정이 없는 한 법인이 보유하는 부동산이 아니다(2014두36266, 2011두28714).
+    2016. 1. 1.부터는 포함(제13636호). 매도인에게 복귀한 부동산은 법인의 것이 아니다(`Reverted`). -/
 def CountedProperty (w : World) : Prop :=
-  w.corpHasProperty ∧ (w.date < 20160101 → ¬ w.corpPropertyInTrust) ∧ ¬ w.corpPropertyRescinded
+  w.corpHasProperty ∧ (w.date < 20160101 → w.corpPropertyInTrust → w.special = some true) ∧ ¬ Reverted w
 
 /-- 과점주주가 되거나 비율이 늘어난 사건 자체. `ShareLiable`에서 실질 행사·명의회복·과세대상 재산·비과세를 뺀 것. -/
 def ShareEvent (w : World) : Prop :=
   w.sharesAcquired ∧ Majority w.date w.ratioAfter ∧ Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w
 
 /-- [법리] 주주권을 실질적으로 행사할 지위가 있어야 한다(78누333, 92누11138).
-    [법리] 기부채납 조건으로 비과세된 법인 부동산은 간주취득도 비과세다(2009두20816). -/
+    [법리 donation_deemed] 기부채납 조건으로 비과세된 법인 부동산은, 과점주주가 기부채납의 효력을 부인할 수 없는 이상 간주취득도 비과세다(2009두20816). -/
 def ShareLiable (w : World) : Prop :=
   w.sharesAcquired ∧ ¬ w.nameRecoveryOnly ∧ w.canExercise ∧ Majority w.date w.ratioAfter ∧
-    Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w ∧ CountedProperty w ∧ ¬ w.holderExempt ∧ ¬ w.corpPropertyDonation
+    Increased w ∧ SourceOk w ∧ ¬ IncorporationExcluded w ∧ CountedProperty w ∧ ¬ w.holderExempt ∧
+    ¬ (w.corpPropertyDonation ∧ w.donationBinding)
 
 /-! ## 지목변경 -/
 
@@ -411,7 +496,7 @@ def monthNo (d : Date) : Nat := d / 10000 * 12 + d / 100 % 100
 
 /-- 취득 뒤의 일이 이미 성립한 취득세 조세채권에 영향을 주지 않는다.
 [법리] 취득세는 취득행위에 매기는 행위세이므로 일단 적법하게 취득하면 그 뒤의 합의해제, 해제조건의 성취·해제권의 행사는
-영향이 없다(87누377, 98두14228, 99두6651). 계약에서 정한 조건이 사후에 성취되어 대금이 감액된 것(2015두57345 s10),
+영향이 없다(87누377, 98두14228, 99두6651). [법리 post_price_cut] 계약에서 정한 조건이 사후에 성취되어 대금이 감액된 것도 특별한 사정이 없는 한 같고(2015두57345 s10),
 취득 물건이 멸실된 것(78누204 s14)도 같다.
 등기 없는 취득은 2001. 1. 1.부터 시행령 단서(취득 후 법정 기간 안의 해제가 법정 서류로 입증되면 취득이 아니다)가 있다. 그 기간은 30일에서
 60일, 취득일이 속하는 달의 말일부터 3개월로 늘었고 해제권에 의한 해제도 든다. 그래서 합의해제·해제권 행사는 그 전이거나, 등기를 했거나, 해제가 취득한 달부터
@@ -422,7 +507,7 @@ def ClaimStands (w : World) : Prop :=
     | some .agreedRescission | some .conditionOrRight =>
         w.date < 20010101 ∨ w.registeredOwn ∨
           ∃ a p, w.acqDay = some a ∧ w.postDay = some p ∧ monthNo a + 4 ≤ monthNo p
-    | some .priceCut => w.registeredOwn
+    | some .priceCut => w.registeredOwn ∧ w.special ≠ some true
     | some .loss => True
     | none => False
 
@@ -432,12 +517,14 @@ def ClaimStands (w : World) : Prop :=
 * 정비기반시설의 무상양도: 준공인가되어 관리청에 준공인가통지를 한 때 양도된 것으로 본다(구 도시정비법 제65조 제2항·제4항).
   [법리] 계약일을 상정할 수 없는 무상승계취득이라 그 소유권변동 때가 취득 시기다(2019두53075 s18, s25~s27).
 * 점유취득시효: [법리] 시효가 완성되면 그 자체로 사실상의 취득이 있다(2003두13342 s7). 2022. 1. 1.부터는 등기일·등록일이 취득일이므로
-  (시행령 제20조 제12항, 2021. 12. 31. 신설) 그 전에 완성된 것만 말한다. -/
+  (시행령 제20조 제12항, 2021. 12. 31. 신설) 그 전에 완성된 것만 말한다.
+* 시행자로부터 양수한 체비지: [법리 replot] 인도받거나 체비지대장에 등재된 때 취득행위가 있다(2003두7453 s14). -/
 def AcquiredOn (w : World) (d : Date) : Prop :=
   match w.timing with
   | some .promoterContribution => w.incorporationDay = some d ∧ ∃ r, w.regDay = some r ∧ d ≤ r
   | some .renewalFacility => w.completionNoticeDay = some d
   | some .prescription => w.prescriptionDone ∧ w.prescriptionDay = some d ∧ d < 20220101
+  | some .replotLand => w.replotDay = some d
   | none => False
 
 /-- 부과제척기간(부과할 수 있는 날부터 5년, 부정행위는 10년. 구 지방세법 제30조의2 1987~, 제30조의4)이 지났다.
@@ -493,18 +580,18 @@ def DeemedMembers (w : World) : Prop := w.unionKind = some .housing ∧ w.member
 
 /-- 비조합원용 토지의 취득 시기를 사용검사일(재건축은 이전고시 다음 날)로 보는 규정이 적용된다(구 시행령 제73조 제5항,
 대통령령 제21217호, 2009. 1. 1.~). [법리] 조합원에게서 신탁받아 취득하고 신탁등기를 병행한 토지에만 적용되고, 신탁받은 금전으로 사서
-조합 명의로 등기한 토지는 잔금지급일·등기일에 이미 취득했다(2011두532 s16·s17). -/
+조합 명의로 등기한 토지는 잔금지급일·등기일에 이미 취득했다(2011두532 s16·s17, [법리 union_money_land]). -/
 def InspectionTiming (w : World) : Prop :=
   20090101 ≤ w.date ∧ w.unionSource = some .trustedLand
 
 /-- 제3자에게서 매입하며 이미 취득세를 낸 토지의 면적 전부가 조합원 외의 자에게 귀속된 토지에 든다(그 부분을 다시 신고한 것은 이중이다).
 [법리] 신탁받은 토지와 매입한 토지가 하나의 사업부지로 쓰여 실지귀속을 가릴 수 없으면 매입한 토지가 먼저 조합원 외의 자에게
-귀속된 것으로 본다(2010두1804 s13). 매입 면적이 귀속 면적을 넘으면 넘는 만큼은 들지 않는다. -/
+귀속된 것으로 본다. 특별한 사정이 있으면 그렇지 않다(2010두1804 s13). 매입 면적이 귀속 면적을 넘으면 넘는 만큼은 들지 않는다. -/
 def PurchasedAllNonMember (w : World) : Prop :=
-  w.singleSite = some true ∧ ∃ t n, w.thirdPartyArea = some t ∧ w.nonMemberArea = some n ∧ t ≤ n
+  w.singleSite = some true ∧ w.special ≠ some true ∧ ∃ t n, w.thirdPartyArea = some t ∧ w.nonMemberArea = some n ∧ t ≤ n
 
 /-- 실수요자의 취득이 아니어서 과세대상에서 빠지는 차량 취득이다(시행령 제73조 제6항·제9항). [법리] 제조회사의 제조와 판매회사의
-판매용 취득만 빠진다. 판매 목적이 아니면 용도와 관계없이 실수요자다(2004두6426 s7). -/
+판매용 취득만 빠진다. 판매 목적이 아니면 용도와 관계없이 실수요자다(2004두6426 s7, 2011두22198). -/
 def VehicleNotEndUser (w : World) : Prop :=
   w.vehicleUse = some .madeForSale ∨ w.vehicleUse = some .resale
 
@@ -522,6 +609,13 @@ def Liable (w : World) : Prop :=
   | .shares => ShareLiable w
   | .landCategory => CategoryLiable w
   | .trustorChange => TrustorLiable w
+
+/-- 과세물건을 취득했고 비과세가 아니면, 그 밖의 사정이 없는 한 납세의무가 성립한다. -/
+theorem liable_of_acquired {w : World} (hs : w.subject = .property) (ha : Acquired w) (hn : ¬ NonTaxed w)
+    (he : ¬ Excepted w) : Liable w := by
+  simp only [Excepted, not_or] at he
+  simp only [Liable, hs]
+  exact ⟨he.1, ha, he.2.1, he.2.2.1, hn, he.2.2.2.1, he.2.2.2.2.1, he.2.2.2.2.2⟩
 
 /-- 모델의 출발점. 판례 파일의 `consistent`가 필요한 필드만 바꾼다. -/
 def World.base : World where
@@ -560,7 +654,7 @@ def World.base : World where
   corpPropertyInTrust := False
   holderExempt := False
   corpPropertyDonation := False
-  corpPropertyRescinded := False
+  donationBinding := False
   valueIncreased := False
   ownsLand := False
   byReplotting := False

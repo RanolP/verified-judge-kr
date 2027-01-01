@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s15] 원문: "이는 등록세중과세대상인 등기에 해당한다고 할 것이니 같은 취지의원심판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: corp_own_acquisition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,16 +39,16 @@ structure Findings (w : World) : Prop where
   f5 : w.tax = .registration
   /-- [s15] 원문: "원고법인의 설립이후 5년 이내에 취득한 부동산의 등기" -/
   f6 : w.eventKind = .establishment
+  /-- [s15] 원문: "원고법인이 그 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 경락취득한 부동산" -/
+  f7 : w.acqLink = some .corpBusiness
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "원고법인의 설립이후 5년 이내에 취득한 부동산의 등기인 이상" -/
   a1 : Within5y w
-  /-- [s15] 원문: "원고법인이 그 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 경락취득한 부동산" -/
-  a2 : w.related
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Scope w := by
-  exact Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, ⟨by simp [decreeHas, hf.f2], Or.inr ⟨11751, hf.f3, by decide⟩⟩, ha.a1, ha.a2⟩))
+  exact Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, ⟨by simp [decreeHas, hf.f2], Or.inr ⟨11751, hf.f3, by decide⟩⟩, ha.a1, by simp [hf.f7, hf.f6]⟩))
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +58,10 @@ def model : World :=
     decreeAsOf := some 11751
     eventDate := some 19830101
     acqDate := some 19860101
-    related := True }
+    acqLink := some .corpBusiness }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨⟨19830101, 19860101, rfl, rfl, by decide, by decide⟩, trivial⟩⟩
+  refine ⟨by constructor <;> simp [model, World.base], ⟨19830101, 19860101, rfl, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -181,7 +181,11 @@
    ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 이 쟁점에서 판단한 것은 원고들이 각 신탁등기 시점에 토지(와 진입로 지분)를 사실상 취득했다는 것뿐이다(과세표준·등록세는 다른 상고이유다)."
+   }
   }
  ]
 }

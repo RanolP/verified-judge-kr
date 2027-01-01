@@ -22,10 +22,10 @@ namespace I2
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s30] 원문: "조세회피의 목적이 부정되지 않는 한 이 사건 조항을 적용하여 증여로 의제하여 과세할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: target_legal_registry
+이 판결이 스스로 세운 법리로 증명함: bond_registrable
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것, 이하 ‘구 상증세법’이라 한다) 제45조의2에 따라" -/
   f1 : w.lawBefore = some 8828
@@ -35,22 +35,20 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .bondRegister
   /-- [s30] 원문: "소외 2가 원고 앞으로 최초로 명의신탁한 기명식 전환사채이므로" -/
   f4 : w.origin = .initial
-  /-- [s17] 원문: "원고가 소외 2에게 이 사건 각 전환사채의 주식전환 등에 관한 포괄적인 권한을 위임한 것으로 보인다는 원심의 사실인정" -/
-  f5 : w.consent = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "이 사건 각 전환사채 중 원고 명의로 인수한 것은 소외 2가 원고 앞으로 최초로 명의신탁한 기명식 전환사채이므로" -/
   a1 : w.ownerDiffers
+  /-- [s17] 원문: "원고가 소외 2에게 이 사건 각 전환사채의 주식전환 등에 관한 포괄적인 권한을 위임한 것으로 보인다는 원심의 사실인정" -/
+  a2 : w.consent = some true
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w := by
-  refine ⟨?_, ?_⟩
-  · have _ := hf.f4
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-    · simp [Has, hf.f1]
-    · simp [Target, hf.f2]
-    · simp [Recorded, hf.f3]
-  · simp [Unilateral, hf.f5]
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f2]
+  · simp [Recorded, hf.f3]
+  · simp [Unilateral, ha.a2]
 
 #assert_no_extra_axioms holding
 
@@ -65,7 +63,7 @@ def model : World :=
     consent := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -96,11 +94,11 @@ structure Findings (w : World) : Prop where
   f5 : w.origin = .bondConversion
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.priorDeemable → Repeated w := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) : w.priorDeemable → ¬ w.severed → Repeated w := by
+  intro h hs
   refine Or.inl ?_
   simp only [hf.f5]
-  exact Or.inr h
+  exact ⟨Or.inr h, hs⟩
 
 #assert_no_extra_axioms partial_holding
 

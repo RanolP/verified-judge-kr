@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s13] 원문: "도로교통법 제41조 제1항의 규정을 위반하여 운전한 것으로 볼 수 없다고 판시한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: closed_premises
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -33,15 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.place = some .premises
   /-- [s13] 원문: "도로교통법 제41조 제1항" -/
   f4 : w.citesArt41 = true
+  /-- [s13] 원문: "정·후문에서 수위 및 주차관리 근로학생의 엄격한 통제하에서 교직원외 일반인과 학생들의 차량출입을 통제하면서, 다만 교직원과 학교업무에 용무가 있는 자들의 차량만으로 용무를 확인하여 운전면허증을 수위실에 보관시킨 후 출입증을 교부하여 이를 부착한 상태로 출입 및 주차를 허용하고 있고, 용무가 없는 일반인이나 중·고등학생의 보행출입도 통제하고 있으며" -/
+  f5 : w.usersLimited = true
+  /-- [s13] 원문: "교통질서 유지를 위하여 경찰 등에 의뢰한 바 없이 순찰하는 수위 등이 자주적으로 관리·통제하고 있는 사실을 인정할 수 있으므로" -/
+  f6 : w.selfManaged = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "불특정 다수의 사람 또는 차량의 통행을 위하여 공개된 장소로 일반 교통경찰권이 미치는 공공성이 있는 곳으로는 볼 수 없어 도로교통법 제2조 제1호에서 말하는 도로로 볼 수 없다" -/
-  a1 : ¬ w.openToPublic
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
+theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
+  have ho : ¬ OpenPlace w := fun h => h.2 ⟨hf.f5, hf.f6⟩
   refine not_drunk_of_not_place w ?_
-  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f4, hf.f3, ha.a1]
+  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f4, hf.f3, ho]
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +51,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDri
 def model : World :=
   { World.base with
     place := some .premises
-    citesArt41 := true }
+    citesArt41 := true
+    usersLimited := true
+    selfManaged := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

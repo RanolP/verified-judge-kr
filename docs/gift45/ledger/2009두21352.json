@@ -108,16 +108,20 @@
     }
    ],
    "assessments": [],
-   "goal": "Repeated w",
+   "goal": "¬ w.severed → Repeated w",
    "doctrines_used": [
-    "bonus_issue"
+    "bonus_issue_earnings"
    ],
    "status": "proved",
-   "proof": "simp [Repeated, hf.f3]",
+   "proof": "intro hs\nexact Or.inl (by simpa [hf.f3] using hs)",
    "model": "lawBefore := some 8828\nasset := .share\norigin := .bonusIssue",
    "note": "s10은 원심의 인정·판단을 소개하고 정당하다고 한 문장이다. m1의 제8825호는 소득세법의 공포번호라 쓰지 않았다. 법리가 말한 '특별한 사정'은 판단되지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s10)은 무상주에 증여의제 규정이 적용되지 않는다는 것이고, 법리(s9)가 유보한 특별한 사정은 주장도 판단도 없다(s10)"
+   },
    "same_case_doctrine": [
-    "bonus_issue"
+    "bonus_issue_earnings"
    ]
   }
  ]

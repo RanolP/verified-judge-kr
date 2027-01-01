@@ -1115,7 +1115,9 @@
    "proof": "intro ⟨_, ht, _⟩\nsimp [TypeMet, hf.f3, ha.a1] at ht",
    "model": "lawBefore := some 10423\ndecreeBefore := some 20619\nform := .nonCollection\nclaimHeld := false",
    "note": "s9의 '국가가 100% 출자하여 설립'은 1999년 설립 당시의 사실이고 행위 당시(2007 사업연도) 지분을 말하는 구절이 없어 tiesFromTaxpayer로 옮기지 않았다. 하급심 보강: 채권 보유 여부(a1)는 대법원의 법적 판단이고 원심·제1심은 반대로 채권이 있다고 보았으므로(s39, b117) 하급심 사실에서 끌어낼 수 없다. 더한 하급심 명제 없음.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "claim_held"
+   ]
   }
  ],
  "lower_sources": [

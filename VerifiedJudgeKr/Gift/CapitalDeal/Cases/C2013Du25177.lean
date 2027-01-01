@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s15] 원문: "이 사건 처분은 위법하다"
 
-이 판결이 스스로 세운 법리로 증명함: complete_limit, gift_not_reorg
+이 판결이 스스로 세운 법리로 증명함: gift_not_reorg, limit_corp_gift
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "법 제2조 제3항, 제42조 제1항 제3호를 적용하여 증여세를 부과" -/
   f1 : w.basis = some .reorg
@@ -33,17 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.assetGiftToCorp = true
   /-- [s14] 원문: "익금에 산입하여 2007 사업연도 법인세 6,412,974,260원을 신고·납부" -/
   f3 : w.corpTaxPaid = true
+  /-- [s14] 원문: "이 사건 주식 증여일 당시 결손금이 없는 법인" -/
+  f4 : w.lossCap = some 0
+  /-- [s14] 원문: "2007. 10. 19. 소외 2 회사에 이 사건 주식을 증여" -/
+  f5 : w.giftDate = some 20071019
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "소외 2 회사는 이 사건 주식 증여일 당시 결손금이 없는 법인" -/
-  a1 : w.outsideSpecificCorp
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w ∧ ¬ GeneralClauseOk w := by
-  refine ⟨fun h => ?_, fun h => h.1 ⟨hf.f2, hf.f3, ha.a1⟩⟩
-  have := h.reorgForm hf.f1
-  rw [hf.f2] at this
-  exact Bool.noConfusion this
+theorem holding (w : World) (hf : Findings w) : ¬ Lawful w ∧ (w.suspended ∨ ¬ GeneralClauseOk w) := by
+  refine ⟨fun h => ?_, ?_⟩
+  · have := h.reorgForm hf.f1
+    rw [hf.f2] at this
+    exact Bool.noConfusion this
+  · by_cases hs : w.suspended
+    · exact Or.inl hs
+    · exact Or.inr fun h => h.1 ⟨hf.f2, hf.f3, hs, ⟨_, hf.f4, by decide⟩, _, hf.f5, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +55,11 @@ def model : World :=
     basis := some .reorg
     assetGiftToCorp := true
     corpTaxPaid := true
-    outsideSpecificCorp := True }
+    lossCap := some 0
+    giftDate := some 20071019 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

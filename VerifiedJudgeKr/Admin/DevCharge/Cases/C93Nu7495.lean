@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: build_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "1993.6.11. 법률 제4563호로 개정되기 전의 것" -/
   f1 : w.oldActApplied = some true
@@ -33,18 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.assumedEnd = some .buildStart
   /-- [s12] 원문: "아파트와 연립주택의 건축공사를 착공하여 그 기초공사를 마치고 구 건축법(1991.5.31. 법률 제4381호로 전문 개정되기 전의 것) 제7조의2의 규정에 따라 중간검사를 받은 사실" -/
   f3 : w.startEarlier = some true
-  /-- [s12] 원문: "주택건설사업계획의 승인을 받아" -/
-  f4 : w.planApproved = some true
-  /-- [s12] 원문: "이 사건 토지를 벌목하고 굴삭기와 덤프트럭을 이용하여 평탄화시켜" -/
-  f5 : w.landWork = some true
+  /-- [s12] 원문: "1989. 7.초경까지 대지조성을 마친 후 아파트와 연립주택의 건축공사를 착공하여" -/
+  f6 : w.gradedBeforeStart = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "평탄화시켜 1989. 7.초경까지 대지조성을 마친 후 아파트와 연립주택의 건축공사를 착공하여" -/
-  a1 : w.developedThen
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EndSupported w := by
-  exact ⟨.buildStart, hf.f2, hf.f3, ha.a1, Or.inl (Or.inl hf.f1)⟩
+theorem holding (w : World) (hf : Findings w) : EndSupported w := by
+  exact ⟨.buildStart, hf.f2, hf.f3, Or.inl ⟨Or.inl hf.f1, Or.inr hf.f6⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,12 +47,10 @@ def model : World :=
     oldActApplied := some true
     assumedEnd := some .buildStart
     startEarlier := some true
-    planApproved := some true
-    landWork := some true
-    developedThen := True }
+    gradedBeforeStart := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

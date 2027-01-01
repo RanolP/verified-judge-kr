@@ -27,21 +27,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: claim_held
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "그 회수 지연을 비정상적인 행위로 보아 부당행위계산부인을 하여 인정이자를 익금산입한 처분" -/
   f1 : w.form = .nonCollection
-  /-- [s9] 원문: "소외 6에 대하여 그에 따른 구상금채권을 포기하였다고 보았음에도" -/
-  f2 : w.claimHeld = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "특수관계자인 소외 6을 제외한 채" -/
-  a1 : Related w
+  /-- [s9] 원문: "소외 6에 대하여 그에 따른 구상금채권을 포기하였다고 보았음에도" -/
+  a2 : w.claimHeld = false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_type
-  simp [TypeMet, hf.f1, hf.f2]
+  simp [TypeMet, hf.f1, ha.a2]
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +47,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w
 def model : World :=
   { World.base with
     form := .nonCollection
-    claimHeld := false
-    tiesFromTaxpayer := [.officerOrEmployee] }
+    claimHeld := false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

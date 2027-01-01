@@ -281,7 +281,10 @@
    ],
    "goal": "¬ DrunkDriving w",
    "note": "원심 a25가 조작의 정도(시동·기어·액셀)와 차가 사고로 움직일 수 없는 상태였다는 사실을 채웠다. 발진할 수 없었던 차에서는 발진조작을 마쳤다고 볼 수 없다는 것은 이 판결 자신이 말한 법리(launch)이므로 독립한 검증이 아니다.",
-   "proof": "apply not_drunk_of_not_driving\nsimp [Driving, hf.f3, hf.f4]"
+   "proof": "apply not_drunk_of_not_driving\nsimp [Driving, hf.f3, hf.f4]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

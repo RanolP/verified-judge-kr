@@ -420,14 +420,14 @@
      "name": "a1",
      "src": "s20",
      "quote": "위 부동산은 법인의 관광호텔업 수행에 필요적으로 소요되는 고정재산재적 성질을 갖는 것으로서",
-     "prop": "w.directUse",
+     "prop": "DirectUse w",
      "note": "s16의 법리(당해 업종에 사용하기 위한 부동산 = 그 업종 수행에 필요한 고정재산적 부동산)에 따른 원심 판단을 대법원이 정당하다고 했다"
     },
     {
      "name": "a2",
      "src": "a24",
      "quote": "관광호텔업 등의 사업목적에 따라",
-     "prop": "w.exemptIndustry",
+     "prop": "ExemptIndustry w",
      "accepted": {
       "how": "affirmed",
       "src": "s20",

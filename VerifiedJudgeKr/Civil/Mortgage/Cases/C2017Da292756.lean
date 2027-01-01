@@ -22,26 +22,32 @@ namespace I1
 법원의 결론: 먼저 우선변제받은 만큼 나머지 목적물의 최고액이 준다
 [s32] 원문: "당초의 채권최고액 39억 원에서 위 금액을 공제한 나머지 732,990,412원에 대하여만 우선변제권을 행사할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: max_deduct
+이 판결이 스스로 세운 법리로 증명함: voluntary_surety
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "채무자 우양주택 소유 부동산들과 물상보증인 소외인 소유 부동산들에 채권최고액 65억 원의 공동근저당권을 설정받았다가" -/
   f1 : w.kind = some .keun
   /-- [s19] 원문: "채무자 우양주택 소유 부동산들과 물상보증인 소외인 소유 부동산들에 채권최고액 65억 원의 공동근저당권을 설정받았다가" -/
   f2 : w.jointLien = some true
-  /-- [s24] 원문: "우양주택은 그 부동산들을 매각하여 2015. 4. 21. 피고 부림에 21억 원을 변제하였는데" -/
-  f3 : w.receipt = some .voluntarySale
+  /-- [s23] 원문: "선행경매절차에서 우양주택 소유 부동산들 중 일부가 매각되었고, 피고 부림은 1번 채권 전부를 청구하여 2014. 11. 17. 2,349,438,592원을 배당받고" -/
+  f3 : w.receipt = some .auctionDividend
   /-- [s19] 원문: "채무자 우양주택 소유 부동산들" -/
   f4 : w.ownerA = some .debtor
   /-- [s19] 원문: "물상보증인 소외인 소유 부동산들" -/
   f5 : w.ownerB = some .surety
   /-- [s19] 원문: "그 후 채권최고액을 39억 원으로 변경하였다" -/
   f6 : w.maxAmount = some 3900000000
+  /-- [s24] 원문: "우양주택은 그 부동산들을 매각하여 2015. 4. 21. 피고 부림에 21억 원을 변제하였는데" -/
+  f7 : w.receipt2 = some .voluntarySale
+  /-- [s23] 원문: "2,349,438,592원을 배당받고 이를 1번 채권에 충당하였다" -/
+  f8 : w.received = some 2349438592
+  /-- [s24] 원문: "1번 채권 중 원금 전부와 연체이자 일부인 817,570,996원의 변제에 충당하여" -/
+  f9 : w.received2 = some 817570996
 
-theorem holding (w : World) (hf : Findings w) : ReducesMax w := by
-  exact ⟨hf.f1, hf.f2, _, hf.f3, Or.inr (Or.inl ⟨rfl, hf.f4, hf.f5⟩)⟩
+theorem holding (w : World) (hf : Findings w) : RemainingMaxTwo w 732990412 := by
+  refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, ⟨_, hf.f7, Or.inr (Or.inl ⟨rfl, hf.f4, hf.f5⟩)⟩, _, _, _, hf.f6, hf.f8, hf.f9, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,13 +56,16 @@ def model : World :=
   { World.base with
     kind := some .keun
     jointLien := some true
-    receipt := some .voluntarySale
     ownerA := some .debtor
     ownerB := some .surety
-    maxAmount := some 3900000000 }
+    maxAmount := some 3900000000
+    receipt := some .auctionDividend
+    receipt2 := some .voluntarySale
+    received := some 2349438592
+    received2 := some 817570996 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

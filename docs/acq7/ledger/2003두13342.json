@@ -116,7 +116,8 @@
      "src": "s8",
      "quote": "20년의 점유취득시효가 완성된",
      "prop": "w.prescriptionDone",
-     "note": "원심의 판단을 이 법원이 s8에서 \"정당\"하다고 수긍. 취득시효 완성은 법적 평가라 인정사실에서 옮김"
+     "note": "원심의 판단을 이 법원이 s8에서 \"정당\"하다고 수긍. 취득시효 완성은 법적 평가다. 상고심에서 다툰 것은 완성 여부가 아니라 취득의 시기다",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -127,7 +128,26 @@
     "prescription_time"
    ],
    "goal": "TimeBarred w",
-   "proof": "refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩\n· simp only [AcquiredOn, hf.f3]\n  exact ⟨ha.a1, hf.f4, by decide⟩\n· rw [hf.f2]\n  intro h\n  cases h"
+   "proof": "refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩\n· simp only [AcquiredOn, hf.f3]\n  exact ⟨ha.a1, hf.f4, by decide⟩\n· rw [hf.f2]\n  intro h\n  cases h",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제30조의2",
+      "quote": "지방세는 부과할 수 있는 날로부터 5연간 행사하지 아니할 경우에는 이를 부과할 수 없다.",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "4269"
+     },
+     {
+      "law": "지방세법",
+      "article": "제120조 제1항",
+      "quote": "취득한 날로부터 30일이내에 이를 신고함과 동시에",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "4269"
+     }
+    ]
+   }
   }
  ]
 }

@@ -466,10 +466,30 @@
    "doctrines_used": [],
    "status": "proved",
    "model": "transfer := some 20061211\nothers := [{ kind := .memberRight, owner := .spouse, approval := some 20060125, acquired := some 20060125 }]",
-   "note": "약한 목표: 법 제89조 제2항 본문에 따라 비과세가 배제된다는 것까지다. 단서(시행령 제156조의2 특례)에 해당하는지는 판결이 다루지 않았다. 다툰 점(사업시행인가가 2006. 1. 1. 전이어도 관리처분계획 인가일로 정한다)은 부칙 제12조 제1항을 옮긴 IsHouse가 정한다.",
+   "note": "입주권을 가진 채 주택을 양도해 1세대1주택이 아니라는 결론까지 증명했다(전에는 법 제89조 제2항 본문에 해당한다는 데까지였다). 단서(시행령 제156조의2 특례)에 해당하지 않는다는 것은 목표의 가정으로 드러냈다. 다툰 점(사업시행인가가 2006. 1. 1. 전이어도 관리처분계획 인가일로 정한다)은 부칙 제12조 제1항을 옮긴 IsHouse가 정한다.",
    "same_case_doctrine": [],
-   "goal": "RightDenied w",
-   "proof": "obtain ⟨o, ho, hk, how, hap, hacq, hdis⟩ := hf.f5\nrefine ⟨hf.f4, by simp [LawOn, hf.f1, hf.f3], o, ho, hk, Or.inr (Or.inl how), by simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap], fun t ht => ?_⟩\nrw [hf.f3] at ht\ncases ht\nsimp [Holding.heldAt, hacq, hdis]"
+   "goal": "¬ TwoHouseExcused w → ¬ OneHouse w",
+   "proof": "intro hx\nobtain ⟨o, ho, hk, how, hap, hacq, hdis⟩ := hf.f5\nrefine not_oneHouse_of_other w ho ⟨Or.inr (Or.inl how), ?_, fun t ht => ?_⟩ hx\n· simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap]\n· rw [hf.f3] at ht\n  cases ht\n  simp [Holding.heldAt, hacq, hdis]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 법 제89조 제2항의 적용범위뿐이고(s10), 단서의 특례(시행령 제156조의2)는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제89조 제2항",
+      "quote": "를 보유하다가 그 주택을 양도하는 경우에는 이를 적용하지 아니한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "7837"
+     },
+     {
+      "law": "소득세법",
+      "article": "부칙 제12조 제1항",
+      "quote": "제89조제2항 및 제104조제1항의 개정규정은 2006년 1월 1일 이후 최초로 「도시 및 주거환경정비법」에 따른 주택재개발사업 또는 주택재건축사업의 관리처분계획이 인가된 분부터 적용한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "7837"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

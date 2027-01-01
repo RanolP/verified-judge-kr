@@ -157,7 +157,19 @@
    "note": "\"행사하기 전에\"가 압류뿐 아니라 보상금 지급까지 걸린다고 읽었다. 대법원은 s12에서 원심 판단을 수긍했다.",
    "same_case_doctrine": [
     "no_restitution"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제342조",
+      "quote": "이 경우에는 그 지급 또는 인도전에 압류하여야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "9650"
+     }
+    ]
+   }
   },
   {
    "id": "2010다46756-2",
@@ -200,7 +212,10 @@
     "tax_distribution"
    ],
    "goal": "TaxDistributionExcluded w",
-   "proof": "exact ⟨hf.f3, ⟨_, hf.f1, trivial⟩, Or.inr hf.f2⟩"
+   "proof": "exact ⟨hf.f3, ⟨_, hf.f1, trivial⟩, Or.inr hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

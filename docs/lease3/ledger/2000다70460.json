@@ -108,14 +108,9 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "임차주택의 인도와 전입신고를 마침으로써",
-     "prop": "∃ x : Nat, w.delivered = some x"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "임차주택의 인도와 전입신고를 마침으로써",
-     "prop": "∃ y : Nat, w.registered = some y"
+     "quote": "임차주택의 인도와 전입신고를 마침으로써 주택임대차보호법 제3조 제1항 소정의 대항요건을 갖춘 후",
+     "prop": "∃ x y r : Nat, w.delivered = some x ∧ w.registered = some y ∧ w.rivalDate = some r ∧ x < r ∧ y < r",
+     "note": "같은 문장이 이어서 신탁을 원인으로 한 소유권이전등기를 마쳤다고 적었다. 날짜는 없고 선후만 있다. \"갖춘 후\"를 날짜로 뒤라고 읽었다(같은 날이었다는 말은 없다)."
     },
     {
      "name": "f5",
@@ -124,28 +119,25 @@
      "prop": "w.acquired = some .trust"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "임차주택의 인도와 전입신고를 마침으로써 주택임대차보호법 제3조 제1항 소정의 대항요건을 갖춘 후",
-     "prop": "∃ r : Nat, w.rivalDate = some r ∧ EffectiveBefore w r"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "transferee_final",
     "trustee_full_owner"
    ],
    "status": "proved",
    "model": "delivered := some 19950101\nregistered := some 19950101\nacquired := some .trust\nrivalDate := some 19950601",
-   "note": "[약한 목표] 막는 사유는 보지 않는다. 다툰 점(수탁자가 양수인인가)은 규칙 IsTransferee에서 나온다. 수탁자가 소유권을 대내외적으로 완전히 이전받는다는 것은 91다12608, 종국적·확정적 이전이 양수인의 기준이라는 것은 93다4083, 신탁등기 때의 임대인 지위가 수탁자에게 승계된다는 것은 2012다62561이 말한다. a1은 다투지 않은 선후(대항요건을 갖춘 후 신탁등기)이고 날짜가 없어 판단으로 받았다. 같은 날이었을 가능성은 판결문이 말하지 않는다. 모델의 날짜는 임의의 값이다.",
+   "note": "[약한 목표] 막는 사유는 보지 않는다. 다툰 점(수탁자가 양수인인가)은 규칙 IsTransferee에서 나온다. 수탁자가 소유권을 대내외적으로 완전히 이전받는다는 것은 91다12608, 종국적·확정적 이전이 양수인의 기준이라는 것은 93다4083, 신탁등기 때의 임대인 지위가 수탁자에게 승계된다는 것은 2012다62561이 말한다. a1은 다투지 않은 선후(대항요건을 갖춘 후 신탁등기)이고 날짜가 없어 판단으로 받았다. 같은 날이었을 가능성은 판결문이 말하지 않는다. 모델의 날짜는 임의의 값이다. [강도 점검 2027-01] a1(요건을 갖춘 임차인이라는 판단)을 지우고 원심이 인정한 선후를 f3으로 옮겼다.",
    "same_case_doctrine": [
     "transferee_final",
     "trustee_full_owner"
    ],
    "goal": "LessorSucceeds w",
-   "proof": "obtain ⟨r, hr, he⟩ := ha.a1\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], he⟩",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl⟩, ⟨19950601, rfl, 19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩"
+   "proof": "obtain ⟨x, y, r, hx, hy, hr, hxr, hyr⟩ := hf.f3\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], effective_intro w r x y hx hy hxr hyr⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨19950101, 19950101, 19950601, rfl, rfl, rfl, by decide, by decide⟩, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 판단한 것은 수탁자인 피고가 임대인의 지위를 승계했는지뿐이고 결론 문장이 바로 그것이다. 담보신탁이라거나 위탁자가 관리해 왔다는 반론도 s10이 이 점에서 물리쳤다"
+   }
   }
  ]
 }

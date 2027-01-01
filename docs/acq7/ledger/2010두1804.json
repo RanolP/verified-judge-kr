@@ -155,8 +155,12 @@
    "same_case_doctrine": [
     "third_party_land_first"
    ],
-   "goal": "PurchasedAllNonMember w",
-   "proof": "exact ⟨hf.f2, 2418780, 3077368, hf.f3, hf.f4, by decide⟩"
+   "goal": "w.special ≠ some true → PurchasedAllNonMember w",
+   "proof": "intro hs\nexact ⟨hf.f2, hs, 2418780, 3077368, hf.f3, hf.f4, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14·s15가 판단한 것은 매입한 토지 면적 전부가 일반분양분 토지에 우선해 든다는 면적 산정뿐이다. 목표 앞의 가정은 법리(s13)의 유보이고, 법원은 이 사건에 특별한 사정을 들지 않았다."
+   }
   }
  ]
 }

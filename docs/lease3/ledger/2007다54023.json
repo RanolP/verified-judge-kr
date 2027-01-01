@@ -208,7 +208,11 @@
     "cancel_restored"
    ],
    "goal": "CancelCured w",
-   "proof": "obtain ⟨c, r, i, hc, hr, hl, hlt⟩ := hf.f2\nrefine ⟨c, r, hc, hr, hf.f3, ?_, ?_⟩\n· rw [hl]; simp\n· intro k hk\n  rw [hl] at hk\n  simp at hk\n  subst hk\n  exact Or.inl hlt"
+   "proof": "obtain ⟨c, r, i, hc, hr, hl, hlt⟩ := hf.f2\nrefine ⟨c, r, hc, hr, hf.f3, ?_, ?_⟩\n· rw [hl]; simp\n· intro k hk\n  rw [hl] at hk\n  simp at hk\n  subst hk\n  exact Or.inl hlt",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15~s18이 판단한 것은 재등록이 유효한지와 원고가 그 사이에 이해관계를 맺은 선의의 제3자인지뿐이고 결론은 대항력이 \"계속 유지되었다\"는 것이다. 말소 전에 대항력이 있었다는 점은 다투지 않았다"
+   }
   }
  ]
 }

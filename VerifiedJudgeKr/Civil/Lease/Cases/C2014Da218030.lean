@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s26] 원문: "이 사건 아파트에 대하여 주택임대차보호법 제3조 제1항에서 정한 대항력을 취득하였다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: alt_report_by_family, substitute_report
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -40,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "2007. 7. 19. 이 사건 아파트를 거소로 한 국내거소신고를 마치고" -/
   f7 : w.altReport = some 20070719
 
-theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
-  exact ⟨20070704, 20070719, hf.f5, hf.f7, by decide⟩
+theorem holding (w : World) (hf : Findings w) : LeaseCovered w ∧ AltPerfected w := by
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20070704, 20070719, hf.f5, hf.f7, by decide⟩
 
 #assert_no_extra_axioms holding
 

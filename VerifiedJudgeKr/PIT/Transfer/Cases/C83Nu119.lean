@@ -23,34 +23,43 @@ namespace I1
 [s18] 원문: "과세처분을 취소한 조치는 정당"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "위 매수인의 권리의무를" -/
+  /-- [s16] 원문: "이 사건 부동산을 대금 290,000,000원에 매수" -/
+  f1 : w.unbuiltBuildingRight = false
+  /-- [s16] 원문: "위 매수인의 권리의무를 소외 주식회사 한양주택에 양도" -/
   f2 : w.asset = some .buyerPosition
-  /-- [s16] 원문: "소외 주식회사 한양주택에 양도" -/
-  f4 : w.form = some .sale
+  /-- [s16] 원문: "대금 290,000,000원에 매수" -/
+  f3 : w.priceDue = some 290000000
+  /-- [s16] 원문: "도합 67,873,876원을 지급한 상태" -/
+  f4 : w.pricePaid = some 67873876
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "계약금 29,000,000원과 중도금등 38,873,876원" -/
-  a1 : ¬ w.paidNearlyAll
-  /-- [s12] 원문: "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)에 의하면 토지 및 건물외에 다른 자산에 관하여 규정한 바가 없다" -/
-  a2 : ∃ d, w.date = some d ∧ d < 19780424
+  /-- [s12] 원문: "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)" -/
+  a1 : ∃ d, w.date = some d ∧ d < 19790101
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
-  intro h; obtain ⟨d, hd, hlt⟩ := ha.a2; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega
+  intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1
+  rcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩
+  · exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩
+  · obtain ⟨e, he, hlt⟩ := ha.a1; rw [he] at hd; cases hd; rcases h2 with h2 | ⟨h3, _⟩
+    · omega
+    · simp [hf.f1] at h3
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    date := some 19780101
+    unbuiltBuildingRight := false
     asset := some .buyerPosition
-    form := some .sale }
+    priceDue := some 290000000
+    pricePaid := some 67873876
+    date := some 19780101 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

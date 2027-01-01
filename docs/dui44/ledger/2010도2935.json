@@ -217,15 +217,20 @@
      "quote": "경찰공무원이 피고인에게 제시한 음주측정기",
      "prop": "w.request = some .breathalyzer",
      "note": "원심 판단을 소개한 문장이고 대법원이 s20에서 그 판단을 수긍했다. 같은 문장의 \"음주측정기에 숨을 불다가 끊는 방법으로\"는 법원이 부정한 공소사실의 표현 안에 있어 반응(response)으로 옮기지 않았다. 혈액채취 요구(s19)는 World의 request가 하나뿐이라 옮기지 않았다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s17",
-     "quote": "경찰공무원이 피고인에게 제시한 음주측정기가 작동하기 위하여는 최소 1.251ℓ의 호흡유량이 필요하나 피고인의 폐활량은 0.71ℓ에 불과하여 그 조건을 충족하지 못하는 점",
-     "prop": "w.unableToBlow",
-     "note": "원심이 든 사정이고 대법원이 s20에서 수긍했다. 측정기 작동에 필요한 호흡유량을 피고인의 폐활량이 채우지 못한다는 판단을 호흡측정 불가능(unableToBlow)으로 받았다."
+     "quote": "경찰공무원이 피고인에게 제시한 음주측정기가 작동하기 위하여는 최소 1.251ℓ의 호흡유량이 필요하나",
+     "prop": "w.flowNeeded = some 1251",
+     "note": "원심이 인정한 사정이고 대법원이 s20에서 수긍했다. 1.251ℓ = 1251ml."
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "피고인의 폐활량은 0.71ℓ에 불과하여",
+     "prop": "w.flowMax = some 710",
+     "note": "원심이 인정한 사정이고 대법원이 s20에서 수긍했다. 0.71ℓ = 710ml."
     }
    ],
    "goal": "RefusalExcepted w",
@@ -233,12 +238,16 @@
     "unable_to_blow"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f4, ha.a1⟩)",
-   "model": "lawBefore := some 9580\npenalty := some .art150\nrequest := some .breathalyzer\nunableToBlow := True",
-   "note": "결론의 둘째 근거(혈액채취 요구에 응하지 않은 것은 측정 불응이 아니다, breath_only)는 이 증명에 쓰지 않았다.",
+   "proof": "exact Or.inr (Or.inr ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩)",
+   "model": "lawBefore := some 9580\npenalty := some .art150\nrequest := some .breathalyzer\nflowNeeded := some 1251\nflowMax := some 710",
+   "note": "결론의 둘째 근거(혈액채취 요구에 응하지 않은 것은 측정 불응이 아니다, breath_only)는 이 증명에 담기지 않았다. 증명은 호흡측정 요구에 관한 부분이다.",
    "same_case_doctrine": [
     "unable_to_blow"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   }
  ]
 }

@@ -169,19 +169,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "m2",
-     "quote": "1993. 6. 11. 법률 제4563호로 개정되기 전의 것",
-     "prop": "w.oldActApplied = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s12",
-     "quote": "이 사건 개발사업의 완료시점은 이 조항 제2호 전단 소정의 '개발사업의 목적용도로 사용을 개시'한 아파트 건축공사의 착공시로 보아야 한다고 판단",
-     "prop": "w.assumedEnd = some .buildStart",
-     "note": "원심이 삼은 시점이다."
-    },
-    {
      "name": "f3",
      "src": "s11",
      "quote": "주택조합인 원고가 조합원들의 주택을 건설하기 위하여 대지조성사업이 포함된 아파트 건설사업을 시행한",
@@ -196,10 +183,13 @@
    "status": "proved",
    "note": "착공을 근거로 한 강한 목표(EndSupported)는 착공 때 조성이 끝나 있었다는 인정사실이 없고, 결론에서 받으면 순환이라 쓰지 않았다.",
    "proof": "simp [EndsEarlyBy, hf.f3]",
-   "model": "oldActApplied := some true\nassumedEnd := some .buildStart\nbuyer := some .unionMembers",
+   "model": "buyer := some .unionMembers",
    "same_case_doctrine": [
     "member_supply_not_sale"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

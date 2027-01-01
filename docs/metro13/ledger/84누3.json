@@ -204,27 +204,46 @@
      "quote": "각 매수하여 각 그 날짜로 소유권이전등기를 마쳤다",
      "prop": "w.regDate = some 19820220",
      "note": "'각 그 날짜로'이므로 첫 아파트의 등기일은 매수일 1982. 2. 20.이다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f12",
      "src": "s9",
-     "quote": "이 사건 과세대상 아파트는 원고 회사의 업무수행상 직접, 간접으로 소요되는 것으로서 계속적으로 사용되는 부동산으로",
-     "prop": "w.ownUse"
+     "quote": "위 지점의 지점장 사택용으로",
+     "prop": "w.usePurpose = some .staffHousing"
+    },
+    {
+     "name": "f13",
+     "src": "s9",
+     "quote": "부산직할시 부산진구 부전동 191의 6에 원고 회사 서면지점을 설치하고",
+     "prop": "w.officeFacts = some .opened"
+    },
+    {
+     "name": "f14",
+     "src": "whole",
+     "prop": "w.branchIsMovedHq = none"
+    },
+    {
+     "name": "f15",
+     "src": "whole",
+     "prop": "w.branchMoved = none",
+     "note": "판결문에 그 지점이 이미 있던 지점을 옮긴 곳이라는 말은 없다."
     }
    ],
-   "goal": "Scope w",
+   "assessments": [],
+   "goal": "Heavy w",
    "doctrines_used": [
-    "use_before_and_after"
+    "staff_housing"
    ],
    "status": "proved",
-   "proof": "have ht : taxDate w = some 19820220 := by simp [taxDate, hf.f5, hf.f11]\nexact Or.inr ⟨⟨19820308, 19820220, hf.f7, hf.f10, by decide⟩, Or.inr (Or.inr (Or.inr ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨⟨19820220, ht, by decide⟩, ⟨19820308, hf.f7, by decide⟩⟩, ha.a1⟩))⟩",
-   "note": "아파트 세 채(1982. 2. 20., 2. 23., 3. 3. 매수·등기) 가운데 첫 채(205동 707호)를 옮겼다. 나머지 두 채도 지점 설치일(1982. 3. 8.) 전의 취득이라 같은 증명이 선다. 법원이 판단한 것은 범위 요건(지점 설치 이전에 취득한 업무용 부동산의 등기)이므로 Scope w를 증명했다. 지점이 인적·물적 설비를 갖춘 사무소라는 판단(branchSubstance) 구절이 없어 TriggerMet과 Heavy w 전체는 증명하지 않았다.",
-   "model": "decreeAsOf := some 10663\neventKind := .branch\neventDate := some 19820308\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19820220\nregDate := some 19820220\nownUse := True",
+   "proof": "have ht : taxDate w = some 19820220 := by simp [taxDate, hf.f5, hf.f11]\nhave hnew : ¬ NewRegime w := by\n  rintro ⟨_, h⟩\n  rw [hf.f5] at h\n  cases h\nhave hb : InMetro w .busan := ⟨hnew, Or.inr ⟨19820220, ht, by decide⟩⟩\nhave hr : BeforeOfficeRule w := by\n  refine ⟨Or.inr ⟨19820220, ht, by decide⟩, fun e he => ?_⟩\n  rw [hf.f7] at he\n  cases he\n  decide\nsimp only [Heavy, hf.f4]\nrefine ⟨?_, ⟨.busan, hf.f9, hb, ?_⟩, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  exact ⟨⟨.busan, hf.f8, hb⟩, ⟨by simp [hf.f13, hr], Or.inr (Or.inr hr)⟩, by simp [MovedHqNotBranch, hf.f14], by simp [MovedBranchNotNew, hf.f15]⟩\n· intro h\n  have h1 := h.1\n  rw [hf.f6] at h1\n  cases h1\n· exact Or.inr ⟨⟨19820308, 19820220, hf.f7, hf.f10, by decide⟩, Or.inr (Or.inr (Or.inr ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨⟨19820220, ht, by decide⟩, ⟨19820308, hf.f7, by decide⟩⟩, by simp [hf.f12, UseQualifies]⟩))⟩",
+   "note": "아파트 세 채(1982. 2. 20., 2. 23., 3. 3. 매수·등기) 가운데 첫 채(205동 707호)를 옮겼다. 나머지 두 채(차장 사택용)도 지점 설치일(1982. 3. 8.) 전의 취득이라 같은 증명이 선다. 1984. 4. 6. 전에는 지점의 정의 규정이 없어 지점을 설치했다는 인정사실이 문언에 든다. 설치 이전 취득에는 당시 문언(제10663호)에 용도 요건이 없는데 규칙은 업무용일 것까지 요구하고, 그 요건도 채운다.",
+   "model": "decreeAsOf := some 10663\neventKind := .branch\neventDate := some 19820308\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19820220\nregDate := some 19820220\nusePurpose := some .staffHousing\nofficeFacts := some .opened",
    "same_case_doctrine": [
-    "use_before_and_after"
-   ]
+    "staff_housing"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

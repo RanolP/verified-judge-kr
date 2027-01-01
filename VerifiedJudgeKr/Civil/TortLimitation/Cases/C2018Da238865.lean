@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inr ha.a2⟩
+  exact ⟨Or.inl ha.a1, Or.inr (Or.inr ha.a2)⟩
 
 #assert_no_extra_axioms holding
 

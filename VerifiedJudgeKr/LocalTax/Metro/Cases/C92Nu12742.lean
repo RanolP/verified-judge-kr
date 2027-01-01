@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s12] 원문: "위 법조 제1항 제3호가 정하는 ‘대도시내에서의 지점설치 이후의 부동산등기’로서 등록세 중과세대상에 해당하지 아니"
+
+이 판결이 스스로 세운 법리로 증명함: continued_office
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위 법조 제1항 제3호가 정하는 ‘대도시내에서의 지점설치 이후의 부동산등기’로서 등록세 중과세대상에 해당하지 아니" -/
   f1 : w.basis = .metroCorp
@@ -37,14 +39,11 @@ structure Findings (w : World) : Prop where
   f5 : w.decreeBefore = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.decreeAsOf = none
+  /-- [s10] 원문: "소외 주식회사 대한 조선공사(주식회사 한진중공업으로 상호변경됨)의 항업부문 영업 및 관련자산 일체를 양수하게 됨으로써 위 소외 회사의 항업부문 영업을 위하여 설치된 서울지점이 사용하고 있던 이 사건 부동산을 취득함과 동시에 그 지점 사무실을 원고의 분사무소 형태로 유지시킨 것" -/
+  f7 : w.officeTakenOver = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "종전부터 존재하고 있던 소외 회사의 서울지점 사무실을 그 소속만 원고의 지점으로 바꾸어 유지 존속시킨 것에 불과하다" -/
-  a1 : w.continuedExisting
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  exact Or.inr ⟨hf.f1, Or.inr (Or.inr (Or.inr ⟨hf.f3, ha.a1⟩))⟩
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  exact Or.inr ⟨hf.f1, Or.inr (Or.inr (Or.inr ⟨hf.f3, by simp [hf.f7]⟩))⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +51,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w 
 def model : World :=
   { World.base with
     eventKind := .branch
-    continuedExisting := True }
+    officeTakenOver := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

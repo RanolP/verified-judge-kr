@@ -126,9 +126,19 @@
    "assessments": [
     {
      "name": "a1",
+     "src": "s10",
+     "quote": "때문에 원고 명의로 대상회사 주식을 취득하면 2년간 처분이 제한되었던 사실, ③ 이에 원고는",
+     "prop": "w.reason = .other",
+     "note": "가지급금·양도소득세를 갚을 돈을 마련하려고 주식을 더 취득하면서, 원고 명의로는 처분이 제한되어 소외 1 명의로 취득했다는 이유다(s10 ②·③).",
+     "disputed": true
+    },
+    {
+     "name": "a2",
      "src": "s11",
-     "quote": "이 사건 주식의 명의신탁 당시 원고에게는 조세회피 목적이 없었다고 봄이 상당하다",
-     "prop": "¬ w.avoidance"
+     "quote": "그로 인하여 경감되는 세액은 25만 원에 불과한",
+     "prop": "w.saving = .minor",
+     "note": "양도소득 기본공제로 줄어드는 세액이다. 종합소득세·제2차 납세의무·간주취득세를 회피할 사정도 없었다고 했다(s11).",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -136,10 +146,15 @@
     "avoidance_incidental"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nexact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1",
-   "model": "lawBefore := some 9916\nasset := .share\norigin := .paidInIncrease",
-   "note": "판결은 파기환송이지만 대법원이 조세회피 목적이 없었다고 스스로 판단했으므로(s11) notDeemed로 적었다. 명의개서일은 판결문에 없다(2008. 7. 18.은 신주인수대금 납입·취득일). 조세회피 목적 유무를 가른 사정(처분제한 규정 회피, 무배당·결손, 대주주 양도소득세, 기본공제 25만 원, s10·s11)은 World 어휘에 없고 avoidance 판단으로만 받았다.",
-   "same_case_doctrine": []
+   "proof": "exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])",
+   "model": "lawBefore := some 9916\nasset := .share\norigin := .paidInIncrease\nreason := .other\nsaving := .minor",
+   "note": "조세회피 목적이 없었다는 판단(s11)을 통째로 받지 않고, 근거로 든 두 판단에서 법리(s9)로 끌어냈다. 명의개서일은 판결문에 없다(2008. 7. 18.은 신주인수대금 납입·취득일).",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "avoidance_incidental"
+   ]
   }
  ]
 }

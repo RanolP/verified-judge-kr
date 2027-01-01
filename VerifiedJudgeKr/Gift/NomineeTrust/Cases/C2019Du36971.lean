@@ -139,11 +139,12 @@ structure Assessments (w : World) : Prop where
   /-- [s52] 원문: "이미 증여의제의 대상이 된 3차 주식" -/
   a1 : w.priorDeemable
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Repeated w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.severed → Repeated w := by
+  intro hs
   have _ := hf.f3
   refine Or.inl ?_
   simp only [hf.f2]
-  exact Or.inr ha.a1
+  exact ⟨Or.inr ha.a1, hs⟩
 
 #assert_no_extra_axioms holding
 

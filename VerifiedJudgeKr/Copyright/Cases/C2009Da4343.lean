@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s12] 원문: "원심판단은 정당한 것으로 수긍할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: link_no_use
+이 판결이 스스로 세운 법리로 증명함: link_no_exhibition, link_no_use
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -81,12 +81,14 @@ namespace I3
 ## 쟁점 2009다4343-3 — 보정용
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
-[s26] 원문: "결론 자체는 정당하므로"
+[s26] 원문: "피고가 원고의 성명표시권을 침해하였다거나 출처명시의무를 위반하였다고 보기 어렵다고 본 결론 자체는 정당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: attribution_needs_use, stored_image_needed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "썸네일 이미지와 원래 이미지가 저장된 인터넷 주소를 자신의 서버에 저장해 두었다가" -/
+  /-- [s19] 원문: "그 썸네일 이미지와 원래 이미지가 저장된 인터넷 주소를 자신의 서버에 저장해 두었다가" -/
   f1 : w.storedThumbAndAddressOnly
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
@@ -94,8 +96,8 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "자신이 직접 관리하는 서버 등의 유형물에 저장하였다고 단정하기에 부족하다" -/
   a1 : ¬ w.serverStorageProven
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .link := by
-  exact .noUse (.notShownStored hf.f1 ha.a1)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoAttributionBreach w ∧ NoSourceDutyBreach w := by
+  exact ⟨.noUse (.notShownStored hf.f1 ha.a1), .noUse (.notShownStored hf.f1 ha.a1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -120,7 +122,7 @@ namespace I4
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s36] 원문: "방조에 의한 공동불법행위자로서의 책임을 지울 수 없다고 본 원심판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: osp_duty
+이 판결이 스스로 세운 법리로 증명함: osp_duty, stored_image_needed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

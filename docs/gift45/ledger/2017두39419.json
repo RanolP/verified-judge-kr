@@ -242,7 +242,7 @@
    ],
    "status": "proved",
    "proof": "have _ := hf.f2\nhave _ := ha.a2\nexact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) ha.a1",
-   "model": "lawBefore := some 9916\nasset := .share\navoidance := True\nownerDiffers := True",
+   "model": "lawBefore := some 9916\nasset := .share\npurposeOverall := True\nownerDiffers := True",
    "note": "상고심은 조세회피 목적만 판단했다. 명의개서 사실('원고 명의로 양수')과 등기일은 판결문에 장부 표시가 없어 옮기지 않았고, 그래서 Deemed w가 아니라 요건 하나(¬ NoAvoidance w)를 목표로 했다.",
    "same_case_doctrine": []
   },

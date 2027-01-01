@@ -117,7 +117,7 @@
    "assessments": [],
    "doctrines_used": [
     "auction",
-    "repurchase_new"
+    "no_private_undo"
    ],
    "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true\nundo := .laterAgreement",
    "conclusion": {
@@ -125,10 +125,10 @@
     "quote": "법리를 오해한 위법을 저질러"
    },
    "status": "proved",
-   "goal": "TransferMet w ∧ ¬ Undone w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "goal": "¬ w.takingFlawed → TransferMet w ∧ ¬ Undone w",
+   "proof": "intro hx; exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩, by simp [Undone, hf.f4, hx]⟩",
    "same_case_doctrine": [
-    "repurchase_new"
+    "no_private_undo"
    ]
   }
  ]

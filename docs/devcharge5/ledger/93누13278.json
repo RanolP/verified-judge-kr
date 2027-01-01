@@ -117,7 +117,10 @@
    "model": "position := some .unionMember\noldActApplied := some true",
    "same_case_doctrine": [
     "member_not_liable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

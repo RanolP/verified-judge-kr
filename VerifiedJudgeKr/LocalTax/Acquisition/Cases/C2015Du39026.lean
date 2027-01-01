@@ -34,8 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "매매대금을 전부 지급한" -/
   f4 : w.paidInFull
 
-theorem holding (w : World) (hf : Findings w) : Acquired w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w := by
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 

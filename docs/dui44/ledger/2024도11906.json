@@ -255,25 +255,48 @@
      "src": "s19",
      "quote": "승용차를 운전하다가",
      "prop": "w.operation = some .drove"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s28",
-     "quote": "승용차를 운전할 당시 혈중알코올농도 0.03% 이상의 술에 취한 상태였다는 사실이 합리적 의심을 배제할 정도로 증명된다고 보기 어렵다",
-     "prop": "¬ OverLimit w",
-     "note": "법원이 운전 당시 농도로 인정한 값은 없다. 측정치 0.277%(s21)는 추가 음주 뒤의 값이고, 역추산치 0.031%(s35)는 법원이 받아들이지 않았다. Rules.lean 머리말에 따라 기준치 이상이라고 단정할 수 없다는 판단을 ¬ OverLimit w로 받았다."
+     "name": "f4",
+     "src": "s35",
+     "quote": "피고인의 1차 음주로 인한 혈중알코올농도는 0.031%로 추산된다",
+     "prop": "w.bac = some (.later 31)",
+     "note": "측정치 0.277%에서 추가 음주(710㎖)의 몫을 뺀 값이다. 추가 음주량을 적게 잡은 0.044%·0.041%(s10)는 대법원이 판단의 바탕으로 삼지 않았다."
+    },
+    {
+     "name": "f5",
+     "src": "s30",
+     "quote": "22:30경(운전 종료 시점)은 피고인이 주장하는 음주종료 시점으로부터 30분이 경과된 때이다",
+     "prop": "w.sinceDrink = some 30",
+     "note": "음주 종료 22:00경은 피고인의 진술이나, s31·s32가 다른 증명이 없어 그것을 토대로 판단했다."
+    },
+    {
+     "name": "f6",
+     "src": "s33",
+     "quote": "위 22:00경부터 약 217분이 지난 뒤인 2023. 6. 19. 01:37경에야 비로소 혈중알코올농도 측정이 이루어졌다",
+     "prop": "w.sinceDrive = some 187",
+     "note": "22:00경부터 217분, 운전 종료 22:30경(s30)부터는 187분."
     }
    ],
    "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "later_reading",
+    "rising_open",
+    "late_gap",
+    "slight_excess"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "actDate := some 20230618\nvehicle := some .automobile\noperation := some .drove",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
+   "proof": "refine not_drunk_of_std03 w (by simp [Std05, byVersion, hf.f1]) ?_\nexact not_bacAtLeast_of_late w 31 30 hf.f4 ⟨⟨30, hf.f5, by decide⟩, ⟨187, hf.f6, by decide⟩, by decide, by decide⟩",
+   "model": "actDate := some 20230618\nvehicle := some .automobile\noperation := some .drove\nbac := some (.later 31)\nsinceDrink := some 30\nsinceDrive := some 187",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
    "note": "유죄 판단을 파기환송한 판결이다. 운전 장소는 '공소사실 기재 장소'라고만 적혀 w.place는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "later_reading",
+    "rising_open"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

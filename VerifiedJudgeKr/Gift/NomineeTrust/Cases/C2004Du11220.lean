@@ -95,7 +95,7 @@ namespace I3
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s15] 원문: "이 사건 유상증자분 주식을 원고들에게 명의신탁한 것이므로, 그 증여가액은 이 사건 유상증자분 주식가액으로 평가함이 상당한바"
 
-이 판결이 스스로 세운 법리로 증명함: new_trust
+이 판결이 스스로 세운 법리로 증명함: avoidance_burden, new_trust
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -109,16 +109,14 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 명의신탁이 조세회피 목적이 아닌 다른 이유에 의하여 이루어졌음이 인정되지 않는" -/
-  a1 : w.avoidance
+  /-- [s11] 원문: "제출된 증거만으로는 위 주장사실을 인정하기에 부족하고 달리 이를 인정할 증거가 없다는 이유로 배척하였는바" -/
+  a1 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_⟩
-  · have _ := hf.f1
-    have _ := hf.f3
-    exact Or.inr (Or.inl hf.f2)
+  · exact Or.inr (Or.inl hf.f2)
   · intro h; rcases h with h | h
-    · exact h.2 ha.a1
+    · exact h.2 (by simp [ha.a1])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -129,7 +127,7 @@ def model : World :=
     lawBefore := some 5582
     origin := .paidInIncrease
     asset := .share
-    avoidance := True }
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -153,16 +151,15 @@ namespace I5
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(1998. 12. 28. 법률 제5582호로 개정되기 전의 것) 제43조 제1항" -/
   f1 : w.lawBefore = some 5582
-  /-- [s18] 원문: "이 사건 무상증자분 주식은 세진대리석이 자산재평가 적립금을 자본금으로 전입함에 따라 기존 주주들에게 지분비율대로 무상으로 배분한 것" -/
+  /-- [s18] 원문: "이 사건 무상증자분 주식은 세진대리석이 자산재평가 적립금을 자본금으로 전입함에 따라 기존 주주들에게 지분비율대로 무상으로 배분한 것으로서 종전의 명의수탁주식이 실질적으로 분할된 것" -/
   f2 : w.origin = .bonusIssue
   /-- [s18] 원문: "원고들 명의의 이 사건 무상증자분 주식" -/
   f3 : w.asset = .share
 
-theorem holding (w : World) (hf : Findings w) : Repeated w := by
-  have _ := hf.f1
-  have _ := hf.f3
+theorem holding (w : World) (hf : Findings w) : ¬ w.severed → Repeated w := by
+  intro hs
   refine Or.inl ?_
-  simp [hf.f2]
+  simpa [hf.f2] using hs
 
 #assert_no_extra_axioms holding
 

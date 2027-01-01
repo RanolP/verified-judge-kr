@@ -169,7 +169,7 @@
    "unproved_reason": "경제적 합리성의 결여(¬ w.rational)를 말하는 구절이 없다. 법원은 임대차갱신계약서와 차용증이 조세 부담을 회피하기 위한 허위·가장행위라고 했으나 이는 실질 거래를 확정하는 판단이고, 무상 대여 자체가 경제적 합리성이 없다는 판단은 적지 않았다. 당좌대월이자율 등 시가 이자율의 수치도 없어 Below w는 '무상으로 대여'라는 판단 구절로 받았다.",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, by simp [hf.f5], by simp [TieQualifies]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, by simp [hf.f5], by simp [TieQualifies]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl hf.f4)"
    },
    "model": "decreeBefore := some 13195\nform := .lending\nprice := 0\noverdraftRate := 1\ntiesFromTaxpayer := [.officerOrEmployee]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨1, .rate 1 (Or.inl rfl) (.overdraft (Or.inl (by simp [decreeLacks, model])) (Or.inl (by simp [decreeLacks, model])) (Or.inl (by simp [decreeLacks, model])) (Or.inl rfl)), by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩⟩⟩",

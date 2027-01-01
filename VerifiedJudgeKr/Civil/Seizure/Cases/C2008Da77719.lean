@@ -23,15 +23,19 @@ namespace I1
 [s15] 원문: "이 사건 유류보조금채권이 압류금지채권에 해당한다고 본 원심의 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "지방자치단체가 관내 여객자동차 운수사업자에게 지급하는 이 사건 유류보조금" -/
   f1 : w.kind = some .subsidy
   /-- [s11] 원문: "법 제52조의 용도 외 사용금지" -/
   f2 : w.useRestricted = some true
+  /-- [s11] 원문: "여객자동차 운수사업의 진흥을 꾀하고자 하는 공공목적을 달성하기 위하여 지급되는 것" -/
+  f3 : w.publicAid = some true
+  /-- [s11] 원문: "부정수급에 따르는 국세 또는 지방세 체납처분의 예에 의한 환수조치에 관한 규정" -/
+  f4 : w.misuseSanction = some true
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  exact ExemptScope.subsidy hf.f1 hf.f2
+  exact ExemptScope.subsidy hf.f1 hf.f3 hf.f2 hf.f4
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +43,12 @@ theorem holding (w : World) (hf : Findings w) : Exempt w := by
 def model : World :=
   { World.base with
     kind := some .subsidy
-    useRestricted := some true }
+    useRestricted := some true
+    publicAid := some true
+    misuseSanction := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s16] 원문: "피고인에게 무죄를 선고한 원심의 조치는 정당하고"
-
-이 판결이 스스로 세운 법리로 증명함: art109_subject
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -54,7 +52,7 @@ def model : World :=
     penalty := some .art109 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]
 
 #assert_no_extra_axioms consistent
 

@@ -462,16 +462,21 @@
      "src": "s68",
      "quote": "‘그 임대차기간이 끝나는 날’을 임대인의 지위를 승계한 원고와 이 사건 신규 주택 임차인간의 약정에 따라 이 사건 신규 주택의 기존 임대차계약에서 정한 임대차기간이 별도의 계약갱신 없이 연장된 2022. 6. 7.로 해석함이 타당하다",
      "prop": "∀ o, o ∈ w.others → o.tenantUntil = some 20220607",
-     "note": "인정사실로는 기존 임대차계약의 기간이 2019. 10. 10.부터 2021. 10. 9.까지다(s16, s68). 법원은 원고와 임차인의 2021. 3. 13. 약정으로 그 기간이 갱신 없이 연장되었다고 해석해 '임대차기간이 끝나는 날'을 2022. 6. 7.로 보았다. 법원의 해석으로 정해진 날이므로 인정사실이 아니라 판단 전제로 받는다. 계약서의 종료일(2021. 10. 9.)을 그대로 넣으면 취득일부터 1년(2021. 11. 2.) 전에 끝나므로 규칙은 연장을 인정하지 않고 법원과 반대 결론이 된다."
+     "note": "인정사실로는 기존 임대차계약의 기간이 2019. 10. 10.부터 2021. 10. 9.까지다(s16, s68). 법원은 원고와 임차인의 2021. 3. 13. 약정으로 그 기간이 갱신 없이 연장되었다고 해석해 '임대차기간이 끝나는 날'을 2022. 6. 7.로 보았다. 법원의 해석으로 정해진 날이므로 인정사실이 아니라 판단 전제로 받는다. 계약서의 종료일(2021. 10. 9.)을 그대로 넣으면 취득일부터 1년(2021. 11. 2.) 전에 끝나므로 규칙은 연장을 인정하지 않고 법원과 반대 결론이 된다.",
+     "disputed": true
     }
    ],
-   "goal": "OneHouse w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "obtain ⟨c, mv, tu, ba, ho⟩ := hf.f6\nhave h7 := hf.f7 _ (by rw [ho]; exact List.Mem.head _)\nhave h8 := hf.f8 _ (by rw [ho]; exact List.Mem.head _)\nhave h9 := hf.f9 _ (by rw [ho]; exact List.Mem.head _)\nhave h10 := ha.a1 _ (by rw [ho]; exact List.Mem.head _)\nsimp only at h7 h8 h9 h10\nsubst h7 h8 h9 h10\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ how := .bought, acquired := some 20201102, contract := some 20200907, movedIn := some 20220607, tenantUntil := some 20220607, bothAdjusted := true }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20201102, 20201223, rfl, hf.f5, ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20201223, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩, ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f5]\n· intro o' ho' _\n  simpa [ho] using ho'\n· intro o' ho'\n  exact Or.inl (by simpa [ho] using ho')\n· simp [TempWindow, Gap, HoldBy, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f4, hf.f5]\n  exact Or.inl ⟨19991229, Or.inl rfl, by decide⟩\n· refine Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [On, hf.f2, hf.f5], ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩)))\n  · exact Or.inr (Or.inr (Or.inl ⟨19991229, hf.f4, by decide⟩))\n  · exact Or.inl (by simp [Off, hf.f2, hf.f5])",
+   "status": "unproved",
    "model": "lawBefore := some 18578\ndecreeBefore := some 31380\ntransfer := some 20201223\nacquired := some 19991229\nothers := [{ how := .bought, acquired := some 20201102, contract := some 20200907, movedIn := some 20220607, tenantUntil := some 20220607, bothAdjusted := true }]",
    "note": "일시적 2주택(시행령 제155조 제1항 제2호, 영 제30395호): 신규 주택 취득일 2020. 11. 2., 종전 주택 양도일 2020. 12. 23., 임대차기간이 끝나는 날(법원 해석) 2022. 6. 7.이 취득일부터 1년 뒤·2년 안이고 그날 전입했다. 보유기간은 1999. 12. 29.부터 2년 이상, 2017. 8. 2. 이전 취득이라 2017년 거주요건은 적용되지 않는다. 양도가액이 14억 5,000만 원(s11)이지만 법원은 고가주택 초과분에 관해 판단하지 않고 처분 전부를 취소했으므로 본문 요건(OneHouse)만 목표로 했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 사건의 상고심 2026두30078(2026. 6. 5.)이 이 판단을 뒤집었다. 대법원은 신규 주택을 취득한 뒤 임차인과 연장한 임대차의 종료일은 전입기한이 될 수 없다고 했다. 이 증명은 뒤집힌 바로 그 판단(임대차기간이 끝나는 날이 2022. 6. 7.이다)을 전제로 받은 것이어서 내렸다. 인정사실인 계약상 종료일(2021. 10. 9.)을 넣으면 규칙은 법원과 반대 결론을 낸다. 양도 자산과 기간 요건만 부분 증명했다.",
+   "partial": {
+    "goal": "SubjectOk w ∧ PeriodOk w",
+    "proof": "refine ⟨by simp [SubjectOk, hf.f3], 20201223, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩, Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [On, hf.f2, hf.f5], ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩)))⟩\n· exact Or.inr (Or.inr (Or.inl ⟨19991229, hf.f4, by decide⟩))\n· exact Or.inl (by simp [Off, hf.f2, hf.f5])"
+   }
   }
  ]
 }

@@ -218,7 +218,8 @@
      "name": "f7",
      "src": "s13",
      "quote": "소외 1은 2012. 5. 30. 및 2012. 6. 5. 계약자 및 수익자를 소외 1로, 피보험자를 원고 1로, 일시납 보험료를 540,000,000원 및 500,000,000원으로 정한 즉시연금보험계약 2건을 체결하였고",
-     "prop": "w.policyAppliedOn = some 20120530"
+     "prop": "w.policyAppliedOn = some 20120530",
+     "note": "판결문은 계약을 체결한 날만 적었다. 청약은 늦어도 그날이다."
     },
     {
      "name": "f8",
@@ -230,7 +231,8 @@
      "name": "f9",
      "src": "s24",
      "quote": "그와 양립할 수 없는 이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상",
-     "prop": "w.annuityLower = some true"
+     "prop": "w.annuityLower = some true",
+     "note": "정기금으로 추산한 가액이 환급권의 가액보다 적다는 금액 비교다. 원고들이 신고한 정기금 평가액은 1,466,223,468원이다(s16)."
     }
    ],
    "assessments": [],
@@ -239,12 +241,16 @@
    ],
    "status": "proved",
    "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20120618\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\npolicyAppliedOn := some 20120530\nwithdrawDays := some 15\nannuityLower := some true",
-   "note": "법원은 납입보험료 전액으로 평가한 처분이 전부 적법하다는 원심 판단을 법리오해라고 하면서, 청약철회기간이 지난 계약은 해지환급금 상당액으로 평가해야 한다는 제1심의 일부 취소 결론이 결과적으로 정당하다고 했다(s27, s28). 그래서 결론은 (일부) 위법이다. 과세관청이 납입보험료 2,040,000,000원으로 평가했다는 사실(s17)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 보험계약 4건 가운데 2012. 5. 30. 체결한 계약(보험료 540,000,000원)에 관한 것이다. 그 계약은 청약일부터 15일(늦어도 2012. 6. 14.)이 지난 뒤 상속이 개시되었다. 나머지 3건은 철회기간 안이어서 납입보험료가 옳은 기준이다(s27).",
+   "note": "법원은 납입보험료 전액으로 평가한 처분이 전부 적법하다는 원심 판단을 법리오해라고 하면서, 청약철회기간이 지난 계약은 해지환급금 상당액으로 평가해야 한다는 제1심의 일부 취소 결론이 결과적으로 정당하다고 했다(s27, s28). 그래서 결론은 (일부) 위법이다. 보험계약 4건 가운데 2012. 5. 30. 체결한 계약(보험료 540,000,000원)에 관한 것이다. 그 계약은 청약일부터 15일(늦어도 2012. 6. 14.)이 지난 뒤 상속이 개시되었다. 나머지 3건은 철회기간 안이어서 납입보험료가 옳은 기준이다(s27).",
    "same_case_doctrine": [
     "policy_highest_right"
    ],
-   "goal": "PolicyValuedWrong w",
-   "proof": "refine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\ndecide"
+   "goal": "w.special ≠ some true → PolicyValuedWrong w",
+   "proof": "intro hs\nrefine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, hs, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\ndecide",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s25·s26이 판단한 것은 상속개시일의 환급금 가액이 아니라 납입보험료로 본 것이 잘못이라는 것이고(청약철회기간이 지난 계약), 목표도 옳은 기준과 다른 기준으로 평가했다는 것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

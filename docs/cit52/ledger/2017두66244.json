@@ -280,7 +280,7 @@
    "unproved_reason": "판결문에 (1) 원고 2, 원고 3의 서경 지분율(소액주주가 아님을 보일 사실)이나 법원이 특수관계를 직접 인정한 구절이 없고(s13의 '특수관계에 있는'은 피고가 본 내용이다), (2) 경제적 합리성 결여를 말하는 구절이 없다. 대법원은 원심의 법리오해가 없다고만 했다. 유형 해당(제8호 가목 이익 분여)만 부분 증명했다.",
    "partial": {
     "goal": "TypeMet w",
-    "proof": "simp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "simp only [TypeMet, hf.f3]\nexact Or.inl ha.a1"
    },
    "model": "lawBefore := some 10423\ndecreeBefore := some 22184\nform := .capital\nactDate := 20100427\ntiesFromTaxpayer := [.shareholder {}]\nbenefitToRelated := True",
    "same_case_doctrine": []
@@ -343,7 +343,7 @@
    "unproved_reason": "판결문에 (1) 원고 2, 원고 3의 서경 지분율(소액주주가 아님을 보일 사실)이나 법원이 특수관계를 직접 인정한 구절이 없고(s13의 '특수관계에 있는'은 피고가 본 내용이다), (2) 경제적 합리성 결여를 말하는 구절이 없다. 대법원은 원심의 법리오해가 없다고만 했다. 유형 해당(제8호 가목 이익 분여)만 부분 증명했다.",
    "partial": {
     "goal": "TypeMet w",
-    "proof": "simp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "simp only [TypeMet, hf.f3]\nexact Or.inl ha.a1"
    },
    "model": "lawBefore := some 10423\ndecreeBefore := some 22184\nform := .capital\nactDate := 20100427\ntiesFromTaxpayer := [.shareholder {}]\nbenefitToRelated := True",
    "same_case_doctrine": []

@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 공장은 단순한 제조·가공장소가 아니라 인적·물적 설비를 갖추고 계속하여 사무 또는 사업이 행하여지는 장소로서" -/
-  a1 : w.branchSubstance
+  a1 : Substance w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BranchOk w := by

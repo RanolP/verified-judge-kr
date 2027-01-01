@@ -37,8 +37,10 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심이 다툼 없는 사실 등으로 인정한 처분 경위이고, 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)와 소급과세만 다투었다 -/
   f3 : w.valBase = some .paymentDate
 
-theorem holding (w : World) (hf : Findings w) : PaymentDateRight w := by
-  exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : w.exceptional ∨ PaymentDateRight w := by
+  by_cases he : w.exceptional
+  · exact Or.inl he
+  · exact Or.inr ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inr he⟩⟩
 
 #assert_no_extra_axioms holding
 

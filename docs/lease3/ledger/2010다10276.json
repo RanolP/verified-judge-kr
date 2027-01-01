@@ -556,10 +556,13 @@
     "claim_assignee"
    ],
    "goal": "PriBarred w",
-   "proof": "obtain ⟨d, hd⟩ := hf.f4\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨d, hd, by rw [hf.f5 d hd]; decide⟩)))",
+   "proof": "obtain ⟨d, hd⟩ := hf.f4\nexact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨d, hd, by rw [hf.f5 d hd]; decide⟩))))",
    "doctrines_used": [
     "claim_assignee"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

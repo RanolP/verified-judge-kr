@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s21] 원문: "지방세법 제138조 제1항 제3호 소정의 등록세 중과세대상이 되는 부동산등기에 해당하는 것이라 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: lease_property_use
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -49,13 +51,10 @@ structure Findings (w : World) : Prop where
   f11 : ∃ f, w.fromPlace = some f ∧ f ≠ .seoul
   /-- [s20] 원문: "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고" -/
   f12 : w.moved = some true
+  /-- [s20] 원문: "그 목적사업인 부동산임대업에 제공하기 위하여 1982.8.5 원판시 이사건 토지 3필지를 원고회사의 대표이사인 소외 김은묵으로부터 매수하여" -/
+  f13 : w.usePurpose = some .leaseBusiness
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여" -/
-  a1 : w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ Scope w := by
+theorem holding (w : World) (hf : Findings w) : TriggerMet w ∧ Scope w := by
   have hreg : taxDate w = some 19820805 := by simp [taxDate, hf.f5, hf.f6]
   have hdh : ∀ n, decreeHas w n := by
     intro n
@@ -71,7 +70,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet 
     | busan => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩
     | daegu => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩
     | outside => exact Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩
-  · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820805, hreg, by decide⟩, ⟨hdh 8697, Or.inl ⟨19820805, hreg, by decide⟩⟩, ⟨19800201, 19820805, hf.f9, hf.f7, by decide, by decide⟩, ha.a1⟩)))
+  · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820805, hreg, by decide⟩, ⟨hdh 8697, Or.inl ⟨19820805, hreg, by decide⟩⟩, ⟨19800201, 19820805, hf.f9, hf.f7, by decide, by decide⟩, by simp [hf.f13, UseQualifies]⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +85,10 @@ def model : World :=
     eventPlace := some .seoul
     fromPlace := some .capital
     moved := some true
-    ownUse := True }
+    usePurpose := some .leaseBusiness }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨.capital, rfl, by decide⟩, rfl⟩, ⟨trivial⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

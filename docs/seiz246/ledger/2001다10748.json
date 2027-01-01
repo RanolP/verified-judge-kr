@@ -176,7 +176,20 @@
     "periodic_reach"
    ],
    "goal": "SeizuresReachAll w",
-   "proof": "exact ⟨hf.f4, hf.f5, hf.f6⟩"
+   "proof": "exact ⟨hf.f4, hf.f5, hf.f6⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s11의 (1))이 앞선 압류의 효력이 이 사건 압류의 앞뒤에 발생한 수입금에 모두 미친다는 것이고, s12의 파기 이유도 압류의 효력이 미치는 범위에 관한 법리오해다.",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제568조의2 제1항",
+      "quote": "채권의 일부가 압류된 후에 그 나머지 부분을 초과하여 다시 압류명령이 발하여진 때에는 각 압류의 효력은 그 채권의 전부에 미친다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5454"
+     }
+    ]
+   }
   }
  ]
 }

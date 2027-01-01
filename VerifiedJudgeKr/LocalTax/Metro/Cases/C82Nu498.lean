@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s12] 원문: "동법시행령 제102조 제2항에 따른 등록세중과세 대상이 되는 부동산취득등기에 해당된다고 할 것이며"
+
+이 판결이 스스로 세운 법리로 증명함: lease_property_use
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -43,39 +45,50 @@ structure Findings (w : World) : Prop where
   f8 : w.eventPlace = some .seoul
   /-- [s9] 원문: "서울 강남구 서초동 영동 1지구 519 구획내로 이전하고 부동산임대의 목적물인 시장건물에 공하기 위하여 1978.11.14 위 519 구획시장예정지 약 1,000평 지상에 본건 건물을 신축" -/
   f9 : w.propPlace = some .seoul
+  /-- [s9] 원문: "1978.11.14 위 519 구획시장예정지 약 1,000평 지상에 본건 건물을 신축함과" -/
+  f10 : w.acqDate = some 19781114
+  /-- [s9] 원문: "부동산임대의 목적물인 시장건물에 공하기 위하여 1978.11.14 위 519 구획시장예정지 약 1,000평 지상에 본건 건물을 신축함과" -/
+  f11 : w.usePurpose = some .leaseBusiness
+  /-- [s9] 원문: "당국으로부터 시장개설허가를 받은 후" -/
+  f12 : w.industry = some .market
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f13 : w.decreeAsOf = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "원고 회사설립후 5년 이내에 경료된 본건 건물에 관한 소유권보존등기는" -/
-  a1 : Within5y w
-  /-- [s10] 원문: "본건 건물은 원고가 그 목적사업의 수행을 위하여 필요적으로 소요되는 시설물로서 계속적이고 고정적으로 직접 그 목적사업에 사용하는 고정재산적 성질을 가지는 부동산이라고 할 것이므로" -/
-  a2 : w.ownUse
-  /-- [s17] 원문: "시장법에 의한 시장업종 법인의 부동산취득등기가 위 등록세중과세 대상에서 제외되는 것이라고 해석되지 아니하므로" -/
-  a3 : ¬ w.exemptIndustry
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w ∧ ¬ Exempt w := by
-  refine ⟨?_, fun h => ha.a3 h.1.1⟩
+theorem holding (w : World) (hf : Findings w) : Heavy w ∧ ¬ Exempt w := by
   have hreg : taxDate w = some 19781229 := by simp [taxDate, hf.f4, hf.f5]
-  simp only [Heavy, hf.f3]
-  refine ⟨?_, ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩, ?_⟩
-  · simp only [TriggerMet, hf.f6]
-    exact ⟨.seoul, hf.f8, by simp [InMetro]⟩
-  · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f3, hf.f4⟩, Or.inr ⟨19781229, hreg, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19781229, hreg, by decide⟩⟩, ha.a1, ha.a2⟩)))
+  refine ⟨?_, fun h => ?_⟩
+  · simp only [Heavy, hf.f3]
+    refine ⟨?_, ⟨.seoul, hf.f9, by simp [InMetro], fun _ => rfl⟩, ?_⟩
+    · simp only [TriggerMet, hf.f6]
+      exact ⟨.seoul, hf.f8, by simp [InMetro]⟩
+    · exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f3, hf.f4⟩, Or.inr ⟨19781229, hreg, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19781229, hreg, by decide⟩⟩, ⟨19740720, 19781114, hf.f7, hf.f10, by decide, by decide⟩, by simp [hf.f11, UseQualifies]⟩)))
+  · have h1 := h.1.1
+    simp only [ExemptIndustry, hf.f12] at h1
+    rcases h1.1 with ⟨_, ⟨t, ht, hle⟩ | ⟨a, hq, _⟩⟩ | ⟨b, hb, _⟩
+    · rw [hreg] at ht
+      cases ht
+      exact absurd hle (by decide)
+    · rw [hf.f13] at hq
+      cases hq
+    · rw [hf.f2] at hb
+      cases hb
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    tax := .registration
     regDate := some 19781229
+    acqDate := some 19781114
     eventDate := some 19740720
     eventPlace := some .seoul
     propPlace := some .seoul
-    acqDate := some 19781114
-    ownUse := True }
+    usePurpose := some .leaseBusiness
+    industry := some .market }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨⟨19740720, 19781114, rfl, rfl, by decide, by decide⟩, trivial, fun h => h⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

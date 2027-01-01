@@ -55,7 +55,7 @@ structure Assessments (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : TypeMet w ∧ ¬ w.rational := by
   refine ⟨?_, ha.a2⟩
   simp only [TypeMet, hf.f3]
-  exact ha.a1
+  exact Or.inr (Or.inl hf.f4)
 
 #assert_no_extra_axioms partial_holding
 

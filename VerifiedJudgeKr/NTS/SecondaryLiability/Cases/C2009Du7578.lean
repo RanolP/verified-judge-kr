@@ -32,12 +32,10 @@ structure Findings (w : World) : Prop where
   /-- [s33] 원문: "조카인 원고들을 주주 겸 감사와 이사로" -/
   f3 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s56] 원문: "원고들은 위 주식의 실제 소유자가 아닌 단지 주주명의만 대여한 형식상의 주주에 불과할 뿐만 아니라" -/
   a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-  /-- [s58] 원문: "원고들로서는 위 주식에 대한 권리를 실질적으로 행사할 여지도 없었다고 할 것이어서" -/
-  a2 : ¬ w.exercises
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
@@ -54,7 +52,7 @@ def model : World :=
     nominal := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

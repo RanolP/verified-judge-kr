@@ -41,12 +41,14 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "피합병법인의 주주 역시 이 사건 합병으로 인하여 이익분여를 받았다고 볼 수 없으므로" -/
   a1 : ¬ w.benefitToRelated
   /-- [s8] 원문: "이 사건 합병으로 피합병법인이 어떠한 이익을 분여 받았다고 볼 수 없고" -/
-  a2 : ¬ w.benefitConferred
+  a2 : ¬ Benefit w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_type
   simp only [TypeMet, hf.f4]
-  exact ha.a1
+  rintro (h | ⟨_, h⟩)
+  · exact ha.a1 h
+  · exact ha.a2 h
 
 #assert_no_extra_axioms holding
 
@@ -60,7 +62,7 @@ def model : World :=
     tiesFromTaxpayer := [.groupAffiliate none] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

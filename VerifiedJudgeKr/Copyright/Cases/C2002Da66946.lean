@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: net_broadcast
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "녹화하여 이를 인터넷방송으로 송신" -/
   f1 : w.sentByInternetBroadcast
   /-- [s8] 원문: "원고의 허락 없이" -/
   f2 : ¬ w.holderLicense
+  /-- [m1] 원문: "구 저작권법(2000. 1. 12. 법률 제6134호로 개정되기 전의 것) 제2조 제8호" -/
+  f3 : w.lawBefore6134
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -40,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.holderUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .broadcast := by
-  exact ⟨.undisputed ha.a1, .undisputed ha.a2, .internetBroadcast hf.f1, .noLicense hf.f2⟩
+  exact ⟨.undisputed ha.a1, .undisputed ha.a2, .internetBroadcast hf.f1 hf.f3, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +51,12 @@ def model : World :=
   { World.base with
     sentByInternetBroadcast := True
     holderLicense := False
+    lawBefore6134 := True
     workUndisputed := True
     holderUndisputed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

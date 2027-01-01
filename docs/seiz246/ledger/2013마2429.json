@@ -142,7 +142,10 @@
    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f3⟩))",
    "model": "ground := some .dischargeFinal\nordered := some 20130910\nafterDischarge := some true\norder := some .collect",
    "note": "파기환송이나 항고이유가 되지 않는다는 점은 대법원이 확정했다. 문제된 항고사유의 종류만 옮겼고 비면책채권이 아니라는 원심 판단은 받지 않았다. 발령일(2013. 9. 10.)은 다투지 않은 원심 인정사실이다. 면책결정 확정(2013. 8. 27.)은 발령(2013. 9. 10.)보다 앞서고(날짜는 s12), 확정 뒤에 신청되었다는 것은 s13이 직접 말한다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

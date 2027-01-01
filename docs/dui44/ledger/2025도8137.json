@@ -194,19 +194,42 @@
     },
     {
      "name": "f5",
-     "src": "s23",
-     "quote": "운전 당시 혈중알코올농도 수치가 0.03% 이상이었다고 보는 것이 논리와 경험칙에 부합한다",
-     "prop": "∃ b, w.bac = some b ∧ 30 ≤ b",
-     "note": "대법원이 운전 당시 농도의 하한을 직접 인정한 구절이다. 측정치 0.037%(s15)는 '특별한 사정이 없는 한' 운전 당시 농도로 본다고만 해(s18) 값으로 옮기지 않고 하한만 옮겼다. 파기환송 판결이라 환송 후 사실인정이 달라질 수 있다는 점은 검토가 필요하다."
+     "src": "s15",
+     "quote": "같은 날 18:30경 음주측정을 한 결과 혈중알코올농도 0.037%로 측정되었다",
+     "prop": "w.bac = some (.later 37)"
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "quote": "운전 종료 시점부터 불과 약 12분 후 측정된 것으로",
+     "prop": "w.sinceDrive = some 12",
+     "note": "s15의 사고 시각(18:18경)과 측정 시각(18:30경)에서 나온다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "비록 피고인의 음주측정 시점이 혈중알코올농도 상승기에 있을 가능성이 있다는 사정을 감안하더라도, 운전 당시 혈중알코올농도 수치가 0.03% 이상이었다고 보는 것이 논리와 경험칙에 부합한다",
+     "prop": "¬ w.bacDoubt",
+     "note": "측정치를 운전 당시의 농도로 볼 수 없는 특별한 사정(상승기 가능성)이 없다는 판단만 받는다. 0.03% 이상이라는 결론은 측정치 0.037%에서 규칙으로 끌어낸다.",
+     "disputed": true
+    }
+   ],
    "goal": "DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "prompt_reading"
+   ],
    "status": "proved",
-   "proof": "refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, ?_⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· obtain ⟨b, hb, h⟩ := hf.f5\n  exact overLimit_of_std03 w b (by simp [Std03, byVersion, hf.f1]) hb h",
-   "model": "actDate := some 20231009\nvehicle := some .automobile\noperation := some .drove\nplace := some .road\nbac := some 37",
-   "same_case_doctrine": []
+   "proof": "refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, Or.inr ⟨?_, _, hf.f5, ?_, Or.inl ⟨⟨12, hf.f6, by decide⟩, by decide, ha.a1⟩⟩⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· simp [Std03, byVersion, hf.f1]\n· exact fun h => absurd h.2.2.1 (by decide)",
+   "model": "actDate := some 20231009\nvehicle := some .automobile\noperation := some .drove\nplace := some .road\nbac := some (.later 37)\nsinceDrive := some 12",
+   "same_case_doctrine": [
+    "prompt_reading"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]"
   }
  ]
 }

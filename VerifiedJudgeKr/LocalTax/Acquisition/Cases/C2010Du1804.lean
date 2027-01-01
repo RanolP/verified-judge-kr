@@ -36,8 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "그중 일반분양분에 해당하는 대지면적은 30,773.68㎡인 사실" -/
   f4 : w.nonMemberArea = some 3077368
 
-theorem holding (w : World) (hf : Findings w) : PurchasedAllNonMember w := by
-  exact ⟨hf.f2, 2418780, 3077368, hf.f3, hf.f4, by decide⟩
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → PurchasedAllNonMember w := by
+  intro hs
+  exact ⟨hf.f2, hs, 2418780, 3077368, hf.f3, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 

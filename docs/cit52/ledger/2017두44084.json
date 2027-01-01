@@ -592,7 +592,7 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr ha.a2",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl ha.a2)",
    "model": "lawBefore := some 11128\ndecreeBefore := some 23589\nform := .purchase\nasset := .unlistedShare\nqty := 665000\ntiesFromTaxpayer := [.officerOrEmployee]\nnoYield := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
    "same_case_doctrine": []

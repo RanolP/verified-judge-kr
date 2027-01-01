@@ -207,7 +207,7 @@
     "src": "s30",
     "quote": "입증된 매입가격에 의하여 개발착수시점의 부과대상 토지의 가액을 산정할 수 있다고 본 점에서 당원과 결론을 같이 하고"
    },
-   "note": "다툰 것은 신고기간을 넘긴 소명, 시행령의 제한, 착수 뒤 매입이고 매입가격이 입증됐다는 인정은 다투지 않았다. 규칙은 매입 시기를 요건으로 두지 않는다.",
+   "note": "다툰 것은 신고기간을 넘긴 소명, 시행령의 제한, 착수 뒤 매입이고 매입가격이 입증됐다는 인정은 다투지 않았다. 규칙은 매입 시기를 요건으로 두지 않는데, 그것이 이 판결의 법리(bought_after_start)다.",
    "findings": [
     {
      "name": "f1",
@@ -224,15 +224,20 @@
     }
    ],
    "doctrines_used": [
-    "price_old_decree_void"
+    "price_old_decree_void",
+    "bought_after_start"
    ],
    "goal": "ActualPriceBase w",
    "status": "proved",
    "proof": "simp [ActualPriceBase, hf.f1, hf.f2]",
    "model": "priceShown := some true\npriceRegime := some .y1989",
    "same_case_doctrine": [
+    "bought_after_start",
     "price_old_decree_void"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

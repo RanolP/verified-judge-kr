@@ -145,7 +145,10 @@
    ],
    "same_case_doctrine": [
     "pay_max"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

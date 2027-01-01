@@ -142,7 +142,8 @@
      "name": "f1",
      "src": "s18",
      "quote": "신탁재산교부청구권 전부를 대상으로 체납처분에 의한 이 사건 압류를 한",
-     "prop": "w.rivals = [{ kind := .tax, whole := some true }]"
+     "prop": "w.rivals = [{ kind := .tax, whole := some true }]",
+     "note": "집행공탁 때까지 효력이 이어졌다는 것은 s15의 \"경합한 후에 … 집행공탁한\"이 말한다."
     },
     {
      "name": "f2",
@@ -168,7 +169,11 @@
     "tax_seizer_shares"
    ],
    "goal": "TaxSeizerShares w",
-   "proof": "exact ⟨hf.f2, hf.f3, _, by rw [hf.f1]; exact List.mem_singleton.mpr rfl, rfl, rfl⟩"
+   "proof": "exact ⟨hf.f2, hf.f3, _, by rw [hf.f1]; exact List.mem_singleton.mpr rfl, rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s15(s16이 수긍)가 \"체납처분에 의한 압류채권자인 피고는 배당을 받을 채권자의 지위에 있다\"는 것이다. 배당액의 당부는 다른 상고이유(s18·s19)에 관한 판단이다."
+   }
   }
  ]
 }

@@ -150,12 +150,26 @@
    ],
    "assessments": [],
    "goal": "WholeHouse w ∧ HighPrice w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "whole_house_high_price"
+   ],
    "status": "proved",
    "proof": "refine ⟨hf.f5, 1600000000, hf.f4, Or.inr (Or.inl ⟨?_, ?_, by decide⟩)⟩\n· simp [On, hf.f2, hf.f3]\n· simp [LawOff, hf.f1, hf.f3]",
    "model": "transfer := some 20110221\nprice := some 1600000000\ndwellingArea := some 2\notherArea := some 1",
    "note": "법원이 판단한 것은 겸용주택 전부를 주택으로 본다는 점이고, 양도가액 16억 원은 고가주택 기준 9억 원을 넘는다. 1세대1주택 요건 자체(다른 주택 없음, 거주기간)는 피고가 인정했다는 처분 경위만 있고 법원의 인정사실이 없어 ExcessOnly w(= OneHouse w ∧ HighPrice w)가 아니라 약한 목표를 증명했다. 서울 관악구 소재, 1988. 9. 28. 취득은 이 목표에 쓰이지 않아 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제154조 제3항",
+      "quote": "그 전부를 주택으로 본다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "22034"
+     }
+    ]
+   }
   }
  ]
 }

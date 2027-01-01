@@ -114,8 +114,26 @@
      "name": "f2",
      "src": "s12",
      "quote": "무죄를 선고한 판시 형사 재심판결이 확정된 2011. 1. 13.",
-     "prop": "w.acquittalFinalDate = some 20110113",
-     "note": "증명에는 쓰이지 않는다."
+     "prop": "w.acquittalFinalDate = some 20110113"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "원고들이 헌법재판소법 제68조 제2항에 따라 헌법소원심판청구를 한 당해 사건인 이 사건",
+     "prop": "w.unconstPetitioner = true"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "원고(재심원고, 이하 ‘원고’라고만 한다) 1에게 불법체포·구금과 위법한 수사·재판 등의 불법행위를 저질렀으므로",
+     "prop": "w.illegalInvestigation = true",
+     "note": "원심의 인정이고 대법원이 s13에서 그 판단을 수긍했다."
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "판시 유죄확정판결이 내려진 이 사건",
+     "prop": "w.convicted = true"
     }
    ],
    "assessments": [
@@ -123,34 +141,27 @@
      "name": "a1",
      "src": "s12",
      "quote": "과거사정리법 제2조 제1항 제4호의 ‘중대한 인권침해사건·조작의혹사건’에 해당하는 공무원의 위법한 직무집행으로 인한 원고들의 손해배상청구권",
-     "prop": "w.pastHistory34"
-    },
-    {
-     "name": "a2",
-     "src": "s12",
-     "quote": "이 사건 위헌결정의 효력은 원고들이 헌법재판소법 제68조 제2항에 따라 헌법소원심판청구를 한 당해 사건인 이 사건에 대하여 당연히 미침",
-     "prop": "w.unconstApplies",
-     "note": "당해 사건이어서 위헌결정의 효력이 미친다는 판단. 원심은 이를 '전제로' 삼았고 대법원이 s13에서 수긍했다."
-    },
-    {
-     "name": "a3",
-     "src": "s12",
-     "quote": "재심으로 기존의 유죄확정판결이 취소된 이후에야 피해자들이 불법행위의 요건사실에 대하여 현실적이고 구체적으로 인식하였다고 봄이 상당하므로, 무죄를 선고한 판시 형사 재심판결이 확정된 2011. 1. 13.로부터 3년이 지나기 전인",
-     "prop": "∀ k, w.knewOn k → 20110113 ≤ k",
-     "note": "'유죄확정판결이 취소된 이후에야 인식했다'는 판단과, 그 기준일을 재심 무죄판결 확정일 2011. 1. 13.로 잡아 3년을 센 구절을 함께 옮겼다."
+     "prop": "w.pastHistory34",
+     "disputed": false
     }
    ],
-   "goal": "LongExcluded w ∧ ¬ ShortLapsed w",
+   "goal": "LongExcluded w ∧ ShortInTime w",
    "doctrines_used": [
     "unconst",
-    "knew_concrete"
+    "unconst_effect",
+    "retrial_known"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨ha.a1, Or.inr ha.a2⟩, not_short_of_knew w 20120322 hf.f1 (fun k hk => ?_)⟩\nhave h : (20110113 : Nat) ≤ k := ha.a3 k hk\nshow (20120322 : Nat) ≤ k + 3 * 10000\nomega",
-   "model": "claimDate := some 20120322\nacquittalFinalDate := some 20110113\npastHistory34 := True\nunconstApplies := True\nknewOn := fun d => d = 20110113",
+   "proof": "refine ⟨⟨Or.inl ha.a1, Or.inr (Or.inl hf.f3)⟩, 20120322, hf.f1, ?_⟩\nexact not_done_of_unknown (n := 20110113) (fun e he => .retrial _ hf.f4 hf.f5 hf.f2 he) (by decide)",
+   "model": "claimDate := some 20120322\nacquittalFinalDate := some 20110113\npastHistory34 := True\nunconstPetitioner := true\nillegalInvestigation := true\nconvicted := true",
    "same_case_doctrine": [
-    "unconst"
-   ]
+    "retrial_known",
+    "unconst",
+    "unconst_effect"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

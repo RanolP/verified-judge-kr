@@ -22,9 +22,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s9] 원문: "원심판결은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: loan_recovery
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -47,13 +49,18 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1982-07-13 선고 82구169 · a10] 원문: "원고가 1981.4.20. 서울민사지방법원으로부터 서울 종로구 부암동 95의 24 대397 평방미터와 위 지상 제1호 연와조와즙 평가건 주택 1동 건평 20평(이하, 이사건 부동산이라고 한다)을 대금 18,700,000원에 경락취득하고"
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
   f9 : w.acqDate = some 19810420 ∧ w.propPlace = some .seoul
+  /-- [s8] 원문: "소외 강 송자에게 금원을 대여하면서 소외 김신웅 소유인 이 사건 부동산에 관하여 근저당설정등기를 경료하였다가 위 소외인이 위 차용금을 변제하지 아니하자 그 담보권의 실행을 위하여 1981.1.5. 서울민사지방법원으로 부터 경매개시결정을 얻어 원고가 이를 경락취득" -/
+  f10 : w.usePurpose = some .loanRecovery
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "원고의 업무에 직접 사용하기 위한 부동산취득에 관한 등기로는 볼 수 없고" -/
-  a1 : ¬ w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
+  have hno : ¬ OwnUse w := by
+    simp only [OwnUse, hf.f10, UseQualifies]
+    rintro ⟨⟨_, ⟨t, ht, hle⟩ | ⟨a, hq, _⟩⟩, _⟩
+    · simp [taxDate, hf.f5, hf.f6] at ht
+      subst ht
+      exact absurd hle (by decide)
+    · rw [hf.f3] at hq
+      cases hq
   have hna : ¬ AfterScope w := by
     have hreg : taxDate w = some 19810522 := by simp [taxDate, hf.f5, hf.f6]
     intro h
@@ -67,8 +74,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
         exact absurd hle (by decide)
       · rw [hf.f3] at hq
         cases hq
-    · exact ha.a1 hu
-    · exact ha.a1 hu
+    · exact hno hu
+    · exact hno hu
   refine not_heavy_of_not_scope w hf.f4 (fun hs => hs.elim hna (fun hb => ?_))
   obtain ⟨⟨e, a, he, ha', hlt⟩, _⟩ := hb
   rw [hf.f7.2] at he
@@ -86,10 +93,11 @@ def model : World :=
     eventDate := some 19780414
     eventPlace := some .capital
     acqDate := some 19810420
-    propPlace := some .seoul }
+    propPlace := some .seoul
+    usePurpose := some .loanRecovery }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

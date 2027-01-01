@@ -184,7 +184,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "prior_count"
+    "prior_juvenile"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -195,7 +195,7 @@
    },
    "model": "lawBefore := some 16037\npriorDrunk := some 2",
    "same_case_doctrine": [
-    "prior_count"
+    "prior_juvenile"
    ]
   }
  ]

@@ -117,13 +117,13 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "담보권실행을 위한 환가처분으로",
+     "quote": "담보권실행을 위한 환가처분으로 소외 심재열에게 대금 40,000,000원에 매도하여 그 대금으로 채권액의 변제에 충당",
      "prop": "w.form = some .securityLiquidation"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security_liquidation"
    ],
    "model": "form := some .securityLiquidation",
    "conclusion": {
@@ -132,10 +132,13 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
    "same_case_doctrine": [
-    "security"
-   ]
+    "security_liquidation"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

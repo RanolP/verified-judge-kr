@@ -88,7 +88,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "division"
+    "partition"
    ],
    "model": "form := some .coOwnedPartition",
    "conclusion": {
@@ -99,7 +99,9 @@
    "status": "proved",
    "goal": "w.excessSettled = false → ¬ Transfer w",
    "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "partition"
+   ]
   }
  ]
 }

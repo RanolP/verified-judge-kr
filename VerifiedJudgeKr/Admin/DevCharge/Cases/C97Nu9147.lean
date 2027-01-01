@@ -25,12 +25,8 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: member_supply_not_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [m2] 원문: "1993. 6. 11. 법률 제4563호로 개정되기 전의 것" -/
-  f1 : w.oldActApplied = some true
-  /-- [s12] 원문: "이 사건 개발사업의 완료시점은 이 조항 제2호 전단 소정의 '개발사업의 목적용도로 사용을 개시'한 아파트 건축공사의 착공시로 보아야 한다고 판단" -/
-  f2 : w.assumedEnd = some .buildStart
   /-- [s11] 원문: "주택조합인 원고가 조합원들의 주택을 건설하기 위하여 대지조성사업이 포함된 아파트 건설사업을 시행한" -/
   f3 : w.buyer = some .unionMembers
 
@@ -42,12 +38,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ EndsEarlyBy w .sale := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    oldActApplied := some true
-    assumedEnd := some .buildStart
     buyer := some .unionMembers }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

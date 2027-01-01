@@ -23,24 +23,30 @@ namespace I2
 [s12] 원문: "위 납세의무 성립일 현재, 원고는 위 회사의 과점주주가 아니었음으로 원고를 위 가산세에 대한 제2차 납세의무자로 지정한 처분은 위법하다고 하지 않을 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "위 회사의 총 주식 30,000주(1주당 액면 1,000원)중 원고가 10,000주" -/
   f1 : w.role = .shareholder
-  /-- [s11] 원문: "위 회사의 총 주식 30,000주(1주당 액면 1,000원)중 원고가 10,000주, 원고의 처인 소외 1이 4,000주, 그 동생 소외 2가 3,500주를 소유하고 있었으나, 1977.3.21 위 소외 2가 그 소유주식 전부를 타에 처분한 결과 위 소득금액 변동통지가 있은 1977.9.에는" -/
-  f2 : w.holders = [{ rel := .self, bp := 3333 }, { rel := .spouse, bp := 1333 }]
+  /-- [s11] 원문: "위 소득금액 변동통지가 있은 1977.9.에는" -/
+  f2 : ∃ d, w.incomeNotice = some d ∧ 19770901 ≤ d
+  /-- [s11] 원문: "위 회사의 총 주식 30,000주(1주당 액면 1,000원)중 원고가 10,000주, 원고의 처인 소외 1이 4,000주, 그 동생 소외 2가 3,500주를 소유하고 있었으나, 1977.3.21 위 소외 2가 그 소유주식 전부를 타에 처분한" -/
+  f3 : w.holders = [{ rel := .self, bp := 3333 }, { rel := .spouse, bp := 1333 }, { rel := .other, bp := 1167, status := .sold 19770321 }]
   /-- [s11] 원문: "1977.11.13 원고를 위 가산세에 대한 제2차 납세의무자로 지정하여 이를 부과 고지하였고" -/
-  f3 : w.noticeDate = 19771113
+  f4 : w.noticeDate = 19771113
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "그 재산으로 위 가산세에 충당하여도 부족하자" -/
-  a1 : w.insufficient
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
-  apply not_liable39_of_not_obligor
-  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_total w ?_)
-  simp [hf.f2, bpSum, ThresholdMet]
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
+  intro hl
+  obtain ⟨d, hd, hge⟩ := hf.f2
+  have hacc := hl.2.2.2.2.1.2 _ hd
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 1167)) ?_ ?_) hl.2.2.2.1
+  · intro h hh hc
+    rw [hf.f3] at hh
+    simp at hh
+    rcases hh with rfl | rfl | rfl
+    · decide
+    · decide
+    · exact absurd hc (not_counts_of_sold w _ _ rfl (by rw [hacc]; exact Nat.lt_of_lt_of_le (by decide) hge))
+  · simp [hf.f3, bpSum, ThresholdMet]
 
 #assert_no_extra_axioms holding
 
@@ -48,12 +54,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 3333 }, { rel := .spouse, bp := 1333 }]
+    accrualDate := 19770901
+    incomeNotice := some 19770901
     noticeDate := 19771113
-    insufficient := True }
+    holders := [{ rel := .self, bp := 3333 }, { rel := .spouse, bp := 1333 }, { rel := .other, bp := 1167, status := .sold 19770321 }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

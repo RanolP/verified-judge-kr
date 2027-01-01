@@ -242,19 +242,22 @@
      "name": "a1",
      "src": "s9",
      "quote": "법인세법상 특수관계자인",
-     "prop": "Related w"
+     "prop": "Related w",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s17",
      "quote": "이 사건 주식의 시가는 1주당 45,100원",
-     "prop": "Market w 45100"
+     "prop": "Market w 45100",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s14",
      "quote": "이 사건 거래는 경제적 합리성이 결여된 비정상적인 행위로서",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -265,7 +268,10 @@
    "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨45100, ha.a2, by simp [hf.f4], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 8831\ndecreeBefore := some 17457\nform := .purchase\nprice := 56300\nqty := 175000\nasset := .unlistedShare\nactDate := 19990708\ntiesFromTaxpayer := [.officerOrEmployee]\ncomparables := [{ amount := 45100 }]\ncomparableFit := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, .comparable { amount := 45100 } ⟨by simp [model, World.base], rfl, trivial⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

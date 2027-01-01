@@ -27,11 +27,11 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "도시재개발법상의 분양처분에 의하여 취득" -/
+  /-- [s7] 원문: "조합은 1998. 7. 7. 원고에 대하여 이 사건 아파트와 상가를 분양하는 등의 내용이 담긴 분양처분을 고시하고, 원고는 같은 해 8. 4. 그 소유권보존등기를 마쳤는데" -/
   f1 : w.form = some .redevelopmentAllotment
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

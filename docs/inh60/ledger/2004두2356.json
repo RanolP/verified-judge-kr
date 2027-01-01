@@ -186,12 +186,13 @@
      "src": "s9",
      "quote": "대한감정평가법인의 감정평가액이 보다 객관적이고 합리적인 평가방법에 의하여 평가된 가액으로 이 사건 부동산의 객관적 교환가격을 적정하게 반영하는",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .appraisal → e.asOf = some 19990207 → w.sound e",
-     "note": "원심 판단이고 대법원이 s10에서 수긍했다."
+     "note": "원심 판단이고 대법원이 s10에서 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "¬ HardToAssess w",
    "doctrines_used": [
-    "illustrative",
+    "market_proved_in_suit",
     "retrospective"
    ],
    "status": "proved",
@@ -200,8 +201,12 @@
    "consistent_proof": "refine ⟨⟨rfl, ⟨rfl, rfl⟩, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
    "note": "판결문에는 피고가 이 사건 부동산을 어떤 방법으로 평가했는지 말하는 사실 문장이 없다(s8의 개별공시지가 언급은 일반 법리). 그래서 w.method를 전제로 두지 못했고 결론 전체(¬ Lawful w)가 아니라 '시가가 있다'(¬ HardToAssess w)만 증명했다. 상고이유 제1점 자체는 원고들의 것으로 배척되었고(s10), 처분이 위법하다는 결론은 법원 감정가액에 따른 정당한 본세액을 처분의 본세액이 넘는다는 s21에서 나온다. 모델의 가액 0은 자리값이다.",
    "same_case_doctrine": [
+    "market_proved_in_suit",
     "retrospective"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2004두2356-2",

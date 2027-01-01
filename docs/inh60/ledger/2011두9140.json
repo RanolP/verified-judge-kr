@@ -183,25 +183,46 @@
      "src": "s14",
      "quote": "이 사건 각 증여세 부과처분을 한 사실",
      "prop": "w.cause = .gift"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s21",
-     "quote": "상증세법 시행령 제56조 제1항 제1호의 가액에 의하는 것이 불합리하다고 인정되는 이상 이에 의하여 ‘1주당 최근 3년간의 순손익액의 가중평균액’을 산정할 수 없다",
-     "prop": "¬ w.suppApplied",
-     "note": "원심 판단이고 대법원이 s21에서 정당하다고 했다. 시행령 제54조·제56조, 시행규칙 제17조의3의 산식과 사유는 규칙으로 옮겨져 있지 않아 판단 전제로 받았다."
+     "name": "f5",
+     "src": "s14",
+     "quote": "2004. 10. 4. 상증세법 제35조 제3항 등이 규정한 특수관계에 있는 자들로부터 비상장법인인 소외 1 회사의 주식 합계 252,000주를 1주당 3,500원에 취득하고",
+     "prop": "w.baseDate = 20041004",
+     "note": "저가양수에 따른 증여(법 제35조)여서 취득일이 평가기준일이다. 따로 증여받은 72,000주의 날은 적혀 있지 않다."
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "상증세법 시행령 제54조 제1항, 제56조 제1항 제1호의 규정에 의한 보충적 평가방법에 따라 소외 1 회사 주식의 1주당 가액을 14,495원으로 산정한",
+     "prop": "w.profitBasis = some .pastThreeYears"
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "사업목적이 변경된 후인 1999년부터 2001년까지는 매출액이 전혀 없었으며",
+     "prop": "w.noSalesBefore = some 20020101",
+     "note": "사업목적은 1999. 5. 14.경 금융업에서 주택건설업 등으로 바뀌었다(같은 문장). 바뀐 업종의 매출은 2002년에 처음 나왔다."
     }
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "w.special ≠ some true → ProfitBasisMisused w",
+   "doctrines_used": [
+    "atypical_profit_barred",
+    "line_change_sales_period"
+   ],
    "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f3 ha.a1",
-   "model": "act := some .ietga\nasset := .unlistedShare\nmethod := .supplementary\ncause := .gift",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro h\nexact h",
-   "note": "취득일 2004. 10. 4.(s14)는 저가양수분의 평가기준일로 보이나 판결문이 평가기준일이라고 적지 않았고 증여받은 72,000주의 증여일은 적혀 있지 않아 baseDate를 두지 않았다. 주요 업종 변경(1999. 5. 14.)과 사업연도별 매출액은 어휘에 없다.",
-   "same_case_doctrine": []
+   "proof": "intro hs\nhave hb := hf.f5\nexact ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f2, Or.inr (Or.inr (Or.inl ⟨by rw [hb]; decide, _, hf.f7, by rw [hb]; decide⟩)), Or.inl hf.f6, hs⟩",
+   "model": "act := some .ietga\nasset := .unlistedShare\nmethod := .supplementary\ncause := .gift\nbaseDate := 20041004\nprofitBasis := some .pastThreeYears\nnoSalesBefore := some 20020101",
+   "note": "제1호의 가액으로 산정할 수 없다는 판단(다툰 점)을 전제로 받던 것을 지우고, 취득일, 바뀐 업종의 매출이 2001년까지 없었다는 사실, 제1호의 가액을 썼다는 사실에서 끌어냈다. 주요 업종이 바뀐 뒤의 기간만 센다는 것은 이 판결(s12-s13)의 해석이다.",
+   "same_case_doctrine": [
+    "atypical_profit_barred",
+    "line_change_sales_period"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21의 결론은 시행규칙 제17조의3 제1항 제7호의 사유가 있어 제1호의 가액을 기초로 계산한 처분이 위법하다는 것이고 목표도 그 산정이 위법하다는 것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

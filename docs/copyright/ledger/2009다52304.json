@@ -309,28 +309,37 @@
      "src": "s12",
      "quote": "컴퓨터프로그램(이하 ‘Bancs’라 하고",
      "prop": "w.workUndisputed",
-     "note": "Bancs가 보호되는 프로그램이라는 점은 다투어지지 않았다."
+     "note": "Bancs가 보호되는 프로그램이라는 점은 다투어지지 않았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "프로그램저작권자인 원고 티씨에스 파이낸셜 솔루션즈 오스트레일리아 피티와이 엘티디",
      "prop": "w.holderUndisputed",
-     "note": "권리자 지위는 이 상고이유에서 다투지 않았다."
+     "note": "권리자 지위는 이 상고이유에서 다투지 않았다.",
+     "disputed": false
     }
    ],
    "model": "translatedFromSource := True\nholderLicense := False\nworkUndisputed := True\nholderUndisputed := True",
    "status": "proved",
    "goal": "Infringes w .derivativeWork",
    "proof": "exact ⟨.undisputed ha.a1, .undisputed ha.a2, .translatedSource hf.f1, .noLicense hf.f2⟩",
-   "doctrines_used": [],
-   "same_case_doctrine": [],
+   "doctrines_used": [
+    "source_translation"
+   ],
+   "same_case_doctrine": [
+    "source_translation"
+   ],
    "act": {
     "acts": [
      "derivativeWork"
     ],
     "src": "s17",
     "quote": "개작권 침해"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   },
   {

@@ -9,8 +9,8 @@ import VerifiedJudgeKr.Basic
 
 조문 원문은 싣지 않는다. 참조(경로·조문·sha256·시행일)는 `data/statutes/지방세법/…/index.tsv`와
 `docs/metro13/rules.json`에, 개정 이력은 `docs/metro13/versions.md`에 있다. 각 정의 옆에 조문 번호와
-개정 공포번호·시행일을 적는다. 옛 조문의 글자는 legalize-kr 이력이 얕아 직접 대조하지 못했고,
-버전표와 판결문이 인용한 조문 문장으로 확인했다(`docs/metro13/rules_notes.md`).
+개정 공포번호·시행일을 적는다. 2027-01 강도 점검에서 쓴 조문(구 법 제138조, 구 시행령 제101조·제102조 등)은
+legalize-kr 이력의 옛 판과 대조했고, 나머지는 버전표와 판결문이 인용한 조문 문장으로 확인했다(`docs/metro13/rules_notes.md`).
 
 이 파일은 세 가지를 구분한다.
 
@@ -115,6 +115,85 @@ inductive ForeignStatus
   | registered
   /-- 제7조 제1항의 투자인가를 받았으나 등록은 하지 않았다. -/
   | approvedOnly
+  deriving Repr, DecidableEq
+
+/-- 부동산을 취득한 목적 또는 취득한 뒤 실제로 쓴 용도. 판결문이 사실로 적은 것만 옮긴다. "직접 그 업무에 사용", "고정재산적
+부동산" 같은 평가 문장에서 옮기지 않는다. -/
+inductive UsePurpose
+  /-- 그 법인의 본점·지점·사무소의 사무실로 썼다(쓰려고 취득했다). -/
+  | ownOffice
+  /-- 소속 임직원의 사택·주거용. -/
+  | staffHousing
+  /-- 목적사업인 부동산임대업의 임대 목적물. -/
+  | leaseBusiness
+  /-- 일부는 그 법인의 사무소로 쓰고 나머지는 목적사업인 임대업으로 임대했다. -/
+  | officeAndLease
+  /-- 건물(아파트·상가 등)을 지어 완공하면 분양받은 사람에게 양도하려고 취득했다(지은 건물의 보존등기 포함). -/
+  | buildAndSell
+  /-- 취득한 그날 남에게 팔았다. -/
+  | resoldAtOnce
+  /-- 자기가 빌려준 돈의 담보권을 실행해 경락취득했다. -/
+  | loanRecovery
+  deriving Repr, DecidableEq
+
+/-- 그 부동산과 처분이 계기로 본 설립·설치 사이에 관하여 판결문이 적은 사실. "관련성이 있다/없다"는 결론 문장에서 옮기지 않는다. -/
+inductive AcqLink
+  /-- 계기가 된 지점·사무소가 그 부동산의 전부나 일부를 쓴다. 쟁점은 그 쓰는 부분이다. -/
+  | usedByBranch
+  /-- 설립된 그 법인이 자기 업무·목적사업에서 취득했다. -/
+  | corpBusiness
+  /-- 분양, 다른 지점의 사옥, 본점 사무실처럼 그 지점의 설치와 다른 목적으로 취득했고, 그 지점을 두게 된 사정은 취득한 뒤에 생겼다. -/
+  | otherPurpose
+  deriving Repr, DecidableEq
+
+/-- 처분이 지점·분사무소로 본 곳의 운영 모습. "지점에 해당한다/해당하지 않는다"는 결론 문장에서 옮기지 않는다. -/
+inductive OfficeFacts
+  /-- 법원이 그 법인이 '지점'을 설치한 사실을 그 이름 그대로 인정했다. -/
+  | opened
+  /-- 본점 밖의 곳에 부서·임직원을 두고 법인의 업무를 처리하는 사무소를 두었다. -/
+  | staffed
+  /-- 그곳에 인적·물적 영업설비를 갖추어 영업한 사실을 인정했다. -/
+  | equipped
+  /-- 운영을 남에게 맡겼으나 법인이 업무감독권·지시권을 가지거나 핵심 거래를 직접 하고, 수입금과 운영실적을 보고받는다. -/
+  | supervised
+  /-- 운영을 맡은 자가 전적으로 책임지고 경영하며, 법인은 계약상 관여할 수 없고 실제로 관여한 흔적도 없다. -/
+  | handsOff
+  /-- 직원은 있으나 전산·경리·연구처럼 내부 업무만 하고 대외적 거래업무를 하지 않는다. -/
+  | internalOnly
+  deriving Repr, DecidableEq
+
+/-- 그 부동산에서 하는 영업의 종류. 판결문이 적은 사업 내용이나 허가의 근거법에서 옮긴다. -/
+inductive Industry
+  /-- 관계 법률이 사회간접자본시설·사회기반시설로 든 시설(가스공급시설, 영화상영관 등)을 운영하는 사업. -/
+  | infraOperation
+  /-- 유통산업발전법 제2조 제1호의 농산물·공산품 등 도매·소매. -/
+  | distribution
+  /-- 도·소매업진흥법에 따른 허가를 받은 도·소매업(대규모소매점 등). -/
+  | retailLicensed
+  /-- 관광사업법·관광진흥법의 관광호텔업. -/
+  | hotel
+  /-- 시장법의 시장. -/
+  | market
+  deriving Repr, DecidableEq
+
+/-- 그 부동산을 그 업종에 쓰는 모습. -/
+inductive UseMode
+  /-- 법인이 그 부동산에서 그 업종의 영업을 스스로 한다. -/
+  | selfRun
+  /-- 그 업종을 하기 위한 사무실로 쓴다. -/
+  | officeOf
+  /-- 그 업종의 매장으로 쓰는 건물의 일부를 판매시설 등의 용도로 남에게 임대했다. -/
+  | storeLease
+  /-- 관광호텔의 부대시설(나이트클럽·사우나 등)로 관광진흥법에 따른 사업계획(변경)승인을 받은 시설이다. -/
+  | hotelAnnex
+  deriving Repr, DecidableEq
+
+/-- 본점 건물에서 문제된 부분의 용도. -/
+inductive HqUse
+  /-- 은행 본점의 영업장·유통업체의 매장과 그 부대시설. -/
+  | salesFloor
+  /-- 본점 부서 가운데 일부가 들어가 본점 업무의 일부를 처리하는 사무실. -/
+  | department
   deriving Repr, DecidableEq
 
 /-- 한 쟁점(부동산등기·취득 하나와 처분이 계기로 본 일 하나)의 세계.
@@ -223,8 +302,6 @@ structure World where
   factoryLineChanged : Option Bool := none
   -- 원고가 이미 공유하던 부동산을 분할하면서 한 등기다.
   coOwnerPartition : Option Bool := none
-  -- 그 토지에 건물(아파트·점포 등)을 지어 완공하면 분양받은 사람에게 양도하려고 취득했다.
-  builtToSell : Option Bool := none
   -- 취득한 토지(교환이 있으면 그 토지로 이룬 한 택지)에 주택건설을 착공한 날.
   housingStart : Option Date := none
   -- 착공 전에 취득한 토지의 일부를 인접 토지와 서로 교환하고, 남은 토지와 교환받은 토지를 한 택지로 하여 착공했다
@@ -234,6 +311,34 @@ structure World where
   swapFit : Prop := False
   -- 외국인투자기업의 인가·등록 상태.
   foreignStatus : Option ForeignStatus := none
+  -- 2027-01 강도 점검에서 더한 사실. 값이 있으면 아래 규칙이 평가 술어를 대신한다(값이 none이면 평가 술어를 판단 전제로 받는다).
+  -- 취득 목적·용도(`OwnUse`).
+  usePurpose : Option UsePurpose := none
+  -- 취득과 설립·설치의 관계에 관한 사실(`Related`).
+  acqLink : Option AcqLink := none
+  -- 처분이 지점으로 본 곳의 운영 모습(`Substance`).
+  officeFacts : Option OfficeFacts := none
+  -- 옮겨 왔다는 본점의 종전 자리에 (옮기기 전에) 인적·물적 영업설비가 있었고 그것을 새 자리로 옮겼다(some true) /
+  -- 종전 자리에는 처음부터 설비가 없었다(some false).
+  oldHqEquipped : Option Bool := none
+  -- 옮겼다는 날 뒤에도 종전 본점 사무실을 계속 임차해 사업장으로 썼다.
+  oldHqKept : Option Bool := none
+  -- 처분이 지점 설치로 본 곳이 이미 있던 지점을 옮긴 곳이다(지점이전 절차와 이전등기). 종전 위치는 `fromPlace`.
+  branchMoved : Option Bool := none
+  -- 그 지점을 처음 설치한 날.
+  branchFirstDate : Option Date := none
+  -- 다른 법인의 영업(권리의무)을 넘겨받으면서 그 법인이 이미 그곳에 두고 있던 사무소를 그대로 자기 지점으로 유지했고,
+  -- 문제된 부동산은 그때 함께 넘겨받은 그 사무소의 부동산이다.
+  officeTakenOver : Option Bool := none
+  -- 영업의 종류(`ExemptIndustry`)와 쓰는 모습(`DirectUse`).
+  industry : Option Industry := none
+  useMode : Option UseMode := none
+  -- 법인이 스스로 그 부동산 전부에서 그 업종을 영위하기 시작한 날.
+  usedFrom : Option Date := none
+  -- 본점 건물에서 문제된 부분의 용도(`HqOfficeUse`).
+  hqUse : Option HqUse := none
+  -- 흡수합병을 하면서 소멸한 법인의 종전 본점·지점 자리에 존속법인의 지점을 두었고, 문제된 부동산은 그 지점의 영업에 쓰던 것이다.
+  mergerBranch : Option Bool := none
 
 /-! ## 조문 버전
 
@@ -279,6 +384,11 @@ def On (w : World) (n : Nat) (d : Date) : Prop :=
 def Off (w : World) (n : Nat) (d : Date) : Prop :=
   decreeLacks w n ∨ (∃ t, taxDate w = some t ∧ t < d)
 
+/-- 시행령 개정 `n`(시행일 `d`)을 포함하는 판이다. 날짜가 없어도 판결문이 "제b호로 개정되기 전의 것"이라고 적었고 `b`가 `n`보다
+뒤이면 그 표기가 가리키는 판(제b호 직전의 판)은 개정 `n`을 포함한다. -/
+def DecreeFrom (w : World) (n : Nat) (d : Date) : Prop :=
+  On w n d ∨ ∃ b, w.decreeBefore = some b ∧ n < b
+
 /-- 법률 개정 `n`(시행일 `d`)이 적용된다. -/
 def LawOn (w : World) (n : Nat) (d : Date) : Prop :=
   lawHas w n ∧ ∃ t, taxDate w = some t ∧ d ≤ t
@@ -293,6 +403,129 @@ def NewRegime (w : World) : Prop := w.basis = .metroCorp ∧ w.tax = .acquisitio
 
 /-- 구 지방세법 제138조 제1항 제3호 체계다(등록세). -/
 def OldRegime (w : World) : Prop := w.basis = .metroCorp ∧ w.tax = .registration
+
+/-! ## 평가 술어를 사실에서 끌어내는 규칙 (2027-01 강도 점검)
+
+판결문이 사실을 적은 경우에는 규칙이 답을 정하고, 적지 않은 경우(`none`)에만 평가 술어를 판단 전제로 받는다. -/
+
+/-- 그 용도의 취득이 구 시행령 제102조 제2항의 "직접 그 업무에 사용하기 위하여"(~1981. 12. 31.), "사업용에 각각 공하기 위하여"
+(대통령령 제10663호, 1982. 1. 1.~), "그 사업에 사용하기 위하여"(제11399호, 1984. 4. 6.~1985. 8. 25.)에 든다.
+* 사무소: [법리 fixed_asset_use] 업무수행에 필요한 사무소·공장·창고 등으로 계속적·고정적으로 쓰이는 고정재산적 부동산(84누214, 82누132, 85누658).
+* 임직원 사택: [법리 staff_housing] 84누214, 83누357, 84누3.
+* 임대업의 임대 목적물: [법리 lease_property_use] 82누498, 82누132, 84누687, 83누596.
+* 지어서 분양할 부동산: [법리 sale_business_use] 1982. 1. 1.~1984. 4. 5.의 "사업용"에는 든다(84누66). 그 전에는 들지 않는다(`ResaleFree`).
+  그 뒤의 문언("그 사업에 사용하기 위하여")에서는 평가 술어로 받는다.
+* 취득한 날 되판 부동산: 계속적·고정적으로 쓰이지 않으므로 1981. 12. 31.까지는 들지 않는다. 그 뒤에는 평가 술어로 받는다.
+* 담보권 실행으로 경락받은 부동산: [법리 loan_recovery] 1985. 8. 25.까지 들지 않는다(82누418, 85누630, 87누191 s17).
+  "비업무용 토지를 포함한다"고 한 1982. 1. 1.~1984. 4. 5.에는 판결이 없어 평가 술어로 받는다. -/
+def UseQualifies (w : World) : UsePurpose → Prop
+  | .ownOffice | .staffHousing | .leaseBusiness | .officeAndLease => True
+  | .buildAndSell => On w 10663 19820101 ∧ (Off w 11399 19840406 ∨ w.ownUse)
+  | .resoldAtOnce => On w 10663 19820101 ∧ w.ownUse
+  | .loanRecovery => On w 10663 19820101 ∧ Off w 11399 19840406 ∧ w.ownUse
+
+/-- 직접 그 업무·사업에 쓰려고 취득했다. 용도 사실이 없으면 평가 술어로 받는다.
+[법리 main_use_land] 건물 일부만 업무에 쓰는 대지는 그 면적이 근소하고 건물의 주된 사용목적이 그 용도에 있지 않으면 이에 들지 않는다
+(82누293 s15). 면적이 얼마부터 근소한지는 정해져 있지 않아 규칙으로 옮기지 않았다. -/
+@[simp] def OwnUse (w : World) : Prop :=
+  match w.usePurpose with
+  | some p => UseQualifies w p
+  | none => w.ownUse
+
+/-- 당해 법인 또는 당해 지점 등의 설립·설치와 관계되어(관련하여) 취득했다.
+* [법리 branch_used_part] 지점을 설치한 뒤 취득한 부동산 가운데 그 지점이 쓰는 부분은 든다(98두1673, 2003두7620).
+* [법리 corp_own_acquisition] 설립된 법인이 자기 업무에서 취득한 부동산은 용도를 묻지 않고 든다(95누14855, 87누191, 구 시행령 제102조 제2항).
+  계기가 설립일 때만 쓴다.
+* [법리 other_purpose_acquisition] 설치와 다른 목적으로 취득한 부동산을 그 뒤에 생긴 사정으로 지점으로 쓰게 된 경우는 들지 않는다
+  (87누556, 99두1618, 97누9253). 취득할 때 전부를 지점으로 쓸 뜻이 있어야 하는 것은 아니므로, 지점을 두게 된 사정이 취득 뒤에 생겼다는 사실까지 있어야 한다. -/
+@[simp] def Related (w : World) : Prop :=
+  match w.acqLink with
+  | some .usedByBranch => w.eventKind = .branch
+  | some .corpBusiness => w.eventKind = .establishment
+  | some .otherPurpose => False
+  | none => w.related
+
+/-- 사무소·사업장을 부령으로 정하기(대통령령 제11399호, 1984. 4. 6.) 전에 등기와 설치가 모두 끝났다. -/
+def BeforeOfficeRule (w : World) : Prop :=
+  Off w 11399 19840406 ∧ ∀ e, w.eventDate = some e → e < 19840406
+
+/-- 인적·물적 설비를 갖추고 계속하여 사무 또는 사업이 행해지는 장소다(지점의 실질).
+* 1984. 4. 6. 전에는 "지점 또는 분사무소의 설치"에 정의 규정이 없어, 지점을 설치했다고 인정한 사실이 있으면 그 문언에 든다.
+* [법리 branch_office_meaning] 사업소·출장소 등 명칭에 관계없이 법인의 업무를 처리하기 위해 본점 이외에 따로 둔 사무소다(84누687, 87누881).
+* [법리 branch_staff] 인적 설비는 당해 법인의 지휘·감독 아래 인원이 상주하는 것이다. 고용형식은 묻지 않는다(2005두13469, 98두2737, 2008두18496).
+  그래서 법인이 관여할 수 없고 관여하지도 않은 사업장은 그 법인의 지점이 아니다(2014두4023).
+* [법리 branch_outward] 대외적 거래와 관련 없는 내부 업무만 하는 곳은 지점이 아니다(92누10029). -/
+@[simp] def Substance (w : World) : Prop :=
+  match w.officeFacts with
+  | some .opened => BeforeOfficeRule w
+  | some .staffed | some .equipped | some .supervised => True
+  | some .handsOff | some .internalOnly => False
+  | none => w.branchSubstance
+
+/-- 등기부와 달리 실질적으로 본점이 옮겨 왔다.
+[법리 hq_move_requires_closing] 종전 본점을 폐쇄하고 그 인적·물적 설비를 철수해 옮긴 경우라야 한다(98두11786). 옮겼다는 날 뒤에도
+종전 본점 사무실을 사업장으로 계속 썼으면 옮긴 것이 아니다. -/
+@[simp] def DeFactoMove (w : World) : Prop :=
+  match w.oldHqKept with
+  | some true => False
+  | _ => w.deFactoMove
+
+/-- [법리 continued_office] 다른 법인의 영업을 넘겨받으면서 그 법인이 두고 있던 사무소를 소속만 바꾸어 자기 지점으로 유지하고, 그 사무소의
+부동산을 함께 취득한 것은 새로운 지점 설치가 아니다(89누466, 92누12742). 합병 뒤에 그와 무관하게 다른 부동산을 취득한 경우에는
+미치지 않는다(2003두6566). 설립 후 5년 이내의 취득에도 미치지 않는다(2005두13162). -/
+@[simp] def ContinuedOffice (w : World) : Prop :=
+  match w.officeTakenOver with
+  | some b => b = true
+  | none => w.continuedExisting
+
+/-- 그 영업이 중과 제외 업종으로 열거되어 있다(구 시행령 제101조 제1항, 시행령 제26조 제1항).
+* 사회간접자본시설사업·사회기반시설사업: 제3호, 대통령령 제15211호(1997. 1. 1.)~, 제26조 제1항 제1호. [법리 infra_operation] 시설의 신설·증설·개량뿐
+  아니라 운영도 든다(2005두166. 1998. 12. 31. 뒤의 법률은 "운영"을 문언에 둔다). [법리 infra_no_procedure] 민간투자법의 방식과 절차로 시행했는지는
+  묻지 않는다(2013두19844).
+* 유통산업: 제26조 제1항 제6호.
+* 도·소매업진흥법의 규정에 의한 도·소매업: 제8호, 대통령령 제13033호(1990. 6. 29.)~제14041호(1994. 1. 1.) 전. 그 앞뒤의 문언은 달라 옮기지 않았다.
+* 관광호텔업: 제7호, 대통령령 제9702호(1980. 1. 1.)~제12573호(1989. 1. 1.) 전.
+* 시장법의 시장: 제8호, 대통령령 제9702호(1980. 1. 1.)~. -/
+def IndustryListed (w : World) : Industry → Prop
+  | .infraOperation => NewRegime w ∨ DecreeFrom w 15211 19970101
+  | .distribution => NewRegime w
+  | .retailLicensed => DecreeFrom w 13033 19900629 ∧ Off w 14041 19940101
+  | .hotel => DecreeFrom w 9702 19800101 ∧ Off w 12573 19890101
+  | .market => DecreeFrom w 9702 19800101 ∧ Off w 12447 19880507
+
+@[simp] def ExemptIndustry (w : World) : Prop :=
+  match w.industry with
+  | some i => IndustryListed w i
+  | none => w.exemptIndustry
+
+/-- 그 업종에 직접 사용한다.
+* 스스로 그 업종의 영업을 한다: 문언 그대로다.
+* [법리 exempt_business_facility] 그 업종의 업무수행에 필요한 시설물로 계속적·고정적으로 쓰이면 되고 주된 영업장소에 가까이 있을 것은 요하지 않는다
+  (93누15113). 그 업종의 사무실이 이에 든다(2005두166).
+* [법리 store_lease] 유통산업의 매장 일부를 임대한 부분도 직접 사용하는 것으로 본다(법 제13조 제4항, 시행령 제26조 제4항 제2호).
+  대규모점포에 한하지 않는다(2019두39918).
+* [법리 hotel_annex] 관광호텔의 부대시설로 사업계획승인을 받은 나이트클럽·사우나도 관광호텔업에 쓰는 것이다(97누7851). -/
+@[simp] def DirectUse (w : World) : Prop :=
+  match w.useMode with
+  | some .selfRun | some .officeOf => True
+  | some .storeLease => NewRegime w ∧ w.industry = some .distribution
+  | some .hotelAnnex => w.industry = some .hotel
+  | none => w.directUse
+
+/-- 본점·주사무소의 사무소로 쓰는 부동산(또는 그 부대시설용 부동산)이다.
+* [법리 hq_business_place] 본점 사무소에 함께 둔 영업장소와 그 부대시설은 들지 않는다(2000두222).
+* [법리 hq_department] 본점이 권역 밖에 있어도 본점 부서의 업무 일부를 처리하는 사무소는 든다(93누17690). -/
+@[simp] def HqOfficeUse (w : World) : Prop :=
+  match w.hqUse with
+  | some .salesFloor => False
+  | some .department => True
+  | none => w.hqOfficeUse
+
+/-- 합병 과정에서 취득한 부동산의 등기다([법리 merger_branch] 2011두12726). -/
+@[simp] def FromMerger (w : World) : Prop :=
+  match w.mergerBranch with
+  | some b => b = true
+  | none => w.fromMerger
 
 /-! ## 대도시의 범위
 
@@ -320,9 +553,10 @@ def DormantOff (w : World) : Prop := OldRegime w ∧ LawOff w 9924 20100101
 [법리] 형식적 요건으로 세법상 사업자등록을 마친 사업장이어야 하고, 비과세·과세면제대상 사업장은 예외다
 (2005두6546, 96누10539). 현행 시행규칙 제6조는 "등록대상 사업장"이라고 한다(개정일은 확인하지 못했다).
 등록이 없어도 되는 경우는 평가 술어 `regExcused`로 받는다.
-사무소·사업장을 부령으로 정한 것은 대통령령 제11399호(1984. 4. 6.)부터다. 부령 조문의 신설일은 확인하지 못했다. -/
+사무소·사업장을 부령으로 정한 것은 대통령령 제11399호(1984. 4. 6.)부터이고, 구 시행규칙 제55조의2는 내무부령 제414호(1984. 5. 12.)로 신설되었다.
+납세의무는 등기와 설치가 모두 있어야 성립하므로(91누10619) 등기일과 설치일이 모두 그 전일 때만 등록 요건을 뺀다. -/
 def BranchOk (w : World) : Prop :=
-  w.branchSubstance ∧ (w.branchRegistered = some true ∨ w.regExcused ∨ Off w 11399 19840406)
+  Substance w ∧ (w.branchRegistered = some true ∨ w.regExcused ∨ BeforeOfficeRule w)
 
 /-- 수도권에서 서울 밖 지역에서 서울로 전입한 것을 대도시 내로의 전입으로 본다
 (구 시행령 제102조 제2항 괄호: 대통령령 제9702호, 1980. 1. 1.~ / 시행령 제27조 제3항 괄호 / 법 제13조 제2항 제1호 괄호). -/
@@ -356,23 +590,35 @@ def OtherMetroMove (w : World) (f p : Place) : Prop :=
   InMetro w f ∧ f.area ≠ p.area ∧ On w 11751 19850826 ∧ Off w 14753 19950821
 
 /-- 지점으로 본 곳이 옮겨 온 본점이고, 그 이전이 지점 설치로 세울 수 없는 것이다:
-같은 대도시 안 이전이거나, 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 것이다. -/
+같은 대도시 안 이전이거나([법리 moved_hq_not_branch] 89누7207, 98두11786), 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 것이다
+(구 시행령 제102조 제4항의 문제).
+[법리 hq_move_requires_closing] 종전 본점의 설비를 철수해 옮긴 것이어야 하므로 종전 본점에 설비가 처음부터 없었으면 이에 들지 않는다(98두11786). -/
 def MovedHqNotBranch (w : World) : Prop :=
-  w.branchIsMovedHq = some true ∧
+  w.branchIsMovedHq = some true ∧ w.oldHqEquipped ≠ some false ∧
     ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ (SameMetroMove w f p ∨ OtherMetroMove w f p)
 
-/-- 처분이 계기로 본 일이 법 제138조 제1항 제3호(제13조 제2항 제1호)의 설립·설치·전입이다. -/
+/-- 지점 설치로 본 곳이 같은 대도시 안에서 옮긴 기존 지점이고, 부동산은 그 지점을 처음 설치한 때부터 5년이 지나 취득했다.
+[법리 moved_branch] 대도시 안에 설치된 지점이 동일성을 유지한 채 옮겨지고 처음 설치된 때부터 5년이 지난 뒤 그 이전에 따른 부동산을 취득한
+때에는 중과하지 않는다(90누127, 85누636). -/
+def MovedBranchNotNew (w : World) : Prop :=
+  w.branchMoved = some true ∧
+    (∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ SameMetroMove w f p) ∧
+    ∃ d a, w.branchFirstDate = some d ∧ w.acqDate = some a ∧ d + 50000 < a
+
+/-- 처분이 계기로 본 일이 법 제138조 제1항 제3호(제13조 제2항 제1호)의 설립·설치·전입이다.
+[법리 establishment_registration] 법인의 설립은 설립등기에 의한 설립이고, 폐업 상태 법인의 주식을 사서 임원·상호·목적을 바꾼 것은
+(2010. 1. 1. 휴면법인 규정 전에는) 설립이 아니다(2007두26629, 2008두14067, 2008두4534). -/
 def TriggerMet (w : World) : Prop :=
   match w.eventKind with
-  /- [법리] 법인의 설립은 설립등기에 의한 설립을 뜻한다(2007두26629). -/
+  /- 설립등기에 의한 설립이다. -/
   | .establishment => ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- 휴면법인 인수(2010. 1. 1.~). 그 전에는 주식 인수와 임원·상호·목적 변경을 설립으로 볼 수 없다(2007두26629). -/
   | .takeover => DormantOn w ∧ (∃ g, w.dormantGround = some g) ∧ ∃ p, w.eventPlace = some p ∧ InMetro w p
   /- [법리] 지점·분사무소는 본점 이외에 따로 설치한 사업소다(84누687). 같은 대도시에 본점을 둔 법인이 지점설치등기를
   했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
-  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqNotBranch w
+  | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqNotBranch w ∧ ¬ MovedBranchNotNew w
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
-  | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
+  | .relocation => RouteOk w ∧ (w.moved = some true ∨ DeFactoMove w)
 
 /-! ## 부동산의 소재지 -/
 
@@ -425,9 +671,9 @@ def OffB (w : World) (n : Nat) (d : Date) : Prop :=
   (5년 제한 없음. 79누73). -/
 def AfterScope (w : World) : Prop :=
   (NewRegime w ∧ Within5y w) ∨
-  (OldRegime w ∧ On w 11751 19850826 ∧ Within5y w ∧ w.related) ∨
-  (OldRegime w ∧ Off w 11751 19850826 ∧ On w 8697 19770920 ∧ Within5y w ∧ w.ownUse) ∨
-  (OldRegime w ∧ Off w 8697 19770920 ∧ AfterEvent w ∧ w.ownUse)
+  (OldRegime w ∧ On w 11751 19850826 ∧ Within5y w ∧ Related w) ∨
+  (OldRegime w ∧ Off w 11751 19850826 ∧ On w 8697 19770920 ∧ Within5y w ∧ OwnUse w) ∨
+  (OldRegime w ∧ Off w 8697 19770920 ∧ AfterEvent w ∧ OwnUse w)
 
 /-- "설립·설치·전입에 따른 부동산등기(취득)"의 범위(설립 등 이전 취득분).
 * 제13조 제2항 체계(시행령 제27조 제3항 전단)와 대통령령 제21498호(2009. 5. 21.)~: 본점·주사무소·지점·분사무소의
@@ -441,8 +687,8 @@ def BeforeScope (w : World) : Prop :=
   BeforeEvent w ∧
     ((NewRegime w ∧ w.officeUse) ∨
      (OldRegime w ∧ OnB w 21498 20090521 ∧ w.officeUse) ∨
-     (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ w.related) ∨
-     (OldRegime w ∧ OffB w 11399 19840406 ∧ w.ownUse))
+     (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ Related w) ∨
+     (OldRegime w ∧ OffB w 11399 19840406 ∧ OwnUse w))
 
 /-- 중과 대상 등기·취득의 범위에 든다. -/
 def Scope (w : World) : Prop := AfterScope w ∨ BeforeScope w
@@ -458,7 +704,7 @@ def CorpHeavy (w : World) : Prop := TriggerMet w ∧ PropOk w ∧ Scope w
 1992~1994년의 권역(이전촉진권역·제한정비권역)은 `Place`로 가르지 못해 서울·수도권으로 근사한다. -/
 def HeadOfficeHeavy (w : World) : Prop :=
   w.tax = .acquisition ∧ LawOn w 4415 19920101 ∧
-    (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ w.hqOfficeUse ∧
+    (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ HqOfficeUse w ∧
     (LawOff w 5615 19990101 ∨ w.newBuild = some true)
 
 /-- 공장의 신설·증설에 따른 등기·취득(구 법 제138조 제1항 제4호, 구 법 제112조 제3항, 법 제13조 제1항 후단·제2항 제2호).
@@ -485,7 +731,7 @@ def OutsideHousingUse (w : World) : Prop :=
 
 /-- 대도시 중과 제외 업종에 직접 사용하는 부동산이다(구 법 제138조 제1항 단서·구 시행령 제101조 제1항,
 법 제13조 제2항 단서·시행령 제26조 제1항). -/
-def ExemptUse (w : World) : Prop := w.exemptIndustry ∧ w.directUse
+def ExemptUse (w : World) : Prop := ExemptIndustry w ∧ DirectUse w
 
 /-- 유예기간의 기산일 `b`. 구 시행령 제101조 제2항은 등기일부터, 시행령 제26조 제3항은 취득일부터 센다.
 [법리] 구 체계에서 부동산등기가 지점 설치보다 앞선 경우에는 직접 사용이 가능하게 되는 지점설치일부터 센다(93누22135). -/
@@ -509,8 +755,18 @@ def NotUsedInTime (w : World) : Prop :=
 def Recaptured (w : World) : Prop :=
   (NewRegime w ∨ On w 10663 19820101) ∧ NotUsedInTime w ∧ ¬ w.justCause
 
-/-- 중과 제외 업종 단서가 적용된다. -/
-def Exempt (w : World) : Prop := ExemptUse w ∧ ¬ Recaptured w ∧ ¬ OutsideHousingUse w
+/-- 기산일부터 1년 이내에 법인이 스스로 그 업종에 쓰기 시작했다.
+[법리 grace_from_branch] 등기가 지점 설치보다 앞서면 지점설치일부터 세고, 그 기간 안에 업종의 요건을 갖추면 된다(93누22135). -/
+def UsedInTime (w : World) : Prop :=
+  ∃ b s, GraceStart w b ∧ w.usedFrom = some s ∧ s ≤ b + 10000
+
+/-- 추징 규정(법 제13조 제3항)을 적용할 때 임대한 매장도 직접 사용하는 것으로 본다(같은 조 제4항, 시행령 제26조 제4항 제2호. [법리 store_lease] 2019두39918). -/
+def LeaseDeemed (w : World) : Prop :=
+  NewRegime w ∧ w.industry = some .distribution ∧ w.useMode = some .storeLease
+
+/-- 중과 제외 업종 단서가 적용된다: 그 업종에 직접 사용하고 추징 사유가 없다(기한 안에 쓰기 시작했거나 직접 사용으로 간주되는 경우 포함). -/
+def Exempt (w : World) : Prop :=
+  ExemptUse w ∧ (¬ Recaptured w ∨ UsedInTime w ∨ LeaseDeemed w) ∧ ¬ OutsideHousingUse w
 
 /-- 채권을 보전하거나 행사할 목적의 등기·취득은 범위에서 뺀다(대통령령 제17052호, 2001. 1. 1.~. 시행령 제27조 제3항 괄호).
 [법리] 구 시행령의 괄호는 전입 이후 5년 이내 취득분에도 미친다(2008두15091이 그렇게 읽었다). -/
@@ -527,7 +783,7 @@ def BothOld (w : World) : Prop :=
 그 지점에 관계되는 부동산을 취득해 등기하는 경우에도 적용된다(2011두12726).
 기존법인과 5년 미경과 법인의 합병(자산비율 부분 제외)은 옮기지 않았다. -/
 def MergerExcluded (w : World) : Prop :=
-  (NewRegime w ∨ On w 17447 20020101) ∧ BothOld w ∧ w.fromMerger
+  (NewRegime w ∨ On w 17447 20020101) ∧ BothOld w ∧ FromMerger w
 
 /-- 산업단지(구 공업단지) 안의 부동산은 대도시의 범위에서 뺀다(구 시행령 제102조 제1항·제79조의6 단서: 대통령령
 제12028호 1987. 1. 1.~, 구 법 제138조 제1항 단서, 법 제13조 제1항 후단·제2항 단서).
@@ -546,7 +802,7 @@ def ComplexExcluded (w : World) : Prop :=
 def Excepted (w : World) : Prop :=
   ComplexExcluded w ∨
   (w.basis = .metroCorp ∧
-    (Exempt w ∨ CreditExcluded w ∨ MergerExcluded w ∨ (w.eventKind = .branch ∧ w.continuedExisting)))
+    (Exempt w ∨ CreditExcluded w ∨ MergerExcluded w ∨ (w.eventKind = .branch ∧ ContinuedOffice w)))
 
 /-! ## 조문·판례가 등기 자체를 중과 대상에서 빼는 경우 (2027-01 규칙 추가)
 
@@ -577,9 +833,9 @@ def FactoryTakeoverFree (w : World) : Prop :=
 /-- 건물을 지어 분양(양도)하려고 취득한 부동산의 등기다. 1981. 12. 31.까지의 시행령 제102조 제2항에서
 [법리] 직접 그 업무에 쓰는 고정재산적 부동산의 취득등기가 아니므로 중과 대상이 아니고, 설립·설치·전입의 전후를 가리지 않는다
 (79누73, 80누98). 대통령령 제10663호(1982. 1. 1.)부터 문언이 바뀌어(비업무용 토지 포함) 그 뒤에는 적용하지 않는다.
-판결문이 적용 시행령을 제n호로 적었으면 그 번호로, 아니면 등기일로 시기를 가른다. -/
+판결문이 적용 시행령을 제n호로 적었으면 그 번호로, 아니면 등기일로 시기를 가른다. [법리 resale_building] -/
 def ResaleFree (w : World) : Prop :=
-  OldRegime w ∧ ((∃ a, w.decreeAsOf = some a ∧ a < 10663) ∨ Off w 10663 19820101) ∧ w.builtToSell = some true
+  OldRegime w ∧ ((∃ a, w.decreeAsOf = some a ∧ a < 10663) ∨ Off w 10663 19820101) ∧ w.usePurpose = some .buildAndSell
 
 /-- [법리] 대도시 내의 법인이 설립 후 5년 이내에 대도시 내의 공유 부동산을 분할함에 따라 하는 등기는 등록세 중과 대상이
 아니다(2010두19812 s9). 그 판결이 해석한 문언("설립 후 5년 이내에 취득하는 일체의 부동산 등기", 대통령령 제11751호
@@ -678,13 +934,13 @@ theorem not_scope_of_over (w : World) (h : Over5y w) (hv : ¬ Off w 8697 1977092
   · exact hbf h1
 
 /-- 중과 제외 업종이 아니거나 직접 사용하지 않으면 단서가 적용되지 않는다. -/
-theorem not_exemptUse_of_not_direct (w : World) (h : ¬ w.directUse) : ¬ ExemptUse w :=
+theorem not_exemptUse_of_not_direct (w : World) (h : ¬ DirectUse w) : ¬ ExemptUse w :=
   fun e => h e.2
 
 theorem not_exempt_of_outside_housing (w : World) (h : OutsideHousingUse w) : ¬ Exempt w :=
   fun e => e.2.2 h
 
-theorem not_exemptUse_of_not_industry (w : World) (h : ¬ w.exemptIndustry) : ¬ ExemptUse w :=
+theorem not_exemptUse_of_not_industry (w : World) (h : ¬ ExemptIndustry w) : ¬ ExemptUse w :=
   fun e => h e.1
 
 /-- 정당한 사유가 있으면 추징하지 않는다. -/
@@ -745,7 +1001,7 @@ def World.movedHqModel (f p : Place) (d : Date) : World :=
 -- 수도권 → 서울: 시행 전날은 같은 대도시 안 이전, 시행일부터는 전입이라 요건이 선다.
 example : ¬ TriggerMet (World.movedHqModel .capital .seoul 19791231) := by
   intro h
-  refine h.2.2 ⟨rfl, .capital, .seoul, rfl, rfl, Or.inl ⟨?_, rfl, ?_⟩⟩
+  refine h.2.2.1 ⟨rfl, by simp [World.movedHqModel, World.base], .capital, .seoul, rfl, rfl, Or.inl ⟨?_, rfl, ?_⟩⟩
   · exact Or.inr ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19791231, rfl, by decide⟩⟩
   · rintro ⟨_, _, h | ⟨_, h | ⟨_, h, _⟩⟩⟩
     · simp [NewRegime, World.movedHqModel, World.base] at h
@@ -757,8 +1013,8 @@ example : ¬ TriggerMet (World.movedHqModel .capital .seoul 19791231) := by
 example : TriggerMet (World.movedHqModel .capital .seoul 19800101) := by
   have on : On (World.movedHqModel .capital .seoul 19800101) 9702 19800101 :=
     ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19800101, rfl, by decide⟩⟩
-  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
-  rintro ⟨_, f, p, hf, hp, h | h⟩
+  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_, by simp [MovedBranchNotNew, World.movedHqModel, World.base]⟩
+  rintro ⟨_, _, f, p, hf, hp, h | h⟩
   · cases hf
     cases hp
     exact h.2.2 ⟨rfl, rfl, Or.inr on⟩
@@ -770,8 +1026,8 @@ example : TriggerMet (World.movedHqModel .capital .seoul 19800101) := by
 example : TriggerMet (World.movedHqModel .seoul .busan 19850825) := by
   have hb : InMetro (World.movedHqModel .seoul .busan 19850825) .busan :=
     ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19850825, rfl, by decide⟩⟩
-  refine ⟨⟨.busan, rfl, hb⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
-  rintro ⟨_, f, p, hf, hp, h | h⟩
+  refine ⟨⟨.busan, rfl, hb⟩, ⟨trivial, Or.inl rfl⟩, ?_, by simp [MovedBranchNotNew, World.movedHqModel, World.base]⟩
+  rintro ⟨_, _, f, p, hf, hp, h | h⟩
   · cases hf
     cases hp
     exact absurd h.2.1 (by decide)
@@ -782,20 +1038,20 @@ example : TriggerMet (World.movedHqModel .seoul .busan 19850825) := by
 
 example : ¬ TriggerMet (World.movedHqModel .seoul .busan 19850826) := by
   intro h
-  exact h.2.2 ⟨rfl, .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
+  exact h.2.2.1 ⟨rfl, by simp [World.movedHqModel, World.base], .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
     ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19850826, rfl, by decide⟩⟩,
     Or.inr ⟨19850826, rfl, by decide⟩⟩⟩
 
 example : ¬ Heavy (World.movedHqModel .seoul .busan 19860701) := by
   intro h
-  exact h.1.2.2 ⟨rfl, .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
+  exact h.1.2.2.1 ⟨rfl, by simp [World.movedHqModel, World.base], .seoul, .busan, rfl, rfl, Or.inr ⟨trivial, by decide,
     ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19860701, rfl, by decide⟩⟩,
     Or.inr ⟨19860701, rfl, by decide⟩⟩⟩
 
 -- 서울이 아닌 곳에서 나간 경로도 같다(부산 → 서울, 대구 → 부산).
 example : ¬ TriggerMet (World.movedHqModel .daegu .busan 19900101) := by
   intro h
-  refine h.2.2 ⟨rfl, .daegu, .busan, rfl, rfl, Or.inr ⟨?_, by decide,
+  refine h.2.2.1 ⟨rfl, by simp [World.movedHqModel, World.base], .daegu, .busan, rfl, rfl, Or.inr ⟨?_, by decide,
     ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19900101, rfl, by decide⟩⟩,
     Or.inr ⟨19900101, rfl, by decide⟩⟩⟩
   exact ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19900101, rfl, by decide⟩⟩
@@ -803,14 +1059,14 @@ example : ¬ TriggerMet (World.movedHqModel .daegu .busan 19900101) := by
 -- 끝: 마지막 날에는 서지 않고, 제14753호 시행일(부산이 대도시에서 빠진다)에는 선다.
 example : ¬ TriggerMet (World.movedHqModel .busan .seoul 19950820) := by
   intro h
-  refine h.2.2 ⟨rfl, .busan, .seoul, rfl, rfl, Or.inr ⟨?_, by decide,
+  refine h.2.2.1 ⟨rfl, by simp [World.movedHqModel, World.base], .busan, .seoul, rfl, rfl, Or.inr ⟨?_, by decide,
     ⟨by simp [decreeHas, World.movedHqModel, World.base], Or.inl ⟨19950820, rfl, by decide⟩⟩,
     Or.inr ⟨19950820, rfl, by decide⟩⟩⟩
   exact ⟨fun h => by simp [NewRegime, World.movedHqModel, World.base] at h, Or.inr ⟨19950820, rfl, by decide⟩⟩
 
 example : TriggerMet (World.movedHqModel .busan .seoul 19950821) := by
-  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_⟩
-  rintro ⟨_, f, p, hf, hp, h | h⟩
+  refine ⟨⟨.seoul, rfl, trivial⟩, ⟨trivial, Or.inl rfl⟩, ?_, by simp [MovedBranchNotNew, World.movedHqModel, World.base]⟩
+  rintro ⟨_, _, f, p, hf, hp, h | h⟩
   · cases hf
     cases hp
     exact absurd h.2.1 (by decide)

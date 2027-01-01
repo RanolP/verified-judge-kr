@@ -35,8 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.kind = some .keun
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Fixes w .reorganization := by
-  exact Or.inl ⟨_, hf.f1⟩
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.reorgKeepsOpen → Fixes w .reorganization := by
+  exact fun hn => ⟨Or.inl ⟨_, hf.f1⟩, hn⟩
 
 #assert_no_extra_axioms partial_holding
 

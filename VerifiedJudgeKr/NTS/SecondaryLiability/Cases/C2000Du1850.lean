@@ -48,9 +48,10 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ w.specialRel { rel :=
     simp [ThresholdMet, Thr51, Thr50, hf.f1, bpSum] at ht'
   | cons₂ _ h1 =>
     have hc := hall _ (List.mem_cons_self _ _)
-    rcases hc.2 with hr | hr
+    rcases hc.2 with hr | hr | ⟨_, _, hp, _⟩
     · exact hr
-    · exact hn hr
+    · exact hn hr.2
+    · cases hp
 
 #assert_no_extra_axioms partial_holding
 

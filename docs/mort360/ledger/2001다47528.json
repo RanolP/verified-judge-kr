@@ -190,7 +190,7 @@
    "model": "settleNoticeOn := some 19991102\nsettleDays := some 45\nmaxAmount := some 18000000\nparty := some .acquirer",
    "doctrines_used": [
     "fix_settle",
-    "pay_max"
+    "pay_max_acquirer"
    ],
    "partial": {
     "goal": "w.settleNoticeValid → FixedOn w 19991217 ∧ (w.debtAssumed = some false → LimitedToMax w)",

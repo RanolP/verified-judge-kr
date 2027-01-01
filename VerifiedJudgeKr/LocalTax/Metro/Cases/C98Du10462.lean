@@ -43,7 +43,7 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고가 원고 은행 도봉지점을 설치한 뒤 소외 회사로부터 5년의 기간 내에 이를 분양받아 그 소유권이전등기를 경료한 것" -/
   a1 : Within5y w
   /-- [s9] 원문: "법시행령 제101조 제1항 제8호 소정의 '도·소매업진흥법에 의하여 개설허가를 받은 도·소매업'에 해당되지 않는다는 이유로" -/
-  a2 : ¬ w.exemptIndustry
+  a2 : ¬ ExemptIndustry w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Within5y w ∧ ¬ Exempt w := by

@@ -167,7 +167,7 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f4, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1",
+   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f4, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a1",
    "model": "decreeBefore := some 14080\nform := .other\ntiesFromTaxpayer := [.officerOrEmployee, .investee (some 509)]\nactDate := 19911001\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, by simp [model], by simp [model], rfl⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
    "same_case_doctrine": []

@@ -279,7 +279,10 @@
    "note": "2010. 1. 1. 전(법률 제9924호 전)의 등록세에는 휴면법인 인수를 설립으로 보는 규정이 없다. 법률 표기(제8147호 전)와 세목으로 끌어냈다.",
    "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nintro ⟨hd, _⟩\nrcases hd with ⟨_, ht⟩ | ⟨hl, _⟩\n· rw [hf.f4] at ht\n  cases ht\n· simp [lawHas, hf.f1] at hl",
    "model": "lawBefore := some 8147\ndecreeBefore := some 20708\neventKind := .takeover\neventDate := some 20060710\ndormantGround := some .continuedWithin1y",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

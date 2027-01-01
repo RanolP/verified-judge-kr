@@ -389,8 +389,8 @@
      "name": "f3",
      "src": "s11",
      "quote": "원고는 1999. 7. 14. 서울 종로구 숭인동 56-25 대 308.5㎡와 그 지상 2층 주택 1층 113.72㎡, 2층 87.17㎡, 3층 6.51㎡, 지하층 15.14㎡, 합계 222.54㎡(이 주택을 '이 사건 철거 전 주택'이라 한다)를 임의경매절차를 통하여 취득하여 가지고 있다가 2000. 초에 지상 주택을 철거하고 2000. 6. 5.에 그 지상에 건물 신축 허가를 받아 그 무렵부터 신축 공사를 시작하였다",
-     "prop": "w.others = [{ how := .rebuiltOwn, acquired := some 19990714 }]",
-     "note": "판결문이 인정한 다른 주택은 원고가 가진 주택(1999. 7. 14. 경매 취득)을 헐고 그 자리에 새로 지은 신축 주택 하나다(완공·사용검사 2001. 1. 18.은 s12). 그래서 경위는 .rebuiltOwn이다. acquired에는 헐린 주택의 취득일 1999. 7. 14.을 적었다(법원도 s46·s50에서 그 날을 취득일로 다루었다). 사용검사일 2001. 1. 18.로 적어도 양도일(2002. 11. 27.) 전이어서 증명은 같다. 신축 건물은 근린생활시설 및 주택(주택 부분 195.1㎡)이고 판결문은 '이 사건 신축 주택'이라 부르며 주택인지는 다투어지지 않았다."
+     "prop": "w.others = [{ how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }]",
+     "note": "다른 주택은 1999. 7. 14. 경매로 취득한 주택을 헐고 그 자리에 새로 지은 신축 주택 하나다. priorAcquired는 헐린 주택의 취득일, acquired는 신축 주택의 완공·사용검사일(s12 \"2001. 1. 18.에는 신축 건물 … 을 완공하여 사용검사를 마쳤다\")이다. 어느 날부터 기간을 세는지가 다투어졌고(s20, s46, s50), 그 답은 규칙(tempAcquired)이 낸다. 신축 건물 중 주택 부분은 195.1㎡이고 주택인지는 다투어지지 않았다."
     }
    ],
    "assessments": [],
@@ -399,10 +399,22 @@
     "rebuild_not_other"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .rebuiltOwn, acquired := some 19990714 }\n· refine ⟨by simp [hf.f3], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n  · intro o' ho' _\n    simpa [hf.f3] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk]",
-   "model": "transfer := some 20021127\nothers := [{ how := .rebuiltOwn, acquired := some 19990714 }]",
-   "note": "가진 주택을 헐고 그 자리에 지은 주택은 '다른 주택의 취득'이 아니어서(98두13508) 일시적 2주택 특례가 성립하지 않고, 양도일 현재 신축 주택을 보유하여 1주택이 아니다. 법원은 덧붙여 철거 전 주택 취득일부터 2년(부칙 제3항)이 지났다고도 했는데, 이 증명은 기간 계산을 쓰지 않으므로 시행령 표기(decreeBefore)를 옮기지 않았다. 판결문은 현행 시행령과 영 제17555호 개정 전 시행령을 함께 적고 있다.",
-   "same_case_doctrine": []
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }\n· refine ⟨by simp [hf.f3], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n  · intro o' ho' _\n    simpa [hf.f3] using ho'\n· have ht := not_temp_of_late (w := w) (o := { how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }) (a := 19990714) rfl hf.f2 (by decide) (by decide) (by decide)\n  simp [ht, SpecialOk, MarriageOk, MergeOk]",
+   "model": "transfer := some 20021127\nothers := [{ how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }]",
+   "note": "가진 주택을 헐고 그 자리에 지은 주택은 '다른 주택의 취득'이 아니어서(98두13508) 일시적 2주택 특례가 성립하지 않고, 양도일 현재 신축 주택을 보유하여 1주택이 아니다. 법원은 덧붙여 철거 전 주택 취득일부터 2년(부칙 제3항)이 지났다고도 했는데, 이 증명도 같은 길이다: 다른 주택의 취득일을 헐린 주택의 취득일(1999. 7. 14.)로 보면(tempAcquired) 양도일까지 3년 4개월이어서 어느 판의 기간(길어야 3년)도 넘으므로, 시행령 표기(decreeBefore)는 옮기지 않았다. 판결문은 현행 시행령과 영 제17555호 개정 전 시행령을 함께 적고 있다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제1항",
+      "quote": "국내에 1주택을 소유한 1세대가 그 주택을 양도하기전에 다른 주택을 취득(자기가 건설하여 취득한 경우를 포함한다)함으로써 일시적으로 2주택이 된 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17555"
+     }
+    ]
+   }
   }
  ]
 }

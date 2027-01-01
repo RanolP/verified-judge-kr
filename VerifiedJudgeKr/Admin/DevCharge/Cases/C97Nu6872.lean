@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 사업의 인가(건축허가)일과 토지 전체의 면적·지역을 판결문이 적지 않았다. 지목변경 사업은 1993. 8. 12. 신설돼 KindMet에도 인가일이 필요하다. 인가일이 그 이후라면 종류 요건을 갖춘다는 조건부 결론만 부분 증명했다. 지목변경만으로 개발이익 유무를 따져 일부 토지를 빼서는 안 된다는 법리도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "건축물의 건축과 그에 수반되는 지목변경을 요소로 하는" -/
   f1 : w.kind = some .landCategory
@@ -33,12 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.built = some true
   /-- [s12] 원문: "주유소시설이 신축됨으로써 그 지목이 잡종지로 변경되었으나" -/
   f3 : w.categoryChanged = some true
+  /-- [s12] 원문: "주유소시설이 신축됨으로써" -/
+  f4 : w.buildingUse = some .gasStation
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.permitDate = some d → 19930812 ≤ d) → KindMet w := by
   intro h
   simp only [KindMet, hf.f1]
-  exact ⟨hf.f2, hf.f3, h⟩
+  exact ⟨hf.f2, Or.inr (Or.inr (Or.inl hf.f4)), hf.f3, h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,10 +49,11 @@ def model : World :=
   { World.base with
     kind := some .landCategory
     built := some true
-    categoryChanged := some true }
+    categoryChanged := some true
+    buildingUse := some .gasStation }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

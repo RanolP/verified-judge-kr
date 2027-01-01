@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 아파트단지 내 통행로는 현실적으로 불특정의 사람이나 차량의 통행을 위하여 공개된 장소로서 교통질서유지 등을 목적으로 하는 일반 교통경찰권이 미치는 공공성이 있는 곳이라 할 것이므로" -/
-  a1 : w.openToPublic
+  a1 : OpenPlace w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Driver w := by
@@ -60,7 +60,7 @@ def model : World :=
     openToPublic := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]
 
 #assert_no_extra_axioms consistent
 

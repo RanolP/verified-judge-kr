@@ -134,21 +134,34 @@
     },
     {
      "name": "f5",
-     "src": "s12",
-     "quote": "피고인은 이 사건 승합차량을 운전할 당시 적어도 혈중알코올농도 0.2% 이상의 술에 취한 상태에 있었다고 봄이 상당하다",
-     "prop": "∃ b, w.bac = some b ∧ 200 ≤ b",
-     "note": "대법원이 운전 당시 농도의 하한을 직접 인정한 구절이다(Rules.lean의 bac 설명에 따른 하한 꼴)."
+     "src": "s11",
+     "quote": "같은 날 12:54경 측정한 혈중알코올농도는 가중처벌기준치인 0.2%를 크게 상회하는 0.255%로 나타난 사실",
+     "prop": "w.bac = some (.later 255)"
     }
    ],
-   "assessments": [],
-   "goal": "DrunkDriving w",
-   "doctrines_used": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "피고인은 이 사건 승합차량을 운전할 당시 적어도 혈중알코올농도 0.2% 이상의 술에 취한 상태에 있었다고 봄이 상당하다",
+     "prop": "w.bacEnough 200",
+     "note": "여러 사정을 종합한 대법원의 판단이다. 전에는 인정사실(bac의 하한)로 받았으나 다툰 점의 답이라 판단 전제로 옮겼다.",
+     "disputed": true
+    }
+   ],
+   "goal": "DrunkDriving w ∧ Tier w 200",
+   "doctrines_used": [
+    "bac_overall"
+   ],
    "status": "proved",
-   "note": "공소사실은 0.2% 이상 구간(제148조의2 제2항)이다. 같은 전제에서 Tier w 200도 나오지만 목표는 하나만 적을 수 있어 죄의 성립(DrunkDriving w)을 골랐다.",
-   "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inr (Or.inl hf.f4)⟩, ?_⟩\nobtain ⟨b, hb, h⟩ := hf.f5\nexact overLimit_of_std05 w b (by simp [Std05, byVersion, hf.f1]) hb (by omega)",
-   "model": "actDate := some 20121214\noperation := some .drove\nvehicle := some .automobile\nplace := some .road\nbac := some 200",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ⟨200, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "note": "공소사실이 0.2% 이상 구간(제148조의2 제2항 제1호)이라 그 구간까지 목표로 올렸다.",
+   "proof": "have hb : ∀ t, t ≤ 200 → BacAtLeast w t := fun t ht =>\n  ⟨_, hf.f5, fun h => absurd h.2.2.1 (by omega), Or.inr ⟨200, ht, ha.a1⟩⟩\nrefine ⟨⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inr (Or.inl hf.f4)⟩, Or.inl ⟨?_, hb 50 (by decide)⟩⟩, ?_, ?_, hb 200 (by decide)⟩\n· simp [Std05, byVersion, hf.f1]\n· exact Or.inl ⟨rfl, by simp [Since2011, byVersion, hf.f1]⟩\n· simp [hf.f3]",
+   "model": "actDate := some 20121214\noperation := some .drove\nvehicle := some .automobile\nplace := some .road\nbac := some (.later 255)\nbacEnough := fun s => s = 200",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

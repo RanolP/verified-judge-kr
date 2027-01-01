@@ -20,16 +20,16 @@ namespace I1
 ## 쟁점 2000두2952-1 — 보정용
 
 법원의 결론: 과세대상인 양도가 아니다
-[s16] 원문: "재심에서의 심리범위를 벗어난 것이라고 할 수 없을 것"
+[s16] 원문: "원심이 재심대상판결에서는 전혀 쟁점이 되지 아니하였던 명의신탁에 관한 원고의 주장을 받아들여 이 사건 토지의 이전을 유상양도로 볼 수 없다고 한 것이 재심에서의 심리범위를 벗어난 것이라고 할 수 없을 것"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "소외 1이 편법으로 의제자백 판결을 이용하여 이 사건 토지의 소유명의를 환원" -/
+  /-- [s10] 원문: "명의신탁을 해지하기로 마음먹은 소외 1이 편법으로 의제자백 판결을 이용하여 이 사건 토지의 소유명의를 환원" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

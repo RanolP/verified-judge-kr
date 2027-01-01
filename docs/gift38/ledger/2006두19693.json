@@ -139,7 +139,7 @@
    "old_note": "전원합의체, 상고기각(피고 패소). 개정 시행령 제31조 제6항은 법인이 얻은 이익을 곧 주주의 이익으로 간주하여 모법 제41조의 취지와 위임범위를 벗어나 무효이고, 이를 소급 적용하게 한 부칙 제6조도 효력이 없어 개정 전 시행령이 적용된다고 하였다. 채무면제 전후 1주당 가액이 모두 부수이므로 증여의제이익이 없다는 원심 결론을 지지하였다.",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "zero_floor"
+    "both_negative"
    ],
    "conclusion": {
     "src": "s20",
@@ -149,7 +149,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "원고의 주식 지분율을 곱한 금액을 증여의제이익으로 산정하여 증여세를 부과",
+     "quote": "제31조 제6항을 적용하여 이월결손금보전액에 원고의 주식 지분율을 곱한 금액을 증여의제이익으로 산정하여 증여세를 부과",
      "prop": "w.basis = some .specificCorp"
     },
     {
@@ -164,8 +164,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nhave hg := (h.gain (Or.inr hf.f1)).1\nrw [hf.f2] at hg\nexact Bool.noConfusion hg",
    "model": "basis := some .specificCorp\nbothNegative := true",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "zero_floor"
+    "both_negative"
    ]
   }
  ]

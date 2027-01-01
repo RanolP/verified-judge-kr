@@ -85,12 +85,16 @@ structure Assessments (w : World) : Prop where
   a3 : ∀ d, ¬ w.trustGivenOn d
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.obstructed ∧ ∀ d, ¬ ReliefOn w d := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.obstructed ∧ ∀ d, ReliefOn w d → w.forcedLabor = true := by
   refine ⟨ha.a1, fun d h => ?_⟩
-  rcases h with h | h | ⟨hs, _⟩
-  · exact ha.a2 d h
-  · exact ha.a3 d h
+  rcases h with h | h | ⟨hs, _⟩ | h
+  · exact absurd h (ha.a2 d)
+  · exact absurd h (ha.a3 d)
   · rw [hf.f1] at hs; cases hs
+  · cases h with
+    | retrial hd _ _ _ _ => exact absurd hf.f1 hd
+    | hansen hs _ => rw [hf.f1] at hs; cases hs
+    | forcedLabor h _ => exact h
 
 #assert_no_extra_axioms partial_holding
 

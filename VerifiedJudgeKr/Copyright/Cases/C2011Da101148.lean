@@ -28,22 +28,20 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "피고 금영’이라고만 한다)에게 이 사건 음악저작물에 관하여 이용허락을 한 사실" -/
+  /-- [s13] 원문: "1998. 5. 15. 및 2003. 7. 20. 피고 주식회사 금영(이하 ‘피고 금영’이라고만 한다)에게 이 사건 음악저작물에 관하여 이용허락을 한 사실" -/
   f1 : w.licenseOnlyFromTrustee
   /-- [s13] 원문: "2004. 4. 6.자로 해지되었다" -/
   f2 : w.trustTerminated
   /-- [s14] 원문: "노래반주기와 노래반주기용 DVD 타이틀 제조에 이용하는 행위" -/
   f3 : w.madeIntoMediaProducts
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "특별한 사정이 있다고 할 수도 없다" -/
   a1 : ¬ w.trusteeLicenseSucceeded
-  /-- [s14] 원문: "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상" -/
-  a2 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction := by
-  exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unpermitted w .reproduction := by
+  exact .trusteeLicenseEnded hf.f1 hf.f2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -53,11 +51,10 @@ def model : World :=
     licenseOnlyFromTrustee := True
     trustTerminated := True
     madeIntoMediaProducts := True
-    trusteeLicenseSucceeded := False
-    workUndisputed := True }
+    trusteeLicenseSucceeded := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -124,11 +121,11 @@ namespace I4
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s28] 원문: "작곡가를 소외인이라고 표시하거나, 작곡가를 표시하지 아니하여" -/
+  /-- [s28] 원문: "이 사건 음악저작물을 노래반주기에 수록하거나 인터넷 사이트의 음악서비스에 제공하면서 작곡가를 소외인이라고 표시하거나, 작곡가를 표시하지 아니하여" -/
   f1 : w.misnamedAuthorInService
 
-theorem holding (w : World) (hf : Findings w) : AttributionBreach w := by
-  exact .misnamed hf.f1
+theorem holding (w : World) (hf : Findings w) : w.attributionExcused ≠ some true → AttributionBreach w := by
+  exact fun h => .misnamed hf.f1 h
 
 #assert_no_extra_axioms holding
 

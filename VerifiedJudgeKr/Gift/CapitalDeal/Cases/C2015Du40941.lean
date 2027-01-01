@@ -22,12 +22,12 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s19] 원문: "위에서 본 법리에 기초한 것으로서 정당"
 
-이 판결이 스스로 세운 법리로 증명함: listing_origin
+이 판결이 스스로 세운 법리로 증명함: listing_incorporation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "구 상속증여세법 제41조의3을 적용하거나 유추적용할 수 없다" -/
+  /-- [s8] 원문: "제2조 제3항, 제41조의3에 따른 증여세 부과대상인지 여부" -/
   f1 : w.basis = some .listing
   /-- [s18] 원문: "발기인으로서 취득한 최초 발행주식" -/
   f2 : w.shareOrigin = some .atIncorporation

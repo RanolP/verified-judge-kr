@@ -556,20 +556,23 @@
      "src": "s9",
      "quote": "원고와 특수관계에 있던 소외 회사",
      "prop": "Related w",
-     "note": "계열회사라는 사실만 있고 대규모기업집단 여부가 없어 규칙으로 끌어내지 못해 법원의 판단으로 받았다. [하급심 보강] 원심(a43)도 '독점규제 및 공정거래에 관한 법률에서 정한 기업집단인 아남그룹의 계열회사'라고만 인정했고 대규모기업집단이라는 인정사실은 없다(대규모기업집단이라는 말은 피고 주장 a36과 일반론 a73에만 나온다). 원심의 a63(제87조 제1항 제7호 특수관계자)은 평가적 판단이어서 사실로 쓰지 않았다. 그래서 그대로 판단 전제로 둔다."
+     "note": "계열회사라는 사실만 있고 대규모기업집단 여부가 없어 규칙으로 끌어내지 못해 법원의 판단으로 받았다. [하급심 보강] 원심(a43)도 '독점규제 및 공정거래에 관한 법률에서 정한 기업집단인 아남그룹의 계열회사'라고만 인정했고 대규모기업집단이라는 인정사실은 없다(대규모기업집단이라는 말은 피고 주장 a36과 일반론 a73에만 나온다). 원심의 a63(제87조 제1항 제7호 특수관계자)은 평가적 판단이어서 사실로 쓰지 않았다. 그래서 그대로 판단 전제로 둔다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "법 시행령 제88조 제9호 소정의",
-     "prop": "w.benefitConferred",
-     "note": "법원이 제9호(그 밖에 법인의 이익을 분여했다고 인정되는 경우)에 해당한다고 본 판단. 결론 문장 안의 구절이므로 검토자가 순환 여부를 확인해야 한다. [검토] 제9호 유형 해당이라는 판단은 결론(Denied) 전체가 아니라 그 한 요건(TypeMet)이고, 특수관계(a1, s9)와 합리성 결여(a3)는 따로 구절이 있어 순환으로 보지 않았다. 다만 세 요건이 모두 법원 판단을 전제로 받은 것이어서 이 증명은 요건의 조립만 보인다."
+     "prop": "Benefit w",
+     "note": "법원이 제9호(그 밖에 법인의 이익을 분여했다고 인정되는 경우)에 해당한다고 본 판단. 결론 문장 안의 구절이므로 검토자가 순환 여부를 확인해야 한다. [검토] 제9호 유형 해당이라는 판단은 결론(Denied) 전체가 아니라 그 한 요건(TypeMet)이고, 특수관계(a1, s9)와 합리성 결여(a3)는 따로 구절이 있어 순환으로 보지 않았다. 다만 세 요건이 모두 법원 판단을 전제로 받은 것이어서 이 증명은 요건의 조립만 보인다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s10",
      "quote": "경제적 합리성이 결여된 비정상적인 행위",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -579,8 +582,11 @@
    "status": "proved",
    "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
    "model": "lawBefore := some 6293\ndecreeBefore := some 17033\nform := .other\ntiesFromTaxpayer := [.groupAffiliate (some true)]\nbenefitConferred := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨some true, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.groupAffiliate (some true), by simp [model, World.base], ?_⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩\nsimp [TieQualifies, NewDecree, model, World.base]",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨some true, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.groupAffiliate (some true), by simp [model, World.base], ?_⟩, by simp [Benefit, model, World.base], by simp [model, World.base]⟩⟩\nsimp [TieQualifies, NewDecree, model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

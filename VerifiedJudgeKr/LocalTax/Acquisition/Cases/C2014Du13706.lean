@@ -21,19 +21,26 @@ namespace I1
 
 법원의 결론: 성립하지 않는다
 [s18] 원문: "원심의 이러한 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: real_shares
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "과점주주(총 발행주식의 79.67%)가 되었다는 이유로 구 지방세법 제105조 제6항을 적용하여" -/
+  /-- [s14] 원문: "구 지방세법 제105조 제6항을 적용하여" -/
   f1 : w.subject = .shares
   /-- [s14] 원문: "총 발행주식의 79.67%" -/
   f2 : w.ratioAfter = 7967
-  /-- [s17] 원문: "2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로" -/
+  /-- [s17] 원문: "1999. 5. 28.부터 소외 5 등에 의한 명의개서가 이루어지기 전인 2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로" -/
   f3 : w.priorMax = 10000
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  intro h
+  simp only [Liable, hf.f1] at h
+  obtain ⟨-, -, -, -, hi, -⟩ := h
+  have h1 := hi.1
+  rw [hf.f2, hf.f3] at h1
+  exact absurd h1 (by decide)
 
 #assert_no_extra_axioms holding
 

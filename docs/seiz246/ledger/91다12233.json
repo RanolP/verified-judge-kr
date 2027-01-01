@@ -164,19 +164,22 @@
      "prop": "w.priority = some false"
     }
    ],
-   "goal": "PartOverlap w",
+   "goal": "PartOverlapBy w 6798840",
    "doctrines_used": [
     "tax_partial",
     "tax_seizure"
    ],
    "status": "proved",
-   "proof": "have h : liveSum w w.rivals = 6798840 := by\n  simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]\n  try decide\nrefine ⟨6798840, hf.f2, by simp [hf.f5], by simp [hf.f1], hf.f4, ?_, h.symm, by decide, 14500000, hf.f3, by decide⟩\nintro r hr\nrw [hf.f1] at hr\nsimp only [List.mem_cons, List.not_mem_nil, or_false] at hr\nrcases hr with rfl | rfl\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 5250740, rfl⟩\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 1548100, rfl⟩",
+   "proof": "have h : liveSum w w.rivals = 6798840 := by\n  simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]\n  try decide\nrefine ⟨hf.f2, by simp [hf.f5], by simp [hf.f1], hf.f4, ?_, h.symm, by decide, 14500000, hf.f3, by decide⟩\nintro r hr\nrw [hf.f1] at hr\nsimp only [List.mem_cons, List.not_mem_nil, or_false] at hr\nrcases hr with rfl | rfl\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 5250740, rfl⟩\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 1548100, rfl⟩",
    "model": "order := some .transfer\nrivals := [{ kind := .tax, whole := some false, amount := some 5250740, timing := some .before }, { kind := .tax, whole := some false, amount := some 1548100, timing := some .before }]\nclaimAmount := some 14500000\nseizedWhole := some true\npriority := some false",
-   "note": "다툰 점은 일부에 대한 체납처분 압류의 효력이 채권 전액으로 확장되는가다. whole = some false는 \"임차보증금반환채권 중 체납세액상당액\"·\"체납의료보험료 상당액\"을 압류했다는 사실에서 옮겼고 확장되지 않는다는 결론은 규칙(tax_partial)이 맡는다. 증명된 무효 액수는 6,798,840원이고 14,500,000원에서 뺀 7,701,160원이 법원의 숫자와 같다. 의료보험조합의 압류는 국세체납처분의 예에 따른 것이라(s14) tax로 옮겼다. 제3채무자에 대한 압류 통지일은 없고 \"그 후 1989.1.4.\"에서 선후를 옮겼다. 원심의 사실인정은 파기 사유(압류의 효력 범위에 관한 법리)와 무관하다.",
+   "note": "다툰 점은 일부에 대한 체납처분 압류의 효력이 채권 전액으로 확장되는가다. whole = some false는 \"임차보증금반환채권 중 체납세액상당액\"·\"체납의료보험료 상당액\"을 압류했다는 사실에서 옮겼고 확장되지 않는다는 결론은 규칙(tax_partial)이 맡는다. 증명된 무효 액수는 6,798,840원이고 14,500,000원에서 뺀 7,701,160원이 법원의 숫자와 같다. 의료보험조합의 압류는 국세체납처분의 예에 따른 것이라(s14) tax로 옮겼다. 제3채무자에 대한 압류 통지일은 없고 \"그 후 1989.1.4.\"에서 선후를 옮겼다. 원심의 사실인정은 파기 사유(압류의 효력 범위에 관한 법리)와 무관하다. 2027-01 점검: 목표를 금액까지 말하는 것으로 올렸다.",
    "assessments": [],
    "same_case_doctrine": [
     "tax_partial"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

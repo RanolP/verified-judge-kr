@@ -276,9 +276,9 @@
     {
      "name": "f1",
      "src": "s44",
-     "quote": "이 사건 소를 제기한 원고들",
-     "prop": "∃ c, w.claimDate = some c",
-     "note": "소 제기 사실만 옮겼다. 소 제기일은 판결문에 없다."
+     "quote": "한센인피해사건 피해자 결정일로부터 3년이 경과하기 전에 이 사건 소를 제기한 원고들",
+     "prop": "∃ d c, w.hansenDecidedOn = some d ∧ w.claimDate = some c ∧ c ≤ addYears d 3",
+     "note": "결정일은 원고마다 다르고(s43: 2010. 6. 24.부터 2012. 6. 27.까지) 소 제기일은 판결문에 없어 관계만 옮겼다."
     },
     {
      "name": "f2",
@@ -286,42 +286,32 @@
      "quote": "피고도 1954년에 전염병예방법을 제정하면서",
      "prop": "w.debtor = .state",
      "note": "법률을 제정한 주체라는 구절에서 피고가 국가임을 옮겼다. 증명에는 쓰이지 않는다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s44",
-     "quote": "한센인피해사건법에 의한 피해자 결정을 받은 원고들에게는 그 결정 시까지 객관적으로 권리를 행사할 수 없는 장애사유가 있었다고 판단한 다음",
-     "prop": "∃ d, w.barLiftedOn d",
-     "note": "원심 판단을 대법원이 s45에서 수긍했다. 원고가 여럿이고 피해자 결정일은 원고마다 달라(s43: 2010. 6. 24.부터 2012. 6. 27.까지 사이) 한 날짜로 옮기지 않았다."
     },
     {
-     "name": "a2",
+     "name": "f3",
      "src": "s44",
-     "quote": "원고들이 피고의 입법적 조치를 통한 피해보상 등을 기대하였으나 피고가 아무런 적극적 조치를 취하지 아니하자 비로소 피고를 상대로 개별적으로 손해배상청구 소송을 제기하기에 이른 것으로 보이는 특수한 사정이 있으므로",
-     "prop": "w.specialDelay",
-     "note": "원심 판단을 대법원이 s45에서 수긍했다."
-    },
-    {
-     "name": "a3",
-     "src": "s44",
-     "quote": "한센인피해사건 피해자 결정일로부터 3년이 경과하기 전에 이 사건 소를 제기한 원고들",
-     "prop": "∀ d c, w.barLiftedOn d → w.claimDate = some c → c ≤ addYears d 3",
-     "note": "장애가 해소된 날(피해자 결정일)부터 3년 안에 소를 제기했다는 구절이다. 기준일이 평가적 술어(barLiftedOn)로만 정해지므로 인정사실이 아니라 판단 전제에 두었다."
+     "quote": "피고가 아무런 적극적 조치를 취하지 아니하자",
+     "prop": "w.noRedress = true"
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
-    "reasonable_period"
+    "reasonable_period",
+    "hansen_decision"
    ],
    "status": "proved",
-   "note": "모든 판단 전제가 원심 판단(s44)이고 대법원은 s45에서 '원심의 위와 같은 판단은 정당하고'라고 수긍했다.",
-   "proof": "obtain ⟨c, hc⟩ := hf.f1\nobtain ⟨d, hd⟩ := ha.a1\nexact Or.inr (Or.inr ⟨d, c, Or.inl hd, hc, .special ha.a2 (ha.a3 d c hd hc)⟩)",
-   "model": "debtor := .state\nclaimDate := some 20130624\nbarLiftedOn := fun d => d = 20100624\nspecialDelay := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩\n· exact ⟨20130624, by simp [model, World.base]⟩\n· simp [model, World.base]\n· exact ⟨20100624, by simp [model, World.base]⟩\n· simp [model, World.base]\n· intro d c hd hc\n  simp [model, World.base] at hd hc\n  subst hd\n  subst hc\n  decide",
-   "same_case_doctrine": []
+   "note": "원심의 인정과 판단(s43, s44)을 대법원이 s45에서 정당하다고 수긍했다.",
+   "proof": "obtain ⟨d, c, hd, hc, hle⟩ := hf.f1\nexact Or.inr (Or.inr ⟨d, c, relief_of_ruled (.hansen hf.f2 hd), hc, .hansenRedress hd hf.f3 hle⟩)",
+   "model": "debtor := .state\nclaimDate := some 20130624\nhansenDecidedOn := some 20100624\nnoRedress := true",
+   "consistent_proof": "exact ⟨⟨20100624, 20130624, rfl, rfl, by decide⟩, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "hansen_decision"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

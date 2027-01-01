@@ -675,16 +675,81 @@
       "src": "s16",
       "quote": "피고가 이 사건 대지에 대한 근저당권을 설정받기 전에 대항요건 및 확정일자를 갖추었으므로"
      }
+    },
+    {
+     "name": "f8",
+     "src": "s16",
+     "quote": "이 사건 미등기 다세대주택",
+     "prop": "w.unregisteredHouse = true"
+    },
+    {
+     "name": "f9",
+     "src": "s16",
+     "quote": "피고의 근저당권에 기하여 신청된 이 사건 대지에 관한 경매절차에서",
+     "prop": "w.landOnlySale = true"
+    },
+    {
+     "name": "f10",
+     "src": "a16",
+     "quote": "소외 1은 그 소유인 광주군 퇴촌면",
+     "prop": "w.landByLessor = true",
+     "note": "이어지는 a17이 그 대지 위에 다세대주택을 지어 임대했다고 적었다. 임대인은 소외 1이다(a20).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 다툼 없는 사실 등으로 인정한 기초사실이고, 상고이유는 미등기 주택 임차인의 대지 환가대금 우선변제권만 다투었다. 대법원은 상고를 기각했다."
+     }
+    },
+    {
+     "name": "f11",
+     "src": "a32",
+     "quote": "소외 5는 1998. 10. 7. 이 사건 대지에 관하여",
+     "prop": "w.landMortgage = some 19981007",
+     "note": "이어지는 a33이 피고를 근저당권자로 하는 근저당권설정등기라고 적었다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s16",
+      "quote": "피고가 이 사건 대지에 대한 근저당권을 설정받기 전에 대항요건 및 확정일자를 갖추었으므로"
+     }
+    },
+    {
+     "name": "f12",
+     "src": "a90",
+     "quote": "피고가 이 사건 대지에 관한 저당권 설정 당시에 이미 다세대주택이 존재하고 있었고",
+     "prop": "∃ b : Nat, w.builtOn = some b ∧ b ≤ 19981007",
+     "note": "지어진 날은 없고 저당권 설정(1998. 10. 7.) 때 이미 있었다는 것만 옮겼다.",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "임차인들이 1997. 3.까지 입주했다는 기초사실과 맞고 상고이유로 다투지 않았다. 대법원은 상고를 기각했다."
+     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "land_proceeds",
+    "unregistered_house"
+   ],
    "status": "proved",
-   "model": "rival := .secured\ndelivered := some 19970301\nregistered := some 19970304\nfixedDate := some 19970308\nrivalDate := some 19981007",
-   "note": "세계는 원고 1(3층 301호)이다. 원고 2(4층 401호)도 입주·전입신고 1997. 2. 27., 확정일자 1997. 3. 8.로 같은 결론이다(a22). 대법원은 선후 관계만 적었고(s16), 날짜는 원심 기초사실에서 채웠다: 입주·전입신고·확정일자(a20), 피고의 근저당권 1998. 10. 7.(a32·a33). 설정일이 1989. 12. 30. 이후라는 요건이 이로써 채워진다. f3의 근저당권은 주택이 아니라 대지에 설정된 것이다. 이 판결의 실제 쟁점(미등기 주택의 임차인이 대지만의 경매에서 대지 환가대금에 우선변제권을 행사할 수 있는지)은 규칙에 없고, 증명한 것은 제3조의2 제2항의 문언 요건이다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시, 공시 효력, 대항요건이 유지되었다는 것을 말하는 구절이 없다.",
-   "same_case_doctrine": [],
-   "goal": "PriRequisites w",
-   "proof": "have he : EffectiveBefore w 19981007 :=\n  effective_intro w 19981007 19970301 19970304 hf.f4 hf.f5 (by decide) (by decide)\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f3, 19981007, hf.f7, ⟨he, 19970308, hf.f6, by decide⟩, fun _ => by decide⟩⟩"
+   "model": "rival := .secured\ndelivered := some 19970301\nregistered := some 19970304\nfixedDate := some 19970308\nrivalDate := some 19981007\nunregisteredHouse := true\nlandOnlySale := true\nlandByLessor := true\nlandMortgage := some 19981007\nbuiltOn := some 19970201",
+   "note": "세계는 원고 1(3층 301호)이다. 원고 2(4층 401호)도 입주·전입신고 1997. 2. 27., 확정일자 1997. 3. 8.로 같은 결론이다(a22). 대법원은 선후 관계만 적었고(s16), 날짜는 원심 기초사실에서 채웠다: 입주·전입신고·확정일자(a20), 피고의 근저당권 1998. 10. 7.(a32·a33). 설정일이 1989. 12. 30. 이후라는 요건이 이로써 채워진다. f3의 근저당권은 주택이 아니라 대지에 설정된 것이다. 이 판결의 실제 쟁점(미등기 주택의 임차인이 대지만의 경매에서 대지 환가대금에 우선변제권을 행사할 수 있는지)은 규칙에 없고, 증명한 것은 제3조의2 제2항의 문언 요건이다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시, 공시 효력, 대항요건이 유지되었다는 것을 말하는 구절이 없다. [강도 점검 2027-01] 소유자가 뒤에 바뀐 점(1998. 2. 25. 증여)은 LandReach가 묻지 않는다(s9).",
+   "same_case_doctrine": [
+    "land_proceeds",
+    "unregistered_house"
+   ],
+   "goal": "PriRequisites w ∧ LandReach w ∧ w.unregisteredHouse = true",
+   "proof": "have he : EffectiveBefore w 19981007 :=\n  effective_intro w 19981007 19970301 19970304 hf.f4 hf.f5 (by decide) (by decide)\nobtain ⟨b, hb, hle⟩ := hf.f12\nexact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f3, 19981007, hf.f7, ⟨he, 19970308, hf.f6, by decide⟩, fun _ => by decide⟩⟩,\n  ⟨hf.f9, hf.f10, 19981007, b, hf.f11, hb, hle⟩, hf.f8⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단(s8~s16)은 미등기 주택의 임차인이 대지만의 경매에서 대지의 환가대금으로 우선변제받을 수 있는지뿐이다. 막는 사유(통정허위표시 등)는 주장도 판단도 없고 결론 문장(s16)도 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제3조의2 제2항",
+      "quote": "임차주택(垈地를 포함한다)의 환가대금에서 후순위권리자 기타 채권자보다 우선하여 보증금을 변제받을 권리가 있다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "5641"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

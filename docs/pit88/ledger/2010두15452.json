@@ -198,7 +198,7 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "이 사건 건물 시가 상당의 보상금 지급이 포함된 이 사건 약정",
+     "quote": "이 사건 건물 시가 상당의 보상금 지급이 포함된 이 사건 약정에 의하여, 공익사업의 사업시행자인 경기지방공사는 위 건물에 대한 소유권이전등기청구권가등기를 경료함과 아울러 위 건물을 철거할 수 있게 되었고",
      "prop": "w.form = some .obstacleCompensation"
     }
    ],
@@ -214,11 +214,15 @@
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩",
    "same_case_doctrine": [
     "obstacle",
     "onerous_examples"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15~s17이 판단한 것은 이 보상이 유상으로 사실상 이전한 것인지뿐이고, 해제·무효·명의신탁은 주장도 판단도 없다. 양도시기(s22~s26)는 다른 쟁점이다."
+   }
   }
  ]
 }

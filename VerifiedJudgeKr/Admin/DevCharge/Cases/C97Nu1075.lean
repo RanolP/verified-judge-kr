@@ -25,23 +25,29 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: used_before_act
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "시행일(1990. 1. 1.) 전에 이미 공장용지로 조성하여 공장의 부속토지로 사용하고 있었던 사실" -/
   f1 : w.usedBeforeAct = some true
+  /-- [s8] 원문: "1989. 10. 10. 산업기지개발촉진법" -/
+  f2 : w.permitDate = some 19891010
 
 theorem holding (w : World) (hf : Findings w) : ¬ Covered w := by
-  exact not_covered_of_done w (Or.inr hf.f1)
+  refine not_covered_of_done w ⟨Or.inr hf.f1, fun d hd => ?_⟩
+  rw [hf.f2] at hd
+  cases hd
+  decide
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usedBeforeAct := some true }
+    usedBeforeAct := some true
+    permitDate := some 19891010 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

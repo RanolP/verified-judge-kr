@@ -53,7 +53,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "그에 관하여 판매시설 부지로의 겸용이 개시되었다고 할 수 있으므로" -/
-  a1 : ¬ w.directUse
+  a1 : ¬ DirectUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ Within5y w ∧ ¬ ExemptUse w := by
@@ -124,7 +124,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [제1심 수원지방법원 2011-02-17 선고 2010구합11857 · b12] 원문: "국토해양부에 등록된 주택건설사업을 영위하는 과정에서"
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
-  a1 : w.exemptIndustry
+  a1 : ExemptIndustry w
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

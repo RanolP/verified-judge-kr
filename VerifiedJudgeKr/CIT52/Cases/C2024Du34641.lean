@@ -51,7 +51,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.noYield
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ (TypeMet w → Above w) := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ (TypeMet w → Above w ∨ Benefit w) := by
   refine ⟨Or.inl ?_, ?_⟩
   · obtain ⟨h, p, hm, hp, hge⟩ := hf.f4
     refine ⟨.shareholderRelative h, hm, Or.inr (Or.inr ?_)⟩
@@ -59,7 +59,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Rel
     omega
   · intro h
     simp only [TypeMet, hf.f3] at h
-    exact h.resolve_right ha.a1
+    exact h.imp_right (fun h => h.resolve_left ha.a1)
 
 #assert_no_extra_axioms partial_holding
 

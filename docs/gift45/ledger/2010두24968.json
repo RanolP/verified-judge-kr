@@ -146,28 +146,27 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 각 유상증자분 주식은 소외 2가 원고들에게 그 명의를 신탁한 것으로서",
-     "prop": "w.ownerDiffers",
-     "note": "원심 판단. 대법원이 s10에서 수긍했다."
-    },
-    {
-     "name": "a2",
      "src": "s13",
-     "quote": "이 사건 명의신탁에 조세회피의 목적이 없다고 할 수 없다",
-     "prop": "w.avoidance",
-     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md)."
+     "quote": "이 사건 명의신탁이 조세회피의 목적이 아닌 다른 뚜렷한 목적에서 이루어졌다는 점에 대한 원고들의 입증이 없으므로",
+     "prop": "w.reason = .notShown",
+     "note": "법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     }
    ],
    "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
-    "new_trust"
+    "new_trust",
+    "avoidance_burden"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  have _ := ha.a1\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · rcases hf.f1 with e | e <;> simp [Lacks, e] at h",
-   "model": "lawBefore := some 5193\norigin := .paidInIncrease\nasset := .share\nownerDiffers := True\navoidance := True",
-   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 판결문에는 유상증자분 주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 신주인수대금을 납입’뿐) Recorded를 끌어낼 수 없으므로 Deemed w가 아니라 '별개의 새로운 명의신탁'(NewTrust w)만 증명했다. a1은 증명에 쓰이지 않는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표 설명은 이 변경 전의 것이다.",
+   "proof": "refine ⟨Or.inr (Or.inl hf.f2), ?_⟩\nintro h; rcases h with h | h\n· exact h.2 (by simp [ha.a1])\n· rcases hf.f1 with e | e <;> simp [Lacks, e] at h",
+   "model": "lawBefore := some 5193\norigin := .paidInIncrease\nasset := .share\nreason := .notShown",
+   "note": "결론은 유상증자분 주식이 증여의제의 대상이 된다는 것인데(s9·s10), 주주명부에 원고들 이름으로 올랐다는 구절이 없어(신주인수대금을 납입했다고만 함) Deemed w를 증명하지 못한다. 별개의 새로운 명의신탁이고 조세회피 목적 단서에 해당하지 않는다는 점까지만 말한다. 원심 판결문은 자료에 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
+    "avoidance_burden",
     "new_trust"
    ]
   },

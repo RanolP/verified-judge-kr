@@ -115,15 +115,19 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Liable w",
+   "goal": "w.special ≠ some true → ¬ Liable w",
    "doctrines_used": [
     "trust_property"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "intro hs h\nsimp only [Liable, hf.f1] at h\nobtain ⟨-, -, -, -, -, -, -, hc, -⟩ := h\nexact hs (hc.2.1 (by exact hf.f3) hf.f2)",
    "model": "subject := .shares\ncorpPropertyInTrust := True\ndate := 19900101",
    "same_case_doctrine": [
     "trust_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10은 법인 명의 부동산이 신탁등기된 것이라는 까닭만으로 원심을 파기했고 목표도 간주취득세 납세의무가 없다는 것이다. 목표 앞의 가정은 법리(s9)의 유보이고, 법원은 이 사건에 특별한 사정을 들지 않았다."
+   }
   }
  ]
 }

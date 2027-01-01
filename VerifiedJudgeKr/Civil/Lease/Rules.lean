@@ -62,7 +62,9 @@ inductive Rival
   | transferee
   /-- 경매·공매의 매수인(경락인, 낙찰자). `seniorDate`는 그 매각으로 소멸하는 최선순위 권리의 등기일. -/
   | auctionBuyer
-  /-- 담보물권자(저당권자, 근저당권자, 전세권자, 담보가등기권자). `rivalDate`는 담보물권 취득(등기)일. -/
+  /-- 담보물권자(저당권자, 근저당권자, 전세권자, 담보가등기권자). `rivalDate`는 담보물권 취득(등기)일.
+  [법리 security_title] 담보 목적으로 소유권보존등기를 마친 양도담보권자도 넣는다(2000다47682).
+  주택에 대한 담보물권이다. 대지에 대한 저당권은 `landMortgage`로 적는다. -/
   | secured
   /-- 등기·등록된 그 밖의 권리자(가압류·압류채권자, 조세채권자 등). `rivalDate`는 그 권리의 순위 기준일. -/
   | creditor
@@ -155,6 +157,28 @@ inductive OccRole
   /-- 그 법인의 대표이사 또는 사내이사로 등기된 사람. -/
   | director
   | other
+  deriving Repr, DecidableEq
+
+/-- 세대별로 구분된 공동주택에서, 임차인 쪽의 처음 전입신고서와 동·호수(사실). -/
+inductive UnitEntry
+  /-- 동·호수를 적지 않은 전입신고서를 냈다. -/
+  | notWritten
+  /-- 동·호수를 적은 신고서를 냈다가 수리되기 전에 그 표시를 지운 신고서를 다시 냈고 그것이 수리되었다
+  (지운 까닭이 담당공무원의 요구였는지는 묻지 않는다). -/
+  | struckOut
+  /-- 동·호수를 적은 신고서가 그대로 수리되었는데 담당공무원이 주민등록표에 빠뜨렸다. -/
+  | clerkMissed
+  deriving Repr, DecidableEq
+
+/-- 주민등록에 적힌 지번이 임차건물의 어느 지번과 같은가(사실). 실제 지번은 전입신고를 한 때의 것이다(99다44762).
+토지가 분할되어 등기부가 옛 지번으로 남아 있어도 대장의 지번대로 신고했으면 실제 지번과 같다(2001다63216). -/
+inductive LotEntry
+  /-- 실제 지번과 같다. -/
+  | actual
+  /-- 실제 지번과는 다르지만 등기부상 지번과 같다. -/
+  | registry
+  /-- 실제 지번과도 등기부상 지번과도 다르다. -/
+  | neither
   deriving Repr, DecidableEq
 
 /-- 상대방이 임차주택의 소유권이전등기를 받은 원인(사실). -/
@@ -276,15 +300,54 @@ structure World where
   coRegistered : Option Date
   -- 권리를 주장하는 사람이 임차인이 아니라, 임차권과 분리된 보증금반환채권만 양수한 사람이면 그 양수일.
   claimAssignedOn : Option Date
+  -- 아래는 2027-01 강도 점검에서 더한 사실 필드다. `Bool`의 `false`는 기본값일 뿐이다.
+  -- 임차인이 임대인에 대한 기존 채권을 변제받지 못하자 맺은 임대차다(기존 채권을 보증금으로 돌린 경우를 포함한다).
+  debtLease : Bool
+  -- 임차 부분 전부가 실제로 주거용 구조(방·부엌·화장실 등)로 되어 있고 주거로 임대되었거나 임차인이 거주한다.
+  -- 점포 등 다른 용도를 겸하면 넣지 않는다(그때는 여러 사정을 아울러 정하므로 `residentialUse`로 받는다).
+  usedAsHome : Bool
+  -- 상대방의 담보물권이 설정된 뒤에 그 건물이 주거용으로 개조(용도 변경)되었다.
+  convertedAfterLien : Bool
+  -- 임대인이 소유권이전등기를 받지 않은 매수인(수분양자)이고, 매매·분양계약의 이행으로 주택을 인도받았다.
+  lessorIsBuyer : Bool
+  -- 임차주택이 미등기다. 임대차가 성립할 때 대지가 임대인의 소유였다. 주택이 아니라 대지만 경매되었다.
+  unregisteredHouse : Bool
+  landByLessor : Bool
+  landOnlySale : Bool
+  -- 임차인이 보증금반환 확정판결 등 집행권원으로 이 쟁점의 경매를 스스로 신청했다. 그 경매에서 임차인이 대항요건과
+  -- 확정일자를 갖췄다는 내용이 현황조사보고서와 매각물건명세서에 적힌 상태로 매각되었다.
+  ownAuction : Bool
+  tenantOnRecord : Bool
+  -- 구 민사소송법 절차(2002. 7. 1. 전)에서 배당할 경락대금을 실제로 낸 경락인에 대한 경락기일. 앞선 경락이 취소되거나
+  -- 대금을 내지 않아 다시 경매했으면 그 앞의 경락기일이 아니라 이 날이다.
+  paidSaleDate : Option Date
+  -- 임차주택이 세대별로 구분되는 다세대주택·아파트 등 공동주택이다(다가구용 단독주택은 아니다).
+  unitHouse : Bool
+  unitEntry : Option UnitEntry
+  -- 주민등록표에 임차 부분의 동·호수가 (특수주소변경 등으로) 처음 오른 날.
+  unitOnRecord : Option Date
+  -- 임차인이 내세우는 주민등록에 적힌 지번. 뒤에 바로잡았으면 바로잡은 날을 `registered`로 하고 그때의 지번을 적는다.
+  lotEntry : Option LotEntry
+  -- 그 지번은 임차인 쪽이 신고한 대로다(바르게 신고했는데 담당공무원이 잘못 적은 것이 아니다. 91다18118).
+  lotAsReported : Bool
+  -- 전입신고 뒤에 소유권보존등기가 되면서 등기부에 주민등록과 다른 동·호수 표시가 오른 날과, 주민등록을 그 표시에
+  -- 맞게 고친 날.
+  relabeledOn : Option Date
+  relabelFixedOn : Option Date
+  -- 주민등록의 동·호수가 건물의 실제 표시(현관문 등)와 같다. 건축물대장의 표시와 같다. 등기부상 어느 호실의 표시와 같다.
+  labelAsBuilt : Bool
+  labelAsLedger : Bool
+  labelAsRegistry : Bool
   -- 평가적 원시 술어
   -- [평가] 주택으로 적혀 있지 않은 건물(겸용 건물, 공부상 비주거용 건물)이 실제로는 주거용 건물이다(법 제2조).
   residentialUse : Prop
   -- [평가][법리] 소유자 아닌 임대인에게 적법한 임대권한이 있다(2007다38908, 2012다45689, 2012다93794).
   lessorAuthorized : Prop
-  -- [평가][법리] 날짜 d에 그 주민등록이 이 임대차를 공시하는 효력이 있다(제3자가 그 주민등록으로 임차인이
-  -- 그 주택에 임차권에 기해 주소를 가진 것으로 인식할 수 있다. 2000다1549, 99다59306, 2000다8069).
+  -- [평가] 날짜 d에 일반 사회통념상 제3자가 그 주민등록으로 임차인이 그 주택에 임차권에 기해 주소를 가진 것으로
+  -- 인식할 수 있다. 그래서 공시 효력이 있다·없다는 것은 이 술어를 쓰는 규칙(`NoNoticeBefore`, `RegNotice`)이 말한다.
   regPublic : Date → Prop
-  -- [평가][법리] 임대차계약이 통정허위표시다(실제로 사용·수익할 목적 없이 임대차의 외관만 만들었다. 2000다24184).
+  -- [평가] 실제로 주택을 주거용으로 사용·수익할 목적 없이 임대차의 외관만 만들었다. 그런 계약이 통정허위표시로
+  -- 무효라는 것은 규칙 `Sham`이 말한다.
   sham : Prop
   -- [평가][법리] 임대차계약의 주된 목적이 주택의 사용·수익이 아니라 소액임차인으로 보호받아 선순위 담보권자보다
   -- 먼저 채권을 회수하는 등 부당한 이득을 얻는 데 있다(2001다14733, 2013다62223).
@@ -311,6 +374,11 @@ structure World where
   denialBarred : Prop
   -- [평가] 양도담보권자가 주택의 사용수익권을 갖는 등 양수인으로 볼 특별한 사정이 있다(93다4083).
   securityMayLet : Prop
+  -- [평가] 등기부의 동·호수 표시가 주민등록과 달라졌어도 그 주민등록으로 그 주택을 가리킨다고 인식할 수 있는 특별한
+  -- 사정이 있다(건축물대장의 기재에 근거한 신고라는 등. 99다15597).
+  labelStillClear : Prop
+  -- [평가] 임차 부분이 따로 독립한 호실이 아니라 `labelAsRegistry`가 말하는 호실의 일부다.
+  partOfUnit : Prop
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -379,17 +447,49 @@ def World.base : World where
   coDelivered := none
   coRegistered := none
   claimAssignedOn := none
+  debtLease := false
+  usedAsHome := false
+  convertedAfterLien := false
+  lessorIsBuyer := false
+  unregisteredHouse := false
+  landByLessor := false
+  landOnlySale := false
+  ownAuction := false
+  tenantOnRecord := false
+  paidSaleDate := none
+  unitHouse := false
+  unitEntry := none
+  unitOnRecord := none
+  lotEntry := none
+  lotAsReported := false
+  relabeledOn := none
+  relabelFixedOn := none
+  labelAsBuilt := false
+  labelAsLedger := false
+  labelAsRegistry := false
+  labelStillClear := False
+  partOfUnit := False
 
 /-! ## 적용 범위: 법 제2조 -/
 
 /-- 법 제2조: 주거용 건물의 전부 또는 일부의 임대차다. 일부가 주거 외의 목적으로 쓰여도 같다(후문).
-주택으로 적혀 있지 않은 건물(겸용, 공부상 비주거용)이 주거용 건물인지는 평가(`residentialUse`)다. -/
+[법리 actual_use] 주거용 건물인지는 공부상의 표시가 아니라 실지용도로 정한다(95다51953, 87다카2024).
+임차 부분 전부가 주거로 쓰이면(`usedAsHome`) 주거용 건물이다. 겸용 건물처럼 여러 사정을 아울러 정하는 경우는
+평가(`residentialUse`)로 받는다. -/
 def Housing (w : World) : Prop :=
-  w.premises = .dwelling ∨ (w.premises ≠ .dwelling ∧ w.residentialUse)
+  w.premises = .dwelling ∨ (w.premises ≠ .dwelling ∧ w.residentialUse) ∨ w.usedAsHome = true
 
 /-- 이 법이 적용되는 임대차다(법 제2조, 제3조 제1항 "임대차"). -/
 def LeaseCovered (w : World) : Prop :=
   w.leased = true ∧ Housing w
+
+/-- [법리 debt_deposit_lease] 기존 채권을 보증금으로 돌려 맺은 임대차라는 사정만으로 이 법의 보호 대상에서 빠지지 않는다
+(2001다47535). 사용·수익할 목적 없이 외관만 만든 경우(`Sham`)와 소액임차인 제도를 악용한 경우(`Abuse`)는 따로 본다. -/
+def DebtLeaseCovered (w : World) : Prop := LeaseCovered w ∧ w.debtLease = true
+
+/-- [법리 use_change_after_lien] 담보물권이 설정된 뒤에 주거용으로 용도가 바뀐 건물의 임차인에게도 이 법이 적용된다
+(2009다26879). 임대차 때의 용도만 본다(`Housing`). -/
+def CoveredAfterConversion (w : World) : Prop := LeaseCovered w ∧ w.convertedAfterLien = true
 
 /-! ## 대항력: 법 제3조 제1항 (법률 제3379호 1981. 3. 5. 시행, 문언은 제8923호까지 같은 뜻) -/
 
@@ -407,8 +507,8 @@ def EffectiveBefore (w : World) (r : Nat) : Prop :=
   ∃ d : Nat, d < r ∧ RequisitesBy w d
 
 /-- 대항력을 견줄 기준일. 양수인·담보물권자·그 밖의 권리자에게는 그 권리 취득일이다.
-[법리] 경매 매수인에게는 매각으로 소멸하는 최선순위 권리의 등기일이다. 그보다 뒤에 대항력을 갖춘 임차권은
-함께 소멸하고 매수인은 제3조의 양수인이 아니다(99다59306. 법 제3조의5 단서의 "대항력이 있는 임차권"). -/
+[법리 auction_senior] 경매 매수인에게는 매각으로 소멸하는 최선순위 권리의 등기일이다. 그보다 뒤에 대항력을 갖춘 임차권은
+함께 소멸하고 매수인은 제3조의 양수인이 아니다(99다59306, 86다카1936. 법 제3조의5 단서의 "대항력이 있는 임차권"). -/
 def refDate (w : World) : Option Date :=
   match w.rival with
   | .auctionBuyer => w.seniorDate
@@ -424,19 +524,21 @@ theorem notPreAct_of_auctionBuyer (w : World) (h : w.rival = .auctionBuyer) : No
 
 /-! ## 권리를 막는 사유 (법리) -/
 
-/-- [법리] 통정허위표시인 임대차계약은 무효이고 이 법의 보호를 받지 못한다(2000다24184. 민법 제108조). -/
+/-- [법리 sham_lease] 대항력·우선변제권을 얻은 것처럼 외관만 만들고 실제로 주거용으로 사용·수익할 목적이 없는 임대차계약은
+통정허위표시여서 무효이고 이 법의 보호를 받지 못한다(2000다24184, 2003다21445. 민법 제108조 제1항). -/
 def Sham (w : World) : Prop := w.leased = true ∧ w.sham
 
-/-- [법리] 이 법이 적용되는 임대차는 소유자인 임대인 또는 적법한 임대권한을 가진 임대인과 맺은 것이다
+/-- [법리 lessor_authority] 이 법이 적용되는 임대차는 소유자인 임대인 또는 적법한 임대권한을 가진 임대인과 맺은 것이다
 (2007다38908, 2012다45689). 소유자 아닌 임대인에게 적법한 임대권한이 없으면 대항력·우선변제권을 얻지 못한다
 (2012다93794: 매각대금을 내지 않은 최고가매수신고인에게서 임차한 사람). -/
 def NoTitle (w : World) : Prop := w.lessor = .nonOwner ∧ ¬ w.lessorAuthorized
 
-/-- [법리] `r`일 전의 어느 날에도 주민등록이 그 임대차를 공시하는 효력이 없었다
-(2000다1549, 99다59306, 2000다8069, 89다카18648). -/
+/-- [법리 registration_notice] 주민등록이 임대차를 공시하는 효력이 있는지는 일반 사회통념상 그 주민등록으로 임차인이 그
+건물에 주소를 가진 사람으로 등록되어 있다고 인식할 수 있는지에 따라 정한다(87다카1573, 2000다1549, 99다59306).
+`r`일 전의 어느 날에도 그렇게 인식할 수 없었다. -/
 def NoNoticeBefore (w : World) (r : Nat) : Prop := ∀ d : Nat, d < r → ¬ w.regPublic d
 
-/-- [법리] 대항요건은 대항력을 유지하기 위해서도 계속 있어야 한다(2000다37012, 2003다25461).
+/-- [법리 requisites_kept] 대항요건은 대항력을 유지하기 위해서도 계속 있어야 한다(2000다37012, 2003다25461).
 상대방이 권리를 취득하기 전에 임차인이 스스로 주민등록을 옮기거나 점유를 그만두었다(`lostDate`의 설명을 본다). -/
 def OppLost (w : World) : Prop :=
   ∃ l r : Nat, w.lostDate = some l ∧ w.rivalDate = some r ∧ l < r
@@ -490,28 +592,59 @@ def OwnerExtinguished (w : World) : Prop :=
   w.leased = true ∧ ∃ o y : Nat, w.registrantOwned = some o ∧
     (w.registered = some y ∨ w.occRegistered = some y) ∧ y < o
 
-/-- [법리] 건물 임차권의 대항력은 건물에 관한 것이다. 건물이 토지사용권을 갖추지 못해 토지소유자가 건물 철거와 대지
+/-- [법리 land_owner_not_third_party] 건물 임차권의 대항력은 건물에 관한 것이다. 건물이 토지사용권을 갖추지 못해 토지소유자가 건물 철거와 대지
 인도를 구할 수 있으면, 임차인은 대항력을 들어 토지소유자의 퇴거청구에 대항할 수 없다(2010다43801).
 토지사용권이 없다는 점은 철거·인도를 명하는 확정판결이 있는 경우로 좁혀 적었다. -/
 def LandOwnerBar (w : World) : Prop := w.rival = .landOwner ∧ w.demolition = true
 
-/-- [법리] 실제로 거주하지 않는 간접점유자인 임차인 자신의 주민등록은 대항요건이 되지 못한다. 점유매개관계에 기해
+/-- [법리 indirect_possessor_registration] 실제로 거주하지 않는 간접점유자인 임차인 자신의 주민등록은 대항요건이 되지 못한다. 점유매개관계에 기해
 실제로 거주하는 직접점유자가 주민등록을 마쳐야 한다(2000다55645).
 이 사유가 있어도 날짜만 보는 `Perfected`는 참일 수 있다. -/
 def IndirectUnregistered (w : World) : Prop := w.viaOther = true ∧ w.viaRegistered = none
 
-/-- [법리] 임차권과 분리된 보증금반환채권만 양수한 사람은 제3조의2 제2항의 "임차인"이 아니어서 우선변제권을 행사할 수
+/-- [법리 claim_assignee] 임차권과 분리된 보증금반환채권만 양수한 사람은 제3조의2 제2항의 "임차인"이 아니어서 우선변제권을 행사할 수
 없다(2010다10276). 법률 제12043호가 2013. 8. 13. 신설한 제3조의2 제7항은 금융기관 등의 승계를 인정하나 그날 이후
 보증금반환채권을 양수한 경우부터 적용한다(부칙 제1조 단서·제4조). 그래서 그 전의 양수만 말한다. -/
 def AssigneeBar (w : World) : Prop := ∃ d : Nat, w.claimAssignedOn = some d ∧ d < 20130813
 
+/-! ### 주민등록의 기재에서 바로 공시 효력이 없다고 정해지는 경우 (2027-01 강도 점검)
+
+`NoNoticeBefore`는 인식할 수 있는지를 평가(`regPublic`)로 받는다. 아래 셋은 판례가 사안을 가려 정해 둔 것이어서
+주민등록에 무엇이 적혔는지(사실)만으로 정해진다. 상대방이 그 주민등록이 그 주택을 가리킴을 알았는지, 임차인이 바르게
+적으려 했는지는 따지지 않는다(2000다8069, 2003다10940. 신의칙에 어긋나는 경우는 `denialBarred`). -/
+
+/-- [법리 unit_number_needed] 세대별로 구분된 공동주택의 임차인이 동·호수 없이 지번만으로 주민등록을 했으면, 제3자가 그
+세대에 주소를 가진 것으로 인식할 수 없어 공시방법이 되지 못한다(95다46104, 95다48421). 동·호수가 오른 날부터 효력이 있다.
+다가구용 단독주택은 지번만 적으면 된다(97다47828). 바르게 신고했는데 담당공무원이 빠뜨린 경우도 말하지 않는다(91다18118).
+[법리 report_as_accepted] 신고서를 냈다가 수리되기 전에 고쳐 고친 신고서가 수리되었으면 고친 내용대로 신고한 것이다
+(2006다17850, 2006다9255). -/
+def UnitUnnoticed (w : World) (r : Nat) : Prop :=
+  w.unitHouse = true ∧ (w.unitEntry = some .notWritten ∨ w.unitEntry = some .struckOut) ∧
+    ∃ u : Nat, w.unitOnRecord = some u ∧ r ≤ u
+
+/-- [법리 lot_number_wrong] 임차인 쪽이 신고한 대로 실제 지번과도 등기부상 지번과도 다른 지번에 된 주민등록은 공시방법이
+되지 못한다. 실제 지번에 맞게 정리된 뒤에야 대항력이 생긴다(87다카1573, 2000다8069). -/
+def LotUnnoticed (w : World) : Prop := w.lotEntry = some .neither ∧ w.lotAsReported = true
+
+/-- [법리 relabeled_registry] 소유권보존등기 전에 마친 주민등록의 표시가 그때의 현황과 맞았더라도, 그 뒤 등기부의 표시가
+달라졌으면 달라진 표시를 전제로 등기부상 이해관계를 가진 제3자에게는 공시방법이 되지 못한다. 건축물대장의 기재에 근거한
+신고라는 등의 특별한 사정(`labelStillClear`)이 있으면 그렇지 않다(99다15597, 2003다10940). -/
+def RelabelUnnoticed (w : World) (r : Nat) : Prop :=
+  (∃ y c f : Nat, w.registered = some y ∧ w.relabeledOn = some c ∧ w.relabelFixedOn = some f ∧
+    y < c ∧ c ≤ r ∧ r ≤ f) ∧ ¬ w.labelStillClear
+
+/-- 기준일 `r`의 상대방에게 주민등록의 기재만으로 공시 효력이 없다고 정해진다. -/
+def EntryUnnoticed (w : World) (r : Nat) : Prop := UnitUnnoticed w r ∨ LotUnnoticed w ∨ RelabelUnnoticed w r
+
 /-- 대항력을 막는 그 밖의 사유가 있다. -/
 def OppBarred (w : World) : Prop :=
-  CorpBar w ∨ OwnerExtinguished w ∨ LandOwnerBar w ∨ IndirectUnregistered w
+  CorpBar w ∨ OwnerExtinguished w ∨ LandOwnerBar w ∨ IndirectUnregistered w ∨
+    ∃ r : Nat, refDate w = some r ∧ EntryUnnoticed w r
 
 /-- 확정일자 우선변제권을 막는 그 밖의 사유가 있다. -/
 def PriBarred (w : World) : Prop :=
-  PriExtinguished w ∨ CorpBar w ∨ OwnerExtinguished w ∨ IndirectUnregistered w ∨ AssigneeBar w
+  PriExtinguished w ∨ CorpBar w ∨ OwnerExtinguished w ∨ IndirectUnregistered w ∨ AssigneeBar w ∨
+    ∃ r : Nat, w.rivalDate = some r ∧ EntryUnnoticed w r
 
 /-! ## 대항력의 요건과 주장 -/
 
@@ -531,17 +664,27 @@ def Opposable (w : World) : Prop := OppRequisites w ∧ ¬ OppDefeated w ∧ ¬ 
 `Perfected`·`OppRequisites`·`PriRequisites`는 날짜 요건만 본다. 법원이 아래 점을 다툼 속에서 판단한 쟁점은
 목표에 그 명제를 함께 적는다. 다투지 않은 쟁점에는 요구하지 않는다. -/
 
-/-- [법리] 주민등록이 임대차의 공시방법으로 유효하다(2000다1549, 99다59306). -/
+/-- [법리 registration_notice] 제3자가 그 주민등록으로 임차인이 그 주택에 주소를 가진 것으로 인식할 수 있으므로 주민등록이
+임대차의 공시방법으로 유효하다(2000다1549, 99다59306). -/
 def RegNotice (w : World) : Prop := ∃ y : Nat, w.registered = some y ∧ w.regPublic y
 
 /-- [법리] 상대방의 기준일 전에 주민등록에 공시 효력이 있었다. -/
 def Noticed (w : World) : Prop := ∃ r : Nat, refDate w = some r ∧ ∃ d : Nat, d < r ∧ w.regPublic d
 
-/-- [법리] 주민등록이 옮겨졌어도 임차인의 의사와 책임 없이 옮겨진 것이면 대항력이 유지된다(2000다37012). -/
+/-- 주민등록의 동·호수 표시에서 바로 공시방법으로 유효하다고 정해지는 두 경우. 등기부의 표시와 글자가 똑같지 않아도 된다.
+[법리 label_as_ledger] 건물의 실제 표시(현관문)와 건축물대장의 표시에 맞게 전입신고했으면, 등기부에 층 표시 등이 더 적혀
+있어도 유효하다(2002다1796. 공동주택은 건축물대장에 의한 동·호수를 적는다: 구 주민등록법시행령 제5조 제5항).
+[법리 unit_part_registration] 등기부상 한 호실의 일부를 임차했으면 그 호실로 한 전입신고가 유효하다(2002다20957). -/
+def LabelNotice (w : World) : Prop :=
+  (∃ y : Nat, w.registered = some y) ∧
+    ((w.labelAsBuilt = true ∧ w.labelAsLedger = true) ∨ (w.labelAsRegistry = true ∧ w.partOfUnit))
+
+/-- [법리 involuntary_move] 주민등록이 옮겨졌어도 임차인의 의사와 책임 없이 옮겨진 것이면 대항력이 유지된다(2000다37012). -/
 def MovedAgainstWill (w : World) : Prop := (∃ m : Nat, w.movedDate = some m) ∧ w.againstWill
 
-/-- [조문·법리] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는,
-동거 가족이 한 것을 포함해, 제3조 제1항의 주민등록과 같은 효력이 있다(2014다218030, 2015다14136).
+/-- [조문·법리 substitute_report] 외국인등록·체류지 변경신고(출입국관리법 제88조의2 제2항)와 국내거소신고·거소이전신고는
+제3조 제1항의 주민등록과 같은 효력이 있다(2015다254224, 2014다218030). [법리 family_registration, alt_report_by_family]
+주민등록에는 가족의 주민등록이 들고, 재외국민인 임차인의 동거 가족이 한 외국인등록·거소신고도 같다(2014다218030, 2015다14136).
 * 제88조의2 제2항은 법률 제6745호(2002. 12. 5. 공포, 2003. 3. 6. 시행)가 신설했다. 부칙에는 시행일만 있다.
   그래서 신고일이 2003. 3. 6. 이후인 경우만 말한다. 그 전에 한 신고가 시행일부터 효력을 갖는지는 정하지 않았다.
 * 외국국적동포의 국내거소신고는 재외동포법 제10조 제4항(법률 제6015호, 1999. 12. 3. 시행)이 외국인등록으로
@@ -559,11 +702,20 @@ def AltPerfected (w : World) : Prop :=
 def PriorityBefore (w : World) (r : Nat) : Prop :=
   EffectiveBefore w r ∧ ∃ f : Nat, w.fixedDate = some f ∧ f < r
 
-/-- [법리] 인도와 주민등록은 우선변제권 취득 때뿐 아니라 배당요구의 종기(구법: 경락기일)까지 계속 있어야 한다
-(2007다17475, 2000다61466). 그 종기가 되기 전에 임차인이 스스로 주민등록을 옮기거나 점유를 그만두었다.
+/-- 우선변제의 요건이 이어져야 할 종기. 배당요구의 종기다.
+[법리 last_sale_date] 구 민사소송법 절차에서 다시 경매했으면 그 종기인 경락기일은 배당할 경락대금을 낸 경락인에 대한
+마지막 경락기일이다. 앞선 경락기일이 아니다(2000다61466). -/
+def CutoffIs (w : World) (c : Nat) : Prop := w.demandCutoff = some c ∨ w.paidSaleDate = some c
+
+/-- [법리 requisites_until_cutoff] 인도와 주민등록은 우선변제권 취득 때뿐 아니라 배당요구의 종기(구법: 경락기일)까지 계속
+있어야 한다(95다44597, 2007다17475, 2000다61466). 그 종기가 되기 전에 임차인이 스스로 주민등록을 옮기거나 점유를 그만두었다.
 종기 당일에 잃은 경우는 판결문으로 확인하지 못해 넣지 않는다. -/
 def PriLost (w : World) : Prop :=
-  ∃ l c : Nat, w.lostDate = some l ∧ w.demandCutoff = some c ∧ l < c
+  ∃ l c : Nat, w.lostDate = some l ∧ CutoffIs w c ∧ l < c
+
+/-- [법리 requisites_until_cutoff] 배당요구의 종기까지 요건을 유지했다: 요건을 잃은 날이 있더라도 종기 전이 아니다. -/
+def KeptToCutoff (w : World) : Prop :=
+  ∃ c : Nat, w.demandCutoff = some c ∧ ∀ l : Nat, w.lostDate = some l → c ≤ l
 
 /-- 구 법 제3조의2 제1항 단서가 적용되는 시기(법률 제4188호 1989. 12. 30. 시행 ~ 제5641호 1999. 3. 1. 시행 전).
 어느 날짜로 가르는지 부칙에 없어 배당요구의 종기(경락기일)로 가른다. -/
@@ -588,6 +740,20 @@ def PriRequisites (w : World) : Prop :=
    ((w.rival = .secured ∨ w.rival = .creditor) ∧
      ∃ r : Nat, w.rivalDate = some r ∧ PriorityBefore w r ∧ (w.rival = .secured → 19891230 ≤ r)))
 
+/-- [조문·법리 land_proceeds] 제3조의2 제2항의 환가대금에는 대지의 환가대금이 들고, 주택과 따로 대지만 경매되어도 임차인은
+대지의 환가대금에서 우선변제받는다. 임대차 성립 때 임대인의 소유였던 대지가 뒤에 양도되었어도 같다(2012다45689, 99다25532,
+2004다26133 전원합의체). 대지 저당권 설정 때 건물이 이미 있었어야 한다(99다25532. 아니면 `LandBar`).
+[법리 unregistered_house] 이 법은 주택이 등기를 마친 건물인지 가리지 않으므로 미등기 주택이어도 같다(2004다26133
+전원합의체가 2001다39657을 변경했다). -/
+def LandReach (w : World) : Prop :=
+  w.landOnlySale = true ∧ w.landByLessor = true ∧
+    ∃ m b : Nat, w.landMortgage = some m ∧ w.builtOn = some b ∧ b ≤ m
+
+/-- [법리 own_auction_is_exercise] 우선변제권이 있는 임차인이 확정판결 등 집행권원으로 스스로 강제경매를 신청한 것은 우선변제권의
+행사다(2005다21166, 2013다27831). [법리 own_auction_no_demand] 이때 대항요건과 확정일자가 현황조사보고서·매각물건명세서에 적힌
+상태로 매각되었으면 따로 배당요구를 하지 않았어도 배당절차에서 우선하여 배당받는다(2013다27831). -/
+def OwnAuctionClaim (w : World) : Prop := w.ownAuction = true ∧ w.tenantOnRecord = true
+
 /-- 임차인이 환가대금에서 그 상대방보다 우선하여 보증금을 변제받을 수 있다: 요건을 갖췄고 막는 사유가 없다. -/
 def Priority (w : World) : Prop := PriRequisites w ∧ ¬ PriDefeated w ∧ ¬ PriBarred w
 
@@ -602,7 +768,7 @@ def Residual (w : World) : Prop :=
   OppRequisites w ∧ w.rival = .auctionBuyer ∧ w.demandedAll = true ∧
     ∃ dep p : Nat, w.deposit = some dep ∧ w.payable = some p ∧ p < dep
 
-/-- [법리] 직권말소된 주민등록이 임차인의 이의 제기로 재등록되어 주민등록을 유지할 의사가 드러났으면 대항력은 소급하여
+/-- [법리 cancel_restored] 직권말소된 주민등록이 임차인의 이의 제기로 재등록되어 주민등록을 유지할 의사가 드러났으면 대항력은 소급하여
 유지된다. 다만 말소 뒤 재등록 전에 주민등록이 없는 것으로 믿고 새로 이해관계를 맺은 제3자에게는 주장할 수 없다
 (2002다20957, 2003다25461, 2007다54023). 상대방의 이해관계가 모두 말소 전이거나 재등록 뒤인 경우만 말한다.
 그 사이에 이해관계를 맺었으나 선의가 아닌 상대방의 경우는 정하지 않았다. -/
@@ -628,10 +794,12 @@ def KeptBySublet (w : World) : Prop :=
 
 /-- [조문·법리] 임대인의 임대권원이 된 계약이 해제되기 전에 임차해 대항요건을 갖춘 임차인은 민법 제548조 제1항 단서의
 제3자에 해당하여 해제에도 불구하고 임차권을 주장할 수 있다(96다17653, 2003다12717, 2008다65617).
-임대인에게 적법한 임대권한이 있었어야 한다. 해제를 해제조건으로 임대권한을 받은 경우처럼 권한이 소급해 없어지면
+[법리 rescission_third_party]
+임대인에게 적법한 임대권한이 있었어야 한다. [법리 buyer_may_let] 매매계약의 이행으로 주택을 인도받은 매수인은 등기를 받기
+전에도 적법하게 임대할 수 있다(2007다38908). 해제를 해제조건으로 임대권한을 받은 경우처럼 권한이 소급해 없어지면
 `lessorAuthorized`가 거짓이다(95다32037). -/
 def RescissionSafe (w : World) : Prop :=
-  LeaseCovered w ∧ (w.lessor = .owner ∨ w.lessorAuthorized) ∧
+  LeaseCovered w ∧ (w.lessor = .owner ∨ w.lessorAuthorized ∨ w.lessorIsBuyer = true) ∧
     ∃ r : Nat, w.rescindedOn = some r ∧ EffectiveBefore w r
 
 /-- [법리] 공동임차인 가운데 한 사람이라도 대항력 요건을 갖추면 그 대항력은 임대차 전체에 미친다. 공동임차인의 보증금
@@ -649,7 +817,7 @@ def CorpPerfected (w : World) : Prop :=
 
 /-! ## 임대인 지위의 승계: 법 제3조 제4항(2007. 11. 3.까지 제2항, 2013. 12. 31.까지 제3항) (2027-01 추가) -/
 
-/-- [법리] "임차주택의 양수인"은 주택을 임대할 권리나 이를 수반하는 권리를 종국적·확정적으로 이전받는 사람이다.
+/-- [법리 transferee_final, trustee_full_owner] "임차주택의 양수인"은 주택을 임대할 권리나 이를 수반하는 권리를 종국적·확정적으로 이전받는 사람이다.
 매매·증여·경매·상속·공용징수로 소유권을 취득한 사람이 여기에 들고(93다4083), 신탁의 수탁자도 등기로 소유권을
 대내외적으로 완전히 이전받으므로 든다(91다12608, 2000다70460, 2012다62561). 양도담보권자는 따로 본다. -/
 def IsTransferee (w : World) : Prop := ∃ t : Acquisition, w.acquired = some t ∧ t ≠ .security
@@ -666,7 +834,7 @@ def LessorSucceeds (w : World) : Prop :=
 
 /-! ## 권리가 미치는 범위 (2027-01 추가) -/
 
-/-- [법리] 저당권설정등기나 체납처분 압류등기 뒤에 임대인과 합의해 증액한 보증금으로는 그 매각의 매수인에게 대항할 수
+/-- [법리 increase_after_encumbrance] 저당권설정등기나 체납처분 압류등기 뒤에 임대인과 합의해 증액한 보증금으로는 그 매각의 매수인에게 대항할 수
 없다(저당권: 90다카11377, 압류등기: 2010다12753). 증액 전 보증금으로 대항하는 것은 막지 않는다. -/
 def IncreaseBar (w : World) : Prop :=
   w.rival = .auctionBuyer ∧ ∃ i s : Nat, w.raisedOn = some i ∧ w.encumberedOn = some s ∧ s < i
@@ -676,7 +844,14 @@ def IncreaseBar (w : World) : Prop :=
 def LandBar (w : World) : Prop :=
   w.rival = .secured ∧ ∃ m b : Nat, w.landMortgage = some m ∧ w.builtOn = some b ∧ m < b
 
-/-- [조문·법리] 구 개인채무자회생법 제46조 제1항·제84조 제2항 단서 제1호: 대항요건과 확정일자를 갖춘 임차인의
+/-- [법리 new_building_base] 대지에 저당권이 설정된 뒤 신축된 건물에 다시 담보물권이 설정되어 함께 경매되었으면, 소액임차인의
+범위를 정하는 시행령은 대지가 아니라 신축건물에 대해 담보물권을 취득한 때를 기준으로 고른다(2009다101275).
+`SmallTenant`의 `rivalDate`가 그 날이다. 이 술어는 그 사안이라는 것만 말한다. -/
+def NewBuildingLien (w : World) : Prop :=
+  w.rival = .secured ∧ ∃ m b r : Nat, w.landMortgage = some m ∧ w.builtOn = some b ∧ w.rivalDate = some r ∧
+    m < b ∧ m < r
+
+/-- [조문·법리 rehab_discharge_limit] 구 개인채무자회생법 제46조 제1항·제84조 제2항 단서 제1호: 대항요건과 확정일자를 갖춘 임차인의
 보증금반환채권은, 개인회생절차에서 임차주택이 환가되지 않은 채 면책결정이 확정되었어도 우선변제권의 한도 안에서는
 면책되지 않는다(2014다32014). 구법은 법률 제7428호가 2006. 4. 1. 폐지했고 그 전에 신청한 사건에는
 종전 법을 쓴다(부칙 제1조~제3조). 그래서 그 전의 신청만 말한다.
@@ -852,7 +1027,7 @@ def SmallTiming (w : World) : Prop :=
   AuctionTimely w ∨
   (w.rival = .secured ∧ (∃ r : Nat, w.rivalDate = some r ∧ r < 19891230) ∧ w.oldLawUntimed)
 
-/-- [법리] 주된 목적이 주택의 사용·수익이 아니라 소액임차인으로 보호받아 부당한 이득을 얻는 데 있는 임대차의
+/-- [법리 small_abuse] 주된 목적이 주택의 사용·수익이 아니라 소액임차인으로 보호받아 부당한 이득을 얻는 데 있는 임대차의
 임차인은 소액임차인으로 보호하지 않는다(2001다14733, 2007다23203, 2013다62223). -/
 def Abuse (w : World) : Prop := w.leased = true ∧ w.abusive
 
@@ -860,7 +1035,7 @@ def Abuse (w : World) : Prop := w.leased = true ∧ w.abusive
 def SmallDefeated (w : World) : Prop :=
   Sham w ∨ NoTitle w ∨ Abuse w ∨ (∃ a : Nat, w.auctionReg = some a ∧ NoNoticeBefore w a) ∨ PriLost w ∨ TermBar w
 
-/-- [법리] 1989. 12. 30.(법률 제4188호 시행)부터 1990. 2. 18.까지 설정된 담보물권에 대해서는 새 시행령(제12930호)을
+/-- [법리 old_decree_survives] 1989. 12. 30.(법률 제4188호 시행)부터 1990. 2. 18.까지 설정된 담보물권에 대해서는 새 시행령(제12930호)을
 소급해 적용할 수 없고 종전 시행령(제12283호)이 새 시행령이 시행될 때까지 효력을 유지한다(2001다84824).
 종전 시행령은 새 법의 취지에 반하지 않는 범위에서 효력을 유지한다. 종전 시행령의 어느 지역 상한도 넘는 보증금이면 소액임차인이 아니다(소재지를 몰라도 정해지는 경우만 말한다). -/
 def GapOver (w : World) : Prop :=
@@ -869,7 +1044,8 @@ def GapOver (w : World) : Prop :=
 
 /-- 소액임차인의 우선변제권을 막는 그 밖의 사유가 있다(2027-01 추가). -/
 def SmallBarred (w : World) : Prop :=
-  GapOver w ∨ CorpBar w ∨ OwnerExtinguished w ∨ IndirectUnregistered w
+  GapOver w ∨ CorpBar w ∨ OwnerExtinguished w ∨ IndirectUnregistered w ∨
+    ∃ a : Nat, w.auctionReg = some a ∧ EntryUnnoticed w a
 
 /-- 제8조 제1항의 요건 충족: 소액임차인이고 시기 요건을 갖췄다. 상대방은 조문상 "다른 담보물권자"다. 막는 사유는 보지 않는다. 상대방이 담보물권자가 아닌 경우는 `SmallTenant`가 법원의 판단에 맡긴다. -/
 def SmallRequisites (w : World) : Prop :=
@@ -1111,7 +1287,7 @@ theorem via_excl (w : World) (h : ViaRequisites w) : ¬ IndirectUnregistered w :
   intro b; rw [b.2] at hy; cases hy
 
 example : ¬ OppBarred World.base := by
-  simp [OppBarred, CorpBar, OwnerExtinguished, LandOwnerBar, IndirectUnregistered, World.base]
+  simp [OppBarred, CorpBar, OwnerExtinguished, LandOwnerBar, IndirectUnregistered, refDate, World.base]
 example : ¬ PriBarred World.base := by
   simp [PriBarred, PriExtinguished, CorpBar, OwnerExtinguished, IndirectUnregistered, AssigneeBar, World.base]
 /-- 집을 팔고 임차한 사람(소유권 취득이 주민등록보다 앞선 사람)은 소유권 취득으로 막히지 않는다. -/
@@ -1170,5 +1346,38 @@ example : ¬ RehabSurvive { World.base with delivered := some 20020731, register
   intro ⟨_, _, _, _, _, a, ha, hlt⟩
   cases ha
   exact absurd hlt (by decide)
+
+/-! ## 2027-01 강도 점검에서 더한 규칙의 반례 시험 -/
+
+/-- 동·호수가 상대방의 권리 취득 전에 올랐거나, 바르게 신고한 것을 담당공무원이 빠뜨렸거나, 공동주택이 아니면 막지 않는다. -/
+example : ¬ UnitUnnoticed { World.base with unitHouse := true, unitEntry := some .struckOut, unitOnRecord := some 19970416 } 19970417 := by
+  simp [UnitUnnoticed]
+example : ¬ UnitUnnoticed { World.base with unitHouse := true, unitEntry := some .clerkMissed, unitOnRecord := some 19990311 } 19970417 := by
+  simp [UnitUnnoticed]
+example : ¬ UnitUnnoticed { World.base with unitEntry := some .notWritten, unitOnRecord := some 19990311 } 19970417 := by
+  simp [UnitUnnoticed, World.base]
+/-- 등기부상 지번과 같거나 담당공무원이 잘못 적은 지번이면 막지 않는다. -/
+example : ¬ LotUnnoticed { World.base with lotEntry := some .registry, lotAsReported := true } := by simp [LotUnnoticed]
+example : ¬ LotUnnoticed { World.base with lotEntry := some .neither } := by simp [LotUnnoticed, World.base]
+/-- 등기부의 표시가 달라지기 전에 권리를 얻은 상대방이나, 특별한 사정이 있는 경우에는 막지 않는다. -/
+example : ¬ RelabelUnnoticed { World.base with registered := some 19950509, relabeledOn := some 19950529, relabelFixedOn := some 19981012 } 19950520 := by
+  simp [RelabelUnnoticed]
+example : ¬ RelabelUnnoticed { World.base with registered := some 19950509, relabeledOn := some 19950529, relabelFixedOn := some 19981012, labelStillClear := True } 19950621 := by
+  simp [RelabelUnnoticed]
+/-- 대지에 저당권이 설정된 뒤 지은 건물이면 대지의 환가대금에 미치지 않고, 이때 `LandBar`가 선다. 둘은 함께 서지 않는다. -/
+theorem landReach_excl (w : World) (h : LandReach w) : ¬ LandBar w := by
+  obtain ⟨_, _, m, b, hm, hb, hle⟩ := h
+  intro ⟨_, m', b', hm', hb', hlt⟩
+  rw [hm] at hm'; rw [hb] at hb'; cases hm'; cases hb'
+  omega
+/-- 재경매 뒤의 경락기일까지 남아 있었으면 잃은 것이 아니다. 종기까지 유지했으면 그 종기로는 잃은 것이 되지 않는다. -/
+example : ¬ PriLost { World.base with lostDate := some 19980709, paidSaleDate := some 19980708 } := by
+  simp [PriLost, CutoffIs, World.base]
+theorem not_lost_of_kept (w : World) (h : KeptToCutoff w) (hp : w.paidSaleDate = none) : ¬ PriLost w := by
+  obtain ⟨c, hc, hk⟩ := h
+  intro ⟨l, c', hl, hc', hlt⟩
+  rcases hc' with hc' | hc'
+  · rw [hc] at hc'; cases hc'; have := hk l hl; omega
+  · rw [hp] at hc'; cases hc'
 
 end VJK.Civil.Lease

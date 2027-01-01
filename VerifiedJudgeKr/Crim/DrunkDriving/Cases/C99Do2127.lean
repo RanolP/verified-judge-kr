@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s9] 원문: "원심의 판단 역시 정당하며"
+
+이 판결이 스스로 세운 법리로 증명함: closed_premises, refusal_needs_road
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -40,12 +42,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "불특정 다수의 사람이나 차량 등의 통행을 위하여 공개된 장소로서 경찰권이 미치는 공공성이 있는 장소라고 인정되지 아니한다고 하여" -/
-  a1 : ¬ w.openToPublic
+  /-- [s8] 원문: "위 아파트 구내에 위치하여 위 아파트 주민들 또는 그들과 관련된 특정한 용건이 있는 자들만이 사용할 수 있으면서 위 아파트 주민들이 자주적으로 관리하는 장소로서" -/
+  a1 : ClosedPremises w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
+  have ho : ¬ OpenPlace w := fun h => h.2 ha.a1
   refine not_refusal_of_not_place w ?_
-  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, ha.a1]
+  simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f6, ho]
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +59,12 @@ def model : World :=
     penalty := some .art107_2
     vehicle := some .automobile
     operation := some .drove
-    place := some .premises }
+    place := some .premises
+    usersLimited := true
+    selfManaged := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClosedPremises]
 
 #assert_no_extra_axioms consistent
 

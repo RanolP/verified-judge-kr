@@ -21,17 +21,19 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s9] 원문: "원심판결은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: partition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "합의에 의한 공유물분할의 방법으로" -/
   f1 : w.form = some .coOwnedPartition
-  /-- [s8] 원문: "아무런 대가없이" -/
+  /-- [s8] 원문: "각기 아무런 대가없이 소유권이전등기를 마쳐 각 단독소유로 되었으며, 그 소유평수에 차이가 있으나 그 위치, 사용가치, 평수 등에 비추어 공평하게 분할되었다" -/
   f2 : w.excessSettled = false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1, hf.f2] at h1
 
 #assert_no_extra_axioms holding
 

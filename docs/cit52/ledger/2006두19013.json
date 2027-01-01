@@ -210,7 +210,7 @@
    "unproved_reason": "경제적 합리성이 없다는 판단(¬ w.rational)을 말하는 구절이 없다. 원고와 KBS새마을금고의 특수관계를 이루는 사실도 판결문에 없어(원심의 '판시와 같은 사실'로만 인용) 특수관계는 판단으로만 받았다.",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2"
+    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2"
    },
    "model": "decreeBefore := some 15970\nform := .other\ntiesFromTaxpayer := [.officerOrEmployee]\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, ?_⟩⟩\nsimp [model, World.base]",
@@ -257,26 +257,38 @@
      "src": "s15",
      "quote": "원고가 복리후생 등의 목적으로 무연고지에 근무하는 직원들에게",
      "prop": "Tie.officerOrEmployee ∈ w.tiesFromTaxpayer"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s15",
-     "quote": "건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 거래라고 할 수 없어",
-     "prop": "¬ ¬ w.rational",
-     "note": "법원은 '합리성이 있다'고 하지 않고 '합리성을 결한 비정상적인 거래라고 할 수 없다'고 했으므로 이중부정으로 옮겼다(검토자 수정)."
+     "name": "f6",
+     "src": "s14",
+     "quote": "아무런 연고가 없는 지역에 전보하는 직원에 대하여 무이자로 전세금을 지원한 점",
+     "prop": "w.relocationHousingLoan = some true",
+     "note": "원심 인정이고 s15가 수긍했다."
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "구체적이고 세분화된 요건(전출사원 전세금지원 지침)을 마련하여 그 지원금액과 지급 및 반납을 통제하고 있는 점",
+     "prop": "w.housingLoanControlled = some true",
+     "note": "원심 인정이고 s15가 수긍했다."
     }
    ],
-   "goal": "¬ Denied w",
+   "assessments": [],
+   "goal": "Excepted w",
    "doctrines_used": [
-    "rationality"
+    "housing_aid"
    ],
    "status": "proved",
-   "proof": "have _ := hf\nintro d\nexact ha.a1 d.2.2",
-   "note": "법원은 전세금 지원이 사택 제공과 '동일시할 수 있다'고도 했으나 이는 평가이고 사택 제공 그 자체라는 사실 인정이 아니므로 employeeHousing = true로 옮기지 않았다.",
-   "model": "decreeBefore := some 15970\nform := .lending\nprice := 0\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
-   "same_case_doctrine": []
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f6, hf.f7⟩))))",
+   "note": "다툰 판단을 전제로 받던 증명을, 법원이 든 이유(종업원에 대한 사택의 제공과 동일시할 수 있다)로 바꾸었다. 전제는 모두 인정사실이다.",
+   "model": "decreeBefore := some 15970\nform := .lending\nprice := 0\ntiesFromTaxpayer := [.officerOrEmployee]\nrelocationHousingLoan := some true\nhousingLoanControlled := some true",
+   "same_case_doctrine": [
+    "housing_aid"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   },
   {
    "id": "2006두19013-3",
@@ -317,15 +329,15 @@
      "prop": "Related w"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf\nintro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "model": "decreeBefore := some 15970\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 협찬금을 2개월 만기 어음으로 받은 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ]
 }

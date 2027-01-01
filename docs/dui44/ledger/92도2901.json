@@ -174,7 +174,7 @@
      "name": "f3",
      "src": "s11",
      "quote": "피고인이 혈중알콜농도 0.31%의 주취상태에서",
-     "prop": "w.bac = some 310"
+     "prop": "w.bac = some (.found 310)"
     },
     {
      "name": "f4",
@@ -205,14 +205,17 @@
    "assessments": [],
    "goal": "¬ DrunkDriving w",
    "doctrines_used": [
-    "partly_on_road"
+    "street_parking"
    ],
    "status": "proved",
    "proof": "refine not_drunk_of_not_place w ?_\nsimp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f6]",
-   "model": "bac := some 310\nvehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\ncitesArt41 := true",
+   "model": "vehicle := some .automobile\noperation := some .drove\nplace := some .streetParking\ncitesArt41 := true\nbac := some (.found 310)",
    "same_case_doctrine": [
-    "partly_on_road"
-   ]
+    "street_parking"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

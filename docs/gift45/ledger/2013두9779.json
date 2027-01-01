@@ -121,24 +121,26 @@
      "name": "a1",
      "src": "s12",
      "quote": "경업금지의무를 회피하면서 동종 영업을 하기 위한 주된 목적 외에도 제2차 납세의무를 회피하려는 의도도 있었다고 보인다",
-     "prop": "w.avoidance"
-    },
-    {
-     "name": "a2",
-     "src": "s12",
-     "quote": "원고의 명의를 빌려 이 사건 주식을 취득한 것으로 보이고",
-     "prop": "w.ownerDiffers"
+     "prop": "w.saving = .alsoIntended",
+     "disputed": true,
+     "note": "원심 판단이고 대법원이 s13에서 수긍했다."
     }
    ],
    "goal": "¬ NoAvoidance w",
    "doctrines_used": [
-    "avoidance_incidental"
+    "avoidance_mixed",
+    "avoidance_any_tax"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := ha.a2\nexact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) ha.a1",
-   "model": "lawBefore := some 8828\nasset := .share\navoidance := True\nownerDiffers := True",
-   "note": "s11·s12는 원심 인정·판단 소개이고 s13에서 대법원이 정당하다고 했다. 상고심은 조세회피 목적만 판단했다. 판결문에 명의개서를 했다는 구절(양수·유상증자 받았다고만 함)과 명의개서일이 없어 Deemed w는 목표로 삼지 않았다.",
-   "same_case_doctrine": []
+   "proof": "apply not_noAvoidance_of_avoidance\n· simp [Lacks, hf.f1]\n· cases h : w.reason <;> simp [h, ha.a1]",
+   "model": "lawBefore := some 8828\nasset := .share\nsaving := .alsoIntended",
+   "note": "결론은 증여세 부과처분이 적법하다는 원심 판단이 정당하다는 것인데(s12, s13), 판결문에 명의개서를 했다는 구절(양수·유상증자 받았다고만 함)이 없고 원심 판결문도 자료에 없어 본문 요건을 증명하지 못한다. 단서에 해당하지 않는다는 점만 말한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "avoidance_mixed"
+   ]
   }
  ]
 }

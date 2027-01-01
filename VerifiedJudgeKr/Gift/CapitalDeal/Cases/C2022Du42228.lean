@@ -29,17 +29,21 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = some .capIncrease
   /-- [s12] 원문: "2016. 7. 29. 제3자 배정방식의 유상증자" -/
   f2 : w.thirdPartyAllot = true
-  /-- [s12] 원문: "2016. 7. 29." -/
+  /-- [s12] 원문: "2016. 7. 29. 제3자 배정방식의 유상증자(발행가액 1주당 500원, 발행주식 수 40만 주, 이하 ‘이 사건 유상증자’라 한다)를 실시하였고, 원고와 소외 3은 이 사건 유상증자에 참여하여 주식대금을 납입하고" -/
   f3 : w.giftDate = some 20160729
   /-- [s29] 원문: "이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실" -/
   f4 : w.passedToDonor = some false
-  /-- [s29] 원문: "2016. 12. 31. 이 사건 주식을" -/
+  /-- [s29] 원문: "2016. 12. 31. 이 사건 주식을 이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실" -/
   f5 : w.passedOn = some 20161231
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReturnExempt w := by
-  rintro ⟨h, _⟩
-  rw [hf.f4] at h
-  cases h
+  rintro ⟨_, d, r, h1, h2, h3⟩
+  rw [hf.f3] at h1
+  rw [hf.f5] at h2
+  cases h1
+  cases h2
+  revert h3
+  decide
 
 #assert_no_extra_axioms holding
 

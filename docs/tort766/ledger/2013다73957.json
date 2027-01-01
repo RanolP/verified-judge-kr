@@ -518,13 +518,6 @@
      "src": "s84",
      "quote": "2007. 4. 16. 피고를 상대로 이 사건 손해배상청구의 소를 제기한 사실",
      "prop": "w.claimDate = some 20070416"
-    },
-    {
-     "name": "f2",
-     "src": "s84",
-     "quote": "피고 산하 국방부",
-     "prop": "w.debtor = .state",
-     "note": "국방부가 피고 산하 기관이라는 구절에서 피고가 국가임을 옮겼다. 당사자 표시(s2)는 절차 문장이라 출처로 쓰지 않았다. 증명에는 쓰이지 않는다."
     }
    ],
    "assessments": [
@@ -532,14 +525,16 @@
      "name": "a1",
      "src": "s85",
      "quote": "2004. 6. 28. 의문사위의 최종 조사결과가 발표될 때까지 위 원고들에게는 권리의 행사를 기대할 수 없는 객관적인 장애사유가 있었고",
-     "prop": "w.barLiftedOn 20040628"
+     "prop": "w.barLiftedOn 20040628",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s85",
      "quote": "위 원고들은 그러한 장애가 해소된 때부터 상당한 기간 내에 이 사건 손해배상청구의 소를 제기하였다고 할 것이므로",
      "prop": "Timely w 20040628 20070416",
-     "note": "법원은 장애 해소일(2004. 6. 28.)부터 약 2년 10개월 뒤(2007. 4. 16.)의 소 제기를 '상당한 기간 내'라고만 판단했다. 6개월을 넘는 기간을 인정하게 한 '매우 특수한 사정'(w.specialDelay)이 있다는 말을 직접 하지는 않았으므로 더 낮은 술어로 풀지 않고 구절이 말하는 대로 Timely로 받았다. 결론(DefenseBarred)의 한 요건이지 결론 자체는 아니다."
+     "note": "법원은 장애 해소일(2004. 6. 28.)부터 약 2년 10개월 뒤(2007. 4. 16.)의 소 제기를 '상당한 기간 내'라고만 판단했다. 6개월을 넘는 기간을 인정하게 한 '매우 특수한 사정'(w.specialDelay)이 있다는 말을 직접 하지는 않았으므로 더 낮은 술어로 풀지 않고 구절이 말하는 대로 Timely로 받았다. 결론(DefenseBarred)의 한 요건이지 결론 자체는 아니다.",
+     "disputed": true
     }
    ],
    "goal": "DefenseBarred w",
@@ -551,8 +546,11 @@
    "note": "장애사유 해소와 상당한 기간 내 행사라는 두 요건을 모두 법원의 판단으로 받았다. 증명은 그 둘과 소 제기일을 규칙에 맞추는 데 그친다.",
    "proof": "exact Or.inr (Or.inr ⟨20040628, 20070416, Or.inl ha.a1, hf.f1, ha.a2⟩)",
    "model": "debtor := .state\nclaimDate := some 20070416\nbarLiftedOn := fun d => d = 20040628\nspecialDelay := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· exact .special (by simp [model, World.base]) (by decide)",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact .special (by simp [model, World.base]) (by decide)",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

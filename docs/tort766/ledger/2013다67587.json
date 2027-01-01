@@ -162,22 +162,15 @@
     "src": "s20",
     "quote": "이러한 환송 후 원심의 판단 또한 환송판결의 취지에 따른 것으로서, 거기에 상고이유 주장과 같이 소멸시효에 관한 법리를 오해하는 등의 위법이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s15",
-     "quote": "일본 기업의 반인도적인 불법행위를 원인으로 하는 강제동원 피해자의 일본 기업에 대한 위자료청구권",
-     "prop": "w.basis = .tort",
-     "note": "환송 후 원심 판단을 소개한 문장 안의 청구 근거. 대법원이 s16에서 수긍했다. 증명에는 쓰지 않았다."
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
      "src": "s19",
      "quote": "이 사건 소 제기 당시까지도 원고들이 피고를 상대로 대한민국에서 객관적으로 권리를 행사할 수 없는 장애사유가 있었다고 봄이 상당하므로",
      "prop": "∃ c, w.claimDate = some c ∧ w.barLiftedOn c",
-     "note": "환송 후 원심의 판단. 대법원이 s20에서 수긍했다. 소 제기일은 판결문에 날짜가 없어 '소를 제기한 날 c가 있고 그날까지 장애가 이어졌다'로 옮겼다(barLiftedOn의 설명: 소 제기 때까지 장애가 이어졌다고 본 경우에는 장애가 해소된 것으로 본 날을 적는다). 같은 문장의 '채무의 이행을 거절하는 것은 현저히 부당하여'는 결론에 붙은 평가여서 grosslyUnfair로 따로 받지 않았다."
+     "note": "환송 후 원심의 판단. 대법원이 s20에서 수긍했다. 소 제기일은 판결문에 날짜가 없어 '소를 제기한 날 c가 있고 그날까지 장애가 이어졌다'로 옮겼다(barLiftedOn의 설명: 소 제기 때까지 장애가 이어졌다고 본 경우에는 장애가 해소된 것으로 본 날을 적는다). 같은 문장의 '채무의 이행을 거절하는 것은 현저히 부당하여'는 결론에 붙은 평가여서 grosslyUnfair로 따로 받지 않았다.",
+     "disputed": true
     }
    ],
    "goal": "DefenseBarred w",
@@ -189,8 +182,11 @@
    "proof": "obtain ⟨c, hc, hb⟩ := ha.a1\nhave h6 : ∀ n : Nat, n ≤ (n / 10000 + (n / 100 % 100 - 1 + 6) / 12) * 10000 + ((n / 100 % 100 - 1 + 6) % 12 + 1) * 100 + n % 100 := by\n  intro n\n  omega\nexact Or.inr (Or.inr ⟨c, c, Or.inl hb, hc, .within6 (h6 c) (Nat.le_add_right c _)⟩)",
    "note": "옛 값(unlawful)과 같다. 소 제기 때까지 장애가 이어졌으므로 장애 해소일과 권리행사일이 같은 날이고, 그래서 날짜 없이도 상당한 기간 안(Timely)이 성립한다. 모델의 날짜(2000. 5. 1.)는 가정이 모순되지 않음을 보이기 위한 임의의 값이고 판결문의 소 제기일이 아니다.",
    "model": "claimDate := some 20000501\nbarLiftedOn := fun d => d = 20000501",
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨⟨20000501, ?_, ?_⟩⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨⟨20000501, by simp [model, World.base], by simp [model, World.base]⟩⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

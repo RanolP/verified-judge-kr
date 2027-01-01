@@ -50,7 +50,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨Or.inl ⟨.officerOrEmployee, hf.f3, by simp [TieQualifies]⟩, ?_, ha.a2⟩
   simp only [TypeMet, hf.f4]
-  exact ha.a1
+  exact Or.inl ha.a1
 
 #assert_no_extra_axioms holding
 

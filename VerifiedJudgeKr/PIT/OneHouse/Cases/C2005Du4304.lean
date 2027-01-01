@@ -44,7 +44,9 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∃ o, o ∈ w.others ∧ IsHouse w o := by
   obtain ⟨o, ho, hk, hd⟩ := ha.a1
-  exact ⟨o, ho, by simpa [IsHouse, hk] using hd⟩
+  refine ⟨o, ho, ?_⟩
+  simp only [IsHouse, hk]
+  exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl hd)
 
 #assert_no_extra_axioms partial_holding
 

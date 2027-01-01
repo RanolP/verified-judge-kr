@@ -128,7 +128,10 @@
    "proof": "obtain ⟨i, s, hi, hs, hlt⟩ := hf.f3\nexact ⟨hf.f2, i, s, hi, hs, hlt⟩",
    "doctrines_used": [
     "increase_after_encumbrance"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

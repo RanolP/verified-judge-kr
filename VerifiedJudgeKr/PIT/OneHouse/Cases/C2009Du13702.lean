@@ -40,12 +40,14 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   f5 : ∃ o, o ∈ w.others ∧ o.kind = .memberRight ∧ o.owner = .spouse ∧ o.approval = some 20060125 ∧ o.acquired = some 20060125 ∧ o.disposed = none
 
-theorem holding (w : World) (hf : Findings w) : RightDenied w := by
+theorem holding (w : World) (hf : Findings w) : ¬ TwoHouseExcused w → ¬ OneHouse w := by
+  intro hx
   obtain ⟨o, ho, hk, how, hap, hacq, hdis⟩ := hf.f5
-  refine ⟨hf.f4, by simp [LawOn, hf.f1, hf.f3], o, ho, hk, Or.inr (Or.inl how), by simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap], fun t ht => ?_⟩
-  rw [hf.f3] at ht
-  cases ht
-  simp [Holding.heldAt, hacq, hdis]
+  refine not_oneHouse_of_other w ho ⟨Or.inr (Or.inl how), ?_, fun t ht => ?_⟩ hx
+  · simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap]
+  · rw [hf.f3] at ht
+    cases ht
+    simp [Holding.heldAt, hacq, hdis]
 
 #assert_no_extra_axioms holding
 

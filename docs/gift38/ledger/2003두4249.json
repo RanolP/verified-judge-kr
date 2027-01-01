@@ -104,6 +104,9 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.calcOk hf.f1 hf.f2",
    "model": "basis := some .specificCorp\ngainCalc := some .amountOverShares",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "before_after"
    ]

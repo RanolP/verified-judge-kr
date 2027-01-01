@@ -676,12 +676,12 @@
      "prop": "w.priorDeemable"
     }
    ],
-   "goal": "Repeated w",
+   "goal": "¬ w.severed → Repeated w",
    "doctrines_used": [
     "reacquired_with_proceeds"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact Or.inr ha.a1",
+   "proof": "intro hs\nhave _ := hf.f3\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact ⟨Or.inr ha.a1, hs⟩",
    "model": "lawBefore := some 13557\norigin := .saleProceeds\nrecord := .shareRegister\nasset := .share\npriorDeemable := True",
    "note": "법리(s33)의 '특별한 사정'(시기상·성질상 단절)은 판단이 없어 옮기지 않았다. 3차 주식에 실제로 증여세가 부과되었는지(priorTaxed)는 s13·s14·s17을 합쳐야 알 수 있어 옮기지 않고, 법원의 '이미 증여의제의 대상이 된'이라는 판단을 priorDeemable로 받았다.",
    "same_case_doctrine": []

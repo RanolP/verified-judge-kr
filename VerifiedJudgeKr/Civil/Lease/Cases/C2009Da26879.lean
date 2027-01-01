@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s12] 원문: "원심의 위와 같은 판단은 위 법리에 따른 것으로 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: use_change_after_lien
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고들 및 선정자들과 제1심 공동피고들에게 각 임대하였고" -/
   f1 : w.leased = true
@@ -33,14 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.rival = .secured
   /-- [s11] 원문: "1999. 1. 28. 용도 변경 전의 이 사건 각 부동산 소유자인 소외인과 사이에 채권최고액 392,000,000원의 근저당권설정계약을 체결하고, 같은 달 30. 위와 같은 내용의 근저당권설정등기를 마친 사실" -/
   f4 : w.rivalDate = some 19990130
+  /-- [s11] 원문: "이 사건 건물전체를 원룸 주택으로 개조하여 피고들 및 선정자들과 제1심 공동피고들에게 각 임대하였고" -/
+  f5 : w.usedAsHome = true
+  /-- [s11] 원문: "소외인은 위 근저당권설정등기를 마친 후 이 사건 건물전체를 원룸 주택으로 개조하여" -/
+  f6 : w.convertedAfterLien = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이 사건 건물전체를 원룸 주택으로 개조하여" -/
-  a1 : w.residentialUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w := by
-  exact ⟨hf.f1, Or.inr ⟨by simp [hf.f2], ha.a1⟩⟩
+theorem holding (w : World) (hf : Findings w) : CoveredAfterConversion w := by
+  exact ⟨⟨hf.f1, Or.inr (Or.inr hf.f5)⟩, hf.f6⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +50,12 @@ def model : World :=
   { World.base with
     premises := .mixed
     rival := .secured
-    rivalDate := some 19990130 }
+    rivalDate := some 19990130
+    usedAsHome := true
+    convertedAfterLien := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

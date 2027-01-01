@@ -219,7 +219,11 @@
    "assessments": [],
    "same_case_doctrine": [
     "priority"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 \"유효하다\"이지만 원심이 든 무효 사유가 압류의 경합 하나뿐이고(s17·s18), 대법원이 판단한 것도 그 사유가 서지 않는다는 것이다(s19·s20)."
+   }
   }
  ]
 }

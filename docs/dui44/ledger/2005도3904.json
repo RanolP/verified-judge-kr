@@ -115,24 +115,38 @@
      "quote": "승용차를 운전하던 중",
      "prop": "w.operation = some .drove",
      "note": "원심 인정사실. 대법원이 배척하지 않았다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "피고인의 운전 당시 혈중 알코올농도가 처벌기준치를 초과하였으리라고 단정할 수는 없다",
-     "prop": "¬ OverLimit w",
-     "note": "판결문은 '처벌기준치를 초과'라고 적었으나 s8·s10에서 '처벌기준인 0.05%를 넘는', '0.05%를 상회한다'와 같은 뜻으로 써서 기준치 이상임을 단정할 수 없다는 판단으로 옮겼다. 위드마크 계산치 0.051%의 증명력 판단이고 이를 원자 사실로 푸는 규칙이 없다."
+     "name": "f5",
+     "src": "s6",
+     "quote": "혈액을 채취하여 혈중 알코올농도를 측정한 결과 그 수치가 0.047%이었던 사실",
+     "prop": "∃ b, w.bac = some (.withOther (.retro 47) b)",
+     "note": "역추산(감소치 0.008%)은 s8이 받아들였다. 다른 자료는 적발 직후의 호흡측정치 0.058%(s6)이고, 그 수치는 증명에 필요 없어 옮기지 않았다."
+    },
+    {
+     "name": "f6",
+     "src": "s6",
+     "quote": "적어도 0.051%{= 0.047 + (0.008 × 30/60)}가 된다",
+     "prop": "w.sinceDrive = some 30",
+     "note": "원심의 계산이고 s8이 같은 계산을 받아들였다. 시간만 옮겼다."
     }
    ],
-   "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "goal": "¬ w.otherOk → ¬ DrunkDriving w",
+   "doctrines_used": [
+    "retro_margin",
+    "blood_preferred"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "actDate := some 20031211\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "same_case_doctrine": []
+   "proof": "intro hn\nobtain ⟨b, hb⟩ := hf.f5\nrefine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) ?_\nexact not_bacAtLeast_of_both w 50 b _ hb (fun p => p.2.1 ⟨30, hf.f6, by decide⟩) (fun p => hn p.2)",
+   "model": "actDate := some 20031211\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nbac := some (.withOther (.retro 47) 58)\nsinceDrive := some 30",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "retro_margin"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "혈액 측정치 대신 호흡측정치 0.058%로 운전 당시의 농도를 인정할 사정은 주장도 판단도 없다. 원심(s6)도 대법원(s8~s10)도 혈액 측정치에서 되돌려 셈한 0.051%만 다루었다."
+   }
   }
  ]
 }

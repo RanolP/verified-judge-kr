@@ -130,7 +130,10 @@
    "proof": "exact ⟨hf.f3, Or.inr (Or.inr hf.f5)⟩",
    "same_case_doctrine": [
     "stayed_before"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

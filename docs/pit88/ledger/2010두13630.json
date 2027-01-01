@@ -108,29 +108,36 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "임의경매절차가 진행되어",
+     "quote": "근저당권의 실행을 위한 임의경매절차가 진행되어",
      "prop": "w.form = some .auction"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "그 피상속인으로부터 상속받은 이 사건 각 부동산",
-     "prop": "w.taxpayerOwned = true"
+     "quote": "한정승인을 한 원고들을 비롯한 상속인들(이하 ‘원고 등’이라 한다)이 그 피상속인으로부터 상속받은 이 사건 각 부동산",
+     "prop": "w.inheritedFromOwner = true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "auction"
+    "auction",
+    "heir_owner"
    ],
-   "model": "asset := some .realEstate\nform := some .auction\ntaxpayerOwned := true",
+   "model": "asset := some .realEstate\nform := some .auction\ninheritedFromOwner := true",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 위와 같은 판단은 정당"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩",
+   "same_case_doctrine": [
+    "heir_owner"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 s10의 판단은 한정승인한 상속인이 배당을 받지 못해도 경매가 그의 양도인지뿐이고, 해제·무효·명의신탁은 주장도 판단도 없다. 한정승인으로 세금 채무의 책임이 제한되는지(s11·s12)는 다른 판단이다."
+   }
   }
  ]
 }

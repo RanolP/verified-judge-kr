@@ -206,6 +206,9 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact absurd (h.mergerThreshold hf.f1 hf.f2 _ hf.f4 _ hf.f3) (by decide)",
    "model": "basis := some .merger\nmergerItem := some 2\nmergerGain := some 226417737\ngiftDate := some 20031230",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "per_company"
    ]

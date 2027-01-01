@@ -92,20 +92,9 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "이 사건 토지 및 구 건물",
-     "prop": "w.asset = some .realEstate"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "매도하기로 하는 매매계약",
-     "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "합의해제되었고, 이를 가장행위라고 볼 수도 없다",
-     "prop": "w.undo = .disputedRescission"
+     "quote": "2013. 7. 3. 원고는 소외 1과 사이에 이 사건 매매계약을 합의해제하기로 약정하고",
+     "prop": "w.undo = .disputedRescission",
+     "note": "가장행위라는 다툼이 있었다는 것은 s10에 나온다"
     }
    ],
    "assessments": [
@@ -114,23 +103,27 @@
      "src": "s10",
      "quote": "이를 가장행위라고 볼 수도 없다",
      "prop": "¬ w.shamRescission",
-     "note": "s11이 원심의 사실인정과 판단을 수긍"
+     "note": "s11이 원심의 사실인정과 판단을 수긍",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "rescission"
    ],
-   "model": "asset := some .realEstate\nform := some .sale\nundo := .disputedRescission",
+   "model": "undo := .disputedRescission",
    "conclusion": {
     "src": "s11",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, ha.a1]",
+   "proof": "exact fun h => h.2.1 (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))",
    "same_case_doctrine": [
     "rescission"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

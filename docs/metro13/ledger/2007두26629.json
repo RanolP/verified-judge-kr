@@ -165,7 +165,10 @@
    "model": "lawBefore := some 6549\neventKind := .takeover\neventDate := some 20010615",
    "same_case_doctrine": [
     "establishment_registration"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -20,18 +20,18 @@ namespace I1
 ## 쟁점 84누545-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s26] 원문: "관행에 관한 법리를 오해하여"
+[s26] 원문: "원고의 이 사건 대지 출자행위를 자산의 양도로 보지 아니하고"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 소유인 위 대지" -/
   f1 : w.asset = some .realEstate
-  /-- [s8] 원문: "이를 현물출자하고" -/
+  /-- [s8] 원문: "연립주택을 신축, 분양하기로 하는 내용의 동업계약을 맺고 원고는 그 소유인 위 대지를 돈 28,500,000원으로 평가하여 이를 현물출자하고" -/
   f2 : w.form = some .partnershipContribution
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

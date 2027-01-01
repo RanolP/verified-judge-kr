@@ -504,7 +504,19 @@
    "doctrines_used": [
     "inherit_same_household",
     "spouse_same_household"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제2항 단서",
+      "quote": "다만, 상속인과 피상속인이 상속개시 당시 1세대인 경우에는",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "28637"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

@@ -1079,7 +1079,8 @@
       "how": "affirmed",
       "src": "s44",
       "quote": "해석과 적용에 관한 법리를 오해한 잘못이 없다"
-     }
+     },
+     "disputed": true
     },
     {
      "name": "a2",
@@ -1091,14 +1092,27 @@
       "src": "s44",
       "quote": "해석과 적용에 관한 법리를 오해한 잘못이 없다"
      },
-     "note": "원심 a78은 증거가 없다고 하고 a79가 특수관계자가 아니라고 판단한다. 증명책임에 따른 판단이다."
+     "note": "원심 a78은 증거가 없다고 하고 a79가 특수관계자가 아니라고 판단한다. 증명책임에 따른 판단이다.",
+     "disputed": false
     }
    ],
    "status": "proved",
    "model": "basis := some .reorg\njustCause := True\nrelated := False",
-   "same_case_doctrine": [],
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.cause (Or.inl hf.f1) ⟨ha.a2, ha.a1⟩"
+   "proof": "intro h\nexact h.cause (Or.inl hf.f1) ⟨ha.a2, ha.a1⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제42조 제3항",
+      "quote": "이 아닌 자간의 거래로서 거래의 관행상 정당한 사유가 있다고 인정되는 경우에는 제1항을 적용하지 아니한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "11130"
+     }
+    ]
+   },
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

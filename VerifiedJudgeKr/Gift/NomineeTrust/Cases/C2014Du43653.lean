@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s24] 원문: "이 사건에는 명의신탁 증여의제 규정을 적용할 수 없다고 한 원심판단의 결론은 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: reuse_existing_register
+이 판결이 스스로 세운 법리로 증명함: agreement_required
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -32,13 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "명의개서를 하지 아니한 채 기존 명의수탁자 명의로 유지하였다" -/
   f2 : w.record = .stale
   /-- [s21] 원문: "원고와 기존의 명의수탁자 사이에 명의신탁 합의가 있었다고 인정할 증거가 없다고 하여" -/
-  f3 : w.consent = none
+  f3 : w.consent ≠ some true
   /-- [s16] 원문: "○○산업 주식회사의 주식 133,265주(이하 ‘이 사건 주식’이라고 한다)를 명의신탁하였다" -/
   f4 : w.asset = .share
 
 theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
-  have _ := hf.f1
-  have _ := hf.f4
   intro h
   have hr := h.2.2.1
   simp [Recorded, hf.f2, hf.f3] at hr
@@ -68,7 +66,7 @@ namespace I2
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s35] 원문: "명의개서해태 증여의제 규정의 적용 대상에 해당한다고 볼 수는 없다"
 
-이 판결이 스스로 세운 법리로 증명함: neglect_scope
+이 판결이 스스로 세운 법리로 증명함: neglect_inheritance
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -85,9 +83,6 @@ structure Findings (w : World) : Prop where
   f5 : w.asset = .share
 
 theorem holding (w : World) (hf : Findings w) : ¬ Neglect w := by
-  have _ := hf.f3
-  have _ := hf.f4
-  have _ := hf.f5
   intro h
   have hc := h.2.2.2.2.1
   simp [NeglectCovers, hf.f1, hf.f2] at hc

@@ -172,10 +172,44 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .capIncrease\nforfeiterPct := some 30\ntakerOffice := some .director\nresolvedOn := some 20181219",
-   "same_case_doctrine": [],
    "goal": "ForfeiterRelated w",
    "proof": "exact ⟨hf.f1, hf.f2, ⟨_, hf.f3⟩, _, hf.f4, by decide⟩",
-   "note": "특수관계인이라는 판단은 받지 않고 출자비율과 이사 지위에서 끌었다. 의결권 제한 약정, 비자발적 포기는 조문의 요건이 아니어서 규칙에 없다. 저가 발행과 이익의 액수는 목표에 없다."
+   "note": "특수관계인이라는 판단은 받지 않고 출자비율과 이사 지위에서 끌었다. 의결권 제한 약정, 비자발적 포기는 조문의 요건이 아니어서 규칙에 없다. 저가 발행과 이익의 액수는 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18~s20은 원고가 신주 인수를 포기한 회사의 특수관계인인지와 자발적 포기여야 하는지만 판단했다",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제2조의2 제1항 제2호",
+      "quote": "사용인(출자에 의하여 지배하고 있는 법인의 사용인을 포함한다. 이하 같다)",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "28638"
+     },
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제2조의2 제1항 제6호",
+      "quote": "발행주식총수등\"이라 한다)의 100분의 30 이상을 출자하고 있는 법인",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "28638"
+     },
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제2조의2 제2항",
+      "quote": "임원, 상업사용인, 그 밖에 고용계약관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "28638"
+     },
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제2조의2 제3항 제1호",
+      "quote": "제1항제6호에 해당하는 법인",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "28638"
+     }
+    ]
+   },
+   "same_case_doctrine": []
   }
  ]
 }

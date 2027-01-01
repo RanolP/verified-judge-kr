@@ -109,29 +109,42 @@
      "name": "f2",
      "src": "s9",
      "quote": "원고가 이 사건 아파트를 양도할 당시 보유하고 있던 이 사건 재건축아파트",
-     "prop": "w.others = [{ kind := .building }]",
-     "note": "주택인지가 다투어진 건물이라 kind := .building. 취득일·취득 경위는 판결문에 없다. 양도 당시 보유는 s8('이 사건 아파트와 이 사건 재건축아파트를 소유하고 있던 중')과 s10에서도 전제된다. 판결문이 적은 원고의 다른 자산은 이것 하나다."
+     "prop": "∃ o, o ∈ w.others ∧ o.kind = .building ∧ o.owner = .self ∧ (∀ a, o.acquired = some a → a ≤ 20060320) ∧ (∀ x, o.disposed = some x → 20060320 < x)",
+     "note": "주택인지가 다투어진 건물이라 kind := .building. 취득일·취득 경위는 판결문에 없어 적지 않았다. 양도 당시 보유는 s8('이 사건 아파트와 이 사건 재건축아파트를 소유하고 있던 중')과 s10에서도 전제된다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "주택재건축 사업시행인가나 관리처분계획인가가 되기 전인 2006. 3. 20. 이 사건 아파트를 타에 양도한 사실",
+     "prop": "∀ o, o ∈ w.others → o.kind = .building → ∀ ap, o.approval = some ap → 20060320 < ap"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s10",
-     "quote": "이 사건 재건축아파트는 이 사건 아파트 양도 당시 소득세법 제89조 제1항 제3호의 ‘주택’에 해당한다고 봄이 상당하다",
-     "prop": "w.dwelling { kind := .building }"
+     "quote": "주거용으로서의 잠재적 기능을 여전히 보유한 상태였던 것으로 보이는 이 사건 재건축아파트",
+     "prop": "∀ o, o ∈ w.others → o.kind = .building → w.latent o",
+     "note": "주택에 해당한다는 결론 대신 그 근거가 된 상태를 받는다. 퇴거·단전·단수된 사실(s8)은 원심도 인정했고 그 평가가 다투어졌다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ OneHouse w",
+   "goal": "¬ TwoHouseExcused w → ¬ OneHouse w",
    "doctrines_used": [
-    "dwelling_structure"
+    "rebuild_pending"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building }\n· refine ⟨by simp [hf.f2], ?_, ?_⟩\n  · refine ⟨Or.inl rfl, ?_, ?_⟩\n    · simpa [IsHouse] using ha.a1\n    · simp [Holding.heldAt]\n  · intro o' ho' _\n    simpa [hf.f2] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk]",
-   "model": "transfer := some 20060320\nothers := [{ kind := .building }]",
-   "note": "파기환송 판결이다. 대법원은 재건축아파트가 주택에 해당한다고 판단하고 비과세를 적용한 원심을 법리오해로 파기했다(과세 방향). 최종 과세 여부는 환송심에서 정해지지만 이 쟁점(양도 당시 다른 주택 보유)에 관한 대법원의 판단은 내려졌다.",
+   "proof": "intro hx\nobtain ⟨o, ho, hk, hw, hh⟩ := hf.f2\nrefine not_oneHouse_of_other w ho ⟨Or.inl hw, ?_, ?_⟩ hx\n· simp only [IsHouse, hk]\n  refine buildingHouse_of_old ?_ ?_ (Or.inr (Or.inr ⟨ha.a1 o ho hk, ?_⟩))\n  · rintro ⟨ap, t, h1, h2, h3, _⟩\n    rw [hf.f1] at h2\n    cases h2\n    exact absurd h3 (Nat.not_le.mpr (hf.f3 o ho hk ap h1))\n  · cases h : w.lawBefore <;> simp [LawOn, h, hf.f1]\n  · intro ap t h1 h2\n    rw [hf.f1] at h2\n    cases h2\n    exact hf.f3 o ho hk ap h1\n· intro t h\n  rw [hf.f1] at h\n  cases h\n  exact heldAt_of hh.1 hh.2",
+   "model": "transfer := some 20060320\nothers := [{ kind := .building }]\nlatent := fun _ => True",
+   "note": "파기환송 판결이다. 대법원은 재건축아파트가 주택에 해당한다고 판단하고 비과세를 적용한 원심을 법리오해로 파기했다(과세 방향). 최종 과세 여부는 환송심에서 정해지지만 이 쟁점(양도 당시 다른 주택 보유)에 관한 대법원의 판단은 내려졌다. 전에는 2004두14960의 법리(언제든지 주택으로 쓸 수 있는 상태)를 기댄 법리로 적었으나, 대법원은 s11에서 그 판결을 원용하기에 적절하지 않다고 했으므로 이 판결의 법리(rebuild_pending)로 바꿨다.",
    "same_case_doctrine": [
-    "dwelling_structure"
-   ]
+    "rebuild_pending"
+   ],
+   "consistent_proof": "refine ⟨⟨?_, ⟨{ kind := .building }, ?_, rfl, rfl, ?_, ?_⟩, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심과 대법원이 판단한 것은 재건축아파트가 주택인지뿐이고(s9~s12), 일시적 2주택 등 특례는 주장도 판단도 없다"
+   }
   }
  ]
 }

@@ -21,15 +21,17 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s10] 원문: "이를 재산의 양도라고 볼 수 없다는 취지로 판단한 조치를 수긍"
+
+이 판결이 스스로 세운 법리로 증명함: security_return
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "그 채무원리금을 수령하고 동 담보를 해제하여" -/
+  /-- [s9] 원문: "대여금채권의 담보로서 동인소유의 본건 부동산에 관하여 1979.6.18 매매를 원인으로 한 원고 명의의 소유권이전등기를 경료하였다가 그 채무원리금을 수령하고 동 담보를 해제하여 위 부동산에 대한 소유권이전등기 소요서류를 교부한바" -/
   f1 : w.form = some .securityReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

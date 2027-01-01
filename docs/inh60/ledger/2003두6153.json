@@ -227,12 +227,18 @@
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nclaimInSuit := true\nsuitConfirmed := some true",
    "note": "옛 값(lawful)과 같다. 옛 date(20050526)는 선고일이어서 쓰지 않았다. 상속개시일은 판결문에 없다. s10의 '비상장주식의 평가'는 법리 오해가 없다는 문구여서 w.asset의 근거로 쓰지 않았다. 취득세환급금을 순자산가액에 넣는다는 한 항목만 증명했다.",
-   "same_case_doctrine": [],
-   "goal": "SuitClaimCounts w",
-   "proof": "exact ⟨by simp [OldLaw, hf.f1], hf.f3, hf.f4⟩",
+   "same_case_doctrine": [
+    "suit_claim_confirmed"
+   ],
+   "goal": "w.special ≠ some true → SuitClaimCounts w",
+   "proof": "exact fun hs => ⟨by simp [OldLaw, hf.f1], hf.f3, hf.f4, hs⟩",
    "doctrines_used": [
     "suit_claim_confirmed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10이 옳다고 한 것은 소송으로 확정된 취득세환급금을 순자산가액에 포함하여 평가하여야 한다는 판단이고 목표도 그것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

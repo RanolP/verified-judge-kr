@@ -174,13 +174,15 @@
      "name": "a1",
      "src": "s12",
      "quote": "씨네플러스 영화관 운영사업(이하 ‘이 사건 사업’이라 한다)에 관한 권리와 의무를 포괄하여 양수한 사실",
-     "prop": "w.comprehensive"
+     "prop": "w.comprehensive",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "이 사건 사업에 관하여 2007년 제2기 예정신고기간(2007. 7. 1.부터 9. 30.까지)의 부가가치세",
-     "prop": "w.taxOfBusiness"
+     "prop": "w.taxOfBusiness",
+     "disputed": false
     }
    ],
    "goal": "Scope41 w",
@@ -188,12 +190,15 @@
     "fixed_by_return"
    ],
    "status": "proved",
-   "note": "법원은 양도일 이전 확정 여부만 판단했다. 양도인 재산의 부족을 말하는 구절이 없어 Liable41 전체가 아니라 요건 일부(Scope41)를 목표로 했다.",
+   "note": "법원은 양도일 이전 확정 여부만 판단했다. 양도인 재산의 부족을 말하는 구절이 없어 Liable41 전체가 아니라 요건 일부(Scope41)를 목표로 했다. [2027-01] 결론은 \"이 사건 부가가치세에 대하여 제2차 납세의무를 부담한다\"(s12)라서 목표가 그보다 약한 채로 남는다. 원심(2009누17423)은 제1심을 인용하기만 하고 제1심 판결문은 원문 저장소에 없어 재산의 부족을 말하는 구절을 찾지 못했다.",
    "proof": "refine ⟨⟨ha.a1, Or.inl ?_⟩, ha.a2, Or.inr ⟨?_, ?_⟩⟩\n· simp [Decree2019Off, hf.f2]\n· simp [Post1993, hf.f1]\n· simp only [FixedBy, hf.f4]\n  exact ⟨20071024, hf.f5, by simp [hf.f3]⟩",
    "model": "lawBefore := some 9911\ndecreeBefore := some 20516\ntransferDate := 20071115\ntaxKind := .selfReturned\nreturnDate := some 20071024\ncomprehensive := True\ntaxOfBusiness := True",
    "same_case_doctrine": [
     "fixed_by_return"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두3428-2",
@@ -239,15 +244,20 @@
    ],
    "goal": "¬ Liable41 w",
    "doctrines_used": [
-    "fixed_by_return"
+    "penalty_by_assessment",
+    "surcharge_automatic"
    ],
    "status": "proved",
-   "note": "이 쟁점은 가산세와 가산금·중가산금을 함께 다룬다. 세계 하나가 세액 하나를 나타내므로 종류를 논리합으로 적고 종류별 날짜를 조건문으로 적었다.",
+   "note": "이 쟁점은 가산세와 가산금·중가산금을 함께 다룬다. 세계 하나가 세액 하나를 나타내므로 종류를 논리합으로 적고 종류별 날짜를 조건문으로 적었다. [2027-01] 한 법리로 묶여 있던 확정 시기를 셋(예정신고, 가산세, 가산금)으로 나누고 이 쟁점이 쓰는 둘만 남겼다.",
    "proof": "apply not_liable41_of_not_timing\nintro h\nrcases h with ⟨hp, _⟩ | ⟨_, hfx⟩\n· simp [Pre1993, hf.f1] at hp\n· rcases hf.f3 with hk | hk\n  · simp only [FixedBy, hk, hf.f4 hk, hf.f2] at hfx\n    obtain ⟨d, hd, hle⟩ := hfx\n    simp at hd\n    subst hd\n    simp at hle\n  · simp only [FixedBy, hk, hf.f5 hk, hf.f2] at hfx\n    obtain ⟨d, hd, hle⟩ := hfx\n    simp at hd\n    subst hd\n    simp at hle",
    "model": "lawBefore := some 9911\ntransferDate := 20071115\ntaxKind := .penaltyTax\nassessDate := some 20071205",
    "same_case_doctrine": [
-    "fixed_by_return"
-   ]
+    "penalty_by_assessment",
+    "surcharge_automatic"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

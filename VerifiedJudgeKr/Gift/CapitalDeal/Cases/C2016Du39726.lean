@@ -29,7 +29,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "구 상증세법 제41조의3 제1항의 ‘유상으로 취득한 경우’에 해당하고, 같은 조 제2항 전단이 정한 정산기준일로서" -/
   f1 : w.basis = some .listing
-  /-- [s20] 원문: "원고가 근로제공의 대가로 이 사건 주식을 취득한 것" -/
+  /-- [s10] 원문: "웅진에너지 경영성과에 대한 보상으로 웅진에너지의 비상장주식 76,000주(이하 ‘이 사건 주식’이라 한다)를 지급한 사실" -/
   f2 : w.acqFor = some .labor
 
 theorem holding (w : World) (hf : Findings w) : PaidAcquisition w := by

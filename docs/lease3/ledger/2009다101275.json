@@ -2220,16 +2220,54 @@
       "how": "undisturbed",
       "note": "원심이 기초사실(다툼 없는 사실)로 인정했고, 피고의 상고이유는 소액임차인 범위의 기준 시점, 임차권 양도·전대의 적법성을 다투었을 뿐 최초 임차인의 임대차계약과 보증금은 다투지 않았다. 대법원은 상고를 기각했다."
      }
+    },
+    {
+     "name": "f7",
+     "src": "a105",
+     "quote": "가. 피고는 1994. 7. 25.",
+     "prop": "w.landMortgage = some 19940725",
+     "note": "이어지는 a107·a109가 천안시의 토지에 관한 근저당권설정등기라고 적었다.",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심의 다툼 없는 기초사실이고 상고이유로 다투지 않았다. 대법원은 상고를 기각했다."
+     }
+    },
+    {
+     "name": "f8",
+     "src": "a288",
+     "quote": "1994. 7. 25. 피고가 그 대지에 근저당권을 설정한 이후에 건축된 사실",
+     "prop": "∃ b : Nat, w.builtOn = some b ∧ 19940725 < b",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "신축건물에 대하여 담보물권을 취득한 때를 기준으로 소액임차인 및 소액보증금의 범위를 정하여야 할 것이다"
+     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "new_building_base"
+   ],
    "status": "proved",
-   "model": "rival := .secured\nrivalDate := some 20050321\nsite := some .other\ndeposit := some 13000000",
+   "model": "rival := .secured\nrivalDate := some 20050321\nsite := some .other\ndeposit := some 13000000\nlandMortgage := some 19940725\nbuiltOn := some 19960101",
    "note": "세계는 임대인과 직접 계약한 최초 임차인(원고 12, 원고 25)이다. 보증금 1,300만 원(f6)과 임대차계약 체결(f5)은 원심 기초사실 a121에서 채웠다. 이 쟁점에서 상고이유가 다툰 것은 소액임차인의 범위를 정하는 기준 시점이고, 신축건물에 담보물권을 취득한 2005. 3. 21.(f2)로 정하면 천안시의 상한이 3,000만 원이라는 법원의 판단(s12)을 시행령 구간표에서 끌어냈다(tierOf 20050321, 그 밖의 지역 3,000만 원). 판단 전제는 없다. (검토) 상한은 규칙이 계산하지만, 기준이 되는 담보물권 취득일이 건물에 대한 2005. 3. 21.이라는 것은 rivalDate의 뜻(그 주택에 대한 담보물권)으로 정해져 있을 뿐 규칙이 끌어낸 것이 아니다. 또 이 세계의 보증금 1,300만 원은 대지 근저당권의 취득일 1994. 7. 25.(a105)을 기준으로 해도 당시 그 밖의 지역 상한 1,500만 원 이하여서, 이 증명은 다툰 기준 시점의 차이를 가려내지 못한다. 원심은 2005. 3. 21. 가등기를 마치고 2006. 2. 2. 본등기를 했다고 적었는데, 대법원이 2005. 3. 21.을 '근저당권 설정일'(s19)이라고 부른 것을 따랐다. [약한 목표] 법원의 결론은 소액보증금을 우선하여 변제받을 수 있다는 것이지만 목표는 그 요건 하나(SmallTenant)다. 경매신청 등기 전 대항요건(SmallTiming)은 원고 12·25의 인도일을 적은 구절이 없어 넣지 않았다: 대법원의 '대항요건을 유지한'(s19)은 임차권 양수인·전차인에 관한 판시라 이 세계의 전제로 쓰지 않았다(예전 대장의 a1을 뺐다). 우선변제받는 금액(1,200만 원)과 대지 환가대금 제외는 규칙 밖이다.",
-   "same_case_doctrine": [],
-   "goal": "SmallTenant w",
-   "proof": "exact smallTenant_intro w 20050321 .other 13000000 30000000 hf.f1 hf.f2 (locIs_plain w .other .other hf.f3 rfl) hf.f6 (by decide) rfl (by decide)"
+   "same_case_doctrine": [
+    "new_building_base"
+   ],
+   "goal": "SmallTenant w ∧ NewBuildingLien w",
+   "proof": "obtain ⟨b, hb, hlt⟩ := hf.f8\nexact ⟨smallTenant_intro w 20050321 .other 13000000 30000000 hf.f1 hf.f2 (locIs_plain w .other .other hf.f3 rfl) hf.f6 (by decide) rfl (by decide),\n  hf.f1, 19940725, b, 20050321, hf.f7, hb, hf.f2, hlt, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법 시행령",
+      "article": "제4조",
+      "quote": "그밖의 지역 : 3천만원",
+      "file": "kr/주택임대차보호법/시행령.md",
+      "promulgation": "17627"
+     }
+    ]
+   }
   },
   {
    "id": "2009다101275-3",

@@ -89,17 +89,19 @@
      "src": "s8",
      "quote": "이를 제외한 원고 주장의 나머지 표현방식 및 그 표현내용의 취사선택도 국내외에서 보편적으로 통용되는 기호의 형태를 약간 변형시킨 것에 불과하므로",
      "prop": "w.restCommonplace",
-     "note": "원심 판단. [s9] \"원심의 판단은 정당\"으로 수긍. 창작성 결론이 아니라 통용 기호와의 관계를 말한 한 단계 아래 판단이다."
+     "note": "원심 판단. [s9] \"원심의 판단은 정당\"으로 수긍. 창작성 결론이 아니라 통용 기호와의 관계를 말한 한 단계 아래 판단이다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "국내 및 일본에서 발행되었던 지도책들이 채택하였던 표현방식과 그 표현된 내용의 취사선택에 있어 동일·유사하고",
      "prop": "w.partsInEarlierWorks",
-     "note": "원심이 선행 지도책과 견주어 동일·유사하다고 한 비교 판단. [s9]에서 수긍."
+     "note": "원심이 선행 지도책과 견주어 동일·유사하다고 한 비교 판단. [s9]에서 수긍.",
+     "disputed": true
     }
    ],
-   "model": "partsInEarlierWorks := True\nrestCommonplace := True",
+   "model": "restCommonplace := True\npartsInEarlierWorks := True",
    "status": "proved",
    "goal": "∀ a, NotInfringes w a",
    "proof": "exact fun _ => .noWork (.priorAndCommonplace ha.a2 ha.a1)",
@@ -112,6 +114,9 @@
    "act": {
     "acts": [],
     "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   }
  ]

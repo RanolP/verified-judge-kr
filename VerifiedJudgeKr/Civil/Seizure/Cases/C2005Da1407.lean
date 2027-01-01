@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "제3채무자에 대한 송달일인 1998. 4. 1." -/
   f1 : w.servedOn = some 19980401
-  /-- [s15] 원문: "1998. 4. 1. 당시 피전부채권인 전세금반환채권이 이미 타에 양도되어 존재하지 아니하므로" -/
+  /-- [s15] 원문: "1998. 4. 1. 당시 피전부채권인 전세금반환채권이 이미 타에 양도되어" -/
   f2 : w.claim = some .absent
   /-- [s15] 원문: "이 사건 전부명령은" -/
   f3 : w.order = some .transfer

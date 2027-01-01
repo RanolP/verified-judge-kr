@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s23] 원문: "위와 같은 원심의 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 증여재산의 평가에 관한 법리오해 등의 위법이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: rent_split_not_statutory
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세 및 증여세법 제61조 제7항" -/
   f1 : w.act = some .ietga
@@ -33,14 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = .land
   /-- [s22] 원문: "피고가 이 사건 토지의 증여재산가액을 이 사건 안분규정에 의하여 산정한" -/
   f4 : w.method = .supplementary
+  /-- [s22] 원문: "피고가 이 사건 토지의 증여재산가액을 이 사건 안분규정에 의하여 산정한" -/
+  f5 : w.rentSplit = true
+  /-- [m2] 원문: "구 상속세 및 증여세법 시행령(2008. 2. 29. 대통령령 제20720호로 개정되기 전의 것) 제50조 제7항" -/
+  f6 : w.decreeBefore = some 20720
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "법 제61조 제7항 규정의 해석방법으로 받아들일 수 없으므로" -/
-  a1 : ¬ w.suppApplied
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f4 ha.a1
+theorem holding (w : World) (hf : Findings w) : RentSplitMisused w := by
+  exact ⟨by simp [NewLaw, hf.f1], hf.f4, hf.f5, _, hf.f6, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,12 +51,12 @@ def model : World :=
     act := some .ietga
     cause := .gift
     asset := .land
-    method := .supplementary }
+    method := .supplementary
+    rentSplit := true
+    decreeBefore := some 20720 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -78,8 +78,12 @@ inductive Origin
   | unspecified
   /-- 기존 명의신탁재산에서 나온 것이 아닌 처음의 명의신탁(매수·설립 시 인수 등)이다. -/
   | initial
-  /-- 유상증자에서 신주인수대금을 납입하고 명의자 이름으로 인수한 신주다. -/
+  /-- 유상증자에서 신주인수대금을 납입하고 명의자 이름으로 인수한 신주다. 그 대금이 과세되었거나 과세될 수 있는
+  기존 명의신탁 주식의 매도대금이라고 인정된 것은 `saleProceeds`로 적는다(2014두2331 s78). -/
   | paidInIncrease
+  /-- 기존 명의신탁 주식을 팔기 전에, 따로 연 증권계좌에 넣은 투자금으로 사서 같은 명의자 이름으로 명의개서한
+  주식이다. -/
+  | boughtBeforeSale
   /-- 준비금·이익잉여금의 자본전입으로 기존 명의신탁 주식에 지분비율대로 배정된 무상주다. -/
   | bonusIssue
   /-- 기존 명의신탁 주식을 판 대금으로 사서 같은 명의자 이름으로 명의개서한 주식이다. -/
@@ -121,6 +125,26 @@ inductive ReturnKind
   | proceeds
   deriving Repr, DecidableEq
 
+/-- [평가] 명의신탁을 한 이유에 관한 법원의 판단. 조세회피 목적이 있는지는 `World.avoidance`가 정한다. -/
+inductive Reason
+  /-- 판결문이 이유를 따로 판단하지 않았거나 옮기지 않았다. -/
+  | unstated
+  /-- 조세회피가 아닌 다른 이유에서 이루어졌음을 법원이 인정했다. -/
+  | other
+  /-- 조세회피 목적이 없었다는 점(조세회피와 상관없는 뚜렷한 목적이 있었다는 점)의 증명이 없거나 부족하다고 했다. -/
+  | notShown
+  deriving Repr, DecidableEq
+
+/-- [평가] 명의신탁으로 줄어드는 조세에 관한 법원의 판단. -/
+inductive Saving
+  /-- 판결문이 따로 판단하지 않았거나 옮기지 않았다. -/
+  | unstated
+  /-- 줄어드는 조세가 없거나, 명의신탁에 부수하여 생긴 사소한 것에 불과하다고 했다. -/
+  | minor
+  /-- 다른 목적과 아울러 조세를 회피하려는 의도도 있었다고 했다. -/
+  | alsoIntended
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
 structure World where
@@ -132,6 +156,9 @@ structure World where
   lawAs : Option Nat
   -- 명의자 이름으로 등기·등록·명의개서를 한 날. 판결문에 없으면 none.
   regDate : Option Date
+  -- 판결문이 그 재산을 명의자에게 명의신탁한 날이라고 적은 날. 명의개서한 날이라는 말이 따로 없을 때 쓴다.
+  -- 명의자로 등기등을 한 날은 이 날보다 빠를 수 없다.
+  trustDate : Option Date
   -- 재산과 장부
   asset : Asset
   record : Record
@@ -186,14 +213,17 @@ structure World where
   financialTrust : Prop
   -- [평가] 그 재산의 실제소유자가 명의자와 다르다(명의자는 이름만 빌려준 사람이다).
   ownerDiffers : Prop
-  -- [평가] 조세(증여세에 한정하지 않는다)를 회피할 목적이 있다. 법원이 있었다고 판단했거나, 목적이 없었다는
-  -- 증명이 부족하다고 판단한 경우(추정 미번복)를 모두 받는다. `¬ avoidance`는 목적이 없었다고 인정한 것이다.
-  avoidance : Prop
+  -- [평가] 명의신탁을 한 이유, 줄어드는 조세에 관한 법원의 판단. 이 둘에서 조세회피 목적(`World.avoidance`)을 끌어낸다.
+  reason : Reason
+  saving : Saving
+  -- [평가] 위 두 가지로 나누어 적지 않은 판결에서 조세(증여세에 한정하지 않는다)를 회피할 목적이 있다고 한 판단.
+  -- 대장에는 이 필드가 아니라 `w.avoidance`를 적는다.
+  purposeOverall : Prop
   -- [평가] 증여를 숨겨 증여세를 회피할 목적이 있었다(1990. 12. 31. 개정 전 구 상속세법 사건).
   giftTaxAvoidance : Prop
   -- [평가] 바탕이 된 기존(최초) 명의신탁재산이 증여의제 대상이 되어 과세될 수 있다.
   priorDeemable : Prop
-  -- [평가] 기존 명의신탁재산과 시기상·성질상 단절되어 별개의 새로운 명의신탁으로 볼 특별한 사정이 있다.
+  -- [평가] 기존 명의신탁재산과 시기상·성질상 단절되어 별개의 새로운 명의신탁으로 인정되는 등의 특별한 사정이 있다.
   severed : Prop
   -- [평가] 그 밖의 재산(`Asset.other`, `Record.otherLedger`)에서 그 등기등이 권리의 이전·행사의
   -- 효력발생요건 또는 대항요건으로 법률상 요구된다.
@@ -202,6 +232,22 @@ structure World where
   registrationVoid : Prop
   -- [평가] 명의자가 그 무효를 주장하는 것이 신의성실의 원칙이나 금반언의 원칙에 어긋난다.
   voidClaimBarred : Prop
+
+/-- 조세(증여세에 한정하지 않는다)를 회피할 목적이 있다(또는 없었다는 증명이 부족해 있는 것으로 다룬다).
+* [법리 avoidance_incidental] 조세회피 목적이 아닌 다른 이유에서 이루어졌음이 인정되고 부수하여 사소한 조세경감이 생기는
+  것에 불과하면 조세회피 목적이 있었다고 볼 수 없다(2004두7733, 2004두13936, 2010두24104, 2014두786).
+* [법리 avoidance_mixed] 다른 주된 목적과 아울러 조세회피의 의도도 있었으면 목적이 없다고 할 수 없다
+  (2007두19331, 2007두17175, 2011두181, 2013두9779). 이 조세는 증여세에 한정하지 않는다([법리 avoidance_any_tax]).
+* [법리 avoidance_burden] 목적이 없었다는 점은 명의자가 증명한다. 뚜렷한 다른 목적이 있었다는 증명이 없거나 부족하면 목적이 없다고
+  할 수 없다(2004두11220, 2010두24968, 2013두16982). 1997년부터는 법문의 추정이기도 하다(제43조 제2항, 제41조의2 제2항,
+  제45조의2 제2항).
+* 판결문이 이유와 조세경감을 나누어 말하지 않으면 법원의 전체 판단(`purposeOverall`)을 그대로 따른다. -/
+@[simp] def World.avoidance (w : World) : Prop :=
+  match w.reason, w.saving with
+  | .notShown, _ => True
+  | .other, .minor => False
+  | .other, .alsoIntended | .unstated, .alsoIntended => True
+  | .other, .unstated | .unstated, .minor | .unstated, .unstated => w.purposeOverall
 
 /-! ## 조문 버전
 
@@ -253,7 +299,8 @@ def citeHas (w : World) (n : Nat) : Prop :=
 * 토지·건물은 제5193호(1997. 1. 1. 시행) 제43조 제1항부터 제외한다. 그 전 구 상속세법 제32조의2는 부동산을 포함한다.
 * [법리] 등기등이 효력발생요건 또는 대항요건으로 법률상 요구되는 재산(부동산, 자동차, 선박, 중기, 주권, 사채권 등)만
   가리키고, 계약으로 장부에 적기로 한 채권은 포함하지 않는다(86누341, 88누2755). 기명주식은 명의개서를 요하는
-  재산이다(87누500). 기명식 전환사채도 같다(2016두1165). -/
+  재산이고, 주권이 발행되지 않았어도 같다([법리 uncertificated_share] 87누500, 2003두5723).
+  기명식 전환사채도 명의개서를 요하는 재산이다([법리 bond_registrable] 2016두1165, 87누118). -/
 def Target (w : World) : Prop :=
   match w.asset with
   | .share | .bond | .registeredGoods => True
@@ -264,7 +311,7 @@ def Target (w : World) : Prop :=
 /-- 제45조의2 제4항 전단(제7010호 신설 당시 제3항): 주주명부·사원명부가 작성되지 않은 경우에는 세무서에 낸
 주식등변동상황명세서 등으로 명의개서 여부를 판정한다.
 * 제7010호 부칙 제10조: 2004. 1. 1. 이후 그 서류를 제출하는 분부터 적용한다.
-* [법리] 주주명부가 작성되어 있으면 명세서 기재만으로는 과세할 수 없다(2011두11099).
+* [법리 statement_only_without_register] 주주명부가 작성되어 있으면 명세서 기재만으로는 과세할 수 없다(2011두11099).
 * [법리] 이때 증여의제일은 명세서 제출일이다(2018두36172). -/
 def StatementCounts (w : World) : Prop :=
   citeHas w 7010 ∧ w.registerExists = some false ∧
@@ -273,13 +320,14 @@ def StatementCounts (w : World) : Prop :=
      | none => False)
 
 /-- 명의자로 등기등을 했다.
-* [법리] 주식은 주주명부(실질주주명부 포함)에 명의개서가 되어야 하고, 증권회사 고객계좌부·예탁자계좌부 기재만으로는
-  명의개서가 아니다(2005두10200).
+* [법리 share_register] 주식은 주주명부(실질주주명부 포함)에 명의개서가 되어야 하고, 증권회사 고객계좌부·예탁자계좌부
+  기재만으로는 명의개서가 아니다(91누3833, 2005두10200).
 * [법리] 명의를 빌려 매수했어도 명의자 앞으로 등기를 하지 않았으면 적용할 수 없다(87누1052).
 * [법리] 계약상 장부 기재는 등기등이 아니다(86누341, 88누2755).
 * [법리] 명의수탁자 앞으로 새로 명의개서를 하지 않았어도, 실제소유자가 명의자와 명의신탁 합의를 해 종전에 그
   명의자 앞으로 된 명의개서를 그대로 쓰기로 했으면 새로운 명의신탁관계가 성립한다(2020두53378).
-  합의가 인정되지 않으면 종전 명의가 남아 있다는 것만으로는 타인 명의 등기형이 아니다(2014두43653). -/
+  [법리 agreement_required] 합의가 인정되지 않으면 종전 명의가 남아 있다는 것만으로는 타인 명의 등기형이 아니다
+  (2014두43653, 2020두53378). 합의가 있었다는 점은 과세관청이 증명한다(2017두31460). -/
 def Recorded (w : World) : Prop :=
   match w.record with
   | .shareRegister | .bondRegister | .landRegistry | .goodsRegistry => True
@@ -288,7 +336,8 @@ def Recorded (w : World) : Prop :=
   | .stale => w.consent = some true
   | .brokerAccount | .contractualList | .none => False
 
-/-- 타인의 명의로 등기등을 한 경우의 본문 요건(제1항 본문에서 명의개서 해태 괄호를 뺀 부분).
+/-- 타인의 명의로 등기등을 한 경우의 본문 요건(제45조의2 제1항 본문, 제41조의2 제1항 본문, 제43조 제1항 본문, 구 상속세법
+제32조의2 제1항 본문에서 명의개서 해태 괄호를 뺀 부분).
 대상 재산이고, 실제소유자와 명의자가 다르고, 그 명의자로 등기등을 했다.
 구 상속세법 제32조의2가 단순한 명의신탁에도 적용된 것은 제3474호(1982. 1. 1. 시행)부터다(87누512, 84누363). -/
 def NameLent (w : World) : Prop :=
@@ -300,8 +349,9 @@ def NeglectDeadline (a : Date) : Date :=
   if a < 20030101 then 20041231 else (a / 10000 + 1) * 10000 + 1231
 
 /-- 명의개서 해태 규정이 그 취득 원인에 적용된다.
-[법리] 이 규정은 명의개서를 할 특별한 의무가 명확하게 인정되는 경우에만 적용되고, 명의수탁자 앞으로 명의개서가
-된 주식을 명의신탁자의 상속인이 상속으로 취득한 경우에는 적용되지 않는다(2014두43653, 제7010호 개정 전 법 사건).
+[법리 neglect_inheritance] 이 규정은 명의개서를 할 특별한 의무가 명확하게 인정되는 경우에만 적용되고(2020두53378),
+명의수탁자 앞으로 명의개서가 된 주식을 명의신탁자의 상속인이 상속으로 취득한 경우에는 적용되지 않는다
+(2014두43653, 제7010호 개정 전 법 사건).
 제13557호(2016. 1. 1. 시행)는 상속으로 취득한 경우의 추정 배제를 따로 두었으므로(제3항 단서 제2호) 그 뒤에는
 조문 문언대로 둔다. 제13557호 부칙 제2조·제3조 제1항에 따라 2016. 1. 1. 이후 증여로 의제되는 것, 곧 취득일이
 2014. 1. 1. 이후인 것부터 새 조문으로 본다. 이 경계를 말한 판결은 없다(조문에서 계산한 것이다). -/
@@ -339,17 +389,15 @@ def Deemed (w : World) : Prop :=
 
 /-- 제1호: 조세회피 목적 없이 타인의 명의로 등기등을 했다(명의개서를 하지 않았다).
 * 제4283호(1991. 1. 1. 시행) 단서부터 조문에 있다. [법리] 단서의 조세는 증여세에 한정하지 않는다
-  (94누11729, 2004두7733, 2003두4300, 2007두17175). 대통령령에 정함이 없어도 목적이 없으면 증여로 보지 않는다(94누11729).
+  (94누11729, 2004두7733, 2003두4300, 2007두17175). [법리 avoidance_no_decree] 구 상속세법 제32조의2 제1항 단서는 "대통령령이
+  정하는 때"라고 했으나, 대통령령에 정함이 없어도 목적이 없으면 증여로 보지 않는다(94누11729는 부동산, 2004두7733은 주식).
 * 제3474호~제4283호 전: 조문에 단서가 없다. [법리] 증여를 숨겨 증여세를 회피할 목적이 없으면 적용하지 않는다
   (2004두7733, 90누3942, 90누4143, 91누6429). 조세회피를 꾀할 목적이 아니었음이 증명되면 적용하지 않는다
   (88누4997, 89누8224).
 * 추정과 증명책임: 목적이 없었다는 점은 명의자가 증명한다. 1997년부터는 법문의 추정(제43조 제2항, 제41조의2 제2항,
   제45조의2 제2항·제3항)이고, 그 전에는 판례의 증명책임이다(2004두7733, 2004두11220, 88누4997, 89누8224). 그래서 단서는
-  목적 없음이 인정될 때만(`¬ avoidance`) 적용되고, 증명이 부족하다는 판단은 `avoidance`로 받는다(`World.avoidance`).
-  1990년 개정 전의 `giftTaxAvoidance`도 같다.
-* [법리] 다른 이유로 명의신탁을 했고 부수하여 사소한 조세경감이 생길 뿐이면 목적이 없다고 보고, 다른 목적과 함께
-  조세회피 의도도 있으면 목적이 없다고 할 수 없다(2004두7733, 2004두13936, 2007두17175, 2011두10232).
-  이것은 `avoidance`를 판단하는 기준이지 원자 사실로 바꾸는 규칙이 아니어서 정의로 옮기지 않았다. -/
+  목적 없음이 인정될 때만(`¬ avoidance`) 적용된다. 목적을 판단하는 기준은 `World.avoidance`에 있다. 1990년 개정 전의
+  `giftTaxAvoidance`도 증명이 부족하다는 판단을 함께 받는다. -/
 def NoAvoidance (w : World) : Prop :=
   (Has w 4283 19910101 ∧ ¬ w.avoidance) ∨
   (Has w 3474 19820101 ∧ Lacks w 4283 19910101 ∧ (¬ w.giftTaxAvoidance ∨ ¬ w.avoidance))
@@ -397,27 +445,35 @@ def PriorCovered (w : World) : Prop :=
   w.priorTaxed = true ∨ w.priorDeemable
 
 /-- [법리] 같은 명의신탁재산에서 나온 재산에 다시 증여의제 규정을 적용하지 않는다.
-* 준비금·이익잉여금 자본전입에 따른 무상주(2004두11220, 2009두21352).
+* [법리 bonus_issue] 자본준비금·재평가적립금 자본전입에 따른 무상주(2004두11220, 2006두20600, 2007두8652).
+* [법리 bonus_issue_earnings] 이익잉여금 자본전입에 따른 무상주(2009두21352).
 * 최초 명의신탁 주식의 매도대금으로 취득해 같은 사람 이름으로 명의개서한 주식(2011두10232, 2012두5848, 2014두2331).
-* 합병신주(2016두30644), 포괄적 교환으로 받은 신주(2012두27787), 전환사채를 전환한 주식(2016두1165).
+* [법리 merger_exchange_conversion] 합병신주(2016두30644), 포괄적 교환으로 받은 신주(2012두27787), 전환사채를 전환한
+  주식(2016두1165).
 * 기존 주식 담보 대출금으로 취득했으나 명의개서 전에 기존 주식 매도대금으로 대출금을 갚은 경우(2018두37755).
 * 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우(2019두36971).
 * 명의신탁 증여의제로 과세되었거나 과세될 수 있는 주식에는 명의개서 해태 규정을 다시 적용하지 않는다(2020두53378).
 무상주 밖의 경우는 최초 명의신탁재산이 증여의제 대상이 되어 과세되었거나 과세될 수 있어야 한다.
-"특별한 사정"(시기상·성질상 단절, `World.severed`)이 없다는 것은 전제할 수 없으므로 여기에 넣지 않는다. -/
+판결들이 "특별한 사정이 없는 한"이라고 유보한 유형(무상주, 매도대금 재취득, 합병신주, 교환 신주, 전환 주식, 대출금 변제)에는
+그 사정(`World.severed`)이 없을 것을 넣었다. 그래서 이 유형의 증명은 `¬ w.severed → Repeated w`를 목표로 한다. -/
 def Repeated (w : World) : Prop :=
   (match w.origin with
-   | .bonusIssue => True
-   | .saleProceeds | .merger | .shareExchange | .bondConversion | .loanRepaidBeforeEntry | .retained => PriorCovered w
-   | .unspecified | .initial | .paidInIncrease | .pledgedLoan => False) ∨
+   | .bonusIssue => ¬ w.severed
+   | .saleProceeds | .merger | .shareExchange | .bondConversion | .loanRepaidBeforeEntry =>
+     PriorCovered w ∧ ¬ w.severed
+   | .retained => PriorCovered w
+   | .unspecified | .initial | .paidInIncrease | .boughtBeforeSale | .pledgedLoan => False) ∨
   (w.record = .stale ∧ PriorCovered w)
 
 /-- [법리] 별개의 새로운 명의신탁이다.
-* 처음의 명의신탁, 유상증자로 명의자 이름으로 인수한 신주(2004두11220, 2010두24968).
+* 처음의 명의신탁.
+* [법리 new_trust] 유상증자로 명의자 이름으로 인수한 신주(2004두11220, 2010두24968, 2007두8652, 2011두181).
+* [법리 separate_purchase] 기존 명의신탁 주식을 팔기 전에 다른 증권계좌를 통해 매수한 주식(2014두2331).
 * 기존 명의신탁 주식을 담보로 빌린 돈으로 취득한 주식(2018두37755).
 * 같은 재산에서 나왔더라도 시기상·성질상 단절된 특별한 사정이 있는 경우(2011두10232). -/
 def NewTrust (w : World) : Prop :=
-  w.origin = .initial ∨ w.origin = .paidInIncrease ∨ w.origin = .pledgedLoan ∨ w.severed
+  w.origin = .initial ∨ w.origin = .paidInIncrease ∨ w.origin = .pledgedLoan ∨ w.severed ∨
+    w.origin = .boughtBeforeSale
 
 /-- 날짜에 석 달을 더한다(`YYYYMMDD`). -/
 def plus3Months (d : Date) : Date :=
@@ -425,15 +481,18 @@ def plus3Months (d : Date) : Date :=
 
 /-- 상속세 및 증여세법 제31조 제4항(현행 제4조 제4항): 증여받은 재산(금전 제외)을 증여세 과세표준 신고기한 안에
 반환하면 처음부터 증여가 없었던 것으로 본다.
-[법리] 증여로 의제된 명의신탁재산의 명의신탁을 해지하고 반환하는 경우에도 적용되고, 명의신탁자의 지시로 제3자
-명의로 옮기는 경우도 같다(2011두8765). 처분대금을 돌려주는 것은 증여받은 재산의 반환이 아니다(2005두10200).
+[법리 return_within_period] 증여로 의제된 명의신탁재산의 명의신탁을 해지하고 반환하는 경우에도 적용되고, 명의신탁자의
+지시로 제3자 명의로 옮기는 경우도 같다(2011두8765).
+[법리 proceeds_not_return] 처분대금을 돌려주는 것은 증여받은 재산의 반환이 아니다(2005두10200).
+기간은 증여의제일(명의자로 등기등을 한 날)부터 센다. 판결문에 명의신탁한 날만 있으면 그날부터 센다. 등기등은 명의신탁보다
+앞설 수 없으므로 명의신탁한 날부터 석 달 안이면 증여의제일부터도 석 달 안이다.
 신고기한 규정(제68조)의 개정 이력을 확인하지 못해, 어느 버전에서나 기한 안인 "증여의제일부터 석 달 안"만 옮겼다
 (충분조건). 구 상속세법 제29조의2 제4항은 뜻이 달라(87누193) 제5193호부터만 적용한다.
 반환하기 전에 과세표준과 세액의 결정을 받은 경우는 제외한다(제31조 제4항 단서, 현행 제4조 제4항 괄호). -/
 def Returned (w : World) : Prop :=
   Has w 5193 19970101 ∧ (w.returnKind = .assetToTrustor ∨ w.returnKind = .assetToThirdParty) ∧
     w.assessedBeforeReturn = false ∧
-    ∃ g r, w.regDate = some g ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ plus3Months g
+    ∃ g r, (w.regDate = some g ∨ w.trustDate = some g) ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ plus3Months g
 
 /-- [법리] 원인무효 등기의 배제: 실질소유자 아닌 제3자 명의로 된 등기가 원인무효이면 구 상속세법 제32조의2를 적용할 수
 없다(85누313, 89누8224). 명의자의 무효 주장이 신의칙·금반언에 어긋나면 그렇지 않다(89누8224).
@@ -473,6 +532,12 @@ theorem not_voidExcluded_of_new_law (w : World) (h : ¬ Lacks w 4283 19910101) :
 theorem not_returned_of_assessed (w : World) (h : w.assessedBeforeReturn = true) : ¬ Returned w := by
   intro r
   have := r.2.2.1
+  simp [h] at this
+
+/-- 처분대금을 돌려준 것은 제31조 제4항의 반환이 아니다(2005두10200). -/
+theorem not_returned_of_proceeds (w : World) (h : w.returnKind = .proceeds) : ¬ Returned w := by
+  intro r
+  have := r.2.1
   simp [h] at this
 
 /-- 타인 명의 등기형의 본문 요건을 갖추면 증여의제 본문에 해당한다. -/
@@ -530,6 +595,7 @@ def World.base : World where
   lawBefore := none
   lawAs := none
   regDate := none
+  trustDate := none
   asset := .share
   record := .none
   registerExists := none
@@ -556,7 +622,9 @@ def World.base : World where
   statutoryTrust := False
   financialTrust := False
   ownerDiffers := False
-  avoidance := False
+  reason := .unstated
+  saving := .unstated
+  purposeOverall := False
   giftTaxAvoidance := False
   priorDeemable := False
   severed := False

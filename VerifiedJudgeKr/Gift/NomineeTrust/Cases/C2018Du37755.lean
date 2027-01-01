@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s22] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: new_trust
+이 판결이 스스로 세운 법리로 증명함: pledged_loan_new_trust
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -88,11 +88,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownerDiffers
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorCovered w → Repeated w := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorCovered w → ¬ w.severed → Repeated w := by
+  intro h hs
   refine Or.inl ?_
   simp only [hf.f3]
-  exact h
+  exact ⟨h, hs⟩
 
 #assert_no_extra_axioms partial_holding
 

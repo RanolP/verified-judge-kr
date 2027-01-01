@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세대상인 양도가 아니다
 [s10] 원문: "법리를 오해하여 판결 결과에 영향을 미친 위법"
 
-이 판결이 스스로 세운 법리로 증명함: trustee_disposal
+이 판결이 스스로 세운 법리로 증명함: late_recovery, trustee_disposal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.form = some .auction
   /-- [s8] 원문: "원고의 동의 없이" -/
   f2 : w.disposer = .trusteeUnauthorized
-  /-- [s9] 원문: "수령 즉시 명의신탁의 취지에 따라 원고에게 반환한 것이 아니라" -/
-  f3 : w.returnedPromptly = false
+  /-- [s9] 원문: "강제적인 방법을 통하여 이를 추심한 것으로서 경락대금 완납일로부터 2년 이상이 경과한 뒤에야" -/
+  f3 : w.proceedsBack = some .lateByLawsuit
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ w.lateRecoveryExcused → ¬ Transfer w := by
+  intro hx h; exact h.2.2.2 ⟨hf.f2, Or.inr ⟨hf.f3, hx⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +44,7 @@ def model : World :=
   { World.base with
     form := some .auction
     disposer := .trusteeUnauthorized
-    returnedPromptly := false }
+    proceedsBack := some .lateByLawsuit }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -278,12 +278,15 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .specificCorpDeemed\nsaleToCorp := true\nsettledOn := some 20190517",
-   "same_case_doctrine": [
-    "settlement_date"
-   ],
    "goal": "DeemedSaleDate w 20190517",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
-   "note": "증여일이 매매계약일(4. 10.)이 아니라 대금청산일이라는 것만 증명했다. 수익권 금액으로 한 시가 평가와 중복조사의 다툼은 목표에 없다."
+   "note": "증여일이 매매계약일(4. 10.)이 아니라 대금청산일이라는 것만 증명했다. 수익권 금액으로 한 시가 평가와 중복조사의 다툼은 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "settlement_date"
+   ]
   }
  ]
 }

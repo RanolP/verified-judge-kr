@@ -23,28 +23,34 @@ namespace I1
 [s19] 원문: "본건 제2차 납세부과처분은 부당하다 할 것이니 본건 부과처분의 취소를 명한 원심의 조치는 결론에 있어 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
+  /-- [s19] 원문: "이에 대한 갑종근로소득세의 원천징수의무자인 위 소외 회사에 부과될 것임이 기록상 분명하고" -/
+  f1 : w.taxKind = .withheld
   /-- [s19] 원문: "원고가 주식을 양수하고 또 주정배정을 받기 이전에 위 소외 회사에 동 원천세징수 의무가 발생하였거나 부과된 바 없음이 명백하므로" -/
   f2 : ∀ d, w.assessDate = some d → w.transferDate < d
+  /-- [s19] 원문: "원고가 주식을 양수하고 또 주정배정을 받기 이전에 위 소외 회사에 동 원천세징수 의무가 발생하였거나 부과된 바 없음이 명백하므로" -/
+  f3 : w.transferDate < w.accrualDate
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "동 시행령 제22조(사업장별로 그 사업에 관한 모든 권리의무를 포괄적으로 승계한 자)의 규정취지에 비추어 위와 같은 사정으로써는 원고를 위 소외 회사의 제2차 납세의무자로서의 사업양수인으로 볼 수 없다 할 것이니" -/
-  a1 : ¬ w.comprehensive
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  apply not_liable41_of_not_timing
+  rintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)
+  · exact absurd hle (Nat.not_le.mpr (hf.f2 d hd))
+  · simp only [FixedBy, hf.f1] at hfx
+    exact absurd hfx (Nat.not_le.mpr hf.f3)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    comprehensive := False }
+    transferDate := 19740919
+    accrualDate := 19741231
+    assessDate := none
+    taxKind := .withheld }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

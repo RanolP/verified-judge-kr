@@ -279,7 +279,7 @@
    "old_note": "원심은 2014. 1. 1. 증여일 당시에는 무효인 2014년 개정 전 상증세법 시행령 제31조 제6항이 시행되고 있었을 뿐이어서, 이 부분 처분은 확장된 특정법인 과세를 위한 시행령이 마련되지 않은 상태에서 요건을 시행령에 위임한 법 규정만을 근거로 한 것으로 조세법률주의·소급과세금지 원칙에 비추어 위법하다고 판단하였다. 대법원은 이를 정당하다고 하여 피",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_25195"
    ],
    "conclusion": {
     "src": "s37",
@@ -304,8 +304,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 25195",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "void_decree"
+    "void_25195"
    ]
   },
   {
@@ -315,7 +318,7 @@
    "old_note": "대법원(전원합의체)은 2014년 개정 상증세법 시행령 제31조 제6항이 모법인 제41조 제1항의 규정 취지에 반하고 위임범위를 벗어나 무효라고 하였다. 시행령이 무효여서 '대통령령으로 정하는 이익'의 산정방법이 공백상태이므로 조세법률주의상 과세할 수 없고 보충적 평가방법 등을 적용하는 것도 법문을 함부로 유추·확장하는 것이라는 원심 판단을 정당하다고 하여 ",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_25195"
    ],
    "conclusion": {
     "src": "s45",
@@ -340,8 +343,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 25195",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "void_decree"
+    "void_25195"
    ]
   }
  ]

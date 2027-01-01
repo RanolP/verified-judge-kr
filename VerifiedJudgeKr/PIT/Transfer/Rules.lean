@@ -24,11 +24,12 @@ namespace VJK.PIT.Transfer
 inductive Asset
   /-- 토지·건물(대금을 치른 사실상 소유권 포함). -/
   | realEstate
-  /-- 대금을 치르는 중인 매수인의 지위(부동산을 취득할 수 있는 권리). -/
+  /-- 매수하고 아직 등기를 넘겨받지 않은 부동산을 그 상태에서 넘긴 것(부동산을 판다고 했든 매수인의 지위를 넘긴다고 했든 같다).
+  넘어간 것이 사실상의 소유권인지 부동산을 취득할 수 있는 권리인지는 이 값이 말하지 않고, 대금을 거의 전부 치렀는지로 `InScope`가 정한다. -/
   | buyerPosition
   /-- 사업용 점포 임차인의 지위. -/
   | storeTenancy
-  /-- 과세대상 주식(대주주의 주식 또는 비상장주식). -/
+  /-- 판결문이 대주주가 넘긴 주식 또는 비상장주식이라고 한 것. 시행령이 정한 대주주의 지분율·금액 요건은 옮기지 않았다. -/
   | taxableShare
   deriving Repr, DecidableEq
 
@@ -107,6 +108,16 @@ inductive Disposer
   | trusteeUnauthorized
   deriving Repr, DecidableEq
 
+/-- 명의수탁자가 임의로 처분한 대금을 명의신탁자가 받게 된 경위(사실). -/
+inductive ProceedsBack
+  /-- 수탁자가 대금을 받는 즉시 자발적으로 신탁자에게 넘겼다. -/
+  | promptVoluntary
+  /-- 신탁자가 소송(그 절차의 조정을 포함한다)·강제집행 등으로 상당한 시간이 지난 뒤에 회수했다. -/
+  | lateByLawsuit
+  /-- 신탁자가 돌려받지 못했다. -/
+  | notReturned
+  deriving Repr, DecidableEq
+
 /-- 교환을 한 목적(사실). -/
 inductive ExchangePurpose
   /-- 이웃한 토지를 합치기(합병·합필) 위하여. -/
@@ -125,7 +136,7 @@ inductive LaterEvent
 
 /-- 같은 자산에 관하여 납세의무자가 이미 세금을 낸 소득의 종류(사실). -/
 inductive TaxedIncome
-  /-- 공동사업 등의 사업소득(종합소득세). -/
+  /-- 그 토지 위에 주택을 지어 판 공동사업의 사업소득(종합소득세). -/
   | business
   /-- 그 자산의 양도소득. -/
   | transferIncome
@@ -133,8 +144,10 @@ inductive TaxedIncome
 
 structure World where
   date : Option Nat
-  /-- 경매된 물건이 납세의무자의 소유였음(물상보증·상속 포함). -/
+  /-- 경매된 물건이 납세의무자의 소유였음(물상보증 포함). -/
   taxpayerOwned : Bool
+  /-- 경매된 물건을 납세의무자가 그 소유자였던 피상속인에게서 상속받음(한정승인을 한 경우 포함). -/
+  inheritedFromOwner : Bool
   asset : Option Asset
   /-- 매수인 지위의 대상이 완성될 건물(과 부수 토지)을 취득할 권리임. -/
   unbuiltBuildingRight : Bool
@@ -158,10 +171,17 @@ structure World where
   /-- 받은 대금을 돌려주지 않고 보유함. -/
   priceKept : Bool
   disposer : Disposer
-  /-- 임의처분 대금을 수령 즉시 자발적으로 신탁자에게 넘김. -/
-  returnedPromptly : Bool
+  /-- 임의처분한 대금을 신탁자가 받게 된 경위. `none`은 판결문이 말하지 않음이다. -/
+  proceedsBack : Option ProceedsBack
+  /-- 평가: 소송 등으로 뒤늦게 회수했지만 양도소득이 환원되었다고 볼 특별한 사정이 있다. -/
+  lateRecoveryExcused : Prop
+  /-- 매수인이 치르기로 한 대금과, 지위나 부동산을 넘길 때까지 치른 대금(원). -/
+  priceDue : Option Nat
+  pricePaid : Option Nat
   /-- 평가: 매매대금의 거의 전부를 지급함. -/
   paidNearlyAll : Prop
+  /-- 평가: 수용이나 경락 자체에 흠이 있는 등, 약정으로 그 효과를 없앨 수 있는 특별한 사정이 있다. -/
+  takingFlawed : Prop
   /-- 평가: 처음부터 토지거래허가를 배제·잠탈할 목적의 계약이었다. -/
   permitEvasion : Prop
   /-- 평가: 화해에 의한 이전이 명의의 회복에 불과하다. -/
@@ -196,7 +216,15 @@ structure World where
 
 /-! ## 법령 규칙 -/
 
+/-- [법리 paid_part, 90누3911] 총 매매대금 249,200,000원 가운데 150,000,000원(약 60.2%)만 치른 것은 대금의 거의 전부를 치른 것이 아니다.
+치른 비율이 그 이하이면 같다. 비율이 그보다 높은 경우는 이 규칙이 말하지 않고, 잔금의 액수·비율·경위를 종합하는 평가(`paidNearlyAll`)로 남긴다. -/
+def PaidOnlyPart (w : World) : Prop :=
+  ∃ t p, w.priceDue = some t ∧ w.pricePaid = some p ∧ p * 249200000 ≤ t * 150000000
+
 /-- 양도소득세 과세대상 자산.
+[법리 buyer_position, 73누201, 81누206 s19, 83누48 s13, 82누450 s19] 토지·건물의 소유권에는 등기를 마친 소유권뿐 아니라 대금의 거의 전부를
+치른 사실상의 소유권도 든다. 대금의 일부만 치른 상태에서 넘긴 것은 부동산을 취득할 수 있는 권리의 양도일 뿐이고, 그 권리는 시행령이
+과세대상으로 정하기 전에는 과세할 근거가 없다.
 토지·건물은 구 소득세법 제23조 제1항 제1호(현행 제94조).
 부동산을 취득할 수 있는 권리는 1978. 12. 30. 개정 시행령 제44조 제4항 제2호가 1979년부터 과세대상으로 했다.
 그중 완성될 건물을 취득할 권리는 1978. 4. 24. 개정 시행령(대통령령 제8960호) 제44조 제4항과 부칙 ③이 그날부터
@@ -212,7 +240,7 @@ structure World where
 def InScope (w : World) : Prop :=
   match w.asset with
   | some .realEstate => True
-  | some .buyerPosition => w.paidNearlyAll ∨
+  | some .buyerPosition => (w.paidNearlyAll ∧ ¬ PaidOnlyPart w) ∨
       ∃ d, w.date = some d ∧ (19790101 ≤ d ∨ (w.unbuiltBuildingRight = true ∧ 19780424 ≤ d))
   | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d ∧ d < 19960101
   | some .taxableShare => (∃ d, w.date = some d ∧ 19990101 ≤ d) ∨ w.shareTaxableBefore1999
@@ -221,31 +249,43 @@ def InScope (w : World) : Prop :=
 /-- 부담부증여의 채무액 부분이 유상 이전으로 되는 요건.
 1979. 1. 1.부터(1978. 12. 5. 개정 법 제4조 제3항 단서). 1983. 1. 1.부터는 배우자·직계존비속 간의
 증여세법 해당분을 제외하되, 채무액이 증여세 과세가액에서 공제되면 제외하지 않는다.
-[법리] 2016두45400: 채권자가 승낙하지 않은 중첩적 인수도 같다. 다만 수증자의 출재에 의한 변제가
+[법리 burdened_gift, 2016두45400 s9, 98두20018] 인수채무액에 해당하는 부분은 유상 이전이다. 채권자가 승낙하지 않은 중첩적 인수도 같다. 다만 수증자의 출재에 의한 변제가
 이루어지지 않을 것이 명백하면 그렇지 않다. -/
 def BurdenedDebtPart (w : World) : Prop :=
   w.debtAssumed = true ∧ (w.creditorConsented = true ∨ w.evidentNonPayment = false) ∧
     ∃ d, w.date = some d ∧ 19790101 ≤ d ∧
       (d < 19830101 ∨ w.debtDeducted = true ∨ ∃ r, w.recipient = some r ∧ r ≠ .spouseOrLineal)
 
-/-- 유상 이전. 매도·교환·법인 현물출자는 법 제4조 제3항(제88조 제1항)의 예시이고 나머지는 [법리]다. -/
+/-- 유상 이전. 매도·교환·법인 현물출자는 법 제4조 제3항(제88조 제1항)의 예시이고 나머지는 법리다.
+* [법리 onerous_examples, 86누771 s8, 2010두15452 s9] 세 가지는 예시일 뿐이고, 그 밖의 사유로도 자산이 유상으로 사실상 이전되면 양도다.
+* [법리 partnership, 84누392 s8, 84누549 s8] 조합에 대한 현물출자는 조합원의 지위를 대가로 한 유상 이전이다.
+* [법리 expropriation, 95누13890, 2000두5531 s7] 수용은 양도다.
+* [법리 obstacle, 2010두15452 s14] 지장물의 가격으로 보상받고 철거를 수인하면 사실상 유상 이전이다.
+* [법리 auction, 85누968 s8, 86누60 s8] 경매대금은 물건 소유자(물상보증인 포함)의 양도소득이다. 배당 잔액이 없거나 구상권 행사가 불가능해도 같다.
+* [법리 heir_owner, 2005두9491, 2010두13630 s8, 민법 제1005조] 상속인은 한정승인을 했어도 상속재산의 소유자다.
+* [법리 alimony, 84누153 s14, 88누10183 s8, 2001두4573 s23] 위자료·자녀양육비 지급에 갈음한 이전은 그 채무의 소멸이 대가인 유상 양도다.
+* [법리 partition, 83누717 s11, 95누5653 s8] 공유물분할은 소유형태의 변경일 뿐이어서, 지분을 넘는 이전이나 차액 정산이 없으면 유상 양도가 아니다.
+* [법리 division, 96누14401 s14] 이혼 재산분할도 정산 등 특별한 사정이 없으면 같다.
+* [법리 security, 83누120 s8, 86누819 s9] 채무담보의 목적으로 소유권을 이전한 것만으로는 양도가 아니다.
+* [법리 security_doc, 83누289 s11, 86누819 s10] 시행령 제45조 제1항의 계약서 사본 첨부는 일응의 인정기준일 뿐이어서, 첨부하지 않았어도 양도로 보아야 하는 것은 아니다.
+* [법리 security_return, 83누289 s10, 92누7832 s9] 담보로 받은 소유 명의를 변제받고 돌려준 것은 양도가 아니다.
+* [법리 security_liquidation, 84누117 s9, 85누919 s8] 환가정산형 양도담보의 담보권자가 담보물을 환가해 채권에 충당한 것은 담보권자의 양도소득이 아니다.
+* [법리 trust_return, 83누575 s11, 89누5270 s12] 명의신탁 해지에 따른 환원은 유상 이전이 아니다.
+* [법리 replotting, 2002두6149 s7] 재개발 분양처분으로 받은 대지·건축시설은 분양가액의 범위에서 종전 토지의 권리변환이므로 양도가 아니다(법 제88조 제2항의 환지처분).
+* [법리 redevelopment_cash, 99두7791] 재개발 청산금을 받고 소유권을 잃은 것은 유상 양도다. -/
 def Onerous (w : World) : Prop :=
   match w.form with
   | some .sale | some .exchange | some .corpContribution => True
   | some .partnershipContribution | some .partnershipWithdrawal => True
   | some .expropriation | some .obstacleCompensation => True
-  /- [법리] 경매대금은 물건 소유자의 양도소득이다. 배당 잔액이 없거나 구상권 행사가 불가능해도 같다. -/
-  | some .auction => w.taxpayerOwned = true
+  | some .auction => w.taxpayerOwned = true ∨ w.inheritedFromOwner = true
   /- 시행령 제45조 제2항(현행 제151조 제2항): 변제에 충당한 때에는 양도한 것으로 본다. -/
   | some .securityAppropriation => True
   | some .dacion | some .alimony => True
-  /- [법리] 재개발 청산금은 환지처분(체비지 충당)이 아닌 유상 이전이다. -/
   | some .redevelopmentCash => True
-  /- [법리] 분할은 정산이 없으면 소유형태의 변경일 뿐이다. -/
   | some .propertyDivision | some .coOwnedPartition => w.excessSettled = true
   | some .burdenedGift => BurdenedDebtPart w
   | some .settlement => ¬ w.nameRecoveryOnly ∧ ¬ w.substantivelyGratuitous
-  /- [법리] 담보 목적의 이전·환원·환가처분, 명의신탁 환원은 유상 이전이 아니다. -/
   | some .securityTitle | some .securityReturn | some .securityLiquidation => False
   | some .trustReturn => False
   /- 분양처분은 환지처분으로 본다(법 제4조 제4항, 제88조 제2항; 도시재개발법 적용은 가정). -/
@@ -255,20 +295,28 @@ def Onerous (w : World) : Prop :=
 /-- 양도의 적극 요건. -/
 def TransferMet (w : World) : Prop := InScope w ∧ Onerous w
 
-/-- [법리] 해제는 계약의 효력을 소급해 없앤다. 환매, 나중의 약정·화해는 해제가 아니다.
-가장행위인 합의해제는 통정허위표시라서 효력이 없으므로, 다툼이 있으면 가장행위가 아니어야 한다. -/
+/-- [법리 rescission, 2013두12652 s11, 92누9944 s9, 2001두5972 s9] 매매계약이 해제(합의해제 포함)되면 계약의 효력이 소급해 없어져 양도가 없다.
+환매는 새 매매이고 해제가 아니다[법리 repurchase_new, 2013두12652 s11].
+가장행위인 합의해제는 통정허위표시라서 효력이 없으므로, 다툼이 있으면 가장행위가 아니어야 한다.
+[법리 no_private_undo, 2000두5531 s7, 85누657 s9] 수용·경락으로 양도가 이루어진 뒤에는 당사자 사이의 약정이나 화해만으로 그 효과를
+소급해 없앨 수 없다. 수용 자체에 흠이 있다는 등 특별한 사정이 있으면 그렇지 않다. -/
 def Undone (w : World) : Prop :=
   w.undo = .rescission ∨ w.undo = .agreedRescission ∨
-    (w.undo = .disputedRescission ∧ ¬ w.shamRescission)
+    (w.undo = .disputedRescission ∧ ¬ w.shamRescission) ∨
+    (w.undo = .laterAgreement ∧ w.takingFlawed)
 
 /-- [법리] 무효인 계약에 따른 이전은 양도가 아니다. 다만 허가 잠탈 목적 거래에서 등기가 남고 대금을
 보유하면 과세한다(대법원 2011. 7. 21. 전원합의체). -/
 def VoidDefeats (w : World) : Prop :=
   w.void = true ∧ ¬ (w.permitEvasion ∧ w.registeredToBuyer = true ∧ w.priceKept = true)
 
-/-- [법리] 수탁자가 임의처분하고 대금이 곧바로 환원되지 않으면 신탁자의 양도가 아니다. -/
+/-- [법리 trustee_disposal, 88누10329, 98두7084 s7] 수탁자가 신탁자의 위임이나 승낙 없이 임의로 처분하면 양도의 주체는 수탁자이고, 양도소득이
+신탁자에게 환원되지 않는 한 신탁자는 납세의무자가 아니다.
+[법리 late_recovery, 98두7084 s9, 2012두10710 s11] 환원은 대금을 받는 즉시 자발적으로 넘기는 등 위임사무를 처리한 것과 같은 경우를 말한다.
+신탁자가 소송 등으로 상당한 시간이 지난 뒤 회수한 것은 특별한 사정이 없는 한 환원이 아니다. 경위를 모르면(`none`) 정하지 않는다. -/
 def TrustDefeats (w : World) : Prop :=
-  w.disposer = .trusteeUnauthorized ∧ w.returnedPromptly = false
+  w.disposer = .trusteeUnauthorized ∧
+    (w.proceedsBack = some .notReturned ∨ (w.proceedsBack = some .lateByLawsuit ∧ ¬ w.lateRecoveryExcused))
 
 /-- 납세의무자의 양도(2011. 7. 21. 이후의 법리). -/
 def Transfer (w : World) : Prop :=
@@ -311,14 +359,16 @@ def ResaleNotExempt (w : World) : Prop :=
   w.gotAsAlimony = true ∧ w.hardshipMove = false ∧
     ∃ a s, w.acquiredOn = some a ∧ w.resoldOn = some s ∧ s < a + 30000 ∧ 19890801 ≤ s ∧ s ≤ 19921231
 
-/-- [법리 separate_income, 83누665 s10·s11] 소득세법은 양도소득과 사업소득을 따로 나누어(구법 제4조 제1항 제1호·제3호) 각각 과세한다.
-같은 토지에 관하여 사업소득에 대한 종합소득세를 냈어도 그 토지의 양도소득이 두 번 과세되는 것은 아니다. -/
+/-- [법리 separate_income, 83누665 s10·s11, 84누392 s11, 84누549 s9] 소득세법은 양도소득과 사업소득을 따로 나누어(구법 제4조 제1항 제1호·제3호)
+각각 과세한다. 토지를 넘긴 양도소득과 그 토지 위에 주택을 지어 판 공동사업의 사업소득은 별개이고 토지가액은 사업소득의 필요경비로 공제되므로,
+사업소득에 대한 종합소득세를 냈어도 그 토지의 양도소득이 두 번 과세되는 것은 아니다. 다른 종류의 사업소득은 이 규칙이 말하지 않는다. -/
 def TaxedTwice (w : World) : Prop := w.taxedAlready = some .transferIncome
 
 /-- 모델을 만들 때의 바탕값. 사실이 아니다. -/
 def World.base : World where
   date := Option.none
   taxpayerOwned := false
+  inheritedFromOwner := false
   asset := Option.none
   unbuiltBuildingRight := false
   form := Option.none
@@ -328,13 +378,17 @@ def World.base : World where
   creditorConsented := false
   evidentNonPayment := false
   excessSettled := false
+  priceDue := Option.none
+  pricePaid := Option.none
   paidNearlyAll := False
+  takingFlawed := False
   undo := .none
   void := false
   registeredToBuyer := false
   priceKept := false
   disposer := .owner
-  returnedPromptly := false
+  proceedsBack := Option.none
+  lateRecoveryExcused := False
   permitEvasion := False
   nameRecoveryOnly := False
   substantivelyGratuitous := False

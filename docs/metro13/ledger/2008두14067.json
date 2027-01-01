@@ -264,7 +264,10 @@
    "note": "파기환송 판결이지만 법원은 인수·조직변경이 법인의 설립이 아니라고 스스로 판단했다(시범 판결 2007두26629와 같은 꼴). 원심이 실질적 설립일로 평가한 2002. 8. 26.은 대법원이 배척한 평가에 딸린 날짜라 eventDate로 옮기지 않았다. \"1996. 9. 20. 폐업하여 약 7년간 아무런 영업실적도 없었다\"(s14)는 dormantGround = some .closed로 옮길 수도 있으나, 부가가치세법령에 따른 폐업인지 판결문이 적지 않아 옮기지 않았다(증명에는 필요 없다).",
    "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nintro ⟨hd, _⟩\nrcases hd with ⟨_, ht⟩ | ⟨hl, _⟩\n· rw [hf.f4] at ht\n  cases ht\n· simp [lawHas, hf.f1] at hl",
    "model": "lawBefore := some 7843\ndecreeBefore := some 20708\neventKind := .takeover",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

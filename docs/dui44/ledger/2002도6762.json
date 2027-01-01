@@ -87,23 +87,43 @@
     "src": "s10",
     "quote": "도로교통법위반(음주운전)의 점에 대하여 무죄를 선고한 결론은 정당하므로"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "피고인의 사고 당시 혈중알코올농도가 처벌기준치를 초과하였으리라고 단정할 수는 없다",
-     "prop": "¬ OverLimit w",
-     "note": "Rules.lean 머리말대로, 법원이 기준치 이상이라고 단정할 수 없다고 판단한 쟁점은 ¬ OverLimit w를 판단 전제로 받는다. 위드마크 계산값 0.0503%는 법원이 운전 당시 농도로 인정한 값이 아니어서 bac로 옮기지 않았다. 행위일(2002. 5. 15.)은 원심이 소개한 공소사실 구절(s6)에만 있어 인정사실로 옮기지 않았다."
+     "name": "f1",
+     "src": "s6",
+     "quote": "피고인이 2002. 5. 15. 02:20경 혈중알코올농도 0.066%의 술에 취한 상태에서 승용차를 운전하였다는 점",
+     "prop": "w.actDate = some 20020515",
+     "note": "공소사실을 소개하는 구절이지만 원심과 대법원이 배척한 것은 농도뿐이고, s8·s9는 사고시점을 02:20경으로 놓고 계산했다. 날짜만 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "사후에 호흡측정기로 측정한 피고인의 혈중알코올농도 0.007%에 피고인에게 가장 유리한 시간당 감소치인 0.008%를 적용하면",
+     "prop": "w.bac = some (.retro 7)",
+     "note": "원심의 계산이고 s8이 같은 계산을 받아들였다."
+    },
+    {
+     "name": "f3",
+     "src": "s6",
+     "quote": "0.0503%(0.007% + 0.008% × 325/60)로 추정되어",
+     "prop": "w.sinceDrive = some 325",
+     "note": "운전 후 5시간 25분(325분)."
     }
    ],
    "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "retro_margin"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "",
-   "consistent_proof": "refine ⟨?_⟩\nintro ⟨b, hb, _⟩\nsimp [model, World.base] at hb",
-   "same_case_doctrine": []
+   "proof": "refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) (not_bacAtLeast w 50 _ hf.f2 ?_)\nexact fun p => p.2.1 ⟨325, hf.f3, by decide⟩",
+   "model": "actDate := some 20020515\nbac := some (.retro 7)\nsinceDrive := some 325",
+   "consistent_proof": "refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "retro_margin"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

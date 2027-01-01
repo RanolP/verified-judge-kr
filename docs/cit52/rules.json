@@ -7,41 +7,435 @@
  "world": "World",
  "base": "World.base",
  "goals": {
-  "deny": ["Denied w"],
-  "noDeny": ["¬ Denied w", "Excepted w",
-   "LoanProviso w", "Art47Inapplicable w", "UnitMismatch w", "EarningsValueBarred w"],
+  "deny": [
+   "Denied w"
+  ],
+  "noDeny": [
+   "¬ Denied w",
+   "Excepted w",
+   "Art47Inapplicable w",
+   "UnitMismatch w",
+   "EarningsValueBarred w"
+  ],
   "undetermined": []
  },
- "weak_goals": ["LoanProviso w", "Art47Inapplicable w", "UnitMismatch w", "EarningsValueBarred w"],
+ "weak_goals": [
+  "Art47Inapplicable w",
+  "UnitMismatch w",
+  "EarningsValueBarred w"
+ ],
  "conclusion_ko": {
   "deny": "부당행위계산으로 부인한다",
   "noDeny": "부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": ["lawBefore", "decreeBefore"],
- "evaluative": ["rational", "ownPurpose", "noYield", "badAsset", "benefitToRelated", "benefitConferred",
-  "comparableFit", "supplementaryLawful", "controller", "controllerRelative", "tiedToController", "deFacto"],
- "rule_predicates": ["decreeHas", "decreeLacks", "OldLaw", "NewLaw", "OldDecree", "NewDecree", "Art2", "Art2Off",
-  "NewControl", "AnyGroup", "UnlistedSmall", "UnlistedSmallOff", "Bidirectional", "ThresholdOn", "ThresholdOff", "Investee30", "Investee35", "InvesteeNoRatio",
-  "NotSmall", "TieQualifies", "Related", "ComparableOk", "AppraisalAllowed", "Rate2007On", "Rate2007Off",
-  "Rate2009On", "Rate2009Off", "Rate2011On", "Rate2011Off", "Over5yOn", "Over5yOff", "Housing2004On",
-  "OverdraftAgreed", "MarketRate", "Market", "GapOk", "Below", "Above", "AboveAny", "TypeMet", "Excepted", "Denied",
-  "LoanProviso", "Art47Inapplicable", "UnitMismatch", "EarningsValueBarred"],
+ "whole_text_fields": [
+  "lawBefore",
+  "decreeBefore"
+ ],
+ "evaluative": [
+  "rational",
+  "ownPurpose",
+  "noYield",
+  "badAsset",
+  "benefitToRelated",
+  "benefitConferred",
+  "comparableFit",
+  "supplementaryLawful",
+  "controller",
+  "controllerRelative",
+  "tiedToController",
+  "deFacto"
+ ],
+ "rule_predicates": [
+  "decreeHas",
+  "decreeLacks",
+  "OldLaw",
+  "NewLaw",
+  "OldDecree",
+  "NewDecree",
+  "Art2",
+  "Art2Off",
+  "NewControl",
+  "AnyGroup",
+  "UnlistedSmall",
+  "UnlistedSmallOff",
+  "Bidirectional",
+  "ThresholdOn",
+  "ThresholdOff",
+  "Investee30",
+  "Investee35",
+  "InvesteeNoRatio",
+  "NotSmall",
+  "TieQualifies",
+  "Related",
+  "ComparableOk",
+  "AppraisalAllowed",
+  "Rate2007On",
+  "Rate2007Off",
+  "Rate2009On",
+  "Rate2009Off",
+  "Rate2011On",
+  "Rate2011Off",
+  "Over5yOn",
+  "Over5yOff",
+  "Housing2004On",
+  "OverdraftAgreed",
+  "MarketRate",
+  "Market",
+  "GapOk",
+  "Below",
+  "Above",
+  "AboveAny",
+  "TypeMet",
+  "Excepted",
+  "Denied",
+  "BelowRate",
+  "Art47Inapplicable",
+  "UnitMismatch",
+  "EarningsValueBarred",
+  "Benefit",
+  "NoValueRise"
+ ],
  "doctrines": {
-  "rationality": {"text": "부당성은 경제적 합리성의 결여를 뜻한다", "sources": ["97누13184", "2002두1922", "2003두15249"]},
-  "taxpayer_basis": {"text": "특수관계인은 납세의무자 법인을 기준으로 정한다", "sources": ["2008두150", "2011두1832"]},
-  "own_purpose": {"text": "비영리법인의 고유목적사업 거래에는 적용하지 않는다", "sources": ["2013두12645"]},
-  "claim_held": {"text": "회수 지연에 따른 인정이자는 채권 보유를 전제로 한다", "sources": ["2007두16561", "2010두4599"]},
-  "new_share": {"text": "1999년 이후 신주 고가인수는 제8호 나목으로만 부인하고, 구법에서는 고가매입으로 의율한다", "sources": ["2012두23488", "2008두8994", "2002두7005", "2007두5363"]},
-  "comparable_fit": {"text": "시가는 정상적인 거래로 형성된 객관적 교환가격이다", "sources": ["2003두12493"]},
-  "listed_close": {"text": "상장주식의 시가는 특별한 사정이 없으면 거래일 종가다", "sources": ["2001두6715"]},
-  "overdraft_agreed": {"text": "당좌대월이자율 이상으로 약정한 대여도 제3항 단서에 든다", "sources": ["2005두9415", "2006두1647"]},
-  "rate_reset": {"text": "이자율을 다시 약정했으면 그 약정일을 기준으로 버전을 고른다", "sources": ["2014두4719"]},
-  "supplementary_lawful": {"text": "보충적 평가가 상증법이 정한 방법에 어긋나면 시가 증명이 없다", "sources": ["2007두17892"]},
-  "loan_proviso": {"text": "상환기한을 정해 당좌대월이자율 이상으로 약정한 대여(구 시행령 제47조 제2항 단서)에는 인정이자를 계산하지 않고, 그 뒤 당좌대월이자율이 올라도 같다", "sources": ["2005두9415", "2006두1647"]},
-  "old_art47_free_loan": {"text": "제13541호로 개정되기 전의 구 시행령 제47조는 무상 대여에 관한 규정이어서 이자에 관한 약정이 있으면 적용되지 않는다", "sources": ["95누3589"]},
-  "whole_deal_compare": {"text": "여러 자산을 포괄적으로 거래했으면 자산별이 아니라 전체 거래가격과 전체 시가를 비교한다", "sources": ["95누13296", "99두1731"]},
-  "sub_absorbed_like_merger": {"text": "완전모회사인 비상장회사가 자회사를 청산하여 모든 자산·부채를 승계했으면 합병처럼 최근 3년간의 순손익액으로 주식을 평가하지 않는다", "sources": ["2014두14228"]}
+  "rationality": {
+   "text": "부당성은 경제적 합리성의 결여를 뜻한다",
+   "sources": [
+    "97누13184",
+    "2002두1922",
+    "2003두15249"
+   ],
+   "grounds": [
+    {
+     "case": "95누8751",
+     "quote": "경제인의 입장에서 볼 때 부자연스럽고 불합리한 행위계산을 함으로 인하여 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용되는 것",
+     "scope": "full"
+    },
+    {
+     "case": "2004두7993",
+     "quote": "경제인의 입장에서 볼 때 부자연스럽고 불합리한 행위계산을 함으로 인하여 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용되는 것",
+     "scope": "full"
+    },
+    {
+     "case": "2014두4719",
+     "quote": "경제인의 입장에서 볼 때 부자연스럽고 불합리한 행위계산을 함으로 인하여 경제적 합리성을 무시하였다고 인정되는 경우에 한하여 적용되는 것",
+     "scope": "full"
+    }
+   ]
+  },
+  "taxpayer_basis": {
+   "text": "특수관계인은 납세의무자 법인을 기준으로 정한다",
+   "sources": [
+    "2008두150",
+    "2011두1832"
+   ]
+  },
+  "own_purpose": {
+   "text": "비영리법인의 고유목적사업 거래에는 적용하지 않는다",
+   "sources": [
+    "2013두12645"
+   ]
+  },
+  "claim_held": {
+   "text": "회수 지연에 따른 인정이자는 채권 보유를 전제로 한다",
+   "sources": [
+    "2007두16561",
+    "2010두4599",
+    "2017두36045"
+   ],
+   "grounds": [
+    {
+     "case": "2010두4599",
+     "quote": "이를 위해서는 당해 법인이 채권을 보유하고 있음이 전제되어야 하므로",
+     "scope": "full"
+    },
+    {
+     "case": "2017두36045",
+     "quote": "해당 법인이 특수관계인에 대하여 채권을 보유하고 있지 않다면 그 채권의 보유를 전제로 한 지급이자 손금불산입이나 인정이자 익금산입은 할 수 없다고 보아야 한다",
+     "scope": "full"
+    },
+    {
+     "case": "2007두16561",
+     "quote": "그 후에는 더 이상 그 구상금채권의 보유를 전제로 한 지급이자 손금불산입이나 인정이자 익금산입을 할 수는 없다고 보아야 할 것이다",
+     "scope": "full"
+    }
+   ]
+  },
+  "new_share": {
+   "text": "1999년 이후 신주 고가인수는 제8호 나목으로만 부인하고, 이익을 분여받은 다른 주주가 특수관계인이어야 한다(구법은 new_share_old)",
+   "sources": [
+    "2012두23488",
+    "2013두6206",
+    "2008두8994"
+   ],
+   "grounds": [
+    {
+     "case": "2012두23488",
+     "quote": "신주의 고가 인수로 인하여 이익을 분여받은 다른 주주가 특수관계자인 경우에 구 법인세법 시행령 제88조 제1항 제8호 나목을 적용하여 부당행위계산부인을 할 수 있을 뿐이라고 보아야 할 것이다",
+     "scope": "full"
+    },
+    {
+     "case": "2013두6206",
+     "quote": "제88조 제1항 제1호 또는 이에 준하는 행위에 관한 제9호를 적용하여 부당행위계산부인을 할 수는 없다",
+     "scope": "partial",
+     "note": "제8호 나목으로는 부인할 수 있다는 부분은 말하지 않는다"
+    }
+   ]
+  },
+  "comparable_fit": {
+   "text": "시가는 일반적이고 정상적인 거래로 형성된 객관적 교환가격이므로 그런 거래의 실례가 있으면 그 가격이 시가다",
+   "sources": [
+    "2003두12493",
+    "2006두8648",
+    "2008두8994"
+   ],
+   "grounds": [
+    {
+     "case": "2003두12493",
+     "quote": "시가라 함은 정상적인 거래에 의하여 형성된 객관적 교환가격을 말하는 것",
+     "scope": "full"
+    },
+    {
+     "case": "2006두8648",
+     "quote": "‘시가’라 함은 일반적이고 정상적인 거래에 의하여 형성된 객관적인 교환가치를 말하는 것이므로",
+     "scope": "full"
+    },
+    {
+     "case": "2008두8994",
+     "quote": "그 기준이 되는 시가라 함은 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치를 말하는 것이므로",
+     "scope": "full"
+    }
+   ]
+  },
+  "listed_close": {
+   "text": "상장주식의 시가는 특별한 사정이 없으면 거래일 종가다",
+   "sources": [
+    "2001두6715"
+   ]
+  },
+  "overdraft_agreed": {
+   "text": "당좌대월이자율 이상으로 약정한 대여도 제3항 단서에 든다",
+   "sources": [
+    "2005두9415",
+    "2006두1647"
+   ],
+   "grounds": [
+    {
+     "law": "법인세법 시행령",
+     "article": "제47조",
+     "quote": "상환기한을 정하여 당좌대월이자율로 이자를 수수하기로 약정한 때에 당해 대여금에 대한 인정이자를 계산함에 있어서는 그 당좌대월이자율을 차입금의 이자율로 본다",
+     "scope": "partial",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "15192",
+     "note": "당좌대월이자율보다 높게 약정한 때는 말하지 않는다"
+    },
+    {
+     "case": "2006두1647",
+     "quote": "당좌대월이자율 이상의 이자를 수수하기로 약정한 경우도",
+     "scope": "full",
+     "not_for": [
+      "2005두9415"
+     ],
+     "note": "2005두9415와 2006두1647은 같은 날 같은 이유로 선고되어 서로 근거로 세지 않는다. 단서에 포함된다는 말은 다음 문장(s32)으로 이어진다"
+    }
+   ]
+  },
+  "rate_reset": {
+   "text": "이자율을 다시 약정했으면 그 약정일을 기준으로 버전을 고른다",
+   "sources": [
+    "2014두4719"
+   ]
+  },
+  "supplementary_lawful": {
+   "text": "보충적 평가가 상증법이 정한 방법에 어긋나면 시가 증명이 없다",
+   "sources": [
+    "2007두17892"
+   ]
+  },
+  "loan_proviso": {
+   "text": "상환기한을 정해 당좌대월이자율 이상으로 약정한 대여(구 시행령 제47조 제2항 단서)에는 인정이자를 계산하지 않고, 그 뒤 당좌대월이자율이 올라도 같다",
+   "sources": [
+    "2005두9415",
+    "2006두1647"
+   ],
+   "grounds": [
+    {
+     "law": "법인세법 시행령",
+     "article": "제47조",
+     "quote": "상환기한을 정하여 당좌대월이자율로 이자를 수수하기로 약정한 때에 당해 대여금에 대한 인정이자를 계산함에 있어서는 그 당좌대월이자율을 차입금의 이자율로 본다",
+     "scope": "partial",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "15192",
+     "note": "당좌대월이자율보다 높게 약정한 때와 그 뒤 이자율이 오른 때는 말하지 않는다"
+    },
+    {
+     "case": "2006두1647",
+     "quote": "금전대여자가 금전대여시에 당좌대월이자율 이상으로 이자를 수수하기로 약정하였다면 이는 이후 당좌대월이자율의 변동 여부와 상관없이 위 단서 소정의 당좌대월이자율로 약정한 경우로 보아야 할 것이다",
+     "scope": "full",
+     "not_for": [
+      "2005두9415"
+     ],
+     "note": "2005두9415와 2006두1647은 같은 날 같은 이유로 선고되어 서로 근거로 세지 않는다"
+    },
+    {
+     "case": "2006두15530",
+     "quote": "그 판단 시기는 거래행위 당시를 기준으로 하여야 한다",
+     "scope": "partial",
+     "note": "부당행위계산의 판단 시기 일반에 관한 말이다"
+    }
+   ]
+  },
+  "old_art47_free_loan": {
+   "text": "제13541호로 개정되기 전의 구 시행령 제47조는 무상 대여에 관한 규정이어서 이자에 관한 약정이 있으면 적용되지 않는다",
+   "sources": [
+    "95누3589"
+   ]
+  },
+  "whole_deal_compare": {
+   "text": "여러 자산을 포괄적으로 거래했으면 자산별이 아니라 전체 거래가격과 전체 시가를 비교한다",
+   "sources": [
+    "95누13296",
+    "99두1731"
+   ]
+  },
+  "sub_absorbed_like_merger": {
+   "text": "완전모회사인 비상장회사가 자회사를 청산하여 모든 자산·부채를 승계했으면 합병처럼 최근 3년간의 순손익액으로 주식을 평가하지 않는다",
+   "sources": [
+    "2014두14228"
+   ]
+  },
+  "new_share_old": {
+   "text": "1999년 전의 구법에서는 신주 고가인수를 자산의 고가매입(또는 그에 준하는 행위)으로 의율한다",
+   "sources": [
+    "88누7255",
+    "2002두7005",
+    "2007두5363"
+   ],
+   "grounds": [
+    {
+     "case": "88누7255",
+     "quote": "신주발행당시 발행회사의 자산상태 등의 평가에 의한 신주의 정당한 평가가액과 신주인수가액과의 차액을 비교하여 고가매입 여부를 따져 보아야 할 것이다",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1989-12-22_88누7255.md"
+    },
+    {
+     "case": "2002두7005",
+     "quote": "신주발행 당시 발행회사의 자산상태 등의 평가에 의한 신주의 정당한 평가가액과 신주인수가액과의 차액을 비교하여 부당행위 부인의 대상이 되는 고가매입 여부를 따져 보아야 하는 것이다",
+     "scope": "full",
+     "not_for": [
+      "2001구419"
+     ],
+     "note": "2001구419는 이 사건의 제1심이다"
+    }
+   ]
+  },
+  "forfeiter_benefit": {
+   "text": "신주의 고가인수로 실권주주에게 이익을 분여했다는 것은 실권주주가 가진 주식의 1주당 가액이 올랐다는 뜻이다",
+   "sources": [
+    "2008두8994"
+   ],
+   "grounds": [
+    {
+     "case": "2008두8994",
+     "quote": "실권주주에게 이익을 분여한 경우라 함은 신주의 고가인수로 인하여 실권주주가 보유하고 있던 주식의 1주당 가액이 상승하는 것을 의미하는데",
+     "scope": "full"
+    },
+    {
+     "law": "법인세법 시행령",
+     "article": "제88조",
+     "quote": "자본거래로 인하여 주주등인 법인이 특수관계자인 다른 주주등에게 이익을 분여한 경우",
+     "scope": "partial",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "16658",
+     "note": "이익을 분여한 경우라고만 하고 그 뜻은 말하지 않는다"
+    }
+   ]
+  },
+  "negative_value_rise": {
+   "text": "1주당 평가액이 거래 앞뒤로 모두 음수이면 절대치가 줄었어도 1주당 가액이 오른 것이 아니다",
+   "sources": [
+    "2003두4249",
+    "2008두8994"
+   ],
+   "grounds": [
+    {
+     "case": "2003두4249",
+     "quote": "1주당 가액을 산정한 결과 그 가액이 증여 등 거래를 전후하여 모두 부수(負數)인 경우에는 증가된 주식 등의 1주당 가액은 없는 것으로 보는 것이 합리적이라 할 것이며",
+     "scope": "full",
+     "file": "세무/대법원/대법원_2003-11-28_2003두4249.md",
+     "note": "증여세(특정법인 주주의 이익)에 관한 말이다. 2008두8994가 이 판결을 들어 신주 고가인수에 그대로 썼다"
+    },
+    {
+     "case": "2008두8994",
+     "quote": "주식의 1주당 가액이 모두 음수로 평가되고 단지 그 음수의 절대치가 감소한 것에 불과하다면 그 주식의 가액은 없다고 보아야 하므로 그 주식의 가액이 상승하였다고 할 수 없고",
+     "scope": "full"
+    }
+   ]
+  },
+  "housing_aid": {
+   "text": "연고 없는 곳으로 전보된 직원에게 전세금·사택보조금을 무이자로 대여하고 지급·회수를 규정으로 통제했으면 실질이 사택 제공과 같아 부인하지 않는다",
+   "sources": [
+    "2004두7993",
+    "2006두19013"
+   ],
+   "grounds": [
+    {
+     "case": "2006두19013",
+     "quote": "부당행위계산부인의 적용대상에서 제외되는 것으로 해석되는 종업원에 대한 사택의 제공과 동일시할 수 있고",
+     "scope": "partial",
+     "note": "여러 사정을 종합한 판단이고, 전보·무이자·통제 세 사정만 있으면 언제나 그렇다고는 말하지 않는다"
+    },
+    {
+     "case": "2004두7993",
+     "quote": "부당행위계산 부인의 적용대상에서 제외되는 사택의 제공에 갈음하여 행하여진 것으로서 그 실질에 있어서는 사택의 제공과 동일시할 수 있으므로",
+     "scope": "partial",
+     "note": "위와 같다. 원심의 판단을 대법원이 수긍했다(s11)"
+    },
+    {
+     "law": "법인세법 시행령",
+     "article": "제88조",
+     "quote": "사용인에게 사택을 제공하는 경우를 제외한다",
+     "scope": "partial",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "15970",
+     "note": "사택을 제공하는 경우만 말하고 전세금을 대여하는 경우는 말하지 않는다"
+    }
+   ]
+  },
+  "default_rescission": {
+   "text": "상대방의 채무불이행으로 계약을 해제한 것 자체는 특수관계인 사이라도 부당행위계산이 아니다",
+   "sources": [
+    "2005두9552"
+   ],
+   "grounds": [
+    {
+     "case": "2005두9552",
+     "quote": "원고가 위 매매계약을 해제하였다는 사정만으로 그러한 행위가 구 법인세법 제20조 소정의 부당행위계산에 해당한다고 볼 수 없다 할 것이니",
+     "scope": "full"
+    }
+   ]
+  },
+  "deposit_pledge": {
+   "text": "정기예금에 예치하고 특수관계인의 대출금 담보로 제공하여 상환 때까지 쓰지 못하고 상실할 위험을 진 것은 제9호의 이익 분여다",
+   "sources": [
+    "2006두11224",
+    "2006두19037"
+   ],
+   "grounds": [
+    {
+     "case": "2006두19037",
+     "quote": "대출금이 변제되지 아니할 경우 정기예금을 상실하게 되는 위험을 감수하게 되는 등의 사정에 비추어, 경제적 합리성을 무시한 비정상적인 거래로서",
+     "scope": "partial",
+     "note": "이어서 제9호의 이익 분여에 해당한다고 한다. 높은 이자의 차입금을 두고 예금했다는 사정까지 함께 본 종합 판단이다"
+    },
+    {
+     "case": "2006두11224",
+     "quote": "제88조 제1항 제9호 소정의 ‘이익 분여’에 해당한다고 판단하였는바",
+     "scope": "partial",
+     "note": "담보로 제공한 사정은 앞 문장(s16)에 있다. 결손 상태였다는 사정까지 함께 본 종합 판단이다"
+    }
+   ]
+  }
  },
  "statutes": [
   "data/statutes/법인세법/법률/제52조/index.tsv",

@@ -118,7 +118,10 @@
    "note": "\"같은 해 12.2\"의 해는 s10의 앞 날짜 1992.11.17.에서 온다(s9도 같은 순서).",
    "same_case_doctrine": [
     "subro_deadline"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94다25728-2",
@@ -169,7 +172,10 @@
    "same_case_doctrine": [
     "no_restitution",
     "subro_deadline"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

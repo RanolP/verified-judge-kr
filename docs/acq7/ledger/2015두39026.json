@@ -145,13 +145,17 @@
     }
    ],
    "assessments": [],
-   "goal": "Acquired w",
+   "goal": "¬ Excepted w → Liable w",
    "doctrines_used": [
     "substance"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩\n· simp [NonTaxed, hf.f2]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "계약명의신탁에서 매도인이 명의신탁약정을 몰라 매매계약이 유효하다는 점(s10)은 판결문이 이 사건의 사실로 적지 않아 끌어내지 못했다(가정에 남는다). 그래서 약한 목표로 둔다."
   }
  ]
 }

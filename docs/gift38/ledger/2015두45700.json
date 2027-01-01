@@ -169,7 +169,7 @@
    "old_note": "대법원(전원합의체)은 2010. 1. 1. 개정 법률 제41조 제1항도 주주 등이 보유한 특정법인 주식 가액 증가분의 계산방법만 위임한 것인데, 시행령 제31조 제6항은 주주가 실제 얻은 이익의 유무·다과와 무관하게 이익을 얻은 것으로 간주하므로 모법의 취지에 반하고 위임범위를 벗어나 여전히 무효라고 보았다. 무효인 시행령 조항에 근거한 처분은 위법하다고 ",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_18177_2010"
    ],
    "conclusion": {
     "src": "s25",
@@ -179,8 +179,9 @@
     {
      "name": "f1",
      "src": "s24",
-     "quote": "결손금이 있는 하이메트 주식회사에 이 사건 주식을 증여",
-     "prop": "w.basis = some .specificCorp"
+     "quote": "개정 법률 조항 및 이 사건 시행령 조항에 따라",
+     "prop": "w.basis = some .specificCorp",
+     "note": "\"개정 법률 조항\"은 2010. 1. 1. 개정된 법 제41조 제1항이다"
     },
     {
      "name": "f2",
@@ -195,8 +196,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 18177 hf.f2 (Or.inl rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 18177",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "void_decree"
+    "void_18177_2010"
    ]
   }
  ]

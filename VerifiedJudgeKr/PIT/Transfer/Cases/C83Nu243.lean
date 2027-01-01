@@ -25,26 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rescission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "매도하는 계약을 체결" -/
-  f1 : w.form = some .sale
-  /-- [s10] 원문: "위 매매계약을 적법하게 해제하고" -/
-  f2 : w.undo = .rescission
+  /-- [s10] 원문: "위 회사는 위 잔대금을 약정기일내에 이행하지 못하자 원고는 위 매매계약을 적법하게 해제하고" -/
+  f1 : w.undo = .rescission
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact fun h => h.2.1 (Or.inl hf.f1)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    form := some .sale
     undo := .rescission }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

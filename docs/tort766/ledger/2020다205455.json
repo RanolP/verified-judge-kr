@@ -158,27 +158,32 @@
      "src": "s18",
      "quote": "이 사건 소는 2013. 6. 18. 제기된 사실",
      "prop": "w.claimDate = some 20130618"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s20",
-     "quote": "이 사건 진실규명결정통지서가 원고들에게 송달된 때가 불명확하더라도 적어도 그 결정일부터 3년 이내에 이 사건 소가 제기되었음은 분명하므로",
-     "prop": "∀ k, w.knewOn k → 20100630 ≤ k",
-     "note": "법원은 안 날을 진실규명결정통지서 송달일로 보고(s17 법리), 송달일이 불명확해도 결정일(s18: 2010. 6. 30.)보다 앞설 수 없다는 전제에서 판단했다. 이를 '안 날은 결정일 이후'라는 판단으로 옮겼다. 결정일 2010. 6. 30.은 s18의 인정사실이다."
+     "name": "f2",
+     "src": "s18",
+     "quote": "과거사정리위원회는 2010. 6. 30. “1970년대 유신정권의 경제개발 과정에서 국가기관이 노조의 설립과 활동을 방해하고, 이른바 ‘블랙리스트’를 작성·관리하면서 해직된 노동조합 간부 및 조합원의 재취업을 막는 등의 중대한 인권침해 행위가 있었다.”라는 취지의 진실규명결정(이하 ‘이 사건 진실규명결정’이라고 한다)을 한 사실",
+     "prop": "w.findingOn = some 20100630",
+     "note": "희생자 확인 결정이 아니라 사건에 관한 결정이어서 truthFindingDate로 옮기지 않았다."
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "finding_notice"
    ],
    "status": "proved",
    "note": "법원은 단기시효만 판단했다(장기시효에 관한 문장 없음). 그래서 요건 목표 ¬ ShortLapsed w를 증명했다. s18의 진실규명결정은 사건 일반에 관한 결정이고 원고들을 희생자로 확인·추정했다는 구절이 없어 truthFindingDate로 옮기지 않았다.",
-   "proof": "exact not_short_of_knew w 20130618 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 20130618\nknewOn := fun d => d = 20100701",
-   "consistent_proof": "exact ⟨⟨rfl⟩, ⟨fun k (hk : k = 20100701) => by subst hk; decide⟩⟩",
-   "same_case_doctrine": []
+   "proof": "exact ⟨20130618, hf.f1, not_done_of_unknown (n := 20100630) (fun e he => .findingPending _ hf.f2 he) (by decide)⟩",
+   "model": "claimDate := some 20130618\nfindingOn := some 20100630",
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "same_case_doctrine": [
+    "finding_notice"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원은 단기시효만 판단했고(s17~s20) 그 이유로 항변 배척을 유지했다(s21). 장기시효는 주장도 판단도 없다"
+   }
   }
  ]
 }

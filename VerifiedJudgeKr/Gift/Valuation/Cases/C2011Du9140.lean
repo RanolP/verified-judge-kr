@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s21] 원문: "이 사건 각 증여세 부과처분이 위법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: atypical_profit_barred, line_change_sales_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제60조" -/
   f1 : w.act = some .ietga
@@ -33,14 +35,17 @@ structure Findings (w : World) : Prop where
   f3 : w.method = .supplementary
   /-- [s14] 원문: "이 사건 각 증여세 부과처분을 한 사실" -/
   f4 : w.cause = .gift
+  /-- [s14] 원문: "2004. 10. 4. 상증세법 제35조 제3항 등이 규정한 특수관계에 있는 자들로부터 비상장법인인 소외 1 회사의 주식 합계 252,000주를 1주당 3,500원에 취득하고" -/
+  f5 : w.baseDate = 20041004
+  /-- [s14] 원문: "상증세법 시행령 제54조 제1항, 제56조 제1항 제1호의 규정에 의한 보충적 평가방법에 따라 소외 1 회사 주식의 1주당 가액을 14,495원으로 산정한" -/
+  f6 : w.profitBasis = some .pastThreeYears
+  /-- [s14] 원문: "사업목적이 변경된 후인 1999년부터 2001년까지는 매출액이 전혀 없었으며" -/
+  f7 : w.noSalesBefore = some 20020101
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "상증세법 시행령 제56조 제1항 제1호의 가액에 의하는 것이 불합리하다고 인정되는 이상 이에 의하여 ‘1주당 최근 3년간의 순손익액의 가중평균액’을 산정할 수 없다" -/
-  a1 : ¬ w.suppApplied
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f3 ha.a1
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ProfitBasisMisused w := by
+  intro hs
+  have hb := hf.f5
+  exact ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f2, Or.inr (Or.inr (Or.inl ⟨by rw [hb]; decide, _, hf.f7, by rw [hb]; decide⟩)), Or.inl hf.f6, hs⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,12 +55,13 @@ def model : World :=
     act := some .ietga
     asset := .unlistedShare
     method := .supplementary
-    cause := .gift }
+    cause := .gift
+    baseDate := 20041004
+    profitBasis := some .pastThreeYears
+    noSalesBefore := some 20020101 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

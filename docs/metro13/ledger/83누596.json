@@ -245,25 +245,29 @@
      "src": "s20",
      "quote": "1980.2.1 그 본점 소재지를 성남시 상대원동 307의 10에서 서울 성북구 길음동 25의 2로 이전하고",
      "prop": "w.moved = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f13",
      "src": "s20",
-     "quote": "원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여",
-     "prop": "w.ownUse",
-     "note": "대통령령 제10663호(1982. 1. 1.~)의 '사업용에 공하기 위하여 취득한' 요건에 대한 법원의 판단"
+     "quote": "그 목적사업인 부동산임대업에 제공하기 위하여 1982.8.5 원판시 이사건 토지 3필지를 원고회사의 대표이사인 소외 김은묵으로부터 매수하여",
+     "prop": "w.usePurpose = some .leaseBusiness"
     }
    ],
+   "assessments": [],
    "goal": "TriggerMet w ∧ Scope w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "lease_property_use"
+   ],
    "status": "proved",
    "note": "이 사건 토지 3필지의 소재지를 말하는 인정사실 구절이 없어 `PropOk`를 끌어낼 수 없으므로 `Heavy w` 전체가 아니라 전입 요건과 범위 요건만 증명했다. 전입 경로는 옮기기 전의 곳이 서울이 아닌 어느 곳이든(수도권이면 서울 전입 간주, 그 밖이면 대도시 밖에서의 전입) 요건에 맞는다는 것을 경우를 나누어 보였다. 5년 이내는 전입일(1980.2.1)과 취득일(1982.8.5)로 계산했다.",
-   "proof": "have hreg : taxDate w = some 19820805 := by simp [taxDate, hf.f5, hf.f6]\nhave hdh : ∀ n, decreeHas w n := by\n  intro n\n  simp [decreeHas, hf.f2]\nrefine ⟨?_, ?_⟩\n· simp only [TriggerMet, hf.f8]\n  refine ⟨?_, Or.inl hf.f12⟩\n  obtain ⟨f, hfp, hne⟩ := hf.f11\n  refine ⟨f, .seoul, hfp, hf.f10, by simp [InMetro], ?_⟩\n  cases f with\n  | seoul => exact absurd rfl hne\n  | capital => exact Or.inr ⟨rfl, rfl, Or.inr ⟨hdh 9702, Or.inl ⟨19820805, hreg, by decide⟩⟩⟩\n  | busan => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | daegu => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | outside => exact Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820805, hreg, by decide⟩, ⟨hdh 8697, Or.inl ⟨19820805, hreg, by decide⟩⟩, ⟨19800201, 19820805, hf.f9, hf.f7, by decide, by decide⟩, ha.a1⟩)))",
-   "model": "decreeAsOf := some 10663\nregDate := some 19820805\nacqDate := some 19820805\neventKind := .relocation\neventDate := some 19800201\neventPlace := some .seoul\nfromPlace := some .capital\nmoved := some true\nownUse := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨.capital, rfl, by decide⟩, rfl⟩, ⟨trivial⟩⟩",
-   "same_case_doctrine": []
+   "proof": "have hreg : taxDate w = some 19820805 := by simp [taxDate, hf.f5, hf.f6]\nhave hdh : ∀ n, decreeHas w n := by\n  intro n\n  simp [decreeHas, hf.f2]\nrefine ⟨?_, ?_⟩\n· simp only [TriggerMet, hf.f8]\n  refine ⟨?_, Or.inl hf.f12⟩\n  obtain ⟨f, hfp, hne⟩ := hf.f11\n  refine ⟨f, .seoul, hfp, hf.f10, by simp [InMetro], ?_⟩\n  cases f with\n  | seoul => exact absurd rfl hne\n  | capital => exact Or.inr ⟨rfl, rfl, Or.inr ⟨hdh 9702, Or.inl ⟨19820805, hreg, by decide⟩⟩⟩\n  | busan => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | daegu => exact Or.inl ⟨Or.inr (by decide), Or.inl (by decide)⟩\n  | outside => exact Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820805, hreg, by decide⟩, ⟨hdh 8697, Or.inl ⟨19820805, hreg, by decide⟩⟩, ⟨19800201, 19820805, hf.f9, hf.f7, by decide, by decide⟩, by simp [hf.f13, UseQualifies]⟩)))",
+   "model": "decreeAsOf := some 10663\nregDate := some 19820805\nacqDate := some 19820805\neventKind := .relocation\neventDate := some 19800201\neventPlace := some .seoul\nfromPlace := some .capital\nmoved := some true\nusePurpose := some .leaseBusiness",
+   "same_case_doctrine": [
+    "lease_property_use"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

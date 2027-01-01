@@ -49,30 +49,36 @@ namespace I3
 
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s22] 원문: "이것이 제 2 차 납세의무의 대상이 될 수 없다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: already_imposed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 양도·양수 당시에 있어 양도인에게 부과 된 것도 아니고" -/
   f1 : ∀ d, w.assessDate = some d → w.transferDate < d
+  /-- [s22] 원문: "본건 부과처분 중의 법인세 및 방위세는 위에서 본 사업의 양도에 따른 자산의 양도에 대한 과세임이 분명하고" -/
+  f2 : w.taxKind = .officialAssessed
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "또 양도인의 사업에 관한 것도 아님이 자명한 바이니" -/
-  a1 : ¬ w.taxOfBusiness
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_business w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  apply not_liable41_of_not_timing
+  rintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)
+  · exact absurd hle (Nat.not_le.mpr (hf.f1 d hd))
+  · simp only [FixedBy, hf.f2] at hfx
+    obtain ⟨d, hd, hle⟩ := hfx
+    exact absurd hle (Nat.not_le.mpr (hf.f1 d hd))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxOfBusiness := False }
+    transferDate := 19780101
+    assessDate := none
+    taxKind := .officialAssessed }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

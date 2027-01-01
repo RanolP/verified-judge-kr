@@ -92,10 +92,14 @@ namespace I4
 [s19] 원문: "편집저작물 작성권을 침해당하였음을 이유로 피고들에게 그 손해의 배상을 구할 수는 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "편집저작물 작성권을 침해당하였음을 이유로" -/
   f1 : w.claimsCompilationRight
+  /-- [s19] 원문: "이 사건 음악저작물의 저작재산권을 신탁받은 원고" -/
+  f2 : w.economicRightsAssigned
+  /-- [m1] 원문: "저작권법(2006. 12. 28. 법률 제8101호로 전문 개정되기 전의 것) 제21조, 제41조 제2항" -/
+  f3 : w.lawBefore8101
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -103,7 +107,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.compilationRightTransferred
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CompilationRightNotInfringed w := by
-  exact .notTransferred hf.f1 ha.a1
+  exact .notTransferred hf.f1 hf.f2 ha.a1 hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -111,10 +115,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Compilation
 def model : World :=
   { World.base with
     claimsCompilationRight := True
+    economicRightsAssigned := True
+    lawBefore8101 := True
     compilationRightTransferred := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

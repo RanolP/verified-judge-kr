@@ -235,7 +235,9 @@
    "model": "act := some .ietga\ncause := .gift\nbaseDate := 20040309\nasset := .unlistedShare\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 50000, date := some 20040309, own := true }, { kind := .sale, amount := 10000, date := some 20040430, own := true }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ h\n  exact h\n· intro e _ _ h\n  exact h",
    "note": "유상증자 신주 인수가격(주당 50,000원, 2004. 4. 7. 등)은 매매가 아니어서 Kind로 옮기지 못했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "objective_value"
+   ]
   },
   {
    "id": "2010두26988-2",
@@ -280,24 +282,46 @@
      "quote": "상증세법 제60조, 제63조 등에 따라 1주당 순손익가치와 순자산가치의 가중평균액을 기초로 산정한 1주당 가액 376,646원(제1심판결 3면 3행의 ‘376,464원’은 ‘376,646원’의 오기로 보인다)을 바탕으로 증여재산가액을 계산하여",
      "prop": "w.method = .supplementary",
      "note": "원심 인정사실(처분 내용)이고 대법원도 s20에서 같은 사실을 전제로 삼았다."
+    },
+    {
+     "name": "f6",
+     "src": "s20",
+     "quote": "소외 회사는 2002. 4. 29. 사업을 개시한 법인으로서",
+     "prop": "w.businessStart = some 20020429"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "피고들이 이 사건 각 증여세 부과처분에 관한 증여재산가액을 계산하는 데에 기초로 사용한 1주당 가액 376,646원 및 177,133원은 모두 1주당 최근 2년간의 순손익액의 가중평균액을 토대로 산정된 사실",
+     "prop": "w.profitBasis = some .underThreeYears"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s21",
-     "quote": "‘1주당 최근 2년간의 순손익액의 가중평균액’을 기초로 1주당 순손익가치를 산정하는 것이 객관적이고 합리적이라고 볼 특별한 사정이 있다고 볼 수도 없으므로 위 가액을 기초로 1주당 순손익가치를 산정한 것도 위법하다",
-     "prop": "¬ w.suppApplied",
-     "note": "대법원 스스로의 판단이다. 사업개시 후 3년 미만 법인의 주식을 최근 2년간 순손익액의 가중평균액으로 평가한 것은 시행령 제54조·제56조가 정한 방법이 아니라는 뜻이다. 규칙이 산식을 옮기지 않아 더 낮은 단계의 술어로 받을 수 없었다(검토 필요: 결론에 가까운 판단 전제다)."
+     "quote": "‘1주당 최근 2년간의 순손익액의 가중평균액’을 기초로 1주당 순손익가치를 산정하는 것이 객관적이고 합리적이라고 볼 특별한 사정이 있다고 볼 수도 없으므로",
+     "prop": "w.special ≠ some true",
+     "note": "대법원 스스로의 판단이다(사업기간이나 재무현황 등에 비추어). 법리가 남겨 둔 예외가 없다는 것만 받았고, 위법하다는 결론은 사업개시일과 2년 가중평균이라는 사실에서 끌어냈다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
+   "goal": "ProfitBasisMisused w",
+   "doctrines_used": [
+    "atypical_profit_barred",
+    "short_period_profit_barred"
+   ],
    "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f5 ha.a1",
-   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20040309\nasset := .unlistedShare\nmethod := .supplementary",
-   "note": "사업개시일(2002. 4. 29.), 1주당 가액이 최근 2년간 순손익액의 가중평균액을 토대로 산정된 사실(s20)은 World 어휘로 옮길 수 없다. 대법원은 파기환송했으나 피고의 산정방법이 위법하다는 점은 스스로 판단했다(s21).",
-   "same_case_doctrine": []
+   "proof": "have hb := hf.f3\nrefine ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f4, Or.inl ⟨by rw [hb]; decide, _, hf.f6, by rw [hb]; decide⟩, Or.inr hf.f7, ha.a1⟩",
+   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20040309\nasset := .unlistedShare\nmethod := .supplementary\nbusinessStart := some 20020429\nprofitBasis := some .underThreeYears",
+   "note": "보충적 평가방법을 법령대로 적용하지 않았다는 판단(결론에 가까운 것)을 전제로 받던 것을 지우고, 사업개시일(2002. 4. 29.)과 최근 2년간 순손익액의 가중평균을 썼다는 사실에서 끌어냈다. 대법원은 파기환송했으나 피고의 산정방법이 위법하다는 점은 스스로 판단했다(s21). 평가기준일이 둘(2004. 3. 9., 4. 7.)이고 앞의 것을 옮겼다. 뒤의 것도 사업개시 후 3년 안이다.",
+   "same_case_doctrine": [
+    "atypical_profit_barred",
+    "short_period_profit_barred"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

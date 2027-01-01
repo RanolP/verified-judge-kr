@@ -992,16 +992,16 @@
      "note": "법원은 양도 경위(기존주주 권리회복 합의, 다른 기존주주와 같은 가격)를 들어 경제적 합리성을 무시한 것이 아니라고 보았다. 결론(¬ Denied)보다 낮은 단계의 술어로 받았다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _hform := hf.f3\nexact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "model": "decreeBefore := some 17457\nform := .transfer\nprice := 29938\nactDate := 20000218\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by simp [model, World.base]⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
    "same_case_doctrine": [],
-   "note": " 원심(2004누4583) 인정사실에서 양도단가·양도일·소외 2의 대표이사 지위를 더했다. 결론은 경제적 합리성 판단(a1)에 달려 있어 판단 전제는 그대로다. 양도 당일 코스닥 최종시세가액 43,400원(a109)은 listedClose가 '상장주식'의 시세를 뜻해 옮기지 않았다."
+   "note": " 원심(2004누4583) 인정사실에서 양도단가·양도일·소외 2의 대표이사 지위를 더했다. 결론은 경제적 합리성 판단(a1)에 달려 있어 판단 전제는 그대로다. 양도 당일 코스닥 최종시세가액 43,400원(a109)은 listedClose가 '상장주식'의 시세를 뜻해 옮기지 않았다.",
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 주식을 기존 지분비율대로 양도한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ],
  "lower_sources": [

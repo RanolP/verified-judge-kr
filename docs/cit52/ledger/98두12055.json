@@ -153,7 +153,7 @@
    "unproved_reason": "판결문에 경제적 합리성의 결여(¬ rational)를 말하는 구절이 없다. 법원은 무수익자산 매입에 해당한다는 판단에서 곧바로 부당행위계산이라고 했다. 특수관계인과의 거래와 유형 해당(무수익자산 매입)만 부분 증명했다. 특수관계도 원자 사실(출자관계 등)이 없어 원심 인정 구절('특수관계에 있는')을 전제로 받았다.",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr ha.a2"
+    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl ha.a2)"
    },
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .purchase\nactDate := 19920704\ntiesFromTaxpayer := [.officerOrEmployee]\nnoYield := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_⟩⟩\nsimp [model, World.base]",

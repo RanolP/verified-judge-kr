@@ -128,7 +128,10 @@
    "note": "84다카545의 법리(이 판결 s8이 참조)로 끌어낸다. 지급이 송달일(1998. 4. 11.)과 그 뒤여도 약정이 먼저면 대항한다. 대항할 수 있는 범위는 임금 상당액이다.",
    "same_case_doctrine": [],
    "goal": "WageDefenceAvails w",
-   "proof": "exact ⟨hf.f2, hf.f4, _, _, hf.f3, hf.f1, by decide⟩"
+   "proof": "exact ⟨hf.f2, hf.f4, _, _, hf.f3, hf.f1, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

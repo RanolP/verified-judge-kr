@@ -138,7 +138,7 @@
    "unproved_reason": "주식 5,100주(51%)를 넘겨받은 소외 2가 원고와 특수관계에 있지 않다는 것을 말하는 구절이 없다(판결문은 소외 2를 '소외 회사의 감사'라고만 적었다). 그 구절이 없으면 원고(30%)와 소외 2(51%)를 합한 집단이 과점주주 집단이 아니라는 것을 규칙으로 끌어낼 수 없다. 결론 문장('과점주주에 해당하지 않는다')을 그대로 전제로 받는 것은 순환이라 하지 않았다.",
    "partial": {
     "goal": "¬ w.specialRel { rel := .other, bp := 5100, status := .registered } → ¬ Liable39 w",
-    "proof": "intro hn\napply not_liable39_of_not_obligor\napply not_obligor_of_not_majority w (by simp [hf.f2])\nintro ⟨hs, hsub, _, hall, ht⟩\nrw [hf.f3] at hsub\ncases hsub with\n| cons _ h1 =>\n  have hle := bpSum_le_of_sublist h1\n  have ht' := thresholdMet_mono w hle ht\n  simp [ThresholdMet, Thr51, Thr50, hf.f1, bpSum] at ht'\n| cons₂ _ h1 =>\n  have hc := hall _ (List.mem_cons_self _ _)\n  rcases hc.2 with hr | hr\n  · exact hr\n  · exact hn hr"
+    "proof": "intro hn\napply not_liable39_of_not_obligor\napply not_obligor_of_not_majority w (by simp [hf.f2])\nintro ⟨hs, hsub, _, hall, ht⟩\nrw [hf.f3] at hsub\ncases hsub with\n| cons _ h1 =>\n  have hle := bpSum_le_of_sublist h1\n  have ht' := thresholdMet_mono w hle ht\n  simp [ThresholdMet, Thr51, Thr50, hf.f1, bpSum] at ht'\n| cons₂ _ h1 =>\n  have hc := hall _ (List.mem_cons_self _ _)\n  rcases hc.2 with hr | hr | ⟨_, _, hp, _⟩\n  · exact hr\n  · exact hn hr.2\n  · cases hp"
    },
    "doctrines_used": [
     "group_member",

@@ -103,7 +103,9 @@
     "proof": "rintro ⟨p, hp, hd⟩\nrw [hf.f1] at hp\ncases hp\nsimp [defaultLiable] at hd"
    },
    "model": "position := some .unionMember\npermitDate := some 19890520",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "member_not_liable"
+   ]
   }
  ]
 }

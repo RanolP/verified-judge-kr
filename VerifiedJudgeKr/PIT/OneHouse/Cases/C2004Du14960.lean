@@ -34,23 +34,19 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.transfer = none
   /-- [s8] 원문: "이 사건 제3 아파트는 원고의 처인 소외 1이 이를 취득한 이후부터 가정보육시설인 이른바 놀이방 전용시설로 사용되어 왔고" -/
-  f4 : ({ kind := .building, owner := .spouse } : Holding) ∈ w.others
+  f4 : ∃ o, o ∈ w.others ∧ o.kind = .building ∧ o.owner = .spouse
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 아파트는 구 소득세법이 정한 주택에 해당된다고 판단한 조치는 옳고" -/
-  a1 : w.dwelling ({ kind := .building, owner := .spouse } : Holding)
+  /-- [s8] 원문: "언제든지 소외 1 본인이 용도나 구조변경 없이 주거용으로 사용할 수 있고" -/
+  a1 : ∀ o, o ∈ w.others → o.kind = .building → w.livable o
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_single
-  have hc : Counts w ({ kind := .building, owner := .spouse } : Holding) :=
-    ⟨Or.inr (Or.inl rfl), by simpa [IsHouse] using ha.a1, by simp [hf.f3]⟩
-  intro hs
-  rcases hs with hal | ⟨o', ho', hr⟩
-  · exact hal _ hf.f4 hc
-  · have h := ho'.2.2 _ hf.f4 hc
-    rw [← h] at hr
-    simp [TempOk, SpecialOk, MarriageOk, MergeOk] at hr
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ TwoHouseExcused w → ¬ OneHouse w := by
+  intro hx
+  obtain ⟨o, ho, hk, hw⟩ := hf.f4
+  refine not_oneHouse_of_other w ho ⟨Or.inr (Or.inl hw), ?_, by simp [hf.f3]⟩ hx
+  simp only [IsHouse, hk]
+  exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inr (Or.inl (ha.a1 o ho hk)))
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +55,11 @@ def model : World :=
   { World.base with
     lawBefore := some 6781
     decreeBefore := some 17456
-    others := [{ kind := .building, owner := .spouse }] }
+    others := [{ kind := .building, owner := .spouse }]
+    livable := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ⟨{ kind := .building, owner := .spouse }, ?_, rfl, rfl⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

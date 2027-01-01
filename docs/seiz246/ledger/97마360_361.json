@@ -110,7 +110,10 @@
    "proof": "exact Or.inl hf.f1",
    "model": "ground := some .execClaimGone\norder := some .transfer",
    "note": "항고사유가 무엇이었는지만 옮겼다. 대법원은 원심이 구법 판례를 원용한 이유 설시는 부적절하다고 하면서 결론을 수긍했다. 부적절하다고 한 설시는 쓰지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "97마360_361-2",

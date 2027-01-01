@@ -48,7 +48,7 @@ structure Assessments (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ TypeMet w := by
   refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies, Investee35, hf.f2]⟩, ?_⟩
   simp only [TypeMet, hf.f3]
-  exact ha.a1
+  exact Or.inl ha.a1
 
 #assert_no_extra_axioms partial_holding
 
@@ -75,9 +75,11 @@ namespace I2
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s14] 원문: "원고가 위 매매계약을 해제하였다는 사정만으로 그러한 행위가 구 법인세법 제20조 소정의 부당행위계산에 해당한다고 볼 수 없다 할 것이니"
+
+이 판결이 스스로 세운 법리로 증명함: default_rescission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것, 이하 ‘구 법인세법’이라고 한다) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -91,17 +93,11 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2005-07-20 선고 2004누16425 · a135] 원문: "이 사건 매매계약이 해제된 1998. 10. 15.까지"
   상급심에서 파기·배척되지 않음: 원심 인정사실(a114, a127~a128)이다. 해제일은 상고이유로 다투어지지 않았고 대법원도 해제 사실을 전제로 판단했다(s14). -/
   f5 : w.actDate = 19981015
+  /-- [s14] 원문: "소외 1 주식회사의 채무불이행으로 인하여 원고가 산본 스포렉스 등에 관한 매매계약을 해제한" -/
+  f6 : w.defaultRescission = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [원심 서울고등법원 2005-07-20 선고 2004누16425 · a144] 원문: "원고의 이 사건 매매계약 해제행위는 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것이라고 볼 수는 없다"
-  상급심이 수긍함: [s14] "같은 취지의 원심 판단은 정당하고" -/
-  a1 : ¬ ¬ w.rational
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  have _ := hf.f1
-  intro ⟨_, _, hn⟩
-  exact ha.a1 hn
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hf.f6))))
 
 #assert_no_extra_axioms holding
 
@@ -113,10 +109,10 @@ def model : World :=
     form := .other
     actDate := 19981015
     tiesFromTaxpayer := [.investee (some 1000)]
-    rational := True }
+    defaultRescission := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

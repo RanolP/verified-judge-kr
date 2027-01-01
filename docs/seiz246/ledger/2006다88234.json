@@ -724,12 +724,6 @@
    "old_note": "",
    "findings": [
     {
-     "name": "f1",
-     "src": "s9",
-     "quote": "전부명령이 제3채무자인 소외인에게 송달된",
-     "prop": "w.thirdServed = some true"
-    },
-    {
      "name": "f2",
      "src": "s9",
      "quote": "이 사건 전부명령이 확정됨에 따라",
@@ -764,21 +758,49 @@
       "quote": "같은 액수만큼 변제로 인하여 확정적으로 소멸하였다고 본 것은 정당한 판단으로 수긍할 수 있다"
      },
      "note": "제3채무자(소외 1 주식회사)에게 송달된 날이다. 원심의 기초사실(a34·a35)은 2004. 8. 13. 송달되어 2004. 8. 27. 확정되었다고 적어, [s9]의 \"전부명령 확정일인 2004. 8. 13.\"은 송달일을 잘못 부른 것임을 알 수 있다."
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "이 사건 전부명령의 집행채권은 액면금 1,950,000,000원의 약속어음금 채권인데",
+     "prop": "w.noteClaim = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "위 약속어음은 제1 여신거래약정에 기한 대여금채권의 담보로 발행, 교부된 것이어서",
+     "prop": "w.noteForDebt = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "note_cause"
+   ],
    "court_conclusion": "from_service",
    "conclusion": {
-    "src": "s10",
-    "quote": "위 전부명령이 제3채무자에게 송달된 때에 소급하여 피전부채권이 채권자에게 이전하고"
+    "src": "s11",
+    "quote": "위 약속어음금 채권에 의하여 담보되는 원인채권인 제1 여신거래약정에 기초한 대여금채권도 같은 액수만큼 변제로 인하여 확정적으로 소멸하였다고 본 것은 정당한 판단으로 수긍할 수 있다"
    },
    "status": "proved",
-   "model": "order := some .transfer\nthirdServed := some true\nfinal := some true\nclaim := some .present\nservedOn := some 20040813",
-   "note": "s9는 원심의 인정이고 대법원이 s11에서 정당하다고 수긍했다. 피전부채권의 존재는 다투어지지 않았다. 결론 구절은 법리의 꼴이며 s11이 이 법리에 비추어 원심을 수긍했다. 하급심 보강: 송달일을 원심(2006나6926)에서 가져왔다. 증명한 것은 전부명령에 따른 변제의 효과가 송달된 때 생긴다는 것까지다. 집행채권(약속어음금)이 소멸하면 원인채권인 대여금채권도 소멸한다는 법리는 규칙에 없어 증명하지 않았다.",
-   "same_case_doctrine": [],
-   "goal": "FromService w",
-   "proof": "have hs : serviceDate w = some 20040813 := by simp [serviceDate, hf.f4, hf.f6]\nexact ⟨20040813, ⟨hf.f5, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inl hf.f3⟩, hs⟩"
+   "model": "order := some .transfer\nfinal := some true\nclaim := some .present\nservedOn := some 20040813\nnoteClaim := some true\nnoteForDebt := some true",
+   "note": "s9는 원심의 인정이고 대법원이 s11에서 정당하다고 수긍했다. 피전부채권의 존재는 다투어지지 않았다. 결론 구절은 법리의 꼴이며 s11이 이 법리에 비추어 원심을 수긍했다. 하급심 보강: 송달일을 원심(2006나6926)에서 가져왔다. 증명한 것은 전부명령에 따른 변제의 효과가 송달된 때 생긴다는 것까지다. 집행채권(약속어음금)이 소멸하면 원인채권인 대여금채권도 소멸한다는 법리는 규칙에 없어 증명하지 않았다. 2027-01 점검: 앞의 목표(FromService)는 다툰 점(원인채권의 소멸)을 말하지 않아 결론 문장 s11과 같은 목표로 올렸다.",
+   "same_case_doctrine": [
+    "note_cause"
+   ],
+   "goal": "CauseDebtPaidOn w 20040813",
+   "proof": "have hs : serviceDate w = some 20040813 := by simp [serviceDate, hf.f4, hf.f6]\nexact ⟨⟨⟨hf.f5, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inl hf.f3⟩, hs⟩, hf.f7, hf.f8⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민사집행법",
+      "article": "제231조 본문",
+      "quote": "전부명령이 확정된 경우에는 전부명령이 제3채무자에게 송달된 때에 채무자가 채무를 변제한 것으로 본다",
+      "file": "kr/민사집행법/법률.md",
+      "promulgation": "6627"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

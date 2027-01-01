@@ -216,15 +216,19 @@
    "assessments": [],
    "goal": "RepeatSubject w",
    "doctrines_used": [
-    "prior_count"
+    "prior_unconvicted"
    ],
    "status": "proved",
    "proof": "refine Or.inl ⟨?_, 2, hf.f2, by decide⟩\nsimp [Era2011, byVersion, hf.f1]",
    "model": "actDate := some 20170227\npriorDrunk := some 2",
    "note": "목표는 약한 목표 RepeatSubject w다. Repeat w에 필요한 이번 음주운전(농도 0.177%, 승용차, 운전)은 공소사실 요지(s21)에만 있고 법원의 인정사실 구절이 없어 증명하지 않았다.",
    "same_case_doctrine": [
-    "prior_count"
-   ]
+    "prior_unconvicted"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 이유가 유죄판결이 확정되지 않은 위반도 ‘2회 이상 위반한 사람’의 횟수에 드는지 하나뿐이다(s24~s27)."
+   }
   }
  ]
 }

@@ -23,10 +23,10 @@ namespace I1
 법원의 결론: 중과하지 않는다
 [s13] 원문: "같은 취지에서 등록세 중과세대상이 아니라고 본 원심판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: fixed_asset_use
+이 판결이 스스로 세운 법리로 증명함: loan_recovery
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -34,7 +34,8 @@ structure Findings (w : World) : Prop where
   f2 : w.decreeBefore = some 11751
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.decreeAsOf = none
-  /-- [m1] 원문: "지방세법 제138조 제1항 제3호" -/
+  /-- [원심 대구고등법원 1985-06-21 선고 85구121 · a11] 원문: "지방세법 제138조 제1항 제3호"
+  상급심에서 파기·배척되지 않음: 처분의 경위·인정사실이고 상고심에서 다투어지지 않았다. -/
   f4 : w.basis = .metroCorp
   /-- [s13] 원문: "등록세 중과세대상이 아니라고 본 원심판단은 정당하고" -/
   f5 : w.tax = .registration
@@ -47,13 +48,18 @@ structure Findings (w : World) : Prop where
   /-- [원심 대구고등법원 1985-06-21 선고 85구121 · a8] 원문: "같은해 11.2. 원고 명의로 소유권이전등기를 경료하고"
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
   f8 : w.regDate = some 19841102
+  /-- [s13] 원문: "이 사건 부동산에 근저당권설정등기를 받고 그 판시와 같은 금전을 대여하였다가 채무자가 원리금을 변제하지 않아 근저당권 실행에 의하여 이를 경락취득한 것" -/
+  f9 : w.usePurpose = some .loanRecovery
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고법인이 그 사업에 사용하기 위하여 취득한 것이라고 볼 수 없으므로" -/
-  a1 : ¬ w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
+  have hno : ¬ OwnUse w := by
+    simp only [OwnUse, hf.f9, UseQualifies]
+    rintro ⟨_, h, _⟩
+    rcases h with h | ⟨t, ht, hlt⟩
+    · simp [decreeLacks, hf.f2] at h
+    · simp [taxDate, hf.f5, hf.f8] at ht
+      subst ht
+      exact absurd hlt (by decide)
   have hna : ¬ AfterScope w := by
     intro h
     rcases h with ⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, _, _, h⟩ | ⟨_, _, _, h⟩
@@ -62,8 +68,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
       cases h2
     · have h1 := h.1
       simp [decreeHas, hf.f2] at h1
-    · exact ha.a1 h
-    · exact ha.a1 h
+    · exact hno h
+    · exact hno h
   refine not_heavy_of_not_scope w hf.f4 (fun hs => hs.elim hna (fun hb => ?_))
   obtain ⟨⟨e, a, he, ha', hlt⟩, _⟩ := hb
   rw [hf.f6.2.1] at he
@@ -81,10 +87,11 @@ def model : World :=
     eventDate := some 19791126
     eventPlace := some .daegu
     acqDate := some 19840816
-    regDate := some 19841102 }
+    regDate := some 19841102
+    usePurpose := some .loanRecovery }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

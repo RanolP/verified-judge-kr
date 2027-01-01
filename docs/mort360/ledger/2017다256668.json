@@ -249,7 +249,8 @@
      "name": "a1",
      "src": "s31",
      "quote": "원고가 신청일까지의 부대채권액만 배당받겠다는 의사를 명확하게 표시하였다는 등의 특별한 사정이 있다고 보기 어렵다",
-     "prop": "¬ w.accessoryWaived"
+     "prop": "¬ w.accessoryWaived",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -262,7 +263,10 @@
    ],
    "goal": "AccessoryThroughDividend w",
    "proof": "exact ⟨⟨_, hf.f1, trivial⟩, hf.f2, hf.f5, hf.f6, ha.a1⟩",
-   "note": "부대채권의 범위만 증명한다. 압류명령의 제3채무자 송달일이 적혀 있지 않아 제때 행사했다는 것(SubrogationPriority)은 증명하지 않았고, 상고이유로 다투어지지도 않았다."
+   "note": "부대채권의 범위만 증명한다. 압류명령의 제3채무자 송달일이 적혀 있지 않아 제때 행사했다는 것(SubrogationPriority)은 증명하지 않았고, 상고이유로 다투어지지도 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

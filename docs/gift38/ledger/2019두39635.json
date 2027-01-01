@@ -224,11 +224,11 @@
    "old_note": "원심은 2015년 증여분 처분이 무효인 2014년 개정 상증세법 시행령 제31조 제6항을 근거로 한 것이어서 위법하다고 하고, 그 취소로 감소되는 재차증여 재산가액을 반영하여 2016년 증여분 중 정당세액 초과 부분도 위법하다고 판단하였다. 대법원은 이를 수긍하여 피고의 상고를 기각하였다.",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_25195"
    ],
    "conclusion": {
     "src": "s22",
-    "quote": "위와 같은 원심판단에 상고이유 주장과 같이 위임입법의 한계"
+    "quote": "원심판결 이유를 앞서 본 법리 등에 비추어 살펴보면, 위와 같은 원심판단에 상고이유 주장과 같이 위임입법의 한계, 2014년 개정 상증세법 제41조의 적용범위 등에 관한 법리오해 등의 잘못이 없다."
    },
    "findings": [
     {
@@ -249,7 +249,12 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 25195",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "void_25195"
+   ]
   },
   {
    "id": "2019두39635-2",
@@ -257,7 +262,9 @@
    "old_expect": "unlawful",
    "old_note": "원심은 2016년 증여분 처분(정당세액 범위 내)이 적법하다고 하였다. 대법원은 직권으로, 증여일 당시 2016년 개정 상증세법 시행령 제34조의4가 시행되지 않았고(부칙상 시행 이후 증여분부터 적용) 당시 시행되던 2014년 개정 시행령 제31조 제6항은 무효이므로, 이 처분은 제45조의5에 관한 시행령이 마련되지 않은 상태에서 일부 요건을 시행령에 위임",
    "court_conclusion": "unlawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_decree_no_tax"
+   ],
    "conclusion": {
     "src": "s36",
     "quote": "조세법률주의의 원칙이나 소급과세금지의 원칙 등에 비추어 위법"
@@ -281,7 +288,12 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact absurd (h.deemedDecree hf.f1 20160101 hf.f2) (by decide)",
    "model": "basis := some .specificCorpDeemed\ngiftDate := some 20160101",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "no_decree_no_tax"
+   ]
   }
  ]
 }

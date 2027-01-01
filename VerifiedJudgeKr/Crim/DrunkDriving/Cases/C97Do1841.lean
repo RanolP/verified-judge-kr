@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s11] 원문: "도로교통법이 규정하고 있는 도로상에서의 주취중운전에 해당한다고 볼 수 없을 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: street_parking
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -66,6 +68,8 @@ namespace I2
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s15] 원문: "피고인의 위 행위가 음주측정거부행위에 해당하지 아니한다고 판단하였는바, 원심의 위와 같은 인정과 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: street_parking
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -85,12 +89,7 @@ structure Findings (w : World) : Prop where
   /-- [m8] 원문: "도로교통법 제41조" -/
   f7 : w.citesArt41 = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "경찰공무원이 이러한 상황하에서 음주측정을 요구한 것은 교통안전과 위험방지를 위하여 필요하다고 인정되는 경우에 해당한다고 할 수 없으므로" -/
-  a1 : ¬ w.safetyNeed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Refusal w := by
   refine not_refusal_of_not_place w ?_
   simp [PlaceOk, OffRoadIncluded, OnRoad, byVersion, hf.f1, hf.f2, hf.f7, hf.f5]
 
@@ -105,8 +104,8 @@ def model : World :=
     response := some .refused
     citesArt41 := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

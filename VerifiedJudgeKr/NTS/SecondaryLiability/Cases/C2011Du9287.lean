@@ -44,12 +44,14 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.controlsMgmt
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w → w.principalCovered := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ExerciseShown w → Obligor39 w → w.principalCovered := by
+  intro hs h
   cases h with
   | unlimited h => simp [hf.f2] at h
-  | pre1993 hv _ => simp [Pre1993, hf.f1] at hv
+  | pre1993 hv _ _ => simp [Pre1993, hf.f1] at hv
   | largest1994 hv _ _ _ => simp [Y1994, hf.f1] at hv
+  | largestShown1994 hv _ _ _ => simp [Y1994, hf.f1] at hv
+  | exerciseShown1999 _ _ h => exact absurd h hs
   | control1994 hv _ _ => simp [Y1994, hf.f1] at hv
   | household1994 hv _ _ _ => simp [Y1994, hf.f1] at hv
   | officer1994 hv _ _ => simp [Y1994, hf.f1] at hv

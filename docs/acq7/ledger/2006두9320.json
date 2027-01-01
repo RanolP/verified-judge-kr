@@ -143,7 +143,10 @@
    "model": "subject := .property\ncause := .statutoryTrust",
    "same_case_doctrine": [
     "union_trust"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

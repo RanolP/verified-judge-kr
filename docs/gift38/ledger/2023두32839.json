@@ -194,7 +194,7 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "원고 2에게 증여세",
+     "quote": "불공정합병이 이루어졌으며, 그 과정에서 원고 회사의 주주인 비케이건설이 삼아디엔씨의 주주인 원고 2와 소외인에게 이익을 분여하였다는 이유로 부당행위계산 부인 규정에 따라 분여이익을 익금산입하여 2018. 10. 1. 원고 회사에 대하여 2016 사업연도 법인세 230,974,390원(가산세 포함)을 경정·고지하고, 소외인에게 소득금액 213,678,522원, 원고 2에게 소득금액 96,135,695원을 각 상여로 소득처분하고 원고 회사에 관련 소득금액변동통지를 하였으며, 같은 날 피고 세종세무서장은 원고 2에게 증여세 168,239,240원",
      "prop": "w.basis = some .merger"
     },
     {
@@ -219,12 +219,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .merger\ngiftDate := some 20161001\npriorMergerOn := some 20150904\nusedThreeYearAvg := true",
-   "same_case_doctrine": [
-    "no_three_year_avg"
-   ],
    "goal": "w.exceptional ∨ ¬ Lawful w",
    "proof": "by_cases he : w.exceptional\n· exact Or.inl he\n· exact Or.inr fun h => he (h.profitBasis ⟨hf.f1, _, hf.f2, by decide, by decide, _, hf.f3, by decide, by decide⟩ hf.f4)",
-   "note": "증여세 처분에 관한 것이다(법인세 처분은 같은 산식을 준용한다). 법리가 남긴 \"특별한 사정이 없는 한\"은 목표에 남겼다. 원심이 그 부재를 따로 판단하지 않았다."
+   "note": "증여세 처분에 관한 것이다(법인세 처분은 같은 산식을 준용한다). 법리가 남긴 \"특별한 사정이 없는 한\"은 목표에 남겼다. 원심이 그 부재를 따로 판단하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s27~s28은 최근 3년간 가중평균액을 쓴 산정이 위법한지를 판단했다. 예외가 되는 특별한 사정은 주장되지도 판단되지도 않았다"
+   },
+   "same_case_doctrine": [
+    "no_three_year_avg"
+   ]
   }
  ]
 }

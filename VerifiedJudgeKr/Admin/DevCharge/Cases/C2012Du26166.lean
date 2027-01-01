@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 신탁계약에 따라 이 사건 토지에 관한 소유권이전등기를 마친 수탁자" -/
   f1 : w.position = some .registeredTrustee
 
-theorem holding (w : World) (hf : Findings w) : LiableByPosition w := by
-  exact ⟨_, hf.f1, rfl⟩
+theorem holding (w : World) (hf : Findings w) : Liable w := by
+  exact Or.inl hf.f1
 
 #assert_no_extra_axioms holding
 

@@ -49,7 +49,7 @@ def model : World :=
   { World.base with
     lawBefore := some 9916
     asset := .share
-    avoidance := True
+    purposeOverall := True
     ownerDiffers := True }
 
 theorem consistent : Findings model ∧ Assessments model := by

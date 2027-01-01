@@ -156,7 +156,11 @@
    "proof": "exact ⟨Or.inr hf.f1, fun h => h⟩",
    "same_case_doctrine": [
     "fix_per_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 이유는 다른 목적물의 매각으로 나머지 토지의 피담보채권까지 확정되었다고 본 것뿐이고(s16, s18, s19), 결론도 그것만으로는 확정되지 않는다는 것이다."
+   }
   },
   {
    "id": "2015다50637-2",
@@ -211,7 +215,10 @@
    "note": "490,000,000 − 367,501,969 = 122,498,031",
    "same_case_doctrine": [
     "max_deduct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2015다50637-3",

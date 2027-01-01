@@ -246,6 +246,12 @@
      "src": "s20",
      "quote": "피고인을 현행범으로 체포한 다음 인근의 ○○○지구대로 연행하였다",
      "prop": "w.inCustody = true"
+    },
+    {
+     "name": "f8",
+     "src": "s19",
+     "quote": "피고인에게서는 술 냄새가 나고 얼굴이 붉었고 보행상태도 다소 비틀거렸으며",
+     "prop": "w.looksSober = false"
     }
    ],
    "assessments": [
@@ -253,13 +259,15 @@
      "name": "a1",
      "src": "s24",
      "quote": "피고인에게는 당시 술에 취한 상태에서 자동차를 운전하였다고 인정할 만한 상당한 이유가 있었고",
-     "prop": "w.suspicion"
+     "prop": "w.suspicion",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s24",
      "quote": "피고인은 음주측정기에 의한 측정 요구에도 응할 의사가 없음을 객관적으로 명백하게 표시하였다고 보기에 충분하고",
-     "prop": "w.refusalClear"
+     "prop": "w.refusalClear",
+     "disputed": true
     }
    ],
    "goal": "Refusal w",
@@ -269,12 +277,17 @@
     "suspicion"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, Or.inr ⟨?_, ha.a1⟩, Or.inr ⟨?_, ha.a1⟩, Or.inr ⟨hf.f5, hf.f6, ha.a2⟩⟩\n· simp [SuspicionEra, byVersion, hf.f1]\n· simp [SuspicionGround, byVersion, hf.f1]",
+   "proof": "have hs : Suspicion w := ⟨ha.a1, fun h => by simp [SensorOnly, hf.f8] at h⟩\nrefine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, Or.inr ⟨?_, hs⟩, Or.inr ⟨?_, hs⟩, Or.inr ⟨hf.f5, hf.f6, ha.a2⟩⟩\n· simp [SuspicionEra, byVersion, hf.f1]\n· simp [SuspicionGround, byVersion, hf.f1]",
    "model": "actDate := some 20160611\nvehicle := some .automobile\noperation := some .drove\nplace := some .road\nrequest := some .sensor\nresponse := some .refused\ninCustody := true\nsuspicion := True",
    "note": "Refusal w는 본문 요건까지만 말한다. 현행범 체포의 적법성(custodyLawful)은 이 판결문이 판단하지 않아 옮기지 않았다.",
    "same_case_doctrine": [
     "sensor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "목표가 담지 않는 불처벌 사유 가운데 위법한 체포와 신체 이상은 상고심에서 주장도 판단도 없고(s9~s26), 불응 의사의 명백성은 a2로 판단됐다. 결론 문장(s24)은 구성요건 해당을 말한다."
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]"
   }
  ]
 }

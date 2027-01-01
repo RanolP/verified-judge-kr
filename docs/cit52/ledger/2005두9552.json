@@ -1345,7 +1345,7 @@
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .other\ntiesFromTaxpayer := [.investee (some 1000)]\nbenefitConferred := True",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies, Investee35, hf.f2]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "refine ⟨Or.inl ⟨.investee (some 1000), by simp [hf.f4], by simp [TieQualifies, Investee35, hf.f2]⟩, ?_⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a1"
    },
    "note": "[하급심 보강] 특수관계는 원심 인정 출자관계(f4)에서 Related w를 끌어낼 수 있게 되어 판단 전제(Related w)를 뺐다. 이익 분여는 대법원이 수긍한 원심 판단으로 받았다. 경제적 합리성 결여 구절이 없어 미증명으로 둔다.",
    "same_case_doctrine": []
@@ -1400,31 +1400,31 @@
       "how": "undisturbed",
       "note": "원심 인정사실(a114, a127~a128)이다. 해제일은 상고이유로 다투어지지 않았고 대법원도 해제 사실을 전제로 판단했다(s14)."
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "a144",
-     "quote": "원고의 이 사건 매매계약 해제행위는 건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 것이라고 볼 수는 없다",
-     "prop": "¬ ¬ w.rational",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s14",
-      "quote": "같은 취지의 원심 판단은 정당하고"
-     },
-     "note": "원심은 '경제적 합리성을 결한 것이라고 볼 수 없다'고만 했으므로 w.rational이 아니라 ¬ ¬ w.rational로 받았다. 대법원은 해제권 행사는 특수관계자 사이에서도 같다는 이유를 들면서 같은 취지의 원심 판단이 정당하다고 했다(s14)."
+     "name": "f6",
+     "src": "s14",
+     "quote": "소외 1 주식회사의 채무불이행으로 인하여 원고가 산본 스포렉스 등에 관한 매매계약을 해제한",
+     "prop": "w.defaultRescission = some true",
+     "note": "대법원이 기록에 의하여 직접 인정했다. 원심은 합의해제라고 했으나(a144) 대법원의 인정을 따른다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "rationality"
+    "default_rescission"
    ],
    "status": "proved",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .other\nactDate := 19981015\ntiesFromTaxpayer := [.investee (some 1000)]\nrational := True",
-   "goal": "¬ Denied w",
-   "proof": "have _ := hf.f1\nintro ⟨_, _, hn⟩\nexact ha.a1 hn",
-   "note": "[하급심 보강] 대법원 판결문만으로는 rule_gap 미증명이었다. 원심이 해제행위에 경제적 합리성이 없다고 볼 수 없다고 판단했고(a144) 대법원이 '같은 취지의 원심 판단은 정당'하다고 수긍했으므로(s14) 이를 판단 전제로 받아 증명했다. 다만 대법원이 든 이유(채무불이행 시 해제 선택권)는 규칙에 없는 법리이고, 증명은 원심의 합리성 판단에 기댄다. 대법원은 '채무불이행으로 인하여 해제', 원심은 '합의해제'라고 적었으나 해제일과 결론에는 차이가 없다. 특수관계는 원심 인정 출자관계(f4)로 대체되어 판단 전제(Related w)를 뺐다(이 증명에는 쓰이지 않는다).",
-   "same_case_doctrine": []
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .other\nactDate := 19981015\ntiesFromTaxpayer := [.investee (some 1000)]\ndefaultRescission := some true",
+   "goal": "Excepted w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hf.f6))))",
+   "note": "원심의 합리성 판단(결론과 같은 말)을 전제로 받던 증명을, 대법원이 s14에서 스스로 말한 법리와 인정사실로 바꾸었다. 해제 뒤 위약금·사용이익을 공제하지 않은 것은 같은 판결이 부당행위계산이라고 했다(s12, 다른 쟁점).",
+   "same_case_doctrine": [
+    "default_rescission"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ],
  "lower_sources": [

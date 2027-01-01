@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s16] 원문: "같은법시행령 제102조 제2항 소정의 등록세 중과대상이라고 볼 수는 없다고 할 것이다."
+
+이 판결이 스스로 세운 법리로 증명함: other_purpose_acquisition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "지방세법 제138조 제1항 제3호의 대도시내에서의 법인의 지점설치에 따른 부동산등기로 보고 등록세를 중과하여 이 사건 부과처분을 한 사실" -/
   f1 : w.basis = .metroCorp
@@ -45,13 +47,10 @@ structure Findings (w : World) : Prop where
   f9 : w.decreeBefore = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.decreeAsOf = none
+  /-- [s13] 원문: "원고기금 부산신용조사센타는 1984.1.19.경 운영계획안이 작성되어 1985.8.20.에 설치된 사실이 인정되는 바, 이 사건 건물은 원고기금이 부산지점의 사옥으로 사용하기 위하여 1982.9.11. 신축하여 그 해 12.20. 소유권보존등기를 마쳤던 것임은 원심확정 사실과 같으므로" -/
+  f11 : w.acqLink = some .otherPurpose
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고는 이 사건 건물을 위 부산신용조사센타의 설치와는 전혀 관계가 없이 취득한 것이 명백하다" -/
-  a1 : ¬ w.related
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_scope w hf.f1
   have hw : ¬ Within5y w := by
     intro ⟨e, a, he, ha', h1, _⟩
@@ -80,7 +79,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
       · rw [hf.f4] at he
         cases he
         exact absurd hle (by decide)
-    · exact ha.a1 hr
+    · simp [hf.f11] at hr
     · rcases hoff with hl | ⟨_, e, he, hlt⟩
       · simp [decreeLacks, hf.f9] at hl
       · rw [hf.f4] at he
@@ -97,10 +96,11 @@ def model : World :=
     eventPlace := some .busan
     propPlace := some .busan
     acqDate := some 19820911
-    regDate := some 19821220 }
+    regDate := some 19821220
+    acqLink := some .otherPurpose }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

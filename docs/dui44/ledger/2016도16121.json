@@ -143,7 +143,8 @@
      "name": "a1",
      "src": "s12",
      "quote": "피고인이 술에 취한 상태에서 자동차를 운전하였다고 인정할 만한 상당한 이유가 있다고 하기에 부족하다",
-     "prop": "¬ w.suspicion"
+     "prop": "¬ w.suspicion",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
@@ -151,9 +152,12 @@
     "suspicion"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, ha.a1]",
+   "proof": "refine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Suspicion, Art109Era, byVersion, hf.f1, hf.f2, ha.a1]",
    "model": "lawBefore := some 12917\nrequest := some .sensor\noperation := some .drove",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

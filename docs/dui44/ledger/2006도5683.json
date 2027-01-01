@@ -137,24 +137,56 @@
      "src": "s7",
      "quote": "자신의 승용차를 운전하여 집으로 귀가하다가",
      "prop": "w.operation = some .drove"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "위드마크 공식에 의한 혈중알코올농도가 겨우 0.05%에 불과한 점",
+     "prop": "∃ b, w.bac = some (.withOther (.later 50) b)",
+     "note": "혈액 측정치 0.046%에서 되돌려 셈한 값이다. 다른 자료는 단속 현장의 호흡측정치 0.053%(s7)이고, 그 수치는 증명에 필요 없어 옮기지 않았다."
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "같은 날 22:30경까지 대전 유성구 궁동에 있는 상호불상의 호프집에서 소주 4~5잔을 마신 후 자신의 승용차를 운전하여 집으로 귀가하다가 음주단속에 적발되어 같은 날 23:26경",
+     "prop": "w.sinceDrink = some 56",
+     "note": "22:30경부터 23:26경까지 56분."
+    },
+    {
+     "name": "f7",
+     "src": "s7",
+     "quote": "같은 날 23:26경 호흡식 음주측정기에 의하여 혈중알코올농도를 측정한 결과 그 수치가 0.053%로 나왔고, 이에 피고인이 혈액채취에 의한 혈중알코올농도측정을 요구하여 같은 날 23:57경 대전 소재 성심병원에서 혈액을 채취하여",
+     "prop": "w.sinceDrive = some 31",
+     "note": "적발시점 23:26경(s8)부터 23:57경까지 31분."
     }
    ],
+   "goal": "¬ DrunkDriving w",
+   "doctrines_used": [
+    "later_reading",
+    "rising_open",
+    "late_gap",
+    "slight_excess",
+    "blood_preferred"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨b, hb⟩ := hf.f5\nrefine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) ?_\nexact not_bacAtLeast_of_both w 50 b _ hb\n  (fun p => p.1 ⟨⟨56, hf.f6, by decide⟩, ⟨31, hf.f7, by decide⟩, by decide, by decide⟩) (fun p => ha.a1 p.2)",
+   "model": "actDate := some 20050829\nlawBefore := some 7545\nvehicle := some .automobile\noperation := some .drove\nbac := some (.withOther (.later 50) 53)\nsinceDrink := some 56\nsinceDrive := some 31",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "0.053%의 호흡측정결과 수치만으로는 합리적 의심을 넘는 충분한 정도로 음주운전의 입증이 있다고 볼 수는 없다",
-     "prop": "¬ OverLimit w",
-     "note": "호흡측정치 0.053%, 혈액측정치 0.046%, 역산치 0.05%는 어느 것도 법원이 운전 당시 농도로 인정하지 않았으므로 bac로 옮기지 않았다. 원심(s8)의 유죄 인정은 파기되었으므로 쓰지 않았다."
+     "quote": "처벌기준치를 겨우 0.003% 넘는 0.053%의 호흡측정결과 수치만으로는 합리적 의심을 넘는 충분한 정도로 음주운전의 입증이 있다고 볼 수는 없다",
+     "prop": "¬ w.otherOk",
+     "note": "호흡측정치에 관한 판단만 받는다. 혈액 측정치에서 되돌려 셈한 값이 증거가 될 수 없다는 것은 규칙으로 끌어낸다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "actDate := some 20050829\nlawBefore := some 7545\nvehicle := some .automobile\noperation := some .drove",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro ⟨b, hb, _⟩\nsimp [model, World.base] at hb",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "다툰 것은 0.05%(혈액 역산)와 0.053%(호흡)를 합쳐 유죄로 본 원심의 당부다. 혈액 쪽은 상승기 법리로 끌어냈고, 호흡측정치만으로도 부족하다는 s9 뒷부분은 판단 전제로 받았다."
   }
  ]
 }

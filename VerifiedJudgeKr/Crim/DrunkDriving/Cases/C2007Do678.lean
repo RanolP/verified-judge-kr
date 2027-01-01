@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 도로교통법(2005. 5. 31. 법률 제7545호로 전문 개정되기 전의 것)" -/
   f2 : w.lawBefore = some 7545
   /-- [s12] 원문: "피고인이 0.134%의 주취상태로" -/
-  f3 : w.bac = some 134
+  f3 : w.bac = some (.found 134)
   /-- [s12] 원문: "판시 승용차를 운전하여 주차장을 빠져나와" -/
   f4 : w.vehicle = some .automobile
   /-- [s12] 원문: "판시 승용차를 운전하여 주차장을 빠져나와" -/
@@ -51,10 +51,10 @@ theorem holding (w : World) (hf : Findings w) : DrunkDriving w := by
 def model : World :=
   { World.base with
     lawBefore := some 7545
-    bac := some 134
     vehicle := some .automobile
     operation := some .drove
-    place := some .partlyOnRoad }
+    place := some .partlyOnRoad
+    bac := some (.found 134) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

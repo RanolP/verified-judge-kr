@@ -239,7 +239,7 @@
    "old_note": "상고기각(피고 패소). 아버지가 2001. 8. 13.부터 원고들이 최대주주인 특정법인에 금전을 무상대부하였고 피고는 2005. 12. 9. 개정 시행령 제31조 제6항에 따라 증여재산가액을 산정하였다. 본칙이 무효인 이상 부칙 제6조도 효력이 없어 시행 전 완성분에 위 조항을 적용할 수 없다고 하여 처분이 위법하다는 원심 결론을 지지하였다(원심 이유인 소",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_18177"
    ],
    "conclusion": {
     "src": "s40",
@@ -248,15 +248,16 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s32",
-     "quote": "원고들이 특수관계자로부터 이익을 증여받은 것으로 보아",
+     "src": "s33",
+     "quote": "법시행령 제31조 제6항에 따라 그 증여재산가액을 산정하여 증여세를 부과",
      "prop": "w.basis = some .specificCorp"
     },
     {
      "name": "f2",
      "src": "s33",
      "quote": "법시행령 제31조 제6항에 따라 그 증여재산가액을 산정하여 증여세를 부과",
-     "prop": "w.decree316 = some 18177"
+     "prop": "w.decree316 = some 18177",
+     "note": "\"법시행령\"은 s11이 2003. 12. 30. 대통령령 제18177호로 개정된 영이라고 정의한다."
     }
    ],
    "assessments": [],
@@ -264,8 +265,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 18177 hf.f2 (Or.inl rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 18177",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "void_decree"
+    "void_18177"
    ]
   },
   {
@@ -275,7 +279,7 @@
    "old_note": "상고기각(피고 패소). 시행일인 2004. 1. 1. 이후 과세요건 사실이 완성된 분에 대하여도 무효인 시행령 제31조 제6항에 기초한 부과처분은 위법하다는 원심을 지지하였다. 무상대부 기간은 2004. 12. 31.까지이다.",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_18177"
    ],
    "conclusion": {
     "src": "s37",
@@ -284,15 +288,16 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s32",
-     "quote": "원고들이 특수관계자로부터 이익을 증여받은 것으로 보아",
+     "src": "s33",
+     "quote": "법시행령 제31조 제6항에 따라 그 증여재산가액을 산정하여 증여세를 부과",
      "prop": "w.basis = some .specificCorp"
     },
     {
      "name": "f2",
      "src": "s33",
      "quote": "법시행령 제31조 제6항에 따라 그 증여재산가액을 산정하여 증여세를 부과",
-     "prop": "w.decree316 = some 18177"
+     "prop": "w.decree316 = some 18177",
+     "note": "\"법시행령\"은 s11이 2003. 12. 30. 대통령령 제18177호로 개정된 영이라고 정의한다."
     }
    ],
    "assessments": [],
@@ -300,8 +305,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 18177 hf.f2 (Or.inl rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 18177",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "void_decree"
+    "void_18177"
    ]
   }
  ]

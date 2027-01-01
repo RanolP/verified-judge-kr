@@ -94,8 +94,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w
   · intro h hh
     simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hh
     rcases hh with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a2⟩, Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a2⟩), Or.inl trivial⟩
   · by_cases hd : w.accrualDate < 20070101
     · exact Or.inl ⟨by simp [Thr51, hf.f1, hd], by decide⟩
     · exact Or.inr ⟨by simpa [Thr50, hf.f1] using Nat.le_of_not_lt hd, by decide⟩

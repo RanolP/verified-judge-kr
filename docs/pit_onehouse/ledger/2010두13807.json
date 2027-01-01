@@ -357,7 +357,19 @@
     "right_sale_other_right"
    ],
    "goal": "¬ OneHouse w ∧ RightSaleDenied w",
-   "proof": "obtain ⟨ap, hl⟩ := hf.f5\nhave hap := hf.f6 { kind := .memberRight, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\nrefine ⟨?_, by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, { kind := .memberRight, approval := some 20061228 }, 20061228, by simp [hl], rfl, Or.inl rfl, hf.f3, by simp [Holding.heldAt]⟩\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .memberRight, approval := some 20061228 }\n· refine ⟨by simp [hl], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, LawOn, Holding.heldAt, hf.f1, hf.f3]\n  · intro o' ho' _\n    simpa [hl] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f4]"
+   "proof": "obtain ⟨ap, hl⟩ := hf.f5\nhave hap := hf.f6 { kind := .memberRight, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\nrefine ⟨?_, by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, { kind := .memberRight, approval := some 20061228 }, 20061228, by simp [hl], rfl, Or.inl rfl, hf.f3, by simp [Holding.heldAt]⟩\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .memberRight, approval := some 20061228 }\n· refine ⟨by simp [hl], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, LawOn, Holding.heldAt, hf.f1, hf.f3]\n  · intro o' ho' _\n    simpa [hl] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f4]",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제89조 제2항",
+      "quote": "를 보유하다가 그 주택을 양도하는 경우에는 이를 적용하지 아니한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "7837"
+     }
+    ]
+   }
   }
  ]
 }

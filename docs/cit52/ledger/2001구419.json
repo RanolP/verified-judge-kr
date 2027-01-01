@@ -250,25 +250,31 @@
      "src": "s28",
      "quote": "원고의 이 사건 신주인수는 특수관계자로부터 시가를 초과하여 자산을 고가로 매입한 경우에 해당함은 분명하다",
      "prop": "AboveAny w",
-     "note": "비교 거래가 없었다는 구절이 없어 보충적 평가액 0원에서 Market을 끌어내지 못하고 법원의 '시가 초과' 판단을 받았다."
+     "note": "비교 거래가 없었다는 구절이 없어 보충적 평가액 0원에서 Market을 끌어내지 못하고 법원의 '시가 초과' 판단을 받았다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s29",
      "quote": "건전한 사회통념이나 상관행에 비추어 경제적 합리성을 무시한 비정상적인 거래행위",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
    "doctrines_used": [
     "rationality",
-    "new_share"
+    "new_share_old"
    ],
    "status": "proved",
    "proof": "obtain ⟨r, hr, hm⟩ := hf.f4\nrefine ⟨Or.inl ⟨_, hm, Or.inl (Or.inr (Or.inl ⟨hr, by simp [decreeHas, hf.f2], Or.inr (Nat.le_trans (by decide : (19920101 : Nat) ≤ 19960723) hf.f8)⟩))⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ⟨ha.a1, Or.inl (by simp [OldLaw, hf.f1])⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\ntiesFromTaxpayer := [.investee (some 300)]\nprice := 10000\nasset := .unlistedShare\nsupplementary := some 0\nsupplementaryLawful := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨300, by decide, by simp [model, World.base]⟩, rfl, rfl, rfl, by decide⟩, ⟨⟨0, .supplementary 0 (fun c h => by simp [ComparableOk, model, World.base] at h) (Or.inl rfl) rfl trivial, by decide⟩, by simp [model, World.base]⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "[2027-01 강도] 상고심은 2002두7005다. 상고심은 경제적 합리성과 부인 대상이라는 판단을 받아들였고, 부인액의 기준인 시가를 증자 직전의 0원으로 본 것만 파기했다(대금 납입 직후의 가액이어야 한다). 이 증명은 0원(f7)을 쓰지 않는다."
   }
  ]
 }

@@ -132,7 +132,7 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "과점주주(총 발행주식의 79.67%)가 되었다는 이유로 구 지방세법 제105조 제6항을 적용하여",
+     "quote": "구 지방세법 제105조 제6항을 적용하여",
      "prop": "w.subject = .shares"
     },
     {
@@ -144,16 +144,34 @@
     {
      "name": "f3",
      "src": "s17",
-     "quote": "2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로",
-     "prop": "w.priorMax = 10000"
+     "quote": "1999. 5. 28.부터 소외 5 등에 의한 명의개서가 이루어지기 전인 2005. 5. 30.까지 본인 또는 제3자 명의로 소외 7 회사의 발행주식 전부를 보유한 1인 주주였으므로",
+     "prop": "w.priorMax = 10000",
+     "note": "명의개서(2006. 10. 31.) 전 5년 안이다. 명의신탁한 주식을 실질 주주의 것으로 셌다(s13)"
     }
    ],
    "assessments": [],
    "goal": "¬ Liable w",
-   "doctrines_used": [],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "doctrines_used": [
+    "real_shares"
+   ],
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nobtain ⟨-, -, -, -, hi, -⟩ := h\nhave h1 := hi.1\nrw [hf.f2, hf.f3] at h1\nexact absurd h1 (by decide)",
    "model": "subject := .shares\nratioAfter := 7967\npriorMax := 10000",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "real_shares"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제78조 제2항",
+      "quote": "그 이전 5년이내에 당해 과점주주가 가지고 있던 주식 또는 지분의 최고비율보다 증가되지 아니한 경우에는 그러하지 아니하다",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "19670"
+     }
+    ]
+   },
+   "note": "원심의 둘째 이유(s17: 5년 안의 최고비율보다 늘지 않았다)로 증명했다. 첫째 이유(양도담보의 반환은 주식의 취득이 아니다, s16)는 쓰지 않았다."
   }
  ]
 }

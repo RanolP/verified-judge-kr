@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고는 원고의 업무에 사용하기 위하여 이를 취득한 것이 아니라 불량채권의 회수방편으로 이를 일시취득한 것이므로" -/
-  a1 : ¬ w.ownUse
+  a1 : ¬ OwnUse w
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -420,7 +420,7 @@
    "unproved_reason": "규칙상 1999년 이후 신주 고가인수는 특수관계자인 다른 주주에게 분여한 이익(benefitToRelated)이 없어야 ¬ Denied가 된다. 판결문은 제1호(고가매입)를 적용할 수 없다고만 했고, 제8호 나목의 이익 분여가 없었다고 말하는 구절이 없다. 법원의 결론은 '제1호를 적용한 처분이 위법'이고 이는 부분 증명(구법이 아니며, 유형에 해당하려면 이익 분여가 있어야 한다)으로만 옮겼다. 원심(2012누5451) 판결문에도 특수관계자인 다른 주주에게 분여한 이익이 없었다고 인정한 구절은 없다(원심은 제1호 적용이 위법하다는 이유만으로 취소하고 나머지 주장은 판단하지 않았다, a44). 원심의 처분 경위에서 거래일, 1주당 인수가액, 수량, 원고의 출자비율은 인정사실로 더했으나, 신주의 시가는 원고 신고액(2,317원)과 피고 산정액(499원)만 있고 법원이 인정한 시가가 없으며, 원고 자신의 출자분만으로는 이 시행령(제19891호 개정 전)에서 Related w가 나오지 않는다.",
    "partial": {
     "goal": "¬ OldLaw w ∧ (TypeMet w → w.benefitToRelated)",
-    "proof": "refine ⟨by simp [OldLaw, hf.f1], fun ht => ?_⟩\nsimp only [TypeMet, hf.f3] at ht\nrcases ht.2 with h | h\n· simp [OldLaw, hf.f1] at h\n· exact h.2"
+    "proof": "refine ⟨by simp [OldLaw, hf.f1], fun ht => ?_⟩\nsimp only [TypeMet, hf.f3] at ht\nrcases ht.2 with h | h\n· simp [OldLaw, hf.f1] at h\n· exact h.2.1"
    },
    "model": "lawBefore := some 7838\ndecreeBefore := some 19891\nform := .newShare\nactDate := 20041025\nprice := 5000\nqty := 3000000\ntiesFromTaxpayer := [.investee none 534]",
    "same_case_doctrine": [

@@ -112,11 +112,15 @@
    "proof": "simp [AcquirerStanding, hf.f1]",
    "model": "kind := some .keun\nparty := some .junior",
    "doctrines_used": [
-    "acquirer"
+    "acquirer_junior"
    ],
    "same_case_doctrine": [
-    "acquirer"
-   ]
+    "acquirer_junior"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 이유는 후순위근저당권자를 제364조의 제3취득자로 본 것이고(s8~s10), 제469조의 변제로서의 효력은 정하지 않았다(s9)."
+   }
   }
  ]
 }

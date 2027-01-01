@@ -114,24 +114,38 @@
      "src": "whole",
      "quote": "",
      "prop": "w.lawBefore = none"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인의 이 사건 범행당시의 혈중알콜농도는 0.021퍼센트(혈액 1밀리리터에 대하여 알콜이 0.21밀리그램)로 계산되므로",
+     "prop": "∃ v b, w.bac = some (.withOther (.widmark 21 v) b)",
+     "note": "검사가 내세우는 위드마크 계산법으로 원심이 낸 값이고 대법원이 s10에서 수긍했다. 피고인에게 가장 유리한 수치를 넣었는지는 적혀 있지 않다. 다른 자료는 0.05% 이상이었다는 검찰 수사보고서(s10)다."
     }
    ],
+   "goal": "¬ DrunkDriving w",
+   "doctrines_used": [
+    "widmark_short"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨v, b, hv⟩ := hf.f3\nhave hn : ∀ t, 21 < t → ¬ BacAtLeast w t := fun t ht =>\n  not_bacAtLeast_of_both w t b _ hv (fun p => absurd p.1 (by omega)) (fun p => ha.a1 p.2)\nintro ⟨_, ho⟩\nrcases ho with h | h\n· exact hn 50 (by decide) h.2\n· exact hn 30 (by decide) h.2",
+   "model": "bac := some (.withOther (.widmark 21 false) 50)",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
    "assessments": [
     {
      "name": "a1",
      "src": "s10",
-     "quote": "같은법시행령 제31조에 규정된 술에 취한 상태(혈액 1밀리리터에 대하여 알콜이 0.5밀리그램 이상)에 있었다는 점에 부합되는 수원지방검찰청 검찰주사보 손석락 작성의 수사보고서의 기재는 믿을 수 없고 달리 이점을 인정할 증거가 없다고 판단하였는바, 관계증거와 기록에 의하면 원심의 이와 같은 인정 판단은 정당한 것으로 수긍이 되고",
-     "prop": "¬ OverLimit w",
-     "note": "0.021%(s8)는 '검사가 내세우는 위드마크식 계산법에 따라 추정하여 보더라도'라는 가정적 계산이어서 법원이 인정한 운전 당시 농도(w.bac)로 옮기지 않았다."
+     "quote": "수사보고서의 기재는 믿을 수 없고 달리 이점을 인정할 증거가 없다고 판단하였는바, 관계증거와 기록에 의하면 원심의 이와 같은 인정 판단은 정당한 것으로 수긍이 되고",
+     "prop": "¬ w.otherOk",
+     "note": "수사보고서를 믿을 수 없다는 판단만 받는다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "계산값 0.021%가 기준치에 못 미친다는 것은 규칙으로 끌어내고, 0.05% 이상이었다는 검찰 수사보고서를 배척한 부분(s10)만 판단 전제로 받는다."
   },
   {
    "id": "90도720-2",
@@ -177,7 +191,7 @@
     "proof": "exact fun h => ha.a1 h.2"
    },
    "model": "",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]",
    "same_case_doctrine": [],
    "note": "검토: 원심 판단을 옮긴 s9의 \"측정에 응하지 아니할 당시\"는 공소사실의 시점을 가리키는 구절일 뿐 법원이 측정 불응 사실을 인정한 구절이 아니어서(무죄 판결) w.response 전제를 뺐다."
   }

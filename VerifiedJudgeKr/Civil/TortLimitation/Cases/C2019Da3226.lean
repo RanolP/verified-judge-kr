@@ -21,20 +21,19 @@ namespace I4
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s32] 원문: "피고의 소멸시효 완성 주장을 받아들이지 않는 결론은 이와 같은 이유에서 받아들일 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: forced_labor_bar
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고들이 이 사건 소를 제기한 2013. 2. 14." -/
   f1 : w.claimDate = some 20130214
+  /-- [s15] 원문: "강제동원 피해자의 일본 기업에 대한 위자료청구권" -/
+  f2 : w.forcedLabor = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s30] 원문: "원고들에게는 2018년 전원합의체 판결이 선고될 때까지 피고를 상대로 객관적으로 권리를 사실상 행사할 수 없는 장애사유가 있었다고 봄이 상당하다" -/
-  a1 : w.barLiftedOn 20181030
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  refine Or.inr (Or.inr ⟨20181030, 20130214, Or.inl ha.a1, hf.f1, ?_⟩)
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
+  refine Or.inr (Or.inr ⟨20181030, 20130214, relief_of_ruled (.forcedLabor hf.f2 rfl), hf.f1, ?_⟩)
   exact .within6 (by decide) (by decide)
 
 #assert_no_extra_axioms holding
@@ -43,10 +42,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarr
 def model : World :=
   { World.base with
     claimDate := some 20130214
-    barLiftedOn := fun d => d = 20181030 }
+    forcedLabor := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

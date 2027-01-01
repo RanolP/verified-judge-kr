@@ -38,11 +38,11 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "주주명부에 원고들 명의로 등재를 마쳤다" -/
   f5 : w.record = .shareRegister
 
-theorem holding (w : World) (hf : Findings w) : Repeated w := by
-  have _ := hf.f4
+theorem holding (w : World) (hf : Findings w) : ¬ w.severed → Repeated w := by
+  intro hs
   refine Or.inl ?_
   simp only [hf.f2]
-  exact Or.inl hf.f3
+  exact ⟨Or.inl hf.f3, hs⟩
 
 #assert_no_extra_axioms holding
 

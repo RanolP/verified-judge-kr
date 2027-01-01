@@ -37,9 +37,9 @@ structure Findings (w : World) : Prop where
   f4 : [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }].Sublist w.holders
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Pre1993 w → Obligor39 w := by
-  intro hp
-  refine .pre1993 hp ⟨Or.inl hf.f3, [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }], hf.f4, ⟨{ rel := .self, bp := 4625 }, by simp, rfl⟩, ?_, Or.inl ⟨by simp [Thr51, hf.f1, hf.f2], by simp [bpSum]⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : Pre1993 w → ¬ w.extraordinary → Obligor39 w := by
+  intro hp hx
+  refine .pre1993 hp ⟨Or.inl hf.f3, [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }], hf.f4, ⟨{ rel := .self, bp := 4625 }, by simp, rfl⟩, ?_, Or.inl ⟨by simp [Thr51, hf.f1, hf.f2], by simp [bpSum]⟩⟩ hx
   intro h hh
   simp at hh
   rcases hh with rfl | rfl | rfl

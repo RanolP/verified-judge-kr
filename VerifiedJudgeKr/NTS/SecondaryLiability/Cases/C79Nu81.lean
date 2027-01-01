@@ -25,19 +25,22 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f1 : w.lawBefore = none
   /-- [s14] 원문: "1975.12.31 현재 원고들 소유 주식금액의 합계액이 금 6,099,000원" -/
-  f2 : w.role = .shareholder
+  f1 : w.role = .shareholder
+  /-- [s14] 원문: "1975 사업연도가 1975.1.1 부터 그해 12.31까지 간이고" -/
+  f2 : w.periodEnd = some 19751231
   /-- [s14] 원문: "1975.12.31 현재 원고들 소유 주식금액의 합계액이 금 6,099,000원으로서 위 회사의 발행주식 총액 금 15,950,000원의 약 38.2퍼센트에 지나지 아니하는 사실" -/
-  f3 : w.holders = [{ rel := .self, bp := 3820 }]
+  f3 : w.accrualDate = 19751231 → ∃ a b c r s, w.holders = [{ rel := .self, bp := a }, { rel := r, bp := b }, { rel := s, bp := c }] ∧ a + b + c ≤ 3824
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
-  apply not_liable39_of_not_obligor
-  refine not_obligor_of_not_majority w (by simp [hf.f2]) (not_majority_of_total w ?_)
-  rw [hf.f3]
+  intro hl
+  have hacc := hl.2.2.2.2.1.1 _ hf.f2
+  obtain ⟨a, b, c, r, s, hh, hle⟩ := hf.f3 hacc
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_total w ?_) hl.2.2.2.1
+  rw [hh]
   intro h
-  rcases h with ⟨_, h⟩ | ⟨_, h⟩ <;> simp [bpSum] at h
+  simp [bpSum, ThresholdMet] at h
+  omega
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +48,12 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 3820 }] }
+    accrualDate := 19751231
+    periodEnd := some 19751231
+    holders := [{ rel := .self, bp := 1274 }, { rel := .other, bp := 1275 }, { rel := .other, bp := 1275 }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, fun _ => ⟨1274, 1275, 1275, .other, .other, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

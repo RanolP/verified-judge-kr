@@ -156,7 +156,10 @@
     "aiding_reproduction"
    ],
    "note": "[s10]은 제1점(상습성) 판단의 사정이다. 방조 부분([s13])은 원심 사정을 적지 않고 수긍만 했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

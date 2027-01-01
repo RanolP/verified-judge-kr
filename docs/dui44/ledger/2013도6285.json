@@ -199,23 +199,45 @@
      "src": "s11",
      "quote": "이후 피고인은 운전을 시작하여 02:08경까지 운전을 하였고",
      "prop": "w.operation = some .drove"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
+     "src": "s11",
+     "quote": "경찰로부터 호흡측정을 받았는데, 그 혈중알코올농도는 0.080%로 측정된 사실, ③ 이에 피고인이 채혈측정을 요구하여 02:43경 서울성북성심의원에서 채혈이 이루어졌으며, 감정의뢰를 받은 국립과학수사연구원의 감정결과에 의한 혈중알코올농도는 0.201%로 측정된 사실",
+     "prop": "w.bac = some (.withOther (.later 201) 80)",
+     "note": "혈액 측정치 0.201%와 호흡측정치 0.080%. 0.080%는 0.2%에 못 미친다."
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "피고인은 2012. 7. 8. 01:45경까지 ‘○○국수’에서 안주와 함께 소주 4잔 정도를 마신 사실, ② 이후 피고인은 운전을 시작하여 02:08경까지 운전을 하였고",
+     "prop": "w.sinceDrink = some 23",
+     "note": "01:45경부터 02:08경까지 23분."
+    },
+    {
+     "name": "f5",
      "src": "s14",
-     "quote": "실제 운전 시점의 혈중알코올농도가 위 처벌기준치를 초과하였다고 단정할 수는 없다고 할 것이다",
-     "prop": "¬ ∃ b, w.bac = some b ∧ 200 ≤ b",
-     "note": "운전 당시 농도가 0.2% 이상이라고 인정할 수 없다는 증명력 판단이다. 증명력 판단을 원자 사실로 푸는 규칙이 없어 판단 전제로 받았다(Rules.lean 머리말이 ¬ OverLimit w를 받는 것과 같은 방식). 목표 ¬ Tier w 200과 한 걸음 거리이므로 검토가 필요하다."
+     "quote": "운전을 종료한 때로부터 35분이 경과한 시점에서 측정된",
+     "prop": "w.sinceDrive = some 35"
     }
    ],
    "goal": "¬ Tier w 200",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "later_reading",
+    "rising_open",
+    "late_gap",
+    "slight_excess"
+   ],
    "status": "proved",
-   "proof": "exact fun h => ha.a1 h.2.2",
-   "model": "actDate := some 20120708\noperation := some .drove",
-   "same_case_doctrine": []
+   "proof": "exact fun h => not_bacAtLeast_of_both w 200 80 (.later 201) hf.f3\n  (fun p => p.1 ⟨⟨23, hf.f4, by decide⟩, ⟨35, hf.f5, by decide⟩, by decide, by decide⟩) (fun p => absurd p.1 (by decide)) h.2.2",
+   "model": "actDate := some 20120708\noperation := some .drove\nbac := some (.withOther (.later 201) 80)\nsinceDrink := some 23\nsinceDrive := some 35",
+   "same_case_doctrine": [
+    "later_reading"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   },
   {
    "id": "2013도6285-2",

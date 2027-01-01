@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s8] 원문: "이 사건 토지 및 건물에 관한 위 각 등기는 법 제138조 제1항 제3호의 등록세 중과대상인 지점 설치에 따른 부동산등기에 해당하지 않는다고 판단하였는바, 살펴보니 원심의 위와 같은 인정 및 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: other_purpose_acquisition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 5615
@@ -41,19 +43,16 @@ structure Findings (w : World) : Prop where
   f7 : w.eventDate = some 19960116
   /-- [s8] 원문: "1996. 1. 24. 관할세무서에 사업자등록을 하여" -/
   f8 : w.branchRegistered = some true
+  /-- [s8] 원문: "원고는 이 사건 토지 및 건물을 분양 목적으로 취득하였으나 그 중 이 사건 목욕장을 소외 1에게 분양할 수 없게 되자 그 목욕장시설을 유지하기 위하여 다른 사람에게 분양할 때까지 한시적으로 이 사건 목욕장에서 목욕장업을 운영하고자 지점을 설치한 것" -/
+  f9 : w.acqLink = some .otherPurpose
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 토지 및 건물의 취득과 지점의 설치 사이에 관련성을 인정할 수 없고" -/
-  a1 : ¬ w.related
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_scope w hf.f3
   intro hs
   rcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩ | ⟨_, hoff, _⟩) | ⟨_, hb⟩
   · rw [hf.f4] at ht
     cases ht
-  · exact ha.a1 hr
+  · simp [hf.f9] at hr
   · rcases hoff with hl | ⟨t, ht, hlt⟩
     · simp [decreeLacks, hf.f2] at hl
     · simp [taxDate, hf.f4, hf.f6] at ht
@@ -68,7 +67,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
     · rw [hf.f4] at ht
       cases ht
     · rcases hon with ⟨hh, _⟩ | ⟨hh, _⟩ <;> simp [decreeHas, hf.f2] at hh
-    · exact ha.a1 hr
+    · simp [hf.f9] at hr
     · rcases hoff with hl | ⟨_, e, he, hlt⟩
       · simp [decreeLacks, hf.f2] at hl
       · rw [hf.f7] at he
@@ -85,10 +84,11 @@ def model : World :=
     eventKind := .branch
     regDate := some 19951124
     eventDate := some 19960116
-    branchRegistered := some true }
+    branchRegistered := some true
+    acqLink := some .otherPurpose }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -110,26 +110,49 @@
      "name": "f4",
      "src": "s7",
      "quote": "각 1세대 1주택의 요건을 갖추고 있던 원고와 소외인이 1996. 5. 20. 혼인신고를 마친 사실",
-     "prop": "w.others = [{ owner := .spouse, how := .atMarriage }]",
-     "note": "원심 인정사실이고 대법원은 '원심이 확정한 사실관계에 의하더라도'라고 하여 그 사실인정을 전제로 판단했다(파기 사유는 양도시기에 관한 법리오해). 판결문이 인정한 다른 주택은 혼인한 배우자(소외인)가 혼인 전부터 가진 1주택 하나다. 그 주택의 취득일·처분일은 판결문에 없다."
-    }
-   ],
-   "assessments": [
+     "prop": "∃ a, w.others = [{ owner := .spouse, how := .atMarriage, acquired := a }] ∧ ∀ d, a = some d → d ≤ 19960520",
+     "note": "원심 인정사실이고 대법원은 '원심이 확정한 사실관계에 의하더라도'라고 하여 그 사실인정을 전제로 판단했다(파기 사유는 양도시기에 관한 법리오해). 판결문이 인정한 다른 주택은 배우자(소외인)가 혼인 전부터 가진 1주택 하나다. 취득일은 판결문에 없어 혼인한 날 이전이라는 것만 적었다."
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s9",
-     "quote": "이 사건 대지의 양도일은 대금청산일인 1997. 8. 2.이라 할 것이고",
-     "prop": "w.transfer = some 19970802",
-     "note": "양도시기가 쟁점이었고 법원이 구 법 제98조, 시행령 제162조 제1항을 적용해 정한 날이다. 인정사실이 아니라 법원의 판단으로 받는다."
+     "quote": "1997. 8. 2. 소외 조합으로부터 위 매매잔금을 지급받아 그 대금청산을 하였다는 것이므로",
+     "prop": "w.settledOut = some 19970802",
+     "note": "원심이 확정한 사실(s7에도 있다)이다. 이 날이 양도일이라는 것은 전제로 받지 않고 규칙(시행령 제162조 제1항)에서 끌어낸다."
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "PaidFirst w.settledOut w.regOut → ¬ OneHouse w.timedOut",
+   "doctrines_used": [
+    "transfer_timing"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { owner := .spouse, how := .atMarriage }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt]\n  · intro o' ho' _\n    simpa [hf.f4] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, hf.f2, hf.f3, ha.a1]",
-   "model": "lawBefore := some 5580\ndecreeBefore := some 16664\ntransfer := some 19970802\nmarriage := some 19960520\nothers := [{ owner := .spouse, how := .atMarriage }]",
-   "note": "혼인한 날(1996. 5. 20.)부터 1년(1997. 5. 20.)이 지난 1997. 8. 2.이 양도일이므로 구 시행령 제155조 제5항(영 제16664호 전, 1년)의 혼인 합가 특례가 성립하지 않고, 양도일 현재 배우자의 주택이 있어 1주택이 아니다. 이 판결은 파기환송 판결이어서 과세라는 최종 결론을 직접 말하지는 않았다. 원심이 비과세의 근거로 삼은 특례를 양도일 판단으로 배척한 것을 과세 방향의 결론으로 옮겼다(옛 추출과 같음). 양도 자산은 주택이 철거된 뒤의 대지인데, 증명에 쓰이지 않아 subject는 옮기지 않았다. 배우자 주택을 양도일 현재 보유했다는 것은 판결문에 처분 사실이 없다는 데 기댄 것이다(Holding.heldAt의 약속).",
-   "same_case_doctrine": []
+   "proof": "intro hp\nhave ht : w.timedOut.transfer = some 19970802 := settleDate_of_paidFirst hf.f5 hp\nhave hd : w.timedOut.decreeBefore = some 16664 := hf.f2\nhave hm : w.timedOut.marriage = some 19960520 := hf.f3\nobtain ⟨a, ho, ha⟩ := hf.f4\nhave ho' : w.timedOut.others = [{ owner := .spouse, how := .atMarriage, acquired := a }] := ho\ngeneralize w.timedOut = v at *\napply not_oneHouse_of_not_single\napply not_single_of_only v { owner := .spouse, how := .atMarriage, acquired := a }\n· refine ⟨by simp [ho'], ⟨Or.inr (Or.inl rfl), by simp [IsHouse], ?_⟩, ?_⟩\n  · intro t h\n    rw [ht] at h\n    cases h\n    refine ⟨?_, trivial⟩\n    cases a with\n    | none => trivial\n    | some d => exact Nat.le_trans (ha d rfl) (by decide)\n  · intro o' h _\n    simpa [ho'] using h\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, hd, hm, ht]",
+   "model": "lawBefore := some 5580\ndecreeBefore := some 16664\nsettledOut := some 19970802\nmarriage := some 19960520\nothers := [{ owner := .spouse, how := .atMarriage }]",
+   "note": "혼인한 날(1996. 5. 20.)부터 1년(1997. 5. 20.)이 지난 1997. 8. 2.이 양도일이므로 구 시행령 제155조 제5항(영 제16664호 전, 1년)의 혼인 합가 특례가 성립하지 않고, 양도일 현재 배우자의 주택이 있어 1주택이 아니다. 다툰 점(양도일이 주택 철거일인지 대금청산일인지)은 대금청산일이라는 사실과 시행령 제162조 제1항에서 끌어냈다. 목표에 붙은 가정(PaidFirst)은 대금청산 전에 소유권이전등기를 하지 않았다는 것이다(제162조 제1항 제2호). 파기환송 판결이어서 과세라는 최종 결론을 직접 말하지는 않았다. 양도 자산은 주택이 철거된 뒤의 대지인데 증명에 쓰이지 않아 subject는 옮기지 않았다.",
+   "same_case_doctrine": [
+    "transfer_timing"
+   ],
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨none, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대금청산 전에 등기를 했다는 사정은 주장도 판단도 없고(s7~s10), 대법원은 s9에서 대금청산일이 양도일이라고만 했다",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제162조 제1항",
+      "quote": "법 제98조의 규정에 의한 취득시기 및 양도시기는 다음 각호의 경우를 제외하고는 당해자산의 대금",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "15969"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제5항",
+      "quote": "1주택을 보유하고 1세대를 구성하는 자가 1주택을 보유하고 1세대를 구성하는 자와 혼인함으로써 1세대가 2주택을 보유하게 되는 경우 그 혼인한 날부터 1년 이내에 먼저 양도하는 주택은 이를 1세대 1주택으로 보아 비과세되고",
+      "via": "2000두1263 s8"
+     }
+    ]
+   }
   }
  ]
 }

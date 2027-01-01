@@ -507,7 +507,7 @@
     "src": "s20",
     "quote": "당좌대월이자율보다 높은 수익률(할인율)로 이 사건 후순위사채 등을 매입한 원고의 거래행위는 구 법 시행령 제47조 제2항 단서 소정의 금전을 대여한 경우로서 상환기한을 정하여 당좌대월이자율로 이자를 수수하기로 약정한 때에 해당한다고 봄이 상당하다"
    },
-   "note": "쟁점의 거래는 셋(삼성증권 후순위사채 17.26%, 삼성종합화학 1997. 11. 14.자 기업어음 13.42%, 삼성에버랜드 기업어음 18%)인데 World는 거래 하나만 담으므로 삼성증권 후순위사채 매입을 옮겼다. 파기환송 판결이지만 이 쟁점의 법률 판단(단서 해당)은 법원이 직접 내렸다. 2027-01 규칙 추가: 목표는 구 시행령 제47조 제2항 단서의 약정에 든다는 것까지다(약한 목표). 특수관계(s13)는 증명에 쓰지 않아 전제에서 뺐다.",
+   "note": "쟁점의 거래는 셋(삼성증권 후순위사채 17.26%, 삼성종합화학 1997. 11. 14.자 기업어음 13.42%, 삼성에버랜드 기업어음 18%)인데 World는 거래 하나만 담으므로 삼성증권 후순위사채 매입을 옮겼다. 파기환송 판결이지만 이 쟁점의 법률 판단(단서 해당)은 법원이 직접 내렸다. [2027-01 강도] 목표를 단서의 약정에 든다는 것(LoanProviso)에서 부인하지 않는다(¬ Denied)로 올렸다: 금전 대여의 시가는 구 제47조의 이자율뿐이고, 단서가 적용되면 그것은 당좌대월이자율이라 약정 이자율이 그보다 낮지 않다. 대여라는 성질 결정만 판단 전제다.",
    "findings": [
     {
      "name": "f1",
@@ -585,8 +585,9 @@
      "name": "a1",
      "src": "s10",
      "quote": "재무구조를 개선하고 시장의 지위를 강화하기 위한 자금의 대여로서 업무와 관련 없이 가지급금을 지급한 것에 해당한다고 판단한 것은 정당한 것으로 수긍이 가고",
-     "prop": "w.form = .lending",
-     "note": "후순위사채 매입을 자금의 대여로 본 것은 법적 평가다(원심 판단, 대법원 수긍). 이 쟁점에서 다툰 것은 제47조 제2항 단서의 적용이다."
+     "prop": "w.form = .lending ∧ w.moneyLoan = some true",
+     "note": "후순위사채 매입을 자금의 대여로 본 것은 법적 평가다(원심 판단, 대법원 수긍). 이 쟁점에서 다툰 것은 제47조 제2항 단서의 적용이다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -594,13 +595,17 @@
     "overdraft_agreed"
    ],
    "status": "proved",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntoBusiness := true\nfixedTerm := true\nprice := 1726\noverdraftRate := 1200\nloanDate := 19971230\nactDate := 19971230\nhigherBorrowingRate := some 2500",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntoBusiness := true\nfixedTerm := true\nprice := 1726\noverdraftRate := 1200\nloanDate := 19971230\nactDate := 19971230\nhigherBorrowingRate := some 2500\nmoneyLoan := some true",
    "same_case_doctrine": [
     "loan_proviso",
     "overdraft_agreed"
    ],
-   "goal": "LoanProviso w",
-   "proof": "refine ⟨by simp [OldDecree, hf.f2], ha.a1, ?_⟩\nsimp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]"
+   "goal": "¬ Denied w",
+   "proof": "intro ⟨_, ht, _⟩\nhave hd := hf.f2\nhave ho : OverdraftAgreed w := by\n  simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]\nsimp only [TypeMet, ha.a1.1] at ht\nrcases ht with ⟨r, hr, hlt, _⟩ | h0 | ⟨hm, _⟩\n· rw [hf.f6] at hlt\n  cases hr with\n  | electedOverdraft h1 _ => simp [Rate2011On, decreeHas, hd] at h1\n  | over5y h1 _ _ => simp [Rate2011On, decreeHas, hd] at h1\n  | weighted2011 r h1 _ _ _ => simp [Rate2011On, decreeHas, hd] at h1\n  | fallback2011 h1 _ => simp [Rate2011On, decreeHas, hd] at h1\n  | weighted2009 r _ h2 _ _ => simp [Rate2009On, decreeHas, hd] at h2\n  | overdraft2009 _ h2 _ => simp [Rate2009On, decreeHas, hd] at h2\n  | weighted2007 r _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3\n  | fallback2007 _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3\n  | higher _ _ _ _ _ _ hn _ => exact hn ho\n  | overdraft _ _ _ _ => rw [hf.f7] at hlt; omega\n· rw [hf.f6] at h0; omega\n· exact hm ha.a1.2",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ],
  "lower_sources": [

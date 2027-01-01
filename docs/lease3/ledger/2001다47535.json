@@ -152,16 +152,39 @@
      "src": "s11",
      "quote": "원고는 1999. 9. 20. 국세채권에 기한 공매절차에서 이 사건 아파트를 매수하여",
      "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "피고는 1996년경 소외인에게 1억 5,000만 원을 대여하였다가 이를 변제 받지 못하자, 1997. 11. 6. 소외인으로부터 이 사건 아파트를 임차하기로 하여",
+     "prop": "w.debtLease = true"
     }
    ],
    "assessments": [],
-   "goal": "LeaseCovered w",
-   "doctrines_used": [],
+   "goal": "DebtLeaseCovered w",
+   "doctrines_used": [
+    "debt_deposit_lease"
+   ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
-   "model": "deposit := some 115000000\nregistered := some 19971119\nrival := .auctionBuyer",
+   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f6⟩",
+   "model": "deposit := some 115000000\nregistered := some 19971119\nrival := .auctionBuyer\ndebtLease := true",
    "note": "약한 목표(LeaseCovered)만 증명했다. 대법원은 기존 채권을 보증금으로 돌려 맺은 임대차라는 사정만으로 법의 보호대상인 임차인이 아니라고 본 원심을 법리 오해로 파기했을 뿐, 피고가 원고(공매 매수인)에게 대항할 수 있다는 결론(Opposable)까지 내지는 않았고 사건을 환송했다. OppRequisites는 끌어낼 수 없다: 인도(입주)일을 말하는 인정사실 구절이 없고(s12의 '입주하여 거주하였다고 하더라도'는 원심 판단 속의 가정적 표현이며 날짜가 없다), 공매로 소멸하는 최선순위 권리(국세 압류 등)의 등기일도 없다. 통정허위표시 여부(sham)는 대법원이 '별론'으로 남겼으므로 전제하지 않았다. 임대차계약일(1997. 11. 6.)에 소외인 명의의 등기가 없었다는 사실(s8: 보존등기 1997. 12. 22., 이전등기 1998. 1. 22.)은 lessor = .nonOwner로 옮기려면 법적 평가가 필요해 옮기지 않았다. 소재지는 '고양시 덕양구'로만 적혀 site로 옮기지 않았다. 원고의 소유권이전등기일(1999. 12. 28.)은 대금 납부일이 아니어서 rivalDate로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "debt_deposit_lease"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14~s16이 판단한 것은 기존 채권을 보증금으로 돌린 임대차라는 이유로 보호 대상인 임차인이 아니라고 한 원심이 위법하다는 것뿐이다. 통정허위표시인지는 별론으로 두었고(s14) 대항력의 나머지 요건은 환송 뒤에 남겼다",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제2조",
+      "quote": "이 법은 주거용건물(이하 \"住宅\"이라 한다)의 전부 또는 일부의 임대차에 관하여 이를 적용한다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "4188"
+     }
+    ]
+   }
   }
  ]
 }

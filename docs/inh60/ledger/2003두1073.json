@@ -308,29 +308,27 @@
     {
      "name": "f6",
      "src": "s13",
-     "quote": "비상장주식 298,801주의 시가로 본 위 주식의 양도가액",
-     "prop": "∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true"
+     "quote": "비상장주식 298,801주의 시가로 본 위 주식의 양도가액에는 소외 회사의 경영권 이전에 대한 대가가 포함되어 있으므로",
+     "prop": "∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true ∧ e.withControl = true",
+     "note": "경영권 이전의 대가가 양도가액에 들어 있다는 것은 원심의 사실인정이고, 대법원이 s15에서 심리미진 주장을 배척하고 수긍했다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s13",
-     "quote": "위 주식의 양도가액에는 소외 회사의 경영권 이전에 대한 대가가 포함되어 있으므로 그 양도가액을 시가로 볼 수 없다",
-     "prop": "∀ e, e ∈ w.used → e.kind = .sale → ¬ w.sound e",
-     "note": "원심 판단이고 대법원이 s15에서 '앞서 본 법리'(s10: 경영권과 함께 양도하는 거래가격은 주식만의 객관적 교환가치를 반영하는 일반적인 시가로 볼 수 없다)에 비추어 수긍했다. 그래서 '객관적 교환가치를 적정하게 반영하지 않는다'(¬ sound)로 옮겼다. 경영권 대가가 포함되었다는 사실 자체를 담을 어휘는 없다."
-    }
-   ],
-   "goal": "¬ Lawful w",
+   "assessments": [],
+   "goal": "ControlPriceMisused w",
    "doctrines_used": [
-    "objective_value"
+    "control_sale_price"
    ],
    "status": "proved",
-   "proof": "obtain ⟨e, hu, hk, ho⟩ := hf.f6\nexact not_lawful_market_of_not_market hf.f5 hu (not_market_of_not_sound (ha.a1 e hu hk))",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 19980326\nasset := .unlistedShare\nmethod := .market\nused := [{ kind := .sale, amount := 0, date := none, own := true }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
-   "note": "양도가액의 금액과 매매계약일은 판결문에 없다. 모델의 금액 0은 임의로 둔 값이고 전제에는 금액이 없다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f5, Or.inr hf.f4, hf.f6⟩",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 19980326\nasset := .unlistedShare\nmethod := .market\nused := [{ kind := .sale, amount := 0, date := none, own := true, withControl := true }]",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩",
+   "note": "양도가액을 시가로 볼 수 없다는 판단을 전제로 받지 않고, 경영권 이전의 대가가 들어 있다는 사실과 법리(s10)에서 끌어냈다. 양도가액의 금액과 매매계약일은 판결문에 없다. 모델의 금액 0은 임의로 둔 값이고 전제에는 금액이 없다.",
+   "same_case_doctrine": [
+    "control_sale_price"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003두1073-2",

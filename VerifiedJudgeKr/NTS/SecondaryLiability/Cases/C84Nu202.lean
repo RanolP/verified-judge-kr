@@ -28,36 +28,21 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "소외 경원철강주식회사의 발행주식 10,000주중 원고는 1,500주 소외 김창갑은 4,500주의 주주임을 확정" -/
   f1 : w.role = .shareholder
   /-- [s8] 원문: "소외 경원철강주식회사의 발행주식 10,000주중 원고는 1,500주 소외 김창갑은 4,500주의 주주임을 확정한 다음 원고는 소외 원영해의 형부이며 위 김창갑은 원영해의 시숙이라는 신분관계에 있다" -/
-  f2 : w.holders = [{ rel := .self, bp := 1500 }, { rel := .other, bp := 4500 }]
+  f2 : w.holders = [{ rel := .self, bp := 1500 }, { rel := .wifeSisterHusbandBrother, bp := 4500 }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "원고와 위 김창갑이 특수관계에 있다고 할 수 없으니" -/
-  a1 : ¬ w.specialRel { rel := .other, bp := 4500 }
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  refine not_obligor_of_not_majority w (by simp [hf.f1]) ?_
-  intro ⟨hs, hsub, _, hall, ht⟩
-  have hb : ({ rel := .other, bp := 4500 } : Holder) ∉ hs := by
-    intro hm
-    cases (hall _ hm).2 with
-    | inl h => simp [RelOk] at h
-    | inr h => exact ha.a1 h
-  rw [hf.f2] at hsub
-  cases hsub with
-  | cons _ h1 =>
-    cases h1 with
-    | cons _ h2 =>
-      cases h2
-      simp [ThresholdMet, bpSum] at ht
-    | cons₂ _ h2 => exact hb (by simp)
-  | cons₂ _ h1 =>
-    cases h1 with
-    | cons _ h2 =>
-      cases h2
-      simp [ThresholdMet, bpSum] at ht
-    | cons₂ _ h2 => exact hb (by simp)
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 4500)) ?_ ?_)
+  · intro h hh hc
+    rw [hf.f2] at hh
+    simp at hh
+    rcases hh with rfl | rfl
+    · decide
+    · rcases hc.2 with hr | ha | ⟨p, r, hp, _⟩
+      · exact absurd hr (by simp [RelOk])
+      · exact absurd rfl ha.1
+      · cases hp
+  · simp [hf.f2, bpSum, ThresholdMet]
 
 #assert_no_extra_axioms holding
 
@@ -65,10 +50,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 1500 }, { rel := .other, bp := 4500 }] }
+    holders := [{ rel := .self, bp := 1500 }, { rel := .wifeSisterHusbandBrother, bp := 4500 }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -112,28 +112,29 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "정리위원회가 2009. 1. 5. 망인에 대하여 진실규명결정을 하였는데",
-     "prop": "w.debtor = .state",
-     "note": "검토 필요. '정리위원회'는 s8에서 \"피고 산하 ‘진실·화해를 위한 과거사정리위원회’(이하 ‘정리위원회’라고 한다)\"로 정의된 약칭이다. 약칭을 풀면 이 구절은 '피고 산하 과거사정리위원회가 진실규명결정을 하였다'가 되고, 시범 판결 2012다204273의 f2와 같은 방식으로 피고가 국가임을 옮겼다. s8 자체는 법리 문장이라 출처로 쓰지 않았고, 당사자 표시(s2)도 절차 문장이라 쓰지 않았다. 이 전제를 받아들이지 않으면 이 쟁점은 no_facts 미증명이 된다."
-    },
-    {
-     "name": "f3",
-     "src": "s9",
      "quote": "원고들이 2012. 1. 16. 피고를 상대로 이 사건 소를 제기함으로써 자신들의 권리를 행사한 사실",
      "prop": "w.claimDate = some 20120116"
     }
    ],
    "assessments": [],
-   "goal": "LateAfterRelief w",
+   "goal": "NoOtherBar w → ¬ DefenseBarred w",
    "doctrines_used": [
+    "abuse_types",
     "reasonable_period",
-    "truth_finding_trust"
+    "late_not_abuse"
    ],
    "status": "proved",
-   "note": "옛 값(lawful)과 같다. 판결문에 희생일(불법행위를 한 날)이 없어 Lapsed w는 증명할 수 없다. 법원이 판단한 것은 권리남용 재항변의 배척뿐이어서 요건 목표 LateAfterRelief w를 증명했다. 2009. 1. 21.경 통지(s10)는 '달리 볼 것이 아니다'라고 했으므로 옮기지 않았다.",
-   "proof": "exact ⟨20090105, 20120116, relief_of_truth_finding w _ hf.f2 hf.f1, hf.f3, by decide⟩",
-   "model": "debtor := .state\ntruthFindingDate := some 20090105\nclaimDate := some 20120116",
-   "same_case_doctrine": []
+   "note": "판결문에 희생일(불법행위를 한 날)이 없어 시효기간이 지났다는 것은 말하지 않는다. 법원이 판단한 것은 권리남용 재항변의 배척이다.",
+   "proof": "exact not_barred_of_late hf.f1 hf.f2 (by decide)",
+   "model": "truthFindingDate := some 20090105\nclaimDate := some 20120116",
+   "same_case_doctrine": [
+    "late_not_abuse"
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s10)은 항변이 권리남용에 해당된다고 볼 수 없다는 것뿐이고, 진실규명결정에 따른 신뢰(s8~s12) 말고 다른 권리남용 사유는 주장도 판단도 없다"
+   }
   }
  ]
 }

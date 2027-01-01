@@ -34,12 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s32] 원문: "피고인이 운전한 이 사건 사고차량에 탑승하여 안보수련원과 수련식당을 왕복한" -/
   f3 : w.operation = some .drove
   /-- [s47] 원문: "03:20 당시의 혈중 알코올농도를 계산하면 도로교통법상 처벌의 기준이 넘는 0.0636%{=0.012%＋0.008%×(6＋37/60)}가 됨은 계산상 분명하고" -/
-  f5 : ∃ b, w.bac = some b ∧ 63 ≤ b
+  f5 : ∃ b, w.bac = some (.found b) ∧ 63 ≤ b
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : CoveredVehicle w ∧ Driving w ∧ OverLimit w := by
   obtain ⟨b, hb, h⟩ := hf.f5
-  refine ⟨Or.inl hf.f2, Or.inl hf.f3, b, hb, Or.inl ⟨?_, by omega⟩⟩
+  refine ⟨Or.inl hf.f2, Or.inl hf.f3, overLimit_of_std05 w b ?_ hb (by omega)⟩
   simp [Std05, byVersion, hf.f1]
 
 #assert_no_extra_axioms partial_holding
@@ -50,7 +50,7 @@ def model : World :=
     actDate := some 20000719
     vehicle := some .automobile
     operation := some .drove
-    bac := some 63 }
+    bac := some (.found 63) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

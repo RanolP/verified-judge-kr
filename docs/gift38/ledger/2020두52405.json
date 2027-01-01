@@ -204,20 +204,23 @@
      "src": "s13",
      "quote": "2009. 5. 13.",
      "prop": "w.listDate = some 20090513"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s9",
      "quote": "원고들은 소외인의 자녀들로",
-     "prop": "w.related"
+     "prop": "w.giverKin = true"
     }
    ],
+   "assessments": [],
    "status": "proved",
    "goal": "ListingNewShare w",
-   "proof": "exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
-   "model": "basis := some .listing\nshareOrigin := some .giftFunded\nacquireDate := some 20051105\nlistDate := some 20090513\nrelated := True",
+   "proof": "exact ⟨hf.f1, Or.inr hf.f2, Or.inr hf.f5, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
+   "model": "basis := some .listing\nshareOrigin := some .giftFunded\nacquireDate := some 20051105\nlistDate := some 20090513\ngiverKin := true",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20~s22는 증여받은 돈으로 인수한 신주가 과세대상 신주에 드는지만 판단했다"
+   },
    "same_case_doctrine": [
     "new_share_included"
    ]

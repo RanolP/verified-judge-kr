@@ -506,7 +506,7 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f3, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f4]\nexact ha.a1",
+   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f3, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f4]\nexact Or.inl ha.a1",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22184\ntiesFromTaxpayer := [.officerOrEmployee]\nform := .other\nasset := .listedShare\ndealWithControl := true\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, by simp [model], rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
    "same_case_doctrine": [],

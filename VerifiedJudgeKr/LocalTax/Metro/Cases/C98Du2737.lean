@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s9] 원문: "원고 회사의 지점에 해당한다는 이유로 원고 회사에 대하여 등록세 및 그에 따른 교육세를 중과세한 이 사건 부과처분이 적법하다고 판단하였는바, 기록 및 앞에서 본 법리에 비추어 볼 때 원심의 이러한 조치는 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: branch_staff
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 회사의 지점에 해당한다는 이유로 원고 회사에 대하여 등록세 및 그에 따른 교육세를 중과세한 이 사건 부과처분" -/
   f1 : w.basis = .metroCorp
@@ -41,15 +43,14 @@ structure Findings (w : World) : Prop where
   f7 : w.branchRegistered = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.branchIsMovedHq = none
+  /-- [s9] 원문: "원고 회사는 매일 소외 회사로부터 판매대금과 수금된 임대관리비 등을 송금받음과 아울러 그 내역을 보고받으며, 그 수금상황을 월말에 합계하여 적정성 여부를 검토한 다음 소외 회사에게 위탁관리수수료를 지급하고" -/
+  f9 : w.officeFacts = some .supervised
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.branchMoved = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "실질적으로는 원고 회사가 인적·물적 설비를 갖추고 자신의 업무를 처리하는" -/
-  a1 : w.branchSubstance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
+theorem holding (w : World) (hf : Findings w) : TriggerMet w := by
   simp only [TriggerMet, hf.f3]
-  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f8]⟩
+  refine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨by simp [hf.f9], Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f8], by simp [MovedBranchNotNew, hf.f10]⟩
   · intro ⟨_, ht⟩
     rw [hf.f2] at ht
     cases ht
@@ -65,10 +66,10 @@ def model : World :=
     eventKind := .branch
     eventPlace := some .daegu
     branchRegistered := some true
-    branchSubstance := True }
+    officeFacts := some .supervised }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

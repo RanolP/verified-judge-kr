@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 중과하지 않는다
 [s16] 원문: "이는 정당한 법령의 해석과 적법한 사실인정에 따른 옳은 판단이라 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: fixed_asset_use
+이 판결이 스스로 세운 법리로 증명함: resale_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "위 지방세법 제138조 제1항 3호 소정의 등록세 중과세 대상" -/
   f1 : w.basis = .metroCorp
@@ -41,45 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.eventPlace = some .seoul
   /-- [s14] 원문: "1977.6.30 이를 준공하는 동시에 원고 명의로 위 토지에 대한 소유권취득등기를 경료한 후" -/
   f7 : w.regDate = some 19770630
+  /-- [s14] 원문: "이 사건 토지상에 아파트를 건설하여 실수요자인 입주자에게 분양할 목적으로 위 토지를 1976.8.17 매수하여" -/
+  f8 : w.usePurpose = some .buildAndSell
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기에는 해당하지 아니하여" -/
-  a1 : ¬ w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
-  apply not_heavy_of_not_scope w hf.f1
-  have hon : ∀ n d, 8339 < n → 19770630 < d → ¬ On w n d := by
-    intro n d hn hd h
-    rcases h.2 with ⟨t, ht, hle⟩ | ⟨a, ha', hle⟩
-    · simp [taxDate, hf.f2, hf.f7] at ht
-      subst ht
-      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hd hle)
-    · rw [hf.f3] at ha'
-      cases ha'
-      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hn hle)
-  have honb : ∀ n d, 8339 < n → 19770630 < d → ¬ OnB w n d := by
-    intro n d hn hd h
-    rcases h with h | ⟨_, e, he, hle⟩
-    · exact hon n d hn hd h
-    · rw [hf.f5] at he
-      cases he
-      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (Nat.lt_trans (by decide : 19750331 < 19770630) hd) hle)
-  have hreg : ¬ NewRegime w := by
-    intro h
-    have h2 := h.2
-    rw [hf.f2] at h2
-    cases h2
-  intro hs
-  rcases hs with (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, _, _, h⟩ | ⟨_, _, _, h⟩) | ⟨_, (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, h⟩)⟩
-  · exact hreg h
-  · exact hon 11751 19850826 (by decide) (by decide) h
-  · exact ha.a1 h
-  · exact ha.a1 h
-  · exact hreg h
-  · exact honb 21498 20090521 (by decide) (by decide) h
-  · exact honb 11399 19840406 (by decide) (by decide) h
-  · exact ha.a1 h
+theorem holding (w : World) (hf : Findings w) : Removed w := by
+  exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨8339, hf.f3, by decide⟩, hf.f8⟩)
 
 #assert_no_extra_axioms holding
 
@@ -89,10 +55,11 @@ def model : World :=
     decreeAsOf := some 8339
     eventDate := some 19750331
     eventPlace := some .seoul
-    regDate := some 19770630 }
+    regDate := some 19770630
+    usePurpose := some .buildAndSell }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

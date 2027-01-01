@@ -196,41 +196,46 @@
      "prop": "w.date = some 19771212"
     },
     {
-     "name": "f4",
-     "src": "s8",
-     "quote": "위 토지를 다시 소외 박성곤 외 2명에게 대금 53,531,000원에 매도",
-     "prop": "w.form = some .sale"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
+     "name": "f2",
      "src": "s23",
-     "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태",
-     "prop": "¬ w.paidNearlyAll"
+     "quote": "1차 중도금 6,691,500원을 지급한 상태에서 이를 다시 소외 박성곤 등에게 매도하였다는 것",
+     "prop": "w.asset = some .buyerPosition",
+     "note": "당시까지 등기를 넘겨받지 않았다. 등기는 나중에 양수인이 은행에서 바로 넘겨받았다(s8)"
     },
     {
-     "name": "a2",
+     "name": "f3",
      "src": "s23",
-     "quote": "원고는 사실상의 소유권을 양도한 것이 아니라 매수인의 권리나 부동산을 취득할 수 있는 권리",
-     "prop": "w.asset = some .buyerPosition"
+     "quote": "대금 22,305,000원에 매수",
+     "prop": "w.priceDue = some 22305000"
+    },
+    {
+     "name": "f4",
+     "src": "s23",
+     "quote": "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태",
+     "prop": "w.pricePaid = some 8922000",
+     "note": "2,230,500 + 6,691,500 = 8,922,000(대금의 40%)"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "buyer_position"
+    "buyer_position",
+    "paid_part"
    ],
-   "model": "date := some 19771212\nasset := some .buyerPosition\nform := some .sale",
+   "model": "date := some 19771212\nasset := some .buyerPosition\npriceDue := some 22305000\npricePaid := some 8922000",
    "conclusion": {
-    "src": "s27",
-    "quote": "법리를 오해하여 그 적용을 그르쳤다"
+    "src": "s23",
+    "quote": "원고는 사실상의 소유권을 양도한 것이 아니라 매수인의 권리나 부동산을 취득할 수 있는 권리"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, ha.a2, ha.a1, hf.f4]",
+   "proof": "intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1\nrcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩\n· exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩\n· simp [hf.f1] at hd; rcases h2 with h2 | ⟨_, h2⟩ <;> omega",
    "same_case_doctrine": [
     "buyer_position"
    ],
-   "note": "양도한 것이 토지의 사실상 소유권인지 매수인의 지위인지가 다툼이었다(원심 s14, 이 법원 s23). 그래서 자산 구분은 법원의 판단 전제로 받았다."
+   "note": "무엇을 양도했는지가 다툼이었다(원심 s14, 이 법원 s23). 그 답을 전제로 받지 않고, 대금의 40%만 치른 상태에서 다시 팔았다는 사실에서 끌어낸다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

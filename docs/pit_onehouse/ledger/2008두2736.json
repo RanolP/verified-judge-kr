@@ -387,36 +387,50 @@
      "src": "s22",
      "quote": "서울 도봉구 창동 45 삼성아파트",
      "prop": "w.inResArea = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s35",
-     "quote": "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다",
-     "prop": "¬ Res w 24",
-     "note": "구 시행령(영 제19254호 전) 제154조 제1항의 거주요건은 2년(s16). 더 낮은 단계의 사실(원고는 취득하고도 거주하지 않았고[s23], 아들과는 별개의 세대[s32·s33])은 있으나, 취득 경위 구절이 없어 w.rebuilt = false를 적을 수 없으므로 resMonths로는 Res의 부정을 끌어낼 수 없다. 그래서 법원의 거주요건 불충족 판단을 그대로 받았다."
     },
     {
-     "name": "a2",
-     "src": "s49",
-     "quote": "본 사건에는 적용될 수 없다",
-     "prop": "¬ w.transitional",
-     "note": "법원이 배척한 경과조치는 원고가 주장한 1차·2차 개정 부칙 제3조 제2항(동거봉양·혼인 합가)이다(s48). 1차 개정 부칙 제3조 제1항(시행 후 1년 내 양도)은 규칙이 날짜로 가른다."
+     "name": "f5",
+     "src": "s23",
+     "quote": "를 취득하고도 그곳에서 거주하지 않았고",
+     "prop": "w.ownRes = some 0",
+     "note": "취득한 1993. 5. 21.부터 원고 본인이 이 사건 아파트에서 거주한 기간이 없다. 그 뒤로도 원고는 다른 아파트를 임차하여 거주했다(s24, s25)."
+    },
+    {
+     "name": "f6",
+     "src": "s22",
+     "quote": "원고와는 따로 거주해 온 사실",
+     "prop": "w.kinApart = true",
+     "note": "이 사건 아파트에 거주한 것은 아들 가족(소외 1 가족)이고, 거기 사는 동안 원고와 다른 주소에서 살았다. 1999. 2. 1.~22.과 2005. 12. 2. 뒤에 소외 1이 원고와 주소를 같이한 곳은 이 사건 아파트가 아니라 호원가든아파트다(s26~s29). 세대를 달리한다는 판단(s32, s34)은 전제로 받지 않는다."
     }
    ],
-   "goal": "¬ OneHouse w",
+   "assessments": [],
+   "goal": "w.rebuilt = false → ¬ OneHouse w.housed",
    "doctrines_used": [
-    "residence_at_transfer"
+    "residence_at_transfer",
+    "kin_residence"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_period\nobtain ⟨t, ht, hge⟩ := hf.f2\nintro ⟨e, hr, hp⟩\nsimp [RefDate, ht, hf.f3] at hr\nsimp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
-   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]",
-   "note": "거주요건 도입(2002. 10. 1.) 전인 1993년에 취득한 주택에도 양도일(2005년) 기준 시행령의 거주요건을 적용한다는 판단. 규칙은 양도일과 '개정되기 전의 것' 표기로 버전을 고르므로 2년 거주요건(영 제18127호~제19254호 전)이 적용되고, 거주요건 불충족 판단(a1)에서 과세가 나온다.",
+   "proof": "intro hb\nobtain ⟨t, ht, hge⟩ := hf.f2\nhave h1 : w.housed.decreeBefore = some 19254 := hf.f1\nhave h2 : w.housed.transfer = some t := ht\nhave h3 : w.housed.subject = .house := hf.f3\nhave h4 : w.housed.inResArea = true := hf.f4\nhave h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]\nhave h6 : w.housed.rebuilt = false := hb\ngeneralize w.housed = v at *\napply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, h2, h3] at hr\nsimp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
+   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true\nownRes := some 0\nkinRes := some 148\nkinApart := true",
+   "consistent_proof": "refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "거주요건 도입(2002. 10. 1.) 전인 1993년에 취득한 주택에도 양도일(2005년) 기준 시행령의 거주요건을 적용한다는 판단. 규칙은 양도일과 '개정되기 전의 것' 표기로 버전을 고르므로 2년 거주요건(영 제18127호~제19254호 전)이 적용된다. 거주요건 불충족과 경과조치 불해당은 전에 법원의 판단을 받았으나, 원고 본인이 거주하지 않았고 따로 산 아들 가족만 거주했다는 사실에서 끌어냈다. 거주기간이 0이어서 경과조치가 적용되어도 1년 거주(영 제17751호)를 채우지 못한다(s54). 목표의 가정은 헐고 다시 지은 주택이 아니라는 것이다.",
    "same_case_doctrine": [
+    "kin_residence",
     "residence_at_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "종전 주택을 헐고 다시 지은 주택이라는 사정은 주장도 판단도 없다(상고이유는 소급적용 s8~s13, 아들 가족의 거주 s14~s38, 합가 경과조치 s39~s56뿐이다)",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제154조 제1항",
+      "quote": "당해 주택의 보유기간이 3년 이상이고 그 보유기간중 거주기간이 2년 이상인 것",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "18705"
+     }
+    ]
+   }
   },
   {
    "id": "2008두2736-2",
@@ -453,32 +467,49 @@
      "src": "s22",
      "quote": "서울 도봉구 창동 45 삼성아파트",
      "prop": "w.inResArea = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s35",
-     "quote": "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다",
-     "prop": "¬ Res w 24",
-     "note": "구 시행령(영 제19254호 전) 제154조 제1항의 거주요건은 2년(s16). 더 낮은 단계의 사실(원고는 취득하고도 거주하지 않았고[s23], 아들과는 별개의 세대[s32·s33])은 있으나, 취득 경위 구절이 없어 w.rebuilt = false를 적을 수 없으므로 resMonths로는 Res의 부정을 끌어낼 수 없다. 그래서 법원의 거주요건 불충족 판단을 그대로 받았다."
     },
     {
-     "name": "a2",
-     "src": "s48",
-     "quote": "위와 같은 각 부칙 조항은 개정된 각 시행령의 시행 당시 이미 동거봉양을 위하여 세대가 합쳐져 있는 경우에 적용되는 것이므로, 그 시행 이후인 2005. 12. 2. 비로소",
-     "prop": "¬ w.transitional",
-     "note": "법원이 배척한 경과조치는 원고가 주장한 1차·2차 개정 부칙 제3조 제2항(동거봉양·혼인 합가)이다(s48). 1차 개정 부칙 제3조 제1항(시행 후 1년 내 양도)은 규칙이 날짜로 가른다. 적용 대상(경과조치 부칙 조항)이 드러나는 s48을 인용한다. 이 사건에 적용할 수 없다는 끝맺음은 s49다."
+     "name": "f5",
+     "src": "s23",
+     "quote": "를 취득하고도 그곳에서 거주하지 않았고",
+     "prop": "w.ownRes = some 0",
+     "note": "취득한 1993. 5. 21.부터 원고 본인이 이 사건 아파트에서 거주한 기간이 없다. 그 뒤로도 원고는 다른 아파트를 임차하여 거주했다(s24, s25)."
+    },
+    {
+     "name": "f6",
+     "src": "s22",
+     "quote": "원고와는 따로 거주해 온 사실",
+     "prop": "w.kinApart = true",
+     "note": "이 사건 아파트에 거주한 것은 아들 가족(소외 1 가족)이고, 거기 사는 동안 원고와 다른 주소에서 살았다. 1999. 2. 1.~22.과 2005. 12. 2. 뒤에 소외 1이 원고와 주소를 같이한 곳은 이 사건 아파트가 아니라 호원가든아파트다(s26~s29). 세대를 달리한다는 판단(s32, s34)은 전제로 받지 않는다."
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "w.rebuilt = false → ¬ OneHouse w.housed",
+   "doctrines_used": [
+    "kin_residence",
+    "residence_at_transfer"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_period\nobtain ⟨t, ht, hge⟩ := hf.f2\nintro ⟨e, hr, hp⟩\nsimp [RefDate, ht, hf.f3] at hr\nsimp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
-   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]",
-   "note": "세대를 달리하는 아들 가족의 거주는 원고의 거주가 아니라는 판단. 아들 가족의 거주 사실(1993. 7. 7.부터)과 별개 세대라는 판단을 World 어휘로 옮길 수 없어(vocabulary_gaps), 법원의 거주요건 불충족 판단(a1)을 전제로 받았다. a1이 이 쟁점의 핵심 판단이므로 증명은 그 판단에서 기간 요건·결론으로 가는 규칙 적용만 보인다.",
-   "same_case_doctrine": []
+   "proof": "intro hb\nobtain ⟨t, ht, hge⟩ := hf.f2\nhave h1 : w.housed.decreeBefore = some 19254 := hf.f1\nhave h2 : w.housed.transfer = some t := ht\nhave h3 : w.housed.subject = .house := hf.f3\nhave h4 : w.housed.inResArea = true := hf.f4\nhave h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]\nhave h6 : w.housed.rebuilt = false := hb\ngeneralize w.housed = v at *\napply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, h2, h3] at hr\nsimp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
+   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true\nownRes := some 0\nkinRes := some 148\nkinApart := true",
+   "consistent_proof": "refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "세대를 달리하는 아들 가족의 거주는 원고의 거주가 아니라는 판단. 1세대는 같은 주소에서 생계를 같이하는 가족으로 이루어지므로 다른 주소에서 산 가족의 거주기간을 넣지 않는 규칙(World.housed)에서 나온다. 거주요건 불충족과 경과조치 불해당은 전에 법원의 판단을 받았으나, 원고 본인이 거주하지 않았고 따로 산 아들 가족만 거주했다는 사실에서 끌어냈다. 거주기간이 0이어서 경과조치가 적용되어도 1년 거주(영 제17751호)를 채우지 못한다(s54). 목표의 가정은 헐고 다시 지은 주택이 아니라는 것이다.",
+   "same_case_doctrine": [
+    "kin_residence",
+    "residence_at_transfer"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제154조 제1항",
+      "quote": "당해 주택의 보유기간이 3년 이상이고 그 보유기간중 거주기간이 2년 이상인 것",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "18705"
+     }
+    ]
+   }
   },
   {
    "id": "2008두2736-3",
@@ -515,32 +546,50 @@
      "src": "s22",
      "quote": "서울 도봉구 창동 45 삼성아파트",
      "prop": "w.inResArea = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s35",
-     "quote": "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다",
-     "prop": "¬ Res w 24",
-     "note": "구 시행령(영 제19254호 전) 제154조 제1항의 거주요건은 2년(s16). 더 낮은 단계의 사실(원고는 취득하고도 거주하지 않았고[s23], 아들과는 별개의 세대[s32·s33])은 있으나, 취득 경위 구절이 없어 w.rebuilt = false를 적을 수 없으므로 resMonths로는 Res의 부정을 끌어낼 수 없다. 그래서 법원의 거주요건 불충족 판단을 그대로 받았다."
     },
     {
-     "name": "a2",
-     "src": "s49",
-     "quote": "본 사건에는 적용될 수 없다",
-     "prop": "¬ w.transitional",
-     "note": "법원이 배척한 경과조치는 원고가 주장한 1차·2차 개정 부칙 제3조 제2항(동거봉양·혼인 합가)이다(s48). 1차 개정 부칙 제3조 제1항(시행 후 1년 내 양도)은 규칙이 날짜로 가른다."
+     "name": "f5",
+     "src": "s23",
+     "quote": "를 취득하고도 그곳에서 거주하지 않았고",
+     "prop": "w.ownRes = some 0",
+     "note": "취득한 1993. 5. 21.부터 원고 본인이 이 사건 아파트에서 거주한 기간이 없다. 그 뒤로도 원고는 다른 아파트를 임차하여 거주했다(s24, s25)."
+    },
+    {
+     "name": "f6",
+     "src": "s22",
+     "quote": "원고와는 따로 거주해 온 사실",
+     "prop": "w.kinApart = true",
+     "note": "이 사건 아파트에 거주한 것은 아들 가족(소외 1 가족)이고, 거기 사는 동안 원고와 다른 주소에서 살았다. 1999. 2. 1.~22.과 2005. 12. 2. 뒤에 소외 1이 원고와 주소를 같이한 곳은 이 사건 아파트가 아니라 호원가든아파트다(s26~s29). 세대를 달리한다는 판단(s32, s34)은 전제로 받지 않는다."
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "w.rebuilt = false → ¬ OneHouse w.housed",
+   "doctrines_used": [
+    "kin_residence",
+    "residence_at_transfer"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_period\nobtain ⟨t, ht, hge⟩ := hf.f2\nintro ⟨e, hr, hp⟩\nsimp [RefDate, ht, hf.f3] at hr\nsimp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
-   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]",
-   "note": "동거봉양 합가를 이유로 한 비과세 주장도 제154조 제1항의 거주요건을 갖추지 못해 배척. 합가 특례(MergeOk)는 Single에만 관계되고 기간 요건(PeriodOk)은 따로 갖추어야 하므로 a1·a2로 과세가 나온다. 아들 소유 호원가든아파트와 합가일(2005. 12. 2.)은 증명에 쓰지 않아 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "intro hb\nobtain ⟨t, ht, hge⟩ := hf.f2\nhave h1 : w.housed.decreeBefore = some 19254 := hf.f1\nhave h2 : w.housed.transfer = some t := ht\nhave h3 : w.housed.subject = .house := hf.f3\nhave h4 : w.housed.inResArea = true := hf.f4\nhave h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]\nhave h6 : w.housed.rebuilt = false := hb\ngeneralize w.housed = v at *\napply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, h2, h3] at hr\nsimp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp\nrcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>\n  exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)",
+   "model": "decreeBefore := some 19254\ntransfer := some 20051229\ninResArea := true\nownRes := some 0\nkinRes := some 148\nkinApart := true",
+   "consistent_proof": "refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "동거봉양 합가를 이유로 한 비과세 주장도 제154조 제1항의 거주요건을 갖추지 못해 배척. 합가 특례(MergeOk)는 Single에만 관계되고 기간 요건(PeriodOk)은 따로 갖추어야 한다. 거주요건 불충족과 경과조치 불해당은 전에 법원의 판단을 받았으나, 원고 본인이 거주하지 않았고 따로 산 아들 가족만 거주했다는 사실에서 끌어냈다. 거주기간이 0이어서 경과조치가 적용되어도 1년 거주(영 제17751호)를 채우지 못한다(s54). 목표의 가정은 헐고 다시 지은 주택이 아니라는 것이다.",
+   "same_case_doctrine": [
+    "kin_residence",
+    "residence_at_transfer"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "종전 주택을 헐고 다시 지은 주택이라는 사정은 주장도 판단도 없다(상고이유는 소급적용 s8~s13, 아들 가족의 거주 s14~s38, 합가 경과조치 s39~s56뿐이다)",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제154조 제1항",
+      "quote": "당해 주택의 보유기간이 3년 이상이고 그 보유기간중 거주기간이 2년 이상인 것",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "18705"
+     }
+    ]
+   }
   }
  ]
 }

@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고 2가 원고 1에게 이 사건 주식을 명의신탁한 것으로 봄이 상당하고" -/
   a1 : w.ownerDiffers
-  /-- [s11] 원문: "이 사건 명의신탁이 조세회피와 상관없는 뚜렷한 목적에서 이루어졌다고 볼 수 없" -/
-  a2 : w.avoidance
+  /-- [s11] 원문: "이 사건 명의신탁이 조세회피와 상관없는 뚜렷한 목적에서 이루어졌다고 볼 수 없으며" -/
+  a2 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_⟩
@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w �
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
   · intro h; rcases h with h | h
-    · exact h.2 ha.a2
+    · exact h.2 (by simp [ha.a2])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -58,7 +58,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     ownerDiffers := True
-    avoidance := True }
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

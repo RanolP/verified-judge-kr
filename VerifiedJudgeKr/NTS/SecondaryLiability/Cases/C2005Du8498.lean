@@ -35,14 +35,6 @@ structure Findings (w : World) : Prop where
   f5 : ({ rel := .spouse, bp := 5100 } : Holder) ∈ w.holders
 
 theorem holding (w : World) (hf : Findings w) : ShareCapped w := by
-  have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by
-    intro l a b hma hmb hne
-    obtain ⟨s, t, rfl⟩ := List.append_of_mem hma
-    rcases List.mem_append.mp hmb with h | h
-    · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))
-    · rcases List.mem_cons.mp h with h | h
-      · exact absurd h.symm hne
-      · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))
   have hT : ThresholdMet w 10000 := by
     cases hl : w.lawBefore with
     | none =>
@@ -53,16 +45,14 @@ theorem holding (w : World) (hf : Findings w) : ShareCapped w := by
       rcases Nat.lt_or_ge 8139 n with h | h
       · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
       · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
-  refine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f3, ?_⟩
-  rcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h
-  · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩
-  · refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩
+  have hOwn : OwnMajority w := by
+    rcases pair_sublist hf.f4 hf.f5 (by decide) with h | h
+    all_goals
+      refine ⟨_, h, ⟨{ rel := .self, bp := 4900 }, by simp, rfl⟩, ?_, hT⟩
+      intro x hx
+      simp at hx
+      rcases hx with rfl | rfl <;> exact ⟨rfl, trivial⟩
+  exact ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f3, majority_of_own w hOwn⟩
 
 #assert_no_extra_axioms holding
 
@@ -88,9 +78,11 @@ namespace I2
 
 법원의 결론: 제2차 납세의무를 진다
 [s23] 원문: "개정 국세기본법 제39조 제1항 제2호 (가)목 소정의 제2차 납세의무자에 해당한다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: exercise_status, joint_exercise
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)" -/
   f1 : w.lawBefore = none
@@ -102,23 +94,17 @@ structure Findings (w : World) : Prop where
   f4 : ({ rel := .self, bp := 4900 } : Holder) ∈ w.holders
   /-- [s21] 원문: "3 명의로 되어 있는 나머지 주식들(1998. 12. 31. 당시 합계 100분의 51)의 실제 소유자로서" -/
   f5 : ({ rel := .spouse, bp := 5100 } : Holder) ∈ w.holders
+  /-- [s14] 원문: "태천건설의 1997, 1998년도 1, 2기분 부가가치세 및 1998 사업연도 귀속 법인세에 대한 것으로서" -/
+  f6 : w.accrualDate < 20120101
+  /-- [s21] 원문: "태천건설의 공사 수주 및 시공을 담당하는 등" -/
+  f7 : Act.runs ∈ w.acts
+  /-- [s18] 원문: "1997. 3. 19.부터 2004. 3. 10.까지 태천건설의 대표이사로 법인등기부상 등재되어 있는 자" -/
+  f8 : Act.officer ∈ w.acts
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "그 납세의무가 성립된 당시에 시행되는 법령인 개정 국세기본법이 적용된다고 할 것이다" -/
-  a1 : Y1999 w
-  /-- [s22] 원문: "소외 1과 더불어 위 회사의 발행주식총수의 100분의 51 이상의 주식에 관한 권리를 실질적으로 행사하는 자로서" -/
-  a2 : w.exercises
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w := by
-  have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by
-    intro l a b hma hmb hne
-    obtain ⟨s, t, rfl⟩ := List.append_of_mem hma
-    rcases List.mem_append.mp hmb with h | h
-    · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))
-    · rcases List.mem_cons.mp h with h | h
-      · exact absurd h.symm hne
-      · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))
+theorem holding (w : World) (hf : Findings w) : Obligor39 w := by
+  have hY : Y1999 w := by
+    simp only [Y1999, hf.f1]
+    exact ⟨by simp [hf.f2], hf.f6⟩
   have hT : ThresholdMet w 10000 := by
     cases hl : w.lawBefore with
     | none =>
@@ -129,30 +115,28 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w
       rcases Nat.lt_or_ge 8139 n with h | h
       · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
       · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
-  refine .exercise1999 ha.a1 ⟨Or.inl hf.f3, ?_⟩ ha.a2
-  rcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h
-  · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩
-  · refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩
+  have hOwn : OwnMajority w := by
+    rcases pair_sublist hf.f4 hf.f5 (by decide) with h | h
+    all_goals
+      refine ⟨_, h, ⟨{ rel := .self, bp := 4900 }, by simp, rfl⟩, ?_, hT⟩
+      intro x hx
+      simp at hx
+      rcases hx with rfl | rfl <;> exact ⟨rfl, trivial⟩
+  exact .exerciseShown1999 hY ⟨Or.inl hf.f3, majority_of_own w hOwn⟩ ⟨hOwn, hf.f8, Or.inr (Or.inl hf.f7)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    role := .shareholder
     primaryDue := 20000130
     accrualDate := 19981231
-    role := .shareholder
     holders := [{ rel := .self, bp := 4900 }, { rel := .spouse, bp := 5100 }]
-    exercises := True }
+    acts := [.runs, .officer] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Y1999]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

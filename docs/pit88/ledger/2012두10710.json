@@ -116,38 +116,39 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s8",
-     "quote": "제3자들에게 이 사건 토지 등을 합계 1,780,000,000원에 매도",
-     "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f2",
      "src": "s9",
-     "quote": "원고들의 위임이나 승낙 없이 임의로",
+     "quote": "명의수탁자인 소외 3이 원고들의 위임이나 승낙 없이 임의로 이 사건 토지 중 15필지를 처분",
      "prop": "w.disposer = .trusteeUnauthorized"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s12",
-     "quote": "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라",
-     "prop": "w.returnedPromptly = false"
+     "quote": "원고들이 제기한 소송절차에서 상당한 시간이 경과한 후에 조정 성립에 따라 양도대가 상당액을 지급한 것",
+     "prop": "w.proceedsBack = some .lateByLawsuit"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "trustee_disposal"
+    "trustee_disposal",
+    "late_recovery"
    ],
-   "model": "form := some .sale\ndisposer := .trusteeUnauthorized\nreturnedPromptly := false",
+   "model": "disposer := .trusteeUnauthorized\nproceedsBack := some .lateByLawsuit",
    "conclusion": {
     "src": "s13",
     "quote": "원고들은 양도소득세의 납세의무자가 될 수 없다"
    },
    "status": "proved",
-   "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "goal": "¬ w.lateRecoveryExcused → ¬ Transfer w",
+   "proof": "intro hx h; exact h.2.2.2 ⟨hf.f1, Or.inr ⟨hf.f2, hx⟩⟩",
    "same_case_doctrine": [
+    "late_recovery",
     "trustee_disposal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11의 \"특별한 사정\"은 일반론이고, 소송으로 뒤늦게 회수했어도 환원으로 볼 사정은 주장도 판단도 없다(s12는 소송 뒤 조정으로 받은 것에 불과하다고만 했다)."
+   },
+   "note": "임의로 처분한 15필지에 관한 결론이다(s13·s15). 소를 낸 것은 2006. 5. 18., 조정은 2009. 10. 8.이다(s8)."
   }
  ]
 }

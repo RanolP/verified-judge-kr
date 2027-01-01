@@ -25,21 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: extinct_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "제45조의5 제1항에 규정된 ‘특정법인’인" -/
   f1 : w.basis = some .specificCorpDeemed
   /-- [s14] 원문: "금전을 무상으로 제공받는 거래" -/
   f2 : w.moneyLoanFree = true
+  /-- [s10] 원문: "2002. 6. 26.부터 2011. 9. 9.까지" -/
+  f3 : w.lastLoanOn = some 20110909
+  /-- [s15] 원문: "귀속연도를 2017년부터 2020년까지로 하는 각 증여세" -/
+  f4 : w.taxedFrom = some 20170101
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "이 사건 각 대여금 채권의 소멸시효는 각 채권이 성립한 때부터 5년의 상사시효가 경과한 시점인 2017년 전에 완성되었으므로" -/
-  a1 : w.claimExtinct
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  intro h
-  exact h.loanClaim hf.f1 hf.f2 ha.a1
+theorem holding (w : World) (hf : Findings w) : w.limitationTolled ∨ ¬ Lawful w := by
+  by_cases ht : w.limitationTolled
+  · exact Or.inl ht
+  · exact Or.inr fun h => h.loanClaim hf.f1 hf.f2 ⟨ht, _, _, hf.f3, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +48,11 @@ def model : World :=
   { World.base with
     basis := some .specificCorpDeemed
     moneyLoanFree := true
-    claimExtinct := True }
+    lastLoanOn := some 20110909
+    taxedFrom := some 20170101 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

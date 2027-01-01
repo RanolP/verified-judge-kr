@@ -232,12 +232,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .listing\nincomeTax := some .noIncome",
-   "same_case_doctrine": [
-    "no_income_no_bar"
-   ],
    "goal": "¬ IncomeTaxBar w",
    "proof": "rintro (h | ⟨h, _⟩) <;> rw [hf.f2] at h <;> cases h",
-   "note": "\"비과세 또는 감면에 해당하지 않는다\"는 판단은 받지 않고, 계산해 보니 소득이 없어 과세되지 않았다는 사실만 받았다. 소득이 없는 것과 법률이 비과세하는 것을 가르는 법리는 이 판결 s15·s17이다. 다른 상고이유(합산배제, 위헌)는 목표에 없다."
+   "note": "\"비과세 또는 감면에 해당하지 않는다\"는 판단은 받지 않고, 계산해 보니 소득이 없어 과세되지 않았다는 사실만 받았다. 소득이 없는 것과 법률이 비과세하는 것을 가르는 법리는 이 판결 s15·s17이다. 다른 상고이유(합산배제, 위헌)는 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17~s19는 소득세가 부과되거나 비과세·감면되는 때에 드는지만 판단했다"
+   },
+   "same_case_doctrine": [
+    "no_income_no_bar"
+   ]
   }
  ]
 }

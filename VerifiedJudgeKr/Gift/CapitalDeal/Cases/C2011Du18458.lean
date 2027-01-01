@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: service_market_value
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "일종의 용역 제공으로 인한 이익의 증여" -/
-  f1 : w.basis = some .useService
   /-- [s10] 원문: "상증세법 제41조의4 제1항 제2호를 유추적용하여" -/
-  f2 : w.valuedByLoanAnalogy = true
+  f1 : w.valuedByLoanAnalogy = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "일종의 용역 제공으로 인한 이익의 증여" -/
+  a1 : w.basis = some .useService
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
   intro h
-  have := h.serviceValuation hf.f1
-  rw [hf.f2] at this
+  have := h.serviceValuation ha.a1
+  rw [hf.f1] at this
   exact Bool.noConfusion this
 
 #assert_no_extra_axioms holding
@@ -46,8 +49,8 @@ def model : World :=
     basis := some .useService
     valuedByLoanAnalogy := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

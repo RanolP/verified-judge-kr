@@ -34,8 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것" -/
   f3 : w.date < 20160101
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ¬ Liable w := by
+  intro hs h
+  simp only [Liable, hf.f1] at h
+  obtain ⟨-, -, -, -, -, -, -, hc, -⟩ := h
+  exact hs (hc.2.1 (by exact hf.f3) hf.f2)
 
 #assert_no_extra_axioms holding
 

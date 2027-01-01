@@ -513,15 +513,15 @@
      "note": "구절은 '경제적 합리성이 결여된 비정상적인 행위로서 부당행위계산 부인의 대상에 해당하지 않는다'는 꼴이다. [검토] 구절이 말하는 것은 합리성이 결여된 행위가 아니라는 것까지이므로 w.rational이 아니라 이중부정으로 받는다(2013두20127의 같은 꼴과 맞춤)."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro ⟨_, _, hn⟩\nexact ha.a1 hn",
+   "status": "unproved",
    "model": "form := .other\nrational := True\nactDate := 20000508",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 덕일건설에 구상권을 행사하지 않기로 한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ],
  "lower_sources": [

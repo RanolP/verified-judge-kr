@@ -159,20 +159,24 @@
     },
     {
      "name": "f2",
-     "src": "s20",
-     "quote": "원고가 근로제공의 대가로 이 사건 주식을 취득한 것",
+     "src": "s10",
+     "quote": "웅진에너지 경영성과에 대한 보상으로 웅진에너지의 비상장주식 76,000주(이하 ‘이 사건 주식’이라 한다)를 지급한 사실",
      "prop": "w.acqFor = some .labor"
     }
    ],
    "assessments": [],
    "status": "proved",
    "model": "basis := some .listing\nacqFor := some .labor",
-   "same_case_doctrine": [
-    "labor_is_paid"
-   ],
    "goal": "PaidAcquisition w",
    "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
-   "note": "근로의 대가라는 사실은 쟁점 1에서 다투어져 확정된 것이고 이 쟁점에서는 원고도 같은 전제에 선다. 할증률 판정 기준일(정산기준일)은 이 목표에 없다(inh60의 2016두39726-3이 증명)."
+   "note": "근로의 대가라는 사실은 쟁점 1에서 다투어져 확정된 것이고 이 쟁점에서는 원고도 같은 전제에 선다. 할증률 판정 기준일(정산기준일)은 이 목표에 없다(inh60의 2016두39726-3이 증명).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20의 앞부분은 근로의 대가로 받은 주식이 유상취득에 드는지를 판단했다. 정산기준일과 할증률은 다른 쟁점이다"
+   },
+   "same_case_doctrine": [
+    "labor_is_paid"
+   ]
   }
  ]
 }

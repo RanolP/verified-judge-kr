@@ -42,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.planOtherwise = none
 
-theorem holding (w : World) (hf : Findings w) : MustCancel w := by
-  exact ⟨hf.f3, hf.f1, hf.f2, hf.f4, hf.f6, hf.f5, by simp [hf.f7]⟩
+theorem holding (w : World) (hf : Findings w) : SuspendThenCancel w := by
+  exact ⟨⟨hf.f3, hf.f1, Or.inr ⟨hf.f2, hf.f4, hf.f6, rfl⟩⟩, hf.f3, hf.f1, hf.f2, hf.f4, hf.f6, hf.f5, by simp [hf.f7]⟩
 
 #assert_no_extra_axioms holding
 

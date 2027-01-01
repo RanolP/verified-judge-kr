@@ -101,26 +101,41 @@
      "src": "s8",
      "quote": "경찰관의 호흡측정기에 의한 음주측정 요구에 불응한 사실이 인정되나",
      "prop": "w.request = some .breathalyzer ∧ w.response = some .refused"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s8",
-     "quote": "술에 취한 상태에 있다고 인정할 만한 상당한 이유가 있었다고 보기는 어려우므로",
-     "prop": "¬ w.suspicion"
+     "quote": "음주운전 일제단속과정의 음주감지기에 의한 시험에서",
+     "prop": "w.checkpoint = true"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "음주감지기에 의한 시험에서 음주반응이 나타났음에도",
+     "prop": "w.sensorPositive = true"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "주취운전자 정황진술보고서에는 음주측정요구 당시 피고인의 언행상태, 보행상태, 혈색이 모두 정상이었다고 기재되어 있는 점",
+     "prop": "w.looksSober = true",
+     "note": "단속경찰관도 별로 취해 보이지 않았다고 진술했다(같은 문장)."
     }
    ],
    "goal": "¬ Refusal w",
    "doctrines_used": [
-    "suspicion"
+    "sensor_alone"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, hf.f3, ha.a1]",
-   "model": "penalty := some .art107_2\nrequest := some .breathalyzer\nresponse := some .refused",
+   "proof": "have hs : ¬ Suspicion w := fun h => h.2 ⟨by simp [Std05, byVersion, OldPenalty, hf.f1, hf.f2, hf.f3], hf.f5, hf.f6, hf.f7⟩\nrefine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, hf.f3, hs]",
+   "model": "penalty := some .art107_2\nrequest := some .breathalyzer\nresponse := some .refused\ncheckpoint := true\nsensorPositive := true\nlooksSober := true",
    "same_case_doctrine": [
-    "suspicion"
-   ]
+    "sensor_alone"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   }
  ]
 }

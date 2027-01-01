@@ -966,7 +966,8 @@
      "src": "s10",
      "quote": "그 거래가액은 이를 증여일 당시 소외 회사 주식에 대한 객관적 교환가격으로서의 시가라고 볼 수 없을 뿐만 아니라",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .sale → e.amount = 400000000 → ¬ w.sound e",
-     "note": "경영권과 함께 양도한 거래이고 회사 자산에 비해 현저한 저가여서 객관적 교환가격이 아니라는 판단이다(s9 법리: 경영권과 함께 양도하는 거래가액은 객관적 교환가치를 반영하는 일반적인 시가로 볼 수 없다). 그래서 ¬ sound로 옮겼다."
+     "note": "경영권과 함께 양도한 거래이고 회사 자산에 비해 현저한 저가여서 객관적 교환가격이 아니라는 판단이다(s9 법리: 경영권과 함께 양도하는 거래가액은 객관적 교환가치를 반영하는 일반적인 시가로 볼 수 없다). 그래서 ¬ sound로 옮겼다.",
+     "disputed": true
     },
     {
      "name": "a2",
@@ -978,7 +979,8 @@
       "src": "s11",
       "quote": "원심이 같은 취지에서 증여세 부과 대상인 소외 회사 주식에 관하여 그 시가를 산정하기 어려운 경우에 해당한다고 판단한 것은 정당하고"
      },
-     "note": "4억 원 거래 말고는 시가 자료가 없다는 원심 판단이다(a151: 매매사실을 인정할 아무런 자료가 없다). 4억 원 거래가 시가가 아니라는 것은 a1이다."
+     "note": "4억 원 거래 말고는 시가 자료가 없다는 원심 판단이다(a151: 매매사실을 인정할 아무런 자료가 없다). 4억 원 거래가 시가가 아니라는 것은 a1이다.",
+     "disputed": false
     }
    ],
    "status": "proved",
@@ -990,7 +992,11 @@
    "goal": "HardToAssess w",
    "proof": "intro e he\ncases Classical.em (e.kind = .sale ∧ e.amount = 400000000) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h.1 h.2)\n| inr h => exact ha.a2 e he h",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ _ h\n  exact h\n· intro e he hn\n  have h : e = { kind := .sale, amount := 400000000, date := none, own := true } := List.mem_singleton.mp he\n  exact absurd (by rw [h]; exact ⟨rfl, rfl⟩) hn",
-   "note": "결론 전체(Lawful w)가 아니라 시가를 산정하기 어렵다는 요건 하나만 증명했다(약한 목표)."
+   "note": "결론 전체(Lawful w)가 아니라 시가를 산정하기 어렵다는 요건 하나만 증명했다(약한 목표).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11이 정당하다고 한 것은 \"시가를 산정하기 어려운 경우에 해당한다\"는 원심 판단이고 목표가 바로 그것이다. 보충적 평가의 내용은 -2에서 따로 판단했다."
+   }
   },
   {
    "id": "2005두5574-2",

@@ -159,8 +159,8 @@
    "old_note": "분양권 특례는 승인일(2001. 4. 28.) 현재 기존주택이 기간 요건을 갖추면 되고 그날 1주택 세대일 필요는 없다(당시 인천아파트도 보유).",
    "court_conclusion": "exempt",
    "conclusion": {
-    "src": "s21",
-    "quote": "이 사건 분양권은 사업계획승인일 현재 기존주택 보유기간 3년 이상과 그 보유기간 중 1년 이상 거주요건을 갖추었으며"
+    "src": "s22",
+    "quote": "구 시행령 제155조 제1항의 일시적 2주택 비과세대상에 해당한다고 판단하였는바, 이와 같은 원심의 판단은 앞서 본 법리와 관련 규정에 비추어 정당하고"
    },
    "findings": [
     {
@@ -208,23 +208,33 @@
      "note": "신주택으로 이주한 날짜는 판결문에 없고 '취득하여 이주한 후 … 2003. 6. 29. 양도'라고만 되어 있어 취득일과 양도일 사이의 어느 날로 열어 두었다. 인천아파트로 주거를 옮긴 날('순차 거주')도 날짜가 없어 적지 않았다(결론에 쓰이지 않음)."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s21",
-     "quote": "그 보유기간 중 1년 이상 거주요건을 갖추었으며",
-     "prop": "∃ r, w.resMonths = some r ∧ 12 ≤ r",
-     "note": "거주기간의 수치는 판결문에 없고 원심의 판단(대법원이 정당하다고 함)만 있어 판단 전제로 받았다. 증명에는 쓰이지 않는다(양도일이 2003. 10. 2. 전이어서 거주요건이 적용되지 않음)."
-    }
+   "assessments": [],
+   "goal": "OneHouse w",
+   "doctrines_used": [
+    "member_right_temp",
+    "right_no_single_at_approval"
    ],
-   "goal": "PeriodOk w",
-   "doctrines_used": [],
    "status": "proved",
-   "proof": "refine ⟨20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩\nsimp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\nexact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
-   "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]\nresMonths := some 12",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
-   "note": "쟁점은 분양권 특례의 기준일(사업계획승인일) 현재 기존주택이 기간 요건을 갖추면 되는지다. 법원이 이 요건만 따로 판단했으므로 약한 목표 PeriodOk를 증명했다. 승인일 2001. 4. 28. 현재 인천아파트(1999. 8. 20. 취득, 2002. 6. 5. 양도)도 보유했다는 사실은 f7에 있으나 기간 요건에는 영향이 없다(그날 1주택일 것은 요건이 아니라는 것이 이 판결의 판시). 보유기간은 1985. 5. 16.~2001. 4. 28.로 계산된다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨m, ho, hm1, hm2⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    exact Or.inr (by simp [Holding.heldAt])\n  · exact Or.inl h\n· simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\n  exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
+   "model": "lawBefore := some 7837\ndecreeBefore := some 18044\nsubject := .memberRight\nacquired := some 19850516\napproval := some 20010428\ntransfer := some 20030629\nothers := [{ acquired := some 19990820, disposed := some 20020605 }, { acquired := some 20021212, movedIn := some 20021212 }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "쟁점은 분양권 특례의 기준일(사업계획승인일) 현재 1세대1주택이어야 하는지다. 승인일 2001. 4. 28. 현재 인천아파트(1999. 8. 20. 취득, 2002. 6. 5. 양도)도 보유했지만 규칙은 그날에는 기존주택의 기간 요건만 보므로(이 판결의 판시) 비과세가 나온다. 전에는 기간 요건만 증명했는데 같은 사실로 비과세 전체를 증명하게 고쳤다.",
+   "same_case_doctrine": [
+    "member_right_temp",
+    "right_no_single_at_approval"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제16항",
+      "quote": "양도일 현재 다른 주택이 없는 경우에는",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17825"
+     }
+    ]
+   }
   },
   {
    "id": "2007두10501-2",
@@ -285,7 +295,8 @@
    "assessments": [],
    "goal": "OneHouse w",
    "doctrines_used": [
-    "member_right_temp"
+    "member_right_temp",
+    "right_no_single_at_approval"
    ],
    "status": "proved",
    "proof": "obtain ⟨m, ho, hm1, hm2⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ acquired := some 20021212, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20021212, 20030629, rfl, hf.f6, ⟨19850516, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20010428, Or.inr (Or.inl ⟨hf.f3, by simp [On, hf.f2, hf.f6], hf.f5⟩), ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f6]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f6] at hc\n  · exact h\n· intro o' ho'\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · subst h\n    exact Or.inr (by simp [Holding.heldAt])\n  · exact Or.inl h\n· simp [TempWindow, On, Off, plusYears, hf.f2, hf.f6]\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f4, hf.f6]\n  exact Or.inl ⟨19850516, Or.inl rfl, by decide⟩",
@@ -293,8 +304,21 @@
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
    "note": "신주택 취득일(2002. 12. 12.)부터 1년 안(2003. 6. 29.)에 분양권을 양도했고, 신주택 취득 당시 인천아파트는 이미 양도(2002. 6. 5.)되어 다른 주택이 없었다. 기간 요건은 사업계획승인일 기준으로 계산된다.",
    "same_case_doctrine": [
-    "member_right_temp"
-   ]
+    "member_right_temp",
+    "right_no_single_at_approval"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제16항",
+      "quote": "양도일 현재 다른 주택이 없는 경우에는",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17825"
+     }
+    ]
+   }
   }
  ]
 }

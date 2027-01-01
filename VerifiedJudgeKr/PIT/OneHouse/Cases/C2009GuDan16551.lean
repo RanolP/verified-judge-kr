@@ -30,14 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2007. 8. 29. 서울 광진구 (주소 2 생략)(이하 ‘자양동 아파트’라 한다)를 취득한 후" -/
   f2 : { acquired := some 20070829 } ∈ w.others
   /-- [s10] 원문: "원고는 2006. 9. 8. 서울 노원구 (주소 3 생략)를 취득한 것을 비롯하여 2006. 11. 10.까지 5채의 아파트(이하 ‘이 사건 임대아파트들’이라 한다)를 취득하여" -/
-  f3 : { acquired := some 20060908 } ∈ w.others
+  f3 : ∃ l, { acquired := some 20060908, longRental := l } ∈ w.others
 
 theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
+  obtain ⟨l, hl⟩ := hf.f3
   apply not_oneHouse_of_not_single
-  apply not_single_of_two w { acquired := some 20070829 } { acquired := some 20060908 } hf.f2 hf.f3
+  apply not_single_of_two w { acquired := some 20070829 } { acquired := some 20060908, longRental := l } hf.f2 hl
   · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]
   · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]
-  · decide
+  · simp
 
 #assert_no_extra_axioms holding
 
@@ -48,7 +49,7 @@ def model : World :=
     others := [{ acquired := some 20070829 }, { acquired := some 20060908 }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ⟨false, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

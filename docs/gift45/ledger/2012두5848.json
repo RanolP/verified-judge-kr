@@ -194,14 +194,28 @@
      "name": "a1",
      "src": "s16",
      "quote": "이 사건 1차 주식은 소외 1이 원고 앞으로 명의개서한 최초의 명의신탁 주식이므로",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": true
     }
    ],
    "goal": "Deemed w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
+   "proof": "refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
    "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20041231\nownerDiffers := True",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s16)은 1차 주식이 이 조항의 과세대상이 될 수 있다는 것이고, 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s9~s19)",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7010"
+     }
+    ]
+   },
    "same_case_doctrine": []
   },
   {

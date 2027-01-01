@@ -802,7 +802,7 @@
      "name": "a1",
      "src": "s19",
      "quote": "그에 관하여 판매시설 부지로의 겸용이 개시되었다고 할 수 있으므로",
-     "prop": "¬ w.directUse",
+     "prop": "¬ DirectUse w",
      "note": "판매시설의 부지 지분은 주택건설이 아닌 판매시설 부지로 쓰인다는 판단이다"
     }
    ],
@@ -898,7 +898,7 @@
      "name": "a1",
      "src": "b12",
      "quote": "국토해양부에 등록된 주택건설사업을 영위하는 과정에서",
-     "prop": "w.exemptIndustry",
+     "prop": "ExemptIndustry w",
      "accepted": {
       "how": "undisturbed",
       "note": "처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다."

@@ -51,10 +51,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이는 법인이 직접 그 업무에 사용하기 위한 고정재산적 성질을 가진 부동산으로서" -/
-  a1 : w.ownUse
+  a1 : OwnUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRegime w ∧ Off w 11751 19850826 ∧ On w 8697 19770920 ∧ w.ownUse ∧ InMetro w .busan := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRegime w ∧ Off w 11751 19850826 ∧ On w 8697 19770920 ∧ OwnUse w ∧ InMetro w .busan := by
   have ht : taxDate w = some 19800111 := by simp [taxDate, hf.f4, hf.f10]
   refine ⟨⟨hf.f5, hf.f4⟩, Or.inr ⟨19800111, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19800111, ht, by decide⟩⟩, ha.a1, ?_, Or.inr ⟨19800111, ht, by decide⟩⟩
   intro h

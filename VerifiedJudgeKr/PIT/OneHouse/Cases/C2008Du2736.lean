@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 비과세하지 않는다(과세)
 [s12] 원문: "원심의 위와 같은 조치는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: residence_at_transfer
+이 판결이 스스로 세운 법리로 증명함: kin_residence, residence_at_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m4] 원문: "구 소득세법 시행령(2005. 12. 31. 대통령령 제19254호로 개정되기 전의 것) 제154조 제1항" -/
   f1 : w.decreeBefore = some 19254
@@ -35,20 +35,25 @@ structure Findings (w : World) : Prop where
   f3 : w.subject = .house
   /-- [s22] 원문: "서울 도봉구 창동 45 삼성아파트" -/
   f4 : w.inResArea = true
+  /-- [s23] 원문: "를 취득하고도 그곳에서 거주하지 않았고" -/
+  f5 : w.ownRes = some 0
+  /-- [s22] 원문: "원고와는 따로 거주해 온 사실" -/
+  f6 : w.kinApart = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s35] 원문: "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다" -/
-  a1 : ¬ Res w 24
-  /-- [s49] 원문: "본 사건에는 적용될 수 없다" -/
-  a2 : ¬ w.transitional
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_period
+theorem holding (w : World) (hf : Findings w) : w.rebuilt = false → ¬ OneHouse w.housed := by
+  intro hb
   obtain ⟨t, ht, hge⟩ := hf.f2
+  have h1 : w.housed.decreeBefore = some 19254 := hf.f1
+  have h2 : w.housed.transfer = some t := ht
+  have h3 : w.housed.subject = .house := hf.f3
+  have h4 : w.housed.inResArea = true := hf.f4
+  have h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]
+  have h6 : w.housed.rebuilt = false := hb
+  generalize w.housed = v at *
+  apply not_oneHouse_of_not_period
   intro ⟨e, hr, hp⟩
-  simp [RefDate, ht, hf.f3] at hr
-  simp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp
+  simp [RefDate, h2, h3] at hr
+  simp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp
   rcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>
     exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)
 
@@ -59,10 +64,13 @@ def model : World :=
   { World.base with
     decreeBefore := some 19254
     transfer := some 20051229
-    inResArea := true }
+    inResArea := true
+    ownRes := some 0
+    kinRes := some 148
+    kinApart := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]
+theorem consistent : Findings model := by
+  refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -75,9 +83,11 @@ namespace I2
 
 법원의 결론: 비과세하지 않는다(과세)
 [s37] 원문: "이 사건 처분은 적법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: kin_residence, residence_at_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m4] 원문: "구 소득세법 시행령(2005. 12. 31. 대통령령 제19254호로 개정되기 전의 것) 제154조 제1항" -/
   f1 : w.decreeBefore = some 19254
@@ -87,20 +97,25 @@ structure Findings (w : World) : Prop where
   f3 : w.subject = .house
   /-- [s22] 원문: "서울 도봉구 창동 45 삼성아파트" -/
   f4 : w.inResArea = true
+  /-- [s23] 원문: "를 취득하고도 그곳에서 거주하지 않았고" -/
+  f5 : w.ownRes = some 0
+  /-- [s22] 원문: "원고와는 따로 거주해 온 사실" -/
+  f6 : w.kinApart = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s35] 원문: "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다" -/
-  a1 : ¬ Res w 24
-  /-- [s48] 원문: "위와 같은 각 부칙 조항은 개정된 각 시행령의 시행 당시 이미 동거봉양을 위하여 세대가 합쳐져 있는 경우에 적용되는 것이므로, 그 시행 이후인 2005. 12. 2. 비로소" -/
-  a2 : ¬ w.transitional
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_period
+theorem holding (w : World) (hf : Findings w) : w.rebuilt = false → ¬ OneHouse w.housed := by
+  intro hb
   obtain ⟨t, ht, hge⟩ := hf.f2
+  have h1 : w.housed.decreeBefore = some 19254 := hf.f1
+  have h2 : w.housed.transfer = some t := ht
+  have h3 : w.housed.subject = .house := hf.f3
+  have h4 : w.housed.inResArea = true := hf.f4
+  have h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]
+  have h6 : w.housed.rebuilt = false := hb
+  generalize w.housed = v at *
+  apply not_oneHouse_of_not_period
   intro ⟨e, hr, hp⟩
-  simp [RefDate, ht, hf.f3] at hr
-  simp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp
+  simp [RefDate, h2, h3] at hr
+  simp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp
   rcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>
     exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)
 
@@ -111,10 +126,13 @@ def model : World :=
   { World.base with
     decreeBefore := some 19254
     transfer := some 20051229
-    inResArea := true }
+    inResArea := true
+    ownRes := some 0
+    kinRes := some 148
+    kinApart := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]
+theorem consistent : Findings model := by
+  refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -127,9 +145,11 @@ namespace I3
 
 법원의 결론: 비과세하지 않는다(과세)
 [s56] 원문: "원고가 이 사건 아파트에 관하여 거주요건을 갖추지 못한 이상 위 사유를 이유로 하는 비과세주장은 더 나아가 살펴볼 필요 없이 이유 없다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: kin_residence, residence_at_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m4] 원문: "구 소득세법 시행령(2005. 12. 31. 대통령령 제19254호로 개정되기 전의 것) 제154조 제1항" -/
   f1 : w.decreeBefore = some 19254
@@ -139,20 +159,25 @@ structure Findings (w : World) : Prop where
   f3 : w.subject = .house
   /-- [s22] 원문: "서울 도봉구 창동 45 삼성아파트" -/
   f4 : w.inResArea = true
+  /-- [s23] 원문: "를 취득하고도 그곳에서 거주하지 않았고" -/
+  f5 : w.ownRes = some 0
+  /-- [s22] 원문: "원고와는 따로 거주해 온 사실" -/
+  f6 : w.kinApart = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s35] 원문: "구 소득세법 시행령 제154조 제1항에서 정하는 거주요건이 충족된 것이라고는 할 수 없다" -/
-  a1 : ¬ Res w 24
-  /-- [s49] 원문: "본 사건에는 적용될 수 없다" -/
-  a2 : ¬ w.transitional
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_period
+theorem holding (w : World) (hf : Findings w) : w.rebuilt = false → ¬ OneHouse w.housed := by
+  intro hb
   obtain ⟨t, ht, hge⟩ := hf.f2
+  have h1 : w.housed.decreeBefore = some 19254 := hf.f1
+  have h2 : w.housed.transfer = some t := ht
+  have h3 : w.housed.subject = .house := hf.f3
+  have h4 : w.housed.inResArea = true := hf.f4
+  have h5 : w.housed.resMonths = some 0 := by simp [World.housed, hf.f5, hf.f6]
+  have h6 : w.housed.rebuilt = false := hb
+  generalize w.housed = v at *
+  apply not_oneHouse_of_not_period
   intro ⟨e, hr, hp⟩
-  simp [RefDate, ht, hf.f3] at hr
-  simp [PeriodBy, ResArea, On, Off, hf.f1, ht, hf.f4, ha.a1, ha.a2] at hp
+  simp [RefDate, h2, h3] at hr
+  simp [PeriodBy, ResArea, Res, On, Off, h1, h2, h4, h5, h6] at hp
   rcases hp with ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h, _⟩ | ⟨_, h | ⟨_, h, _⟩, _⟩ <;>
     exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)
 
@@ -163,10 +188,13 @@ def model : World :=
   { World.base with
     decreeBefore := some 19254
     transfer := some 20051229
-    inResArea := true }
+    inResArea := true
+    ownRes := some 0
+    kinRes := some 148
+    kinApart := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Res]
+theorem consistent : Findings model := by
+  refine ⟨?_, ⟨20051229, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

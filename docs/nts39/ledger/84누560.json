@@ -117,14 +117,12 @@
     "src": "s15",
     "quote": "같은법시행령 제22조에 규정된 사업의 양수인이라고 볼 수 없는 것으로서 같은 취지로 판단한 원심판결은 정당하다"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s13",
-     "quote": "47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다는 것이므로",
-     "prop": "¬ w.comprehensive",
-     "note": "원심이 적법히 확정한 사실(면허와 공구만 양수하고 그 밖의 사업시설이나 인적·물적 권리 등은 양수하지 않음)이다. 그 사업에 관한 모든 권리와 의무를 포괄적으로 승계하지 않았다는 뜻으로 옮겼다. comprehensive가 평가적 술어라 판단 전제에 두었다."
+     "quote": "제1종 전기공사업면허와 그 회사소유의 법정공구 28종을 모두 포함한 47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다",
+     "prop": "w.takenOnly = some [.license, .tools]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -132,10 +130,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "법원은 포괄적 승계가 아니라는 말을 따로 하지 않고 인정사실에서 곧바로 사업의 양수인이 아니라고 했다. 양수 대상(제1종 전기공사업면허, 공구 47종, 대금 27,000,000원)은 World에 값 필드가 없어 따로 옮기지 못했다. s9·s14는 문장 조각(조문 이름)이다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01).",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license, .tools]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

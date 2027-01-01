@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2016두45400-1 — 검증용(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s11] 원문: "이를 전제로 한 이 사건 처분은 적법하다"
+[s12] 원문: "그 인수채무액에 상당하는 부분이 양도소득세 과세대상이 된다고 본 결론은 정당"
 
 이 판결이 스스로 세운 법리로 증명함: burdened_gift
 -/
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.creditorConsented = false
 
 theorem holding (w : World) (hf : Findings w) : w.evidentNonPayment = false → TransferMet w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]
+  intro h; refine ⟨by simp [InScope, hf.f2], ?_⟩; simp [Onerous, BurdenedDebtPart, h, hf.f1, hf.f3, hf.f4, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +52,8 @@ def model : World :=
     asset := some .realEstate
     form := some .burdenedGift
     debtAssumed := true
-    recipient := some .corporation }
+    recipient := some .corporation
+    creditorConsented := false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

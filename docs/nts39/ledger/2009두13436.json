@@ -378,8 +378,8 @@
      "name": "f2",
      "src": "s49",
      "quote": "소외 4 등에게 위 회사 주식을 모두 양도한 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel ≠ .self",
-     "note": "원고들은 2003. 8. 11.(s48) 주식을 모두 양도했고 이 사건 각 처분은 2003. 8. 11. 후 납세의무가 성립한 부분이므로(s23, f3), 납세의무 성립일 현재 원고들 본인의 보유가 없다. 원심의 인정이고 대법원이 수긍했다(s58). 원심 판단(s56~s57): '납세의무 성립일 전인 2003. 8. 11. … 주식을 실질적으로 양도하였으므로'."
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 20030811",
+     "note": "양도일은 바로 앞 문장 조각 s48의 끝 \"체결하고 2003. 8. 11.\"이다(s56에도 있다). 원심의 인정이고 대법원이 수긍했다(s58)."
     },
     {
      "name": "f3",
@@ -389,14 +389,25 @@
      "note": "제2차·제3차 처분도 같은 방식으로 정의된다(s25, s33)."
     }
    ],
-   "assessments": [],
    "goal": "¬ Liable39 w",
    "doctrines_used": [],
    "status": "proved",
-   "note": "본안 판단(피고의 상고이유) 부분의 쟁점이다. 원고들 본인의 보유가 성립일 현재 없으므로 과점주주 집단의 일원이 아니다. 참조조문(m5)의 '법률 제7930호로 개정되기 전의 것' 표기는 본문에 없고 증명에 필요 없어 옮기지 않았다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))",
-   "model": "role := .shareholder\naccrualDate := 20041231",
-   "same_case_doctrine": []
+   "note": "본안 판단(피고의 상고이유) 부분의 쟁점이다. 전에는 '성립일 현재 원고들의 보유가 없다'를 사실로 적었으나, 양도일(2003. 8. 11.)과 성립일(그 뒤)을 따로 적고 견주는 일은 규칙(Traced)에 맡겼다(2027-01). 참조조문(m5)의 '법률 제7930호로 개정되기 전의 것' 표기는 본문에 없고 증명에 필요 없어 옮기지 않았다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nexact not_counts_of_sold w x _ (hf.f2 x hx hs) hf.f3",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 7000, status := .sold 20030811 }]\naccrualDate := 20030812",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 국세의 납세의무의 성립일 현재 다음 각호의 1에 해당하는 자는 그 부족액에 대하여 제2차납세의무를 진다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "7008"
+     }
+    ]
+   }
   }
  ]
 }

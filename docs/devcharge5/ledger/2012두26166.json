@@ -136,13 +136,16 @@
     "trustee_owner"
    ],
    "status": "proved",
-   "goal": "LiableByPosition w",
-   "proof": "exact ⟨_, hf.f1, rfl⟩",
+   "goal": "Liable w",
+   "proof": "exact Or.inl hf.f1",
    "model": "position := some .registeredTrustee",
-   "note": "수탁자가 토지소유자로서 의무를 진다는 것은 이 판결이 세운 법리다(규칙 defaultLiable). 전제는 이전등기를 받은 수탁자라는 사실뿐이다. 승계인이기도 하다는 판단과 특별한 사정의 유무는 증명하지 않았다.",
+   "note": "수탁자가 토지소유자로서 의무를 진다는 것은 이 판결이 세운 법리다(규칙 Liable의 첫째 경우). 전제는 이전등기를 받은 수탁자라는 사실뿐이다. 승계인이기도 하다는 판단은 옮기지 않았다.",
    "same_case_doctrine": [
     "trustee_owner"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

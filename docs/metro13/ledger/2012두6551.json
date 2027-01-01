@@ -137,7 +137,7 @@
      "name": "a1",
      "src": "s11",
      "quote": "원고가 이 사건 신축건물을 취득한 것은 동일한 과밀억제권역 안에서 본점 또는 주사무소를 이전하기 위함이었다",
-     "prop": "w.hqOfficeUse",
+     "prop": "HqOfficeUse w",
      "note": "원심의 이유를 옮긴 구절이고 대법원도 본점 이전을 위한 취득임을 전제로 판단했다"
     }
    ],
@@ -148,7 +148,7 @@
    "unproved_kind": "vocab_gap",
    "unproved_reason": "HeadOfficeHeavy는 법률 제4415호(1992. 1. 1.)의 적용을 취득일로 가른다(LawOn). 판결문에는 취득일이 없고, 적용 법률을 \"1998. 12. 31. 법률 제5615호로 개정되어 … 전부 개정되기 전의 것\"이라고 적은 표기(s7)를 옮길 어휘(적용 법률의 개정 번호)가 World에 없다. 나머지 요건(세목, 소재지, 본점 사무소용, 신축)만 부분 증명했다.",
    "partial": {
-    "goal": "w.tax = .acquisition ∧ (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ w.hqOfficeUse ∧ (LawOff w 5615 19990101 ∨ w.newBuild = some true)",
+    "goal": "w.tax = .acquisition ∧ (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ HqOfficeUse w ∧ (LawOff w 5615 19990101 ∨ w.newBuild = some true)",
     "proof": "exact ⟨hf.f3, Or.inl hf.f4, ha.a1, Or.inr hf.f5⟩"
    },
    "model": "lawBefore := some 10221\nbasis := .headOffice\ntax := .acquisition\npropPlace := some .seoul\nnewBuild := some true\nhqOfficeUse := True",

@@ -22,9 +22,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s18] 원문: "직접 그 업무에 사용하기 위하여 취득하는 부동산등기로서 등록세중과세대상이 되는 등기에 해당된다"
+
+이 판결이 스스로 세운 법리로 증명함: staff_housing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -41,16 +43,16 @@ structure Findings (w : World) : Prop where
   /-- [원심 대구고등법원 1983-05-10 선고 82구211 · a9] 원문: "동년 10. 10. 이에 관하여 소유권이전등기를 경료하였는데"
   상급심에서 파기·배척되지 않음: 처분의 내용으로 인정한 사실이다. 대법원이 파기한 것은 업무용 여부의 판단이고 등기일은 다투지 않았다. -/
   f7 : w.regDate = some 19811010
+  /-- [s8] 원문: "원고는 원심판시의 이 사건 부동산을 소속임직원의 주거용으로 취득한 사실을 인정한 다음" -/
+  f8 : w.usePurpose = some .staffHousing
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "원고 회사의 분사무소 이전후 5년 이내에 한 이 사건 부동산에 관한 소유권이전등기는" -/
   a1 : Within5y w
-  /-- [s15] 원문: "이 사건 부동산은 원고가 그 목적사업의 수행을 위하여 필요적으로 소요되는 시설물로서 계속적이고 고정적으로 직접 그 목적사업에 사용하는 고정재산적 성질을 가지는 부동산이라고 할 것이므로" -/
-  a2 : w.ownUse
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Scope w := by
-  refine Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19811010, by simp [taxDate, hf.f5, hf.f7], by decide⟩, ?_, ha.a1, ha.a2⟩)))
+  refine Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19811010, by simp [taxDate, hf.f5, hf.f7], by decide⟩, ?_, ha.a1, by simp [hf.f8, UseQualifies]⟩)))
   exact ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19811010, by simp [taxDate, hf.f5, hf.f7], by decide⟩⟩
 
 #assert_no_extra_axioms holding
@@ -63,10 +65,10 @@ def model : World :=
     eventDate := some 19780101
     acqDate := some 19800101
     regDate := some 19811010
-    ownUse := True }
+    usePurpose := some .staffHousing }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨⟨19780101, 19800101, rfl, rfl, by decide, by decide⟩, trivial⟩⟩
+  refine ⟨by constructor <;> simp [model, World.base], ⟨19780101, 19800101, rfl, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

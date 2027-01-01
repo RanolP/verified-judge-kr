@@ -21,23 +21,26 @@ namespace I1
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s25] 원문: "그 손해에 대한 배상청구권은 늦어도 종전에 예측된 여명기간이 지난 때부터 민법 제766조 제1항에서 정한 소멸시효기간이 진행된다고 보아야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: life_overrun
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "2012. 7. 16. 피고를 상대로 다시 손해배상을 청구하는 소를 제기하였다" -/
   f1 : w.claimDate = some 20120716
   /-- [s23] 원문: "피고를 상대로 다시 손해배상을 청구하는 소를 제기하였다" -/
   f2 : w.basis = .tort
+  /-- [s18] 원문: "소외 2는 2002. 4. 16. 05:50경" -/
+  f3 : w.actDate = some 20020416
+  /-- [s21] 원문: "이 사건 사고일부터 4.982년의 여명이 기대된다" -/
+  f4 : ∃ a p, w.actDate = some a ∧ w.predictedLifeEnd = some p ∧ p ≤ addYears a 5
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "종전에 예측된 여명기간이 지난 때 장래 새로이 발생할 손해를 예견할 수 있었다고 봄이 타당하므로" -/
-  a1 : ∃ k, w.knewOn k ∧ k ≤ 20070416
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
-  obtain ⟨k, hk, hle⟩ := ha.a1
-  exact lapsed_of_short w (short_lapsed_intro w k 20120716 hf.f2 hk hf.f1 (addYears_lt_of_le hle (by decide)))
+theorem holding (w : World) (hf : Findings w) : OverrunLapsed w := by
+  obtain ⟨a, p, ha, hp, hle⟩ := hf.f4
+  have e : a = 20020416 := by rw [hf.f3] at ha; exact (Option.some.inj ha).symm
+  subst e
+  exact ⟨hf.f2, p, 20120716, hp, hf.f1, addYears_lt_of_le hle (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,13 +48,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w :=
 def model : World :=
   { World.base with
     claimDate := some 20120716
-    knewOn := fun d => d = 20070410 }
+    actDate := some 20020416
+    predictedLifeEnd := some 20070410 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact ⟨20070410, by simp [model, World.base], by decide⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, ⟨20020416, 20070410, rfl, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

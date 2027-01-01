@@ -21,12 +21,12 @@ namespace I1
 
 법원의 결론: 실제 매입가액으로 개시시점 지가를 산정한다(또는 다툰 요건을 갖췄거나 다툰 금액이 매입가액에 든다)
 [s14] 원문: "“부과개시시점 이전에 매입한 경우로서 그 매입가격이 취득세 또는 등록세의 과세표준이 된 경우”에 해당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: contract_before
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "개발이익환수에 관한 법률 제10조 제3항 제5호" -/
-  f1 : w.priceRegime = some .enumerated
   /-- [s13] 원문: "원고가 부과개시시점 이전에 이 사건 토지들을 매입하는 매매계약을 체결하고" -/
   f2 : w.contractBefore = some true
   /-- [s13] 원문: "부과개시시점 이후 그 계약에서 정한 바에 따라 중도금 및 잔금을 지급하였으며" -/
@@ -42,13 +42,12 @@ theorem holding (w : World) (hf : Findings w) : TaxBasePurchase w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priceRegime := some .enumerated
     contractBefore := some true
     paidAsAgreed := some true
     taxBase := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

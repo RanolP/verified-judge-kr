@@ -145,30 +145,38 @@
      "quote": "원고가 대도시 내에서 지점을 설치한 후 5년 이내인 2008. 1. 10. 마친 이 사건 부동산등기",
      "prop": "w.eventPlace = some .seoul ∨ w.eventPlace = some .capital",
      "note": "지점 소재지의 시·군은 판결문에 없고 \"대도시 내\"라고만 했다. 2008년의 대도시는 Place로는 seoul 또는 capital이다"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s13",
-     "quote": "영화상영관을 운영하는 사업에 관한 것으로서 그 사업이 사회기반시설에 대한 민간투자법이 정한 방식과 절차에 따라 시행되는지와 관계없이 등록세 중과제외업종",
-     "prop": "w.exemptIndustry"
     },
     {
-     "name": "a2",
+     "name": "f8",
      "src": "s13",
      "quote": "이 사건 부동산등기는 영화상영관을 운영하는 사업에 관한 것으로서",
-     "prop": "w.directUse",
-     "note": "법원은 그 등기가 영화상영관 운영 사업에 \"관한\" 것이라고 했다(구 법 제138조 제1항 단서의 \"업종에 관한 부동산등기\"). 규칙은 단서의 이 요건을 directUse로 옮겼다. 직접 사용 여부 자체는 상고심의 쟁점이 아니었다"
+     "prop": "w.industry = some .infraOperation",
+     "note": "영화상영관은 구 문화예술진흥법 시행령이 든 문화시설이고 문화시설은 민간투자법 제2조 제1호의 사회기반시설이다(s10, s11)."
+    },
+    {
+     "name": "f9",
+     "src": "s13",
+     "quote": "원고가 대도시 내에서 지점을 설치한 후 5년 이내인 2008. 1. 10. 마친 이 사건 부동산등기는 영화상영관을 운영하는 사업에 관한 것으로서",
+     "prop": "w.useMode = some .selfRun",
+     "note": "원심 판결문은 이 사건 부동산등기를 원고가 직접 영화상영관으로 쓰는 부분의 등기라고 정의했다(서울고등법원 2012누39812, 1. 나.). 직접 사용은 상고심에서 다투지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "ExemptUse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "infra_no_procedure"
+   ],
    "status": "proved",
    "note": "쟁점은 중과 제외 업종의 범위였다. 추징(Recaptured)이 없다는 문장은 없어 Excepted 전체가 아니라 ExemptUse만 증명했다. \"지점 설치 후 5년 이내\"는 등기일에 관한 말이어서 Within5y(취득일 기준)로 옮기지 않았다.",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "lawBefore := some 9924\ndecreeBefore := some 20708\neventKind := .branch\nregDate := some 20080110\neventPlace := some .seoul\nexemptIndustry := True\ndirectUse := True",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, by simp [hf.f9]⟩\nsimp only [ExemptIndustry, hf.f8]\nexact Or.inr (Or.inr ⟨20708, hf.f2, by decide⟩)",
+   "model": "lawBefore := some 9924\ndecreeBefore := some 20708\neventKind := .branch\nregDate := some 20080110\neventPlace := some .seoul\nindustry := some .infraOperation\nuseMode := some .selfRun",
+   "same_case_doctrine": [
+    "infra_no_procedure"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s13)은 이 등기가 \"등록세 중과제외업종에 관한 부동산등기에 해당한다\"는 것까지다. 추징 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

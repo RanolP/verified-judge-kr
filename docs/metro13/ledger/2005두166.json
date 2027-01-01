@@ -104,31 +104,40 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.decreeAsOf = none"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "prop": "w.exemptIndustry",
-     "quote": "구 지방세법 시행령 제101조 제1항 제3호 소정의 ‘사회간접자본시설사업’에 해당하고",
-     "note": "원심 판단(대법원 수긍 s10)."
     },
     {
-     "name": "a2",
+     "name": "f4",
      "src": "s9",
-     "prop": "w.directUse",
-     "quote": "이 사건 토지 및 건물 중 직접 사용분을 경기지점의 사무실, 즉 도시가스사업을 영위하기 위한 사무실로 사용하고 있는 이상",
-     "note": "원심 판단(대법원 수긍 s10). 중과 제외는 토지·건물 가운데 직접 사용분에 한정된다."
+     "quote": "원고 회사가 영위하는 사업인 도시가스사업법 제2조 소정의 일반도시가스사업",
+     "prop": "w.industry = some .infraOperation",
+     "note": "도시가스사업법의 가스공급시설은 구 사회간접자본시설에 대한 민간자본유치촉진법 제2조 제3호 (나)목이 든 사회간접자본시설이다(s8). 운영 사업이 제외 업종에 드는지는 규칙(법리)이 정한다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고 회사가 도시가스사업을 영위하면서 이 사건 토지 및 건물 중 직접 사용분을 경기지점의 사무실, 즉 도시가스사업을 영위하기 위한 사무실로 사용하고 있는",
+     "prop": "w.useMode = some .officeOf",
+     "note": "대법원이 s10에서 원심의 인정이 정당하다고 했다. 세계는 토지·건물 중 원고가 쓰는 부분이다."
     }
    ],
+   "assessments": [],
    "goal": "ExemptUse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "infra_operation",
+    "exempt_business_facility"
+   ],
    "status": "proved",
-   "note": "법원은 제외 업종 해당과 직접 사용만 판단했다. 등기일, 처분이 계기로 본 일(지점 설치), 기한 내 사용 여부를 말한 인정사실 구절이 없어 `Excepted w`(추징 사유 없음 포함)는 증명하지 않았다. 세계는 토지·건물 중 '직접 사용분'이다.",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "lawBefore := some 5615\ndecreeBefore := some 15982\nexemptIndustry := True\ndirectUse := True",
-   "same_case_doctrine": []
+   "note": "법원은 제외 업종 해당과 직접 사용만 판단했다. 등기일, 처분이 계기로 본 일, 기한 내 사용 여부를 말한 문장이 없어 `Excepted w`는 증명하지 않았다. 세계는 토지·건물 중 직접 사용분이다. 1998년까지의 촉진법 정의에는 \"운영\"이 없었고(원심 판결문), 운영도 든다는 것은 이 판결의 해석이다.",
+   "proof": "refine ⟨?_, by simp [hf.f5]⟩\nsimp only [ExemptIndustry, hf.f4]\nexact Or.inr (Or.inr ⟨15982, hf.f2, by decide⟩)",
+   "model": "lawBefore := some 5615\ndecreeBefore := some 15982\nindustry := some .infraOperation\nuseMode := some .officeOf",
+   "same_case_doctrine": [
+    "exempt_business_facility",
+    "infra_operation"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고심이 판단한 것은 원고의 사업이 제외 업종인지와 그 사업의 사무실로 쓰는 부분에 단서가 적용되는지뿐이다(s9, s10). 유예기간 경과 같은 추징 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

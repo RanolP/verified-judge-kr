@@ -258,12 +258,15 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .reorg\ncbConverted := true\ngiftDate := some 20151217",
-   "same_case_doctrine": [
-    "single_deal"
-   ],
    "goal": "¬ NeedsStepDoctrine w",
    "proof": "exact fun h => h ⟨hf.f1, hf.f2, _, hf.f3, by decide, by decide⟩",
-   "note": "다툰 점(제4조의2의 요건까지 갖추어야 하는가)에만 답한다. 이익의 액수가 판결문에 없어 과세요건 전부(ConversionTaxed)는 증명하지 못했다. 날짜는 원고 1의 전환일이고 원고 2~4의 전환일(2015. 12. 10.)도 같은 결론이다."
+   "note": "다툰 점(제4조의2의 요건까지 갖추어야 하는가)에만 답한다. 이익의 액수가 판결문에 없어 과세요건 전부(ConversionTaxed)는 증명하지 못했다. 날짜는 원고 1의 전환일이고 원고 2~4의 전환일(2015. 12. 10.)도 같은 결론이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "single_deal"
+   ]
   }
  ]
 }

@@ -38,12 +38,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "아파트에 관한 각 소유권이전등기를 마친 사실, 그런데 이 사건 아파트의 시세가 입주지정 만료일부터 약 2년이 지난 시점에 분양금보다 하락하자" -/
   f5 : w.postAfter = some true
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ClaimStands w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → Acquired w ∧ ClaimStands w := by
+  intro hs
   refine ⟨?_, hf.f5, ?_⟩
   · simp only [Acquired, hf.f3]
     exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩
   · simp only [hf.f4]
-    exact hf.f2
+    exact ⟨hf.f2, hs⟩
 
 #assert_no_extra_axioms holding
 

@@ -41,7 +41,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
   refine not_refusal_of_complied w ?_
-  simp [NotComplied, hf.f2, hf.f3, ha.a1]
+  simp [NotComplied, UnableToBlow, hf.f2, hf.f3, ha.a1]
 
 #assert_no_extra_axioms holding
 

@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
   apply not_oneHouse_of_not_single
   apply not_single_of_only w { kind := .building, how := .built, acquired := a }
   · refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩
-    · simpa [IsHouse] using ha.a1 a
+    · exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl (ha.a1 a))
     · intro t ht
       simp [hf.f3] at ht
     · intro o' ho' _

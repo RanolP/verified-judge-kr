@@ -204,18 +204,33 @@
      "name": "f3",
      "src": "s10",
      "quote": "원고는 2006. 9. 8. 서울 노원구 (주소 3 생략)를 취득한 것을 비롯하여 2006. 11. 10.까지 5채의 아파트(이하 ‘이 사건 임대아파트들’이라 한다)를 취득하여",
-     "prop": "{ acquired := some 20060908 } ∈ w.others",
-     "note": "임대아파트 5채 가운데 취득일이 적힌 한 채만 옮겼다. 나머지 4채는 개별 취득일이 없다. 양도 당시 보유는 s27('양도 당시 자양동 아파트 이외에도 이 사건 임대아파트들을 소유하고 있었던 것')에서 확인된다."
+     "prop": "∃ l, { acquired := some 20060908, longRental := l } ∈ w.others",
+     "note": "임대아파트 5채 가운데 취득일이 적힌 한 채만 옮겼다. 나머지 4채는 개별 취득일이 없다. 양도 당시 보유는 s27('양도 당시 자양동 아파트 이외에도 이 사건 임대아파트들을 소유하고 있었던 것')에서 확인된다. 임대사업자등록을 한 임대아파트이므로 장기임대주택인지(longRental)는 정하지 않고 열어 두었다. 어느 쪽이어도 결론은 같다."
     }
    ],
    "assessments": [],
    "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "temp_one_house_text"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_two w { acquired := some 20070829 } { acquired := some 20060908 } hf.f2 hf.f3\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]\n· decide",
+   "proof": "obtain ⟨l, hl⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_two w { acquired := some 20070829 } { acquired := some 20060908, longRental := l } hf.f2 hl\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f1]\n· simp",
    "model": "transfer := some 20071220\nothers := [{ acquired := some 20070829 }, { acquired := some 20060908 }]",
    "note": "양도일 현재 원고의 다른 주택이 둘 이상(자양동 아파트와 임대아파트)이므로 일시적 2주택 특례가 성립하지 않는다. 법원은 임대아파트를 주택 수에서 뺄 법적 근거가 없다고 했고, 규칙에도 장기임대주택을 주택 수에서 빼는 조항이 없다. '개정되기 전의 것' 표기(영 제20720호)는 원고 주장 문장(s22)에만 있어 전제로 쓰지 않았다(증명에 필요 없음). 쟁점 가운데 1세대 3주택 중과세율(제167조의3)은 이 영역 밖이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨?_, ?_, ⟨false, ?_⟩⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제1항",
+      "quote": "국내에 1주택을 소유한 1세대가 그 주택을 양도하기 전에 다른 주택을 취득",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "20618"
+     }
+    ]
+   }
   }
  ]
 }

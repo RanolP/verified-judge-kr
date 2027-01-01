@@ -25,22 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: pretend, unable_to_blow
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "경찰공무원이 피고인에게 호흡측정기에 의한 음주측정을 요구하였으나" -/
   f1 : w.request = some .breathalyzer
   /-- [s6] 원문: "피고인은 약 21분간 불대에 입을 대고 부는 시늉만 하면서 입을 떼버리는 것을 반복하여 호흡측정기에 음주측정수치가 나타나지 아니하도록 한 사실" -/
   f2 : w.response = some .insufficient
+  /-- [s6] 원문: "약 21분간 불대에 입을 대고 부는 시늉만 하면서 입을 떼버리는 것을 반복하여" -/
+  f3 : w.repeated = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s6] 원문: "피고인이 객관적으로 음주운전을 하였다고 인정할 만한 상당한 이유가 있는 상태에서" -/
-  a1 : w.suspicion
   /-- [s6] 원문: "호흡장애로 인하여 음주측정기 불대를 정상적으로 불 수 없었다고 볼 자료는 없다고 하여" -/
-  a2 : ¬ w.unableToBlow
+  a2 : ¬ UnableToBlow w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotComplied w := by
-  exact Or.inl ⟨hf.f1, Or.inr ⟨hf.f2, ha.a2⟩⟩
+  exact Or.inl ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, ha.a2⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +49,10 @@ def model : World :=
   { World.base with
     request := some .breathalyzer
     response := some .insufficient
-    suspicion := True }
+    repeated := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, UnableToBlow, LungShort]
 
 #assert_no_extra_axioms consistent
 

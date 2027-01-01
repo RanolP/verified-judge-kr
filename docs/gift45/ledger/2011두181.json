@@ -201,16 +201,19 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s16",
-     "quote": "제1주식의 명의신탁에는 다음과 같은 이유로 조세회피의 목적이 있었다고 보기 어렵다",
-     "prop": "¬ w.avoidance",
-     "note": "s17 '회피할 목적이 있었다고 볼 수 없다', s18 '조세회피의 목적이 있었다고 볼 것은 아니다'도 같은 판단이다. 과점주주 아님·이익배당 없음(s15 ④)에서 목적 없음을 끌어내는 규칙은 없어 판단으로 받았다."
+     "src": "s17",
+     "quote": "소외 1과 소외 2가 이 사건 제1주식을 위 원고들에게 명의신탁한 것은 소외 6 회사 발행주식인 이 사건 제2주식을 취득하기 위한 것이었음이 인정되고",
+     "prop": "w.reason = .other",
+     "note": "",
+     "disputed": true
     },
     {
      "name": "a2",
-     "src": "s17",
-     "quote": "소외 1과 소외 2가 이 사건 제1주식을 위 원고들에게 명의신탁한 것은",
-     "prop": "w.ownerDiffers"
+     "src": "s15",
+     "quote": "소외 1, 소외 2가 위 주식을 그들 명의로 취득하더라도 간주취득세 등을 부담하는 과점주주에는 해당하지 아니하였고, 소외 7 회사는 적자로 인하여 2002년 이후 이익배당을 한 적이 없으며, 소외 6 회사와의 합병을 앞두고 있어 이익배당을 할 계획도 없었던",
+     "prop": "w.saving = .minor",
+     "note": "법원은 \"사소하다\"는 말을 쓰지 않았다. 줄어들 조세(간주취득세·제2차 납세의무·배당소득세)가 없었다는 사정으로 받았다. 양도소득세 회피 가능성은 제2주식의 명의신탁에서 생기는 결과라고 했다(s18).",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -218,9 +221,12 @@
     "avoidance_incidental"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nhave _ := hf.f4\nhave _ := ha.a2\nexact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1",
-   "model": "lawBefore := some 9916\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True",
-   "note": "원심은 제1주식에 조세회피 목적을 인정했으나 대법원이 이를 법리오해로 파기했다(s22, s23). 원심 판단(s11)은 전제로 쓰지 않았다. 파기환송이지만 제1주식에 조세회피 목적이 있었다고 보기 어렵다는 대법원 자신의 판단이 있어 notDeemed로 적었다.",
+   "proof": "exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])",
+   "model": "lawBefore := some 9916\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nreason := .other\nsaving := .minor",
+   "note": "원심은 제1주식에 조세회피 목적을 인정했으나 대법원이 법리오해로 파기했다(s22, s23). 목적이 있었다고 보기 어렵다는 판단(s16)을 통째로 받지 않고 그 이유로 든 두 판단에서 법리(s13)로 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": []
   },
   {
@@ -259,32 +265,29 @@
      "name": "a1",
      "src": "s21",
      "quote": "이 사건 제2주식의 명의신탁에는 조세회피의 목적도 있었다고 봄이 타당하다",
-     "prop": "w.avoidance"
-    },
-    {
-     "name": "a2",
-     "src": "s20",
-     "quote": "이 사건 제2주식의 명의신탁은 이 사건 제1주식의 명의신탁과는 별도의 명의신탁으로 볼 수밖에 없다",
-     "prop": "w.ownerDiffers",
-     "note": "제2주식이 명의신탁된 것이라는 판단에서 실제소유자가 명의자와 다르다는 것만 받았다. '별도의 명의신탁'(NewTrust)은 이 판단에서 받지 않고 f2에서 끌어냈다."
-    },
-    {
-     "name": "a3",
-     "src": "s20",
-     "quote": "위 원고들이 이 사건 제2주식을 그들 명의로 인수하는 것에 대하여 위 원고들과 소외 1, 소외 2 사이에 별도의 의사합치도 있었다고 보아야 할 것이므로",
-     "prop": "w.consent = some true",
-     "note": "법원이 '보아야 할 것'이라고 추론으로 인정한 의사합치여서 인정사실이 아니라 법원의 판단으로 받았다(검토에서 findings에서 옮김). 증명에는 쓰지 않는다."
+     "prop": "w.saving = .alsoIntended",
+     "disputed": true,
+     "note": "대주주로서 부담할 양도소득세를 회피하려는 목적도 있었다는 대법원의 판단이다."
     }
    ],
    "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
-    "new_trust"
+    "new_trust",
+    "avoidance_mixed",
+    "avoidance_any_tax"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  have _ := ha.a1\n  have _ := ha.a2\n  have _ := ha.a3\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a1\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 9916\norigin := .paidInIncrease\nasset := .share\nconsent := some true\navoidance := True\nownerDiffers := True",
-   "note": "원심(s11)은 제2주식을 제1주식의 변형물로 보아 적용을 부정했으나 대법원이 파기했다. 판결문에 제2주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어(‘원고들 명의로 발행’뿐) Recorded를 끌어낼 수 없으므로 Deemed w는 증명하지 않고, 유상증자 신주라는 사실에서 '별개의 새로운 명의신탁'만 증명했다. f1과 a1에서 ¬ NoAvoidance w도 나오지만 목표는 하나만 적는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표는 하나만 적는다는 설명은 이 변경 전의 것이다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨Or.inr (Or.inl hf.f2), not_noAvoidance_of_avoidance w ?_ ?_⟩\n· simp [Lacks, hf.f1]\n· cases h : w.reason <;> simp [h, ha.a1]",
+   "model": "lawBefore := some 9916\norigin := .paidInIncrease\nasset := .share\nsaving := .alsoIntended",
+   "note": "원심(s11)은 제2주식을 제1주식의 변형물로 보아 적용을 부정했으나 대법원이 파기했다. 신주인수대금은 제1주식의 매매대금이지만 제1주식은 조세회피 목적이 없어 과세될 수 없는 주식이므로(s16~s18) 매도대금 재취득 법리가 미치는 경우가 아니다. 제2주식이 주주명부에 원고들 이름으로 올랐다는 구절이 없어 Deemed w는 증명하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s19)은 별도의 명의신탁이고 조세회피의 목적도 있었다는 두 가지뿐이고, 대법원은 이 점을 들어 파기환송했다(s22, s23)"
+   },
+   "same_case_doctrine": [
+    "avoidance_mixed",
+    "new_trust"
+   ]
   },
   {
    "id": "2011두181-3",

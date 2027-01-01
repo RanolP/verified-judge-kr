@@ -23,16 +23,10 @@ namespace I2
 [s31] 원문: "원고 및 선정자들의 손해배상청구권에 대해서는 민법 제766조 제2항이나 구 예산회계법 제71조 제2항에 따른 장기소멸시효가 적용되지 않고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s31] 원문: "이 사건 위헌결정이 선고되기 전에 원고의 소가 법원에 계속 중이었으므로" -/
   f1 : w.pendingAtUnconst = true
-  /-- [s31] 원문: "공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구" -/
-  f2 : w.basis = .tort
-  /-- [s31] 원문: "공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구" -/
-  f3 : w.debtor ≠ .privateParty
-  /-- [s29] 원문: "위 판결은 2012. 6. 8. 그대로 확정되었다" -/
-  f4 : w.acquittalFinalDate = some 20120608
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -40,20 +34,18 @@ structure Assessments (w : World) : Prop where
   a1 : w.pastHistory34
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inl hf.f1⟩
+  exact ⟨Or.inl ha.a1, Or.inl hf.f1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    debtor := .state
     pendingAtUnconst := true
-    acquittalFinalDate := some 20120608
     pastHistory34 := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

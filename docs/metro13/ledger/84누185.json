@@ -311,7 +311,10 @@
    "model": "decreeAsOf := some 9702\neventDate := some 19800430\nregDate := some 19810514\nfactoryOrigin := some .whole",
    "same_case_doctrine": [],
    "goal": "Removed w",
-   "proof": "exact Or.inl ⟨hf.f4, Or.inr ⟨19810514, by simp [taxDate, hf.f4, hf.f8], by decide⟩, Or.inl hf.f9⟩"
+   "proof": "exact Or.inl ⟨hf.f4, Or.inr ⟨19810514, by simp [taxDate, hf.f4, hf.f8], by decide⟩, Or.inl hf.f9⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

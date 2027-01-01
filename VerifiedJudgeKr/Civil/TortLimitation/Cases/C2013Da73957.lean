@@ -23,12 +23,10 @@ namespace I3
 [s85] 원문: "피고가 소멸시효의 완성을 주장하는 것은 신의성실의 원칙에 반하는 권리남용에 해당하여 허용될 수 없다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s84] 원문: "2007. 4. 16. 피고를 상대로 이 사건 손해배상청구의 소를 제기한 사실" -/
   f1 : w.claimDate = some 20070416
-  /-- [s84] 원문: "피고 산하 국방부" -/
-  f2 : w.debtor = .state
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -51,8 +49,7 @@ def model : World :=
     specialDelay := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩
   · simp [model, World.base]
   · simp [model, World.base]
   · exact .special (by simp [model, World.base]) (by decide)

@@ -103,8 +103,8 @@
    },
    "court_conclusion": "not_secured",
    "status": "proved",
-   "goal": "ExcludedByFixing w",
-   "proof": "exact Or.inl ⟨.reorganization, Or.inr hf.f1, Or.inl hf.f2⟩",
+   "goal": "¬ w.reorgKeepsOpen → ExcludedByFixing w",
+   "proof": "exact fun hn => Or.inl ⟨.reorganization, ⟨Or.inr hf.f1, hn⟩, Or.inl hf.f2⟩",
    "findings": [
     {
      "name": "f1",
@@ -123,11 +123,16 @@
    "assessments": [],
    "model": "happened := fun c => if c = .reorganization then some true else none\narisenAfter := fun c => if c = .reorganization then some true else none",
    "doctrines_used": [
-    "fix_reorg"
+    "fix_reorg",
+    "fix_effect"
    ],
    "same_case_doctrine": [
     "fix_reorg"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "확정되지 않는 특별한 사정은 이 판결의 법리(s8)에도 없고 주장도 판단도 없다(s9, s10)."
+   }
   }
  ]
 }

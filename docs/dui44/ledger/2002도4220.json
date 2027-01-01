@@ -91,22 +91,22 @@
      "quote": "피고인은 약 21분간 불대에 입을 대고 부는 시늉만 하면서 입을 떼버리는 것을 반복하여 호흡측정기에 음주측정수치가 나타나지 아니하도록 한 사실",
      "prop": "w.response = some .insufficient",
      "note": "원심 인정사실. 대법원이 s7에서 수긍했다."
+    },
+    {
+     "name": "f3",
+     "src": "s6",
+     "quote": "약 21분간 불대에 입을 대고 부는 시늉만 하면서 입을 떼버리는 것을 반복하여",
+     "prop": "w.repeated = true"
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s6",
-     "quote": "피고인이 객관적으로 음주운전을 하였다고 인정할 만한 상당한 이유가 있는 상태에서",
-     "prop": "w.suspicion",
-     "note": "원심의 판단. 대법원이 s7에서 수긍했다."
-    },
-    {
      "name": "a2",
      "src": "s6",
      "quote": "호흡장애로 인하여 음주측정기 불대를 정상적으로 불 수 없었다고 볼 자료는 없다고 하여",
-     "prop": "¬ w.unableToBlow",
-     "note": "원심의 판단. 대법원이 s7에서 수긍했고 s8에서도 '그와 같은 특별한 사정이 있었음이 인정되지 아니하고'라고 했다."
+     "prop": "¬ UnableToBlow w",
+     "note": "원심의 판단. 대법원이 s7에서 수긍했고 s8에서도 '그와 같은 특별한 사정이 있었음이 인정되지 아니하고'라고 했다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -114,14 +114,18 @@
     "unable_to_blow"
    ],
    "status": "proved",
-   "model": "request := some .breathalyzer\nresponse := some .insufficient\nsuspicion := True",
+   "model": "request := some .breathalyzer\nresponse := some .insufficient\nrepeated := true",
    "same_case_doctrine": [
     "pretend",
     "unable_to_blow"
    ],
    "goal": "NotComplied w",
-   "proof": "exact Or.inl ⟨hf.f1, Or.inr ⟨hf.f2, ha.a2⟩⟩",
-   "note": "검토에서 약한 목표로 바꿨다. 대법원이 상고이유에 답해 판단한 것은 부는 시늉만 한 것이 측정 불응인지(신체 이상 등 특별한 사정의 유무, 혈액채취 고지의무)뿐이다. 피고인이 어떤 차를 어디서 운전했는지 말하는 구절이 없고, 행위일·구법 표기·적용 벌칙 조문(참조조문은 제41조 제2항·제3항뿐)도 없어 Driver w, RefusalSubject w, RequestGround w는 나오지 않으므로 Refusal w 전체는 끌어낼 수 없다. 측정 불응(NotComplied w)까지만 증명했다. a1(상당한 이유)은 증명에 쓰이지 않는다."
+   "proof": "exact Or.inl ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, ha.a2⟩⟩",
+   "note": "검토에서 약한 목표로 바꿨다. 대법원이 상고이유에 답해 판단한 것은 부는 시늉만 한 것이 측정 불응인지(신체 이상 등 특별한 사정의 유무, 혈액채취 고지의무)뿐이다. 피고인이 어떤 차를 어디서 운전했는지 말하는 구절이 없고, 행위일·구법 표기·적용 벌칙 조문(참조조문은 제41조 제2항·제3항뿐)도 없어 Driver w, RefusalSubject w, RequestGround w는 나오지 않으므로 Refusal w 전체는 끌어낼 수 없다. 측정 불응(NotComplied w)까지만 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, UnableToBlow, LungShort]"
   }
  ]
 }

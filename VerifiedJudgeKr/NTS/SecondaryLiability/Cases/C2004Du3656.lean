@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s28] 원문: "달리 이를 인정할 증거가 없다는 이유로 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 조치는 옳다고 여겨지고" -/
-  a1 : ¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .affinity 2, bp := 3500, status := .registered } : Holder)
+  a1 : ¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder)
   /-- [s29] 원문: "원고등이 소외 회사의 발생주식총액의 100분의 51 이상의 주식에 관한 권리를 실질적으로 행사한 과점주주에 해당한다는 이유로" -/
   a2 : w.exercises
 
@@ -56,32 +56,22 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w
     simp only [Y1999, hf.f1]
     refine ⟨by simp [hf.f2], ?_⟩
     rcases hf.f3 with h | h <;> simp [h]
-  have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by
-    intro l a b hma hmb hne
-    obtain ⟨s, t, rfl⟩ := List.append_of_mem hma
-    rcases List.mem_append.mp hmb with h | h
-    · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))
-    · rcases List.mem_cons.mp h with h | h
-      · exact absurd h.symm hne
-      · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))
   have hT : ThresholdMet w 6500 := by
     refine Or.inl ⟨?_, by decide⟩
     simp only [Thr51, hf.f1]
     rcases hf.f3 with h | h <;> simp [h]
-  refine .exercise1999 hY ⟨Or.inl hf.f4, ?_⟩ ha.a2
-  rcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h
-  · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩
-  · refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩
+  have hM : Majority w := by
+    rcases pair_sublist hf.f5 hf.f6 (by decide) with h | h
+    all_goals
+      refine ⟨_, h, ⟨{ rel := .self, bp := 3500, status := .registered }, by simp, rfl⟩, ?_, hT⟩
+      intro x hx
+      simp at hx
+      rcases hx with rfl | rfl
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩
+  exact .exercise1999 hY ⟨Or.inl hf.f4, hM⟩ ha.a2
 
 #assert_no_extra_axioms holding
 
@@ -132,17 +122,9 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s28] 원문: "달리 이를 인정할 증거가 없다는 이유로 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 조치는 옳다고 여겨지고" -/
-  a1 : ¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .affinity 2, bp := 3500, status := .registered } : Holder)
+  a1 : ¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShareCapped w := by
-  have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by
-    intro l a b hma hmb hne
-    obtain ⟨s, t, rfl⟩ := List.append_of_mem hma
-    rcases List.mem_append.mp hmb with h | h
-    · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))
-    · rcases List.mem_cons.mp h with h | h
-      · exact absurd h.symm hne
-      · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))
   have hT : ThresholdMet w 6500 := by
     cases hl : w.lawBefore with
     | none =>
@@ -153,20 +135,18 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShareCapped
       rcases Nat.lt_or_ge 8139 n with h | h
       · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
       · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
-  refine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f4, ?_⟩
-  rcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h
-  · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩
-  · refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩
-    intro x hx
-    simp at hx
-    rcases hx with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩
+  have hM : Majority w := by
+    rcases pair_sublist hf.f5 hf.f6 (by decide) with h | h
+    all_goals
+      refine ⟨_, h, ⟨{ rel := .self, bp := 3500, status := .registered }, by simp, rfl⟩, ?_, hT⟩
+      intro x hx
+      simp at hx
+      rcases hx with rfl | rfl
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.2⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1.1⟩), Or.inl trivial⟩
+  exact ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f4, hM⟩
 
 #assert_no_extra_axioms holding
 

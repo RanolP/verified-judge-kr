@@ -23,26 +23,22 @@ namespace I1
 [s20] 원문: "원고들의 손해배상청구권에 대해서는 민법 제166조 제1항, 제766조 제2항, 구 회계법 제32조에 따른 장기소멸시효가 적용되지 아니하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "피고 산하 내무부 치안국" -/
   f1 : w.debtor = .state
-  /-- [s19] 원문: "원고들은 2017. 5. 15. 이 사건 소를 제기하였다" -/
-  f2 : w.claimDate = some 20170515
-  /-- [s17] 원문: "과거사정리위원회는 2009. 11. 17. 망인이 경산코발트광산사건에서 희생된 희생자임을 확인 또는 추정하는 내용의 진실규명결정을 하였다" -/
-  f3 : w.truthFindingDate = some 20091117
-  /-- [s11] 원문: "원고들의 피고에 대한 국가배상법 제2조에 따른 손해배상청구권을 인정한 다음" -/
-  f4 : w.basis = .tort
+  /-- [s15] 원문: "국민보도연맹원 및 요시찰 대상자들은 1950. 7.경부터 1950. 8.경 무렵 방첩부대의 분류작업을 거쳐 경산시 코발트광산 등 여러 곳에서 제22연대 소속 헌병대, 대구지역 경찰에 의해 사살되었다" -/
+  f2 : ∃ t, w.killedOn = some t ∧ 19500101 ≤ t ∧ t ≤ 19501231
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "원고들의 손해배상청구는 과거사정리법 제2조 제1항 제3호에서 말하는 민간인 집단 희생사건에서 공무원의 위법한 직무집행으로 인하여 입은 손해에 대한 국가배상청구에 해당하고" -/
-  a1 : w.pastHistory34
   /-- [s20] 원문: "이 사건 위헌결정의 효력에 따라 원고들의 손해배상청구권에 대해서는" -/
-  a2 : w.pendingAtUnconst = true ∨ w.unconstApplies
+  a1 : w.pendingAtUnconst = true ∨ w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, ha.a2⟩
+  obtain ⟨t, ht, h1, h2⟩ := hf.f2
+  refine ⟨Or.inr ⟨hf.f1, t, ht, Nat.le_trans (by decide) h1, Nat.le_trans h2 (by decide)⟩, ?_⟩
+  exact ha.a1.elim Or.inl (fun h => Or.inr (Or.inr h))
 
 #assert_no_extra_axioms holding
 
@@ -50,13 +46,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExclude
 def model : World :=
   { World.base with
     debtor := .state
-    claimDate := some 20170515
-    truthFindingDate := some 20091117
-    pastHistory34 := True
+    killedOn := some 19500715
     unconstApplies := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, ⟨19500715, rfl, by decide, by decide⟩⟩, ⟨Or.inr trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -389,7 +389,7 @@
      "name": "f4",
      "src": "a26",
      "quote": "혈중알콜농도 0.122%의 술에 취한 상태로 자동차를 운전하였다",
-     "prop": "w.bac = some 122",
+     "prop": "w.bac = some (.found 122)",
      "accepted": {
       "how": "undisturbed",
       "note": "대법원에서 다툰 것은 위반 전력에 개정 전 전과와 실효된 전과가 들어가는지와 양형뿐이고(s8, s10~s13), 원심이 인정한 전과·운전 사실은 다투어지지 않은 채 상고가 기각됐다(s6)."
@@ -418,16 +418,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "prior_count"
+    "prior_before_law",
+    "prior_expired"
    ],
    "status": "proved",
-   "model": "actDate := some 20120223\npenalty := some .art148_2\npriorDrunk := some 3\nbac := some 122\nvehicle := some .automobile\noperation := some .drove",
+   "model": "actDate := some 20120223\npenalty := some .art148_2\npriorDrunk := some 3\nvehicle := some .automobile\noperation := some .drove\nbac := some (.found 122)",
    "same_case_doctrine": [
-    "prior_count"
+    "prior_before_law",
+    "prior_expired"
    ],
    "goal": "Repeat w",
-   "note": "원심 a20이 위반 전력을, a26이 이번 운전의 날짜·농도·차·조작을 채웠다. 운전 장소는 판결문에 없으나 행위일이 2011. 1. 24. 이후라 도로 외의 곳도 포함되어(OffRoadIncluded) 필요하지 않다. 실효된 전과와 개정 전 전과를 전력에 넣는 것은 이 판결 자신이 세운 법리(prior_count)이므로 독립한 검증이 아니다.",
-   "proof": "have hr : RepeatSubject w := Or.inl ⟨by simp [Era2011, byVersion, hf.f1], hf.f3⟩\nhave hp : PlaceOk w := Or.inl (by simp [OffRoadIncluded, byVersion, hf.f1])\nhave ho : OverLimit w := ⟨122, hf.f4, Or.inl ⟨by simp [Std05, byVersion, hf.f1], by decide⟩⟩\nexact ⟨hr, by simp [hf.f5], Or.inl ⟨⟨Or.inl hf.f5, Or.inl hf.f6, hp⟩, ho⟩⟩"
+   "note": "원심 a20이 위반 전력을, a26이 이번 운전의 날짜·농도·차·조작을 채웠다. 운전 장소는 판결문에 없으나 행위일이 2011. 1. 24. 이후라 도로 외의 곳도 포함되어(OffRoadIncluded) 필요하지 않다. 개정 전 전과를 넣는 것(prior_before_law)은 2020도7154도 말한다. 실효된 전과를 넣는 것(prior_expired)은 이 판결이 세운 법리다.",
+   "proof": "have hr : RepeatSubject w := Or.inl ⟨by simp [Era2011, byVersion, hf.f1], hf.f3⟩\nhave hp : PlaceOk w := Or.inl (by simp [OffRoadIncluded, byVersion, hf.f1])\nhave ho : OverLimit w := overLimit_of_std05 w 122 (by simp [Std05, byVersion, hf.f1]) hf.f4 (by decide)\nexact ⟨hr, by simp [hf.f5], Or.inl ⟨⟨Or.inl hf.f5, Or.inl hf.f6, hp⟩, ho⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

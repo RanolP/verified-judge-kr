@@ -428,29 +428,53 @@
       "how": "undisturbed",
       "note": "원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다."
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f9",
      "src": "a43",
      "quote": "원고는 그 때부터 2005. 10. 17.까지 이 사건 부동산에 전입신고를 하여 두고 거주한 사실을 인정할 수 있는바",
-     "prop": "Housing w",
-     "note": "목적물이 주택이라고 적은 구절은 없다. 방·거실·화장실을 빌려 거주했다는 인정에서 주거용 건물이라는 판단으로 받았다. 원심은 이어서 주택임대차보호법 제8조 제1항의 요건을 갖추었다고 했고(a47) 주거용 건물인지는 다투어지지 않았다.",
+     "prop": "w.usedAsHome = true",
+     "note": "임차 부분은 방 1개, 거실, 화장실이다(a23). 다른 용도를 겸했다는 말은 없다.",
      "accepted": {
       "how": "undisturbed",
-      "note": "원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다."
+      "note": "원심 인정사실이고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원도 2005. 10. 17.까지 요건을 유지했다고 했다(s9)."
      }
     }
    ],
-   "doctrines_used": [],
+   "assessments": [],
+   "doctrines_used": [
+    "requisites_until_cutoff",
+    "actual_use"
+   ],
    "status": "proved",
-   "model": "auctionReg := some 20050107\ndelivered := some 20040816\nregistered := some 20040816\ndemandCutoff := some 20050319\ndeposit := some 16000000\nrival := .secured\nrivalDate := some 20020725\nsite := some .seoul",
-   "consistent_proof": "refine ⟨⟨⟨20050107, 20040816, 20040816, rfl, rfl, rfl, by decide, by decide⟩, rfl, ?_, rfl, rfl, rfl, rfl, ⟨.seoul, rfl⟩⟩, ⟨Or.inl rfl⟩⟩\nintro l hl\ncases hl",
+   "model": "auctionReg := some 20050107\ndelivered := some 20040816\nregistered := some 20040816\ndemandCutoff := some 20050319\ndeposit := some 16000000\nrival := .secured\nrivalDate := some 20020725\nsite := some .seoul\nusedAsHome := true",
+   "consistent_proof": "refine ⟨⟨20050107, 20040816, 20040816, rfl, rfl, rfl, by decide, by decide⟩, rfl, ?_, rfl, rfl, rfl, rfl, ⟨.seoul, rfl⟩, rfl⟩\nintro l hl\ncases hl",
    "note": "옛 값(lawful)과 같다. 원심 기초사실에서 임대차계약과 보증금 1,600만 원(a23), 피고의 제1순위 근저당권과 등기일 2002. 7. 25.(a16·a17)을 채웠다. 주택 소재지 이름은 별지 생략으로 없지만, 2002. 7. 25.의 시행령 구간은 어느 지역이든 상한이 3,000만 원 이상이어서 소재지가 어디든 1,600만 원은 소액이다(증명이 지역을 모두 나누어 본다). 모델의 site := .seoul은 가정이 모순되지 않음을 보이는 값일 뿐이다. 다툰 점(대항요건이 배당요구의 종기까지 계속되어야 하는지)은 f2·f3에서 ¬ PriLost w로 끌어낼 수 있으나 허용된 목표에 그것을 함께 적는 꼴이 없어 목표에 넣지 못했다. 가정공동생활 합산 주장(s10)은 규칙 밖이고 법원도 받아들이지 않았다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(SmallRequisites)이다. SmallPriority는 막는 사유가 없을 것까지 요구하는데, 공시 효력, 제도 악용이 아니라는 것을 말하는 구절이 없다.",
-   "same_case_doctrine": [],
-   "goal": "SmallRequisites w",
-   "proof": "obtain ⟨a, x, y, hau, hx, hy, hxa, hya⟩ := hf.f1\nhave ht : AuctionTimely w := ⟨a, max x y, hau, by omega, x, y, hx, hy, by omega, by omega⟩\nhave hl : ∃ (l : Loc) (lim : Nat), LocIs w l ∧ limitAt 20020725 l = some lim ∧ 16000000 ≤ lim := by\n  obtain ⟨s, hs⟩ := hf.f8\n  by_cases ho : w.overcrowded\n  · cases s <;> first\n      | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩\n      | exact ⟨_, _, ⟨_, hs, Or.inl ⟨ho, rfl⟩⟩, rfl, by decide⟩\n  · cases s <;> first\n      | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩\n      | exact ⟨_, _, ⟨_, hs, Or.inr ⟨ho, rfl⟩⟩, rfl, by decide⟩\nobtain ⟨l, lim, h1, h2, h3⟩ := hl\nexact ⟨⟨hf.f4, ha.a1⟩, smallTenant_intro w 20020725 l 16000000 lim hf.f6 hf.f7 h1 hf.f5 (by decide) h2 h3, Or.inl ht⟩"
+   "same_case_doctrine": [
+    "requisites_until_cutoff"
+   ],
+   "goal": "SmallRequisites w ∧ KeptToCutoff w",
+   "proof": "obtain ⟨a, x, y, hau, hx, hy, hxa, hya⟩ := hf.f1\nhave ht : AuctionTimely w := ⟨a, max x y, hau, by omega, x, y, hx, hy, by omega, by omega⟩\nhave hl : ∃ (l : Loc) (lim : Nat), LocIs w l ∧ limitAt 20020725 l = some lim ∧ 16000000 ≤ lim := by\n  obtain ⟨s, hs⟩ := hf.f8\n  by_cases ho : w.overcrowded\n  · cases s <;> first\n      | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩\n      | exact ⟨_, _, ⟨_, hs, Or.inl ⟨ho, rfl⟩⟩, rfl, by decide⟩\n  · cases s <;> first\n      | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩\n      | exact ⟨_, _, ⟨_, hs, Or.inr ⟨ho, rfl⟩⟩, rfl, by decide⟩\nobtain ⟨l, lim, h1, h2, h3⟩ := hl\nexact ⟨⟨⟨hf.f4, Or.inr (Or.inr hf.f9)⟩, smallTenant_intro w 20020725 l 16000000 lim hf.f6 hf.f7 h1 hf.f5 (by decide) h2 h3, Or.inl ht⟩,\n  20050319, hf.f2, fun l hl => Nat.le_trans (by decide) (hf.f3 l hl)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론이 \"소액보증금을 최우선 배당받을 수 있는 요건을 갖추었다\"는 것이고, 다툰 점인 종기까지의 유지도 목표에 있다. 합산 주장(s10)은 새로운 주장이라 물리쳤다",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제8조 제1항",
+      "quote": "임차인은 보증금중 일정액을 다른 담보물권자보다 우선하여 변제받을 권리가 있다. 이 경우 임차인은 주택에 대한 경매신청의 등기전에 제3조제1항의 요건을 갖추어야 한다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "6627"
+     },
+     {
+      "law": "주택임대차보호법 시행령",
+      "article": "제4조",
+      "quote": "그밖의 지역 : 3천만원",
+      "file": "kr/주택임대차보호법/시행령.md",
+      "promulgation": "17627"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

@@ -721,7 +721,9 @@
    "unproved_reason": "원심 판결문에서 양도일(1999. 6. 5.), 양도가액(1주당 1,310원), 수량, 비상장주식이라는 사실은 얻었다. 그러나 원심도 구 상증법 제63조 제1항 제1호 다목의 보충적 평가방법으로 평가한 가액을 인정하지 않았다(무효인 시행령 규정으로 평가한 가액에 기초한 처분은 \"더 나아가 살펴 볼 필요 없이 위법하다\", a101). 1주당 1,309원이라는 평가액은 원고 주장(a46)일 뿐이다. 그래서 양도가액이 시가보다 낮지 않다는 것(¬ Below w)을 사실에서 끌어낼 수 없다. 부분 증명으로, 이 사건 주식의 시가는 규칙상 보충적 평가액으로만 정해진다는 것을 보였다. 특수관계는 원심이 \"원고와 법인세법상 특수관계에 있는 중도곽화\"(a14)라고만 적어 출자비율·지위 같은 원자 사실이 없고, 대법원이 그 평가를 수긍한 구절도 없어 옮기지 않았다.",
    "model": "decreeBefore := some 17457\nform := .transfer\nactDate := 19990605\nprice := 1310\nqty := 1261000\nasset := .unlistedShare",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "comparable_fit"
+   ],
    "note": "f3의 구절은 법원 자신의 서술(s13)에서 집었다(검토자가 피고 주장을 소개하는 구절에서 옮긴 것을 바꿨다). 판결문에는 양도의 당사자와 가액을 말하는 구절이 따로 없다. 보강: 원심(2005누1502) 처분의 경위에서 양도일·단가·수량(f4~f6)을, 원심 판단 부분에서 비상장주식이라는 사실(f7)을 더했다. 재검토: f4의 구절을 양도일을 직접 말하는 원심 판단 문장(a96)으로 바꿨고, f7의 수긍 구절을 (다)목 적용을 정당하다고 한 s16으로 바꿨다.",
    "partial": {
     "goal": "∀ m, Market w m → w.supplementary = some m ∧ w.supplementaryLawful",

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s44] 원문: "원고의 이 사건 신주인수권의 포기를 구 법인세법 제20조 소정의 부당행위에 해당한다고 할 수 없다"
+
+**미증명** (circular): 다툰 점은 신주인수권의 포기가 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 "제반 사정을 종합"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,12 +42,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s44] 원문: "과중한 부채의 부담 및 법인세의 가중부담 등을 피하기 위하여 행한 경제적 합리성이 있는 행위" -/
   a1 : w.rational
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  have _ := hf
-  exact not_denied_of_rational w ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

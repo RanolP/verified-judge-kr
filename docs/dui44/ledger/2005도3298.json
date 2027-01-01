@@ -185,24 +185,43 @@
      "src": "s13",
      "quote": "이 사건 차량을 운전하여 25분 후인 같은 날 20:20경 이 사건 교통사고를 야기하였으며",
      "prop": "w.operation = some .drove"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s14",
-     "quote": "이 사건 사고 당시 피고인의 혈중 알코올농도가 처벌기준치인 0.05% 이상이었다고 단정할 수는 없다",
-     "prop": "¬ OverLimit w",
-     "note": "사고 1시간 41분 뒤 측정치 0.047%와 위드마크 계산(최고치 시점 0.0518%, 상승기)에서 나온 증명력 판단이다. 이 계산을 원자 사실로 푸는 규칙이 없어 판단 전제로 받았다."
+     "quote": "0.0518%{= 0.047 + (0.008 × 36/60), 36은 음주수치가 최고농도에 이른 21:25경부터 음주측정시간인 22:01경까지의 시간임}가 되어 도로교통법상 처벌기준인 0.05%를 넘는 결과가 되나",
+     "prop": "∃ r, w.bac = some (.later r) ∧ r ≤ 52",
+     "note": "단위가 1/1000%라 0.0518%를 0.052% 이하로 옮겼다. 측정치 0.047%에 최고치(21:25) 뒤의 가장 유리한 감소치를 더한 값이다."
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "19:55경 음주를 종료하고 이 사건 차량을 운전하여 25분 후인 같은 날 20:20경 이 사건 교통사고를 야기하였으며",
+     "prop": "w.sinceDrink = some 25"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "그로부터 1시간 41분이 경과한 같은 날 22:01경 음주측정기에 의한 음주측정을 하여",
+     "prop": "w.sinceDrive = some 101",
+     "note": "1시간 41분은 101분이다."
     }
    ],
    "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "later_reading",
+    "rising_open",
+    "late_gap",
+    "slight_excess"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "actDate := some 20040406\npenalty := some .art107_2\noperation := some .drove",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, hr, h⟩ := hf.f4\nrefine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) ?_\nexact not_bacAtLeast_of_late w r 50 hr ⟨⟨25, hf.f5, by decide⟩, ⟨101, hf.f6, by decide⟩, by omega, by omega⟩",
+   "model": "actDate := some 20040406\npenalty := some .art107_2\noperation := some .drove\nbac := some (.later 52)\nsinceDrink := some 25\nsinceDrive := some 101",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

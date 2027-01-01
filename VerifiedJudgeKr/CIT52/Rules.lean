@@ -195,6 +195,21 @@ structure World where
   restructureDate : Option Date
   /-- 과세관청이 주식의 가액을 1주당 순손익가치(최근 3년간 순손익액의 가중평균액을 기초로 한 것)로 평가했다. -/
   earningsValued : Option Bool
+  -- 2027-01 강도 점검에서 추가(`none`은 모름)
+  /-- 대여한 것이 금전이다(임대·사용허락·용역이 아니다). -/
+  moneyLoan : Option Bool
+  /-- 정기예금에 예치하고 그것을 상대방이 받은 대출금의 담보로 제공했으며, 상대방이 대출금을 갚을 때까지 그 예금을 쓰지 못하고
+  갚지 못하면 잃게 된다. -/
+  depositPledge : Option Bool
+  /-- 연고가 없는 지역(출퇴근할 수 없는 곳)으로 전보된 직원에게 살 집의 전세금·사택보조금을 무이자로 대여했다. -/
+  relocationHousingLoan : Option Bool
+  /-- 그 대여금의 지급과 회수를 미리 정한 규정(지침)으로 통제했다. -/
+  housingLoanControlled : Option Bool
+  /-- 문제된 행위가 상대방의 채무불이행 때문에 계약을 해제한 것 자체다(해제 뒤의 정산은 따로 본다). -/
+  defaultRescission : Option Bool
+  /-- 신주 발행 전과 뒤에, 신주인수를 포기한 주주가 가진 주식의 1주당 평가액(음수일 수 있다). -/
+  unitValueBefore : Option Int
+  unitValueAfter : Option Int
   -- 평가적 원시 술어
   /-- [평가][법리] 거래에 경제적 합리성이 있다(건전한 사회통념·상관행에 비추어 비정상적이지 않다). -/
   rational : Prop
@@ -399,7 +414,8 @@ def Over5yOff (w : World) : Prop := decreeLacks w 23589 ∨ w.fyStart ≤ 201011
 def Housing2004On (w : World) : Prop := decreeHas w 18174 ∧ 20040101 ≤ w.fyStart
 
 /-- 제3항 단서(구 제47조 제2항 단서): 법인·사업자에게 상환기간을 정해 당좌대월이자율로 약정.
-[법리] 당좌대월이자율 이상의 약정도 포함한다(2005두9415, 2006두1647).
+[법리 overdraft_agreed] 당좌대월이자율 이상의 약정도 포함한다(2005두9415, 2006두1647).
+[법리 loan_proviso] 당좌대월이자율은 대여할 때의 것이고, 그 뒤 올라도 같다(2006두1647).
 단서는 대통령령 제13541호가 넣었다(부칙 제2조: 1992. 1. 1. 이후 최초 개시 사업연도). 대여일만 있으면, 사업연도가
 1년을 넘지 않으므로 1993. 1. 1. 이후 대여는 그 뒤의 사업연도에 속한다. -/
 def OverdraftAgreed (w : World) : Prop :=
@@ -432,10 +448,12 @@ inductive MarketRate (w : World) : Int → Prop
   | higher (h : Int) : Rate2011Off w → Rate2009Off w → Rate2007Off w →
       w.higherBorrowingRate = some h → w.overdraftRate ≤ h → ¬ OverdraftAgreed w →
       ¬ (Housing2004On w ∧ w.housingLoan = true) → MarketRate w h
-  /-- 2007년 전 원칙: 당좌대월이자율. -/
+  /-- 2007년 전 원칙: 당좌대월이자율. 그보다 높은 이자율의 차입금이 있을 때만 위 `higher`로 간다(구 제47조 제2항 본문,
+  제89조 제3항 단서). 차입금 이자율이 당좌대월이자율보다 낮으면 원칙대로다. -/
   | overdraft : Rate2011Off w → Rate2009Off w → Rate2007Off w →
       (w.higherBorrowingRate = none ∨ OverdraftAgreed w ∨
-        (Housing2004On w ∧ w.housingLoan = true)) → MarketRate w w.overdraftRate
+        (Housing2004On w ∧ w.housingLoan = true) ∨
+        (∃ h, w.higherBorrowingRate = some h ∧ h < w.overdraftRate)) → MarketRate w w.overdraftRate
 
 /-- 차용에도 제3항의 이자율을 시가로 쓴다(대통령령 제15970호가 "대여 또는 차용"으로 정했다. 부칙 제4조 제1항:
 1999. 1. 1. 이후 거래분). 그 전 구 제47조는 대여만 정했다. -/
@@ -444,7 +462,8 @@ def BorrowingRate (w : World) : Prop := NewDecree w ∨ (w.decreeBefore = none �
 /-- `m`이 그 거래의 시가다(제89조가 정한 방법 가운데 하나로 정해진다).
 제2항은 "시가가 불분명한 경우"에 적용하므로 쓸 수 있는 비교가격이 없어야 한다. -/
 inductive Market (w : World) : Int → Prop
-  /-- 제1항 본문: 유사한 상황에서 특수관계인 아닌 자와 거래한 가격. -/
+  /-- 제1항 본문: 유사한 상황에서 특수관계인 아닌 자와 거래한 가격. [법리 comparable_fit] 시가는 일반적이고 정상적인 거래에 의하여 형성된
+  객관적 교환가치이므로 그런 거래의 실례가 있으면 그 가격이 시가다(2003두12493). -/
   | comparable (c : Comparable) : ComparableOk w c → Market w c.amount
   /-- 제1항 괄호: 상장주식의 거래일 최종시세가액.
   [법리] 2007년 개정 전에도 상장주식의 시가는 특별한 사정이 없으면 거래일 종가다(2001두6715). -/
@@ -484,33 +503,54 @@ def Above (w : World) : Prop := ∃ m, Market w m ∧ m < w.price ∧ GapOk w m 
 /-- 거래가액이 시가보다 높다(차액 기준이 없는 호). -/
 def AboveAny (w : World) : Prop := ∃ m, Market w m ∧ m < w.price
 
+/-- 금전 대여의 약정 이자율이 제89조 제3항(구 제47조)의 이자율보다 낮고 차액 기준을 채운다. 금전 대여의 시가는 이 이자율이고
+비교가격·감정가액은 쓰지 않는다(제89조 제3항 "제1항 및 제2항의 규정에 불구하고", 구 제47조 제1항·제2항). -/
+def BelowRate (w : World) : Prop :=
+  ∃ r, MarketRate w r ∧ w.price < r ∧ GapOk w r (r - w.price)
+
+/-- 특수관계인에게 이익을 분여했다(제88조 제1항 제9호, 구 제46조 제2항 제9호 "기타 출자자등에게 법인의 이익을 분여하였다고 인정되는 것").
+보통은 평가(`benefitConferred`)로 받는다. [법리 deposit_pledge] 정기예금을 특수관계인의 대출금 담보로 제공한 것은 이익 분여다
+(2006두11224, 2006두19037). -/
+def Benefit (w : World) : Prop := w.benefitConferred ∨ w.depositPledge = some true
+
+/-- 신주의 고가인수로 실권주주에게 분여한 이익이 없다. [법리 forfeiter_benefit] 실권주주에게 이익을 분여했다는 것은 실권주주가 가지고 있던
+주식의 1주당 가액이 올랐다는 뜻이다(2008두8994). [법리 negative_value_rise] 1주당 평가액이 거래 앞뒤로 모두 음수이면 절대치가 줄었어도
+가액이 오른 것이 아니다(2003두4249). -/
+def NoValueRise (w : World) : Prop :=
+  ∃ b a, w.unitValueBefore = some b ∧ w.unitValueAfter = some a ∧ b < 0 ∧ a < 0
+
 /-! ## 유형: 시행령 제88조 제1항 각 호 (구 시행령 제46조 제2항) -/
 
-/-- 제88조 제1항 각 호의 어느 하나에 해당한다. -/
+/-- 제88조 제1항 각 호(구 제46조 제2항 각 호)의 어느 하나에 해당한다.
+* [법리 new_share] 1999년 이후 신주 고가인수는 제8호 나목으로만 부인한다(2012두23488).
+* [법리 new_share_old] 구법에서는 신주 고가인수를 고가매입으로 의율한다(88누7255, 2002두7005, 2007두5363).
+* [법리 claim_held] 채권 회수 지연은 채권 보유를 전제로 한다(2007두16561, 2010두4599, 2017두36045). -/
 def TypeMet (w : World) : Prop :=
   match w.form with
-  /- 제1호 고가매입, 제2호 무수익 자산 매입·비용 부담 -/
-  | .purchase => Above w ∨ w.noYield
+  /- 제1호 고가매입(구 제46조 제2항 제4호), 제2호 무수익 자산 매입·비용 부담(구 제3호). 둘 다 아니어도 제9호의 이익 분여일 수 있다
+     (2003두13267이 매입에 제9호를 따로 판단했다). -/
+  | .purchase => Above w ∨ w.noYield ∨ Benefit w
   /- 제3호 무상·저가 양도 -/
   | .transfer => Below w
-  /- 제6호 무상·저율 대부·제공 -/
-  | .lending => Below w
+  /- 제6호 무상·저율 대부·제공(구 제46조 제2항 제7호 "무상 또는 낮은 이율"). 무상이면 시가를 따질 것 없이 해당하고(차액이 시가의 전부라
+     제88조 제3항의 기준도 채운다), 금전이면 제89조 제3항의 이자율로만 비교한다. -/
+  | .lending => BelowRate w ∨ w.price = 0 ∨ (w.moneyLoan ≠ some true ∧ Below w)
   /- 제7호 고율 차용·제공받음 -/
   | .borrowing => Above w
-  /- 제8호 나목 신주 고가인수. [법리] 1999년 이후에는 제8호 나목으로만 부인하고 특수관계인인 다른 주주에게
-     분여한 이익이 있어야 한다(2012두23488, 2008두8994). 구법에는 제8호가 없어 고가매입으로 의율한다
-     (2002두7005, 2007두5363). -/
-  | .newShare => AboveAny w ∧ (OldLaw w ∨ (NewLaw w ∧ w.benefitToRelated))
-  /- 제8호(나목 외)·제8호의2 자본거래 -/
-  | .capital => w.benefitToRelated
-  /- 제9호(제6호에 준함) 채권 회수 지연. [법리] 채권 보유를 전제로 한다(2007두16561, 2010두4599). -/
+  /- 제8호 나목 신주 고가인수. [법리 new_share] 1999년 이후에는 제8호 나목으로만 부인하고 특수관계인인 다른 주주에게
+     분여한 이익이 있어야 한다(2012두23488, 2013두6206, 2008두8994). [법리 new_share_old] 구법에는 제8호 나목이 없어
+     고가매입으로 의율한다(88누7255, 2002두7005, 2007두5363). -/
+  | .newShare => AboveAny w ∧ (OldLaw w ∨ (NewLaw w ∧ w.benefitToRelated ∧ ¬ NoValueRise w))
+  /- 제8호(나목 외)·제8호의2 자본거래. 구 제46조 제2항에는 이 호가 없어 제9호의 이익 분여로 본다(2003두15249). -/
+  | .capital => w.benefitToRelated ∨ (OldDecree w ∧ Benefit w)
+  /- 제9호(제6호에 준함) 채권 회수 지연. [법리 claim_held] 채권 보유를 전제로 한다(2007두16561, 2010두4599, 2017두36045). -/
   | .nonCollection => w.claimHeld = true ∧ Below w
   /- 제4호 불량자산 차환·불량채권 양수 -/
   | .swap => w.badAsset
   /- 제5호 출연금 대신 부담 -/
   | .contribution => True
   /- 제9호 그 밖의 이익 분여 -/
-  | .other => w.benefitConferred
+  | .other => Benefit w
 
 /-! ## 법 제52조 제1항 (구 법 제20조) -/
 
@@ -528,16 +568,22 @@ def HousingLoanException (w : World) : Prop :=
 * 제88조 제1항 제3호·제6호 단서: 주식매수선택권 행사에 따른 양도·제공.
 * 제88조 제1항 제6호 단서(구 제46조 제2항 제7호의2 단서): 사택 제공.
 * 구 제46조 제2항 제7호 단서: 무주택 사용인 주택자금.
-* [법리] 비영리법인의 고유목적사업 거래에는 적용하지 않는다(2013두12645). -/
+* [법리 own_purpose] 비영리법인의 고유목적사업 거래에는 적용하지 않는다(2013두12645).
+* [법리 housing_aid] 연고 없는 곳으로 전보된 직원에게 전세금·사택보조금을 무이자로 대여하고 지급·회수를 규정으로 통제했으면,
+  실질이 부인 대상에서 빠지는 사택 제공과 같다(2004두7993, 2006두19013).
+* [법리 default_rescission] 상대방의 채무불이행으로 계약을 해제한 것 자체는 특수관계인 사이라도 부당행위계산이 아니다(2005두9552).
+  해제 뒤 위약금·사용이익을 정산하지 않은 것은 따로 부인할 수 있다. -/
 def Excepted (w : World) : Prop :=
   (w.stockOption = true ∧ (w.form = .transfer ∨ w.form = .lending) ∧ StockOptionOn w) ∨
   (w.housingLoan = true ∧ w.form = .lending ∧ HousingLoanException w) ∨
   (w.employeeHousing = true ∧ w.form = .lending) ∨
-  (w.nonprofit = true ∧ w.ownPurpose)
+  (w.nonprofit = true ∧ w.ownPurpose) ∨
+  (w.form = .lending ∧ w.relocationHousingLoan = some true ∧ w.housingLoanControlled = some true) ∨
+  w.defaultRescission = some true
 
 /-- 부당행위계산 부인의 본문 요건을 갖췄다.
 * 특수관계인과의 거래이고(법 제52조 제1항), 시행령 제88조 제1항 각 호 유형에 해당한다.
-* [법리] 경제적 합리성이 없어야 한다(97누13184, 2002두1922, 2003두15249 등).
+* [법리 rationality] 경제적 합리성이 없어야 한다(97누13184, 2002두1922, 2003두15249 등).
 * [법리] 조세회피 의도는 요건이 아니다(97누13184). 그래서 이 정의에 나오지 않는다.
 
 단서(`Excepted`)는 여기에 넣지 않는다. 단서가 없다는 것은 판결문에 문장이 없는 한 전제할 수 없기 때문이다.
@@ -549,12 +595,6 @@ def Denied (w : World) : Prop :=
 /-! ## 부인의 근거 하나를 막는 규칙 (2027-01 추가)
 
 모두 약한 목표다. 과세관청이 든 근거 하나가 서지 않는다는 것만 말하고, 다른 근거로도 부인할 수 없다는 것(`¬ Denied`)은 말하지 않는다. -/
-
-/-- 구 시행령 제47조 제2항 단서의 대여다: 법인 또는 사업을 하는 개인에게 상환기한을 정해 당좌대월이자율 이상으로 이자를 받기로 하고
-금전을 대여했다. [법리] 이 약정이 있으면 인정이자를 계산하지 않고, 그 뒤 당좌대월이자율이 올라도 같다(2005두9415, 2006두1647).
-단서의 시기(제13541호 이후)와 요건은 `OverdraftAgreed`에 있다. -/
-def LoanProviso (w : World) : Prop :=
-  OldDecree w ∧ w.form = .lending ∧ OverdraftAgreed w
 
 /-- 구 시행령 제47조(대통령령 제13541호로 개정되기 전)의 인정이자 규정을 적용할 수 없다. [법리] 이 규정은 무상으로 금전을 대여한 것으로
 볼 수 있는 경우의 것이어서 이자에 관한 약정이 있으면 적용될 여지가 없다(95누3589). 약정이율이 너무 낮아 제46조 제2항 제7호에 해당하는지는
@@ -635,6 +675,13 @@ def World.base : World where
   restructure := none
   restructureDate := none
   earningsValued := none
+  moneyLoan := none
+  depositPledge := none
+  relocationHousingLoan := none
+  housingLoanControlled := none
+  defaultRescission := none
+  unitValueBefore := none
+  unitValueAfter := none
   rational := False
   ownPurpose := False
   noYield := False
