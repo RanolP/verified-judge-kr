@@ -47,8 +47,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseO
   refine actualBaseOk_intro w .corpBooks hf.f3 ?_ ?_ ?_ ?_ (by decide) (by decide)
   · simp [OldRegime, lawOff, hf.f1]
   · exact ⟨by simp [lawOn, hf.f1], hf.f4, ha.a1⟩
-  · simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f5]
-  · simp [SimpleExchange, hf.f5]
+  · simp [Para5Excluded, Gratuitous, IsExchange, lawOn, hf.f1, hf.f5]
+  · simp [SimpleExchange, IsExchange, hf.f5]
 
 #assert_no_extra_axioms holding
 

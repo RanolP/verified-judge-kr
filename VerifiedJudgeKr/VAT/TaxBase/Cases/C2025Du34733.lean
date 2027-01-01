@@ -21,17 +21,24 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s39] 원문: "2차 거래의 공급가액에 포함되지 않는다고 본 것은 결론에 있어 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: pointDiscount
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "고객이 2차 거래에서 적립된 포인트를 사용한 때에 ○○멤버스는 해당 영업점을 운영하는 계열사에 해당 포인트 상당액을 지급할 의무를 부담" -/
   f1 : w.item = .reimbursedThirdPartyPoints
   /-- [s16] 원문: "2017. 4. 1.부터 2017. 6. 30.까지 사용한" -/
-  f2 : w.date = 20170401
+  f2 : 20170401 ≤ w.date ∧ w.date ≤ 20170630
+  /-- [s12] 원문: "구매금액의 일정 비율을 점수화한 “(명칭 생략)POINT(이하 ‘(명칭 생략)포인트’라 한다)”라는 명칭의 포인트를 고객에게 적립해 주고, 그 후 고객이 ○○그룹 계열사들이 운영하는 영업점에서 재화 또는 용역을 구매하는 2차 거래를 할 때 포인트를 사용하면 결제대금에서 해당 포인트 상당액을 차감한 잔액만 지급할 수 있도록 하는" -/
+  f3 : w.accruedInFirstTrade = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1, MileageRuleInForce]
+  rintro (h | ⟨h, _⟩)
+  · exact absurd (Nat.le_trans h hf.f2.2) (by decide)
+  · exact h hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
 def model : World :=
   { World.base with
     item := .reimbursedThirdPartyPoints
-    date := 20170401 }
+    date := 20170401
+    accruedInFirstTrade := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

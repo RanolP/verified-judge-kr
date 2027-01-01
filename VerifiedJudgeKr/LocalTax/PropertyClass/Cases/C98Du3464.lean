@@ -30,7 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1996. 6. 1. 현재 원고가 이를 실제로 경작하고 있지 아니한" -/
   f1 : w.cultivated = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ SepFarm w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherClass → GeneralAgg [.farm] w := by
+  refine generalAgg_one ?_
   intro ⟨h, _⟩
   rw [hf.f1] at h; simp at h
 

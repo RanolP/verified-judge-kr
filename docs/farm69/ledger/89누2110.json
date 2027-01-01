@@ -131,7 +131,10 @@
    "note": "환지(1977.12.27.)로 지목이 대지가 되었으나 양도일 현재 실제로 경작되었으므로 replotDate 갈래는 쓰지 않았다.",
    "same_case_doctrine": [
     "actual_use"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

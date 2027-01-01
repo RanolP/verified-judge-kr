@@ -23,23 +23,26 @@ namespace I1
 [s13] 원문: "원고가 위 소외 회사의 과점주주였음을 전제로 한 이 사건 피고의 부과처분은 위법하다고 판시하였는바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나" -/
   f1 : w.role = .shareholder
   /-- [s13] 원문: "원고는 동 회사의 주주명부에 형식상 주주로서 등재되어 있었으나" -/
   f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
-  /-- [s13] 원문: "실질적으로는 소외 망 정승오의 1인 회사이지만" -/
-  f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true
   /-- [s13] 원문: "주식회사의 설립요건을 갖추기 위하여 원고도 출자하여 주주가 된 것처럼 주주명부에 등재되어 있음에 불과하여" -/
-  f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false
+  f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "실질적으로는 소외 망 정승오의 1인 회사이지만" -/
+  a1 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
   refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
   intro x hx hs
   obtain ⟨e, he⟩ := hf.f2 x hx hs
-  exact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)
+  exact not_counts_of_name_only w x e he (Or.inr ⟨ha.a1 x hx hs e he, hf.f3 x hx hs e he⟩)
 
 #assert_no_extra_axioms holding
 
@@ -49,8 +52,8 @@ def model : World :=
     role := .shareholder
     holders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

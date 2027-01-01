@@ -132,7 +132,19 @@
    "same_case_doctrine": [],
    "goal": "EmploymentIncome w",
    "proof": "refine Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, ⟨by simp [hf.f3], ?_⟩, hf.f4⟩))\nintro n hn\nsimp only [hf.f3, List.mem_cons, List.not_mem_nil, or_false] at hn\nrcases hn with rfl | rfl <;> trivial",
-   "note": "법원은 근로의 대가·밀접 관련으로 설명했고, 여기서는 그 판단을 받지 않고 시행령 제38조 제1항 제1호로 끌었다. 업무추진비가 판공비와 같은 이름이라는 것은 2007도5899 등에서 왔다."
+   "note": "법원은 근로의 대가·밀접 관련으로 설명했고, 여기서는 그 판단을 받지 않고 시행령 제38조 제1항 제1호로 끌었다. 업무추진비가 판공비와 같은 이름이라는 것은 2007도5899 등에서 왔다.",
+   "strength": {
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제38조 제1항 제1호",
+      "quote": "기밀비(판공비를 포함한다. 이하 같다)ㆍ교제비 기타 이와 유사한 명목으로 받는 것으로서 업무를 위하여 사용된 것이 분명하지 아니한 급여",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "16664"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

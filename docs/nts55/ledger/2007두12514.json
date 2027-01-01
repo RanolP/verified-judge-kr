@@ -554,7 +554,11 @@
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "reinvestigation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s16)이 바로 심사청구가 후속 처분의 통지를 받은 날부터 90일 안에 제기되어 적법하다는 것이다"
+   }
   }
  ]
 }

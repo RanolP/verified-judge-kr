@@ -54,10 +54,10 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 처분의 내용에 관한 원심의 서술이고 대법원은 처분이 적법하다는 원심을 수긍함(s15·s16) -/
   f9 : w.premise = some (.on 20060127)
 
-theorem holding (w : World) (hf : Findings w) : Lawful w ∧ HouseHeldFrom w := by
-  have ht : Timing w .approval 20060127 :=
-    .built 20060127 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f6) hf.f4
-  exact ⟨ht.lawful hf.f9 rfl, 20031222, 20060127, 20060328, 20060522, hf.f7, ht, hf.f8, hf.f5, by decide, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Clause4Else w → ¬ w.special → Lawful w ∧ HouseHeldFrom w := by
+  intro hc hs
+  have ht : Timing w .approval 20060127 := .built 20060127 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f6) hc hf.f4
+  exact ⟨ht.lawful hf.f9 rfl, hs, 20031222, 20060127, 20060328, 20060522, hf.f7, ht, hf.f8, hf.f5, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 

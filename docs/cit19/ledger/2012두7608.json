@@ -186,9 +186,15 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s28",
+     "quote": "태영약품이 약국 등 소매상에게 지급한 제1비용",
+     "prop": "w.paidPharmacy = true"
+    },
+    {
+     "name": "f2",
      "src": "s15",
      "quote": "제1비용은 의약품 판매촉진을 위하여 사전 약정에 따라 지급된 장려금이고",
-     "prop": "w.pharmacyRebate = true"
+     "prop": "w.drugPromotion = true"
     }
    ],
    "assessments": [],
@@ -201,11 +207,14 @@
     "rebate"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .pharmacyRebate hf.f1\n",
-   "model": "pharmacyRebate := true",
+   "proof": "exact .pharmacyRebate hf.f1 hf.f2\n",
+   "model": "paidPharmacy := true\ndrugPromotion := true",
    "same_case_doctrine": [
     "rebate"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2012두7608-2",

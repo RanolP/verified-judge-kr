@@ -117,7 +117,7 @@
     "src": "s11",
     "quote": "원고가 소외 2 주식회사의 주주가 아닌 이상 소외 1이 원고의 특수관계자에 해당하지 않는다고 본 결론은 정당하므로"
    },
-   "note": "양도인을 소외 1로 본 당초 처분사유에 관한 쟁점이다. 그 근거는 소외 1이 원고의 부가 지배하는 법인의 감사(임원)라는 것 하나다(s14). 양도인을 소외 3으로 보는 예비적 처분사유는 쟁점 2다. 특수관계 근거가 서지 않는다는 것만 판단했으므로 약한 목표 GroundsFail로 옮겼다.",
+   "note": "양도인을 소외 1로 본 당초 처분사유에 관한 쟁점이다. 그 근거는 소외 1이 원고의 부가 지배하는 법인의 감사(임원)라는 것 하나다(s14). 양도인을 소외 3으로 보는 예비적 처분사유는 쟁점 2다. 특수관계 근거가 서지 않는다는 것만 판단했으므로 목표도 GroundsFail이다.",
    "findings": [
     {
      "name": "f1",
@@ -157,12 +157,16 @@
     "own_stake"
    ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht⟩ := hf.f5\nrefine ⟨by simp [ht], ?_⟩\nintro g hg\nsimp [ht] at hg\nsubst hg\nrefine ⟨Or.inl hf.f1, ?_⟩\ncases t <;> simp [TieQualifies, Art19, Art2_2, hf.f3, StakeOk]",
+   "proof": "obtain ⟨t, ht⟩ := hf.f5\nrefine ⟨by simp [ht], ?_⟩\nintro g hg\nsimp [ht] at hg\nsubst hg\nrefine ⟨hf.f1, ?_⟩\ncases t <;> simp [TieQualifies, Art19, Art2_2, hf.f3, StakeOk]",
    "model": "lawBefore := some 7010\ndecreeBefore := some 17828\ngrounds := [.direct (.officerOfInvestee (some 0) (some 5567))]",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, ⟨some 5567, rfl⟩⟩",
    "same_case_doctrine": [
     "own_stake"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s11은 원고가 주주가 아닌 이상 소외 1이 특수관계자가 아니라는 것뿐이고, 당초 처분사유의 근거는 s14의 그 하나다. 처분의 당부는 예비적 처분사유 때문에 판단하지 않고 돌려보냈다(s15)"
+   }
   },
   {
    "id": "2009두1617-2",

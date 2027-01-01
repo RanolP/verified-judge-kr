@@ -171,31 +171,45 @@
      "src": "s11",
      "quote": "위 각 징수(부과)처분과 각 독촉처분에 대해서는 심판청구 등의 임의적 전심절차를 거치지 않은 사실",
      "prop": "(w.claim .tribunal).made = false"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s11",
-     "quote": "심판청구 등의 임의적 전심절차를 거치지 않은 사실",
-     "prop": "Optional w",
-     "note": "판결문은 각 징수(부과)처분·독촉처분의 세목을 적지 않고 전심절차가 임의적이라고만 한다. 세목(w.tax)을 인정사실로 옮길 구절이 없어 '임의적 전치'라는 법원의 판단을 전제로 받았다."
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s11",
      "quote": "위 각 징수(부과)처분과 각 독촉처분의 처분서 송달일부터는 90일이 경과한 후에 제기된 사실",
-     "prop": "∃ b, DispNoticed w b ∧ ¬ HsaWithin w b 20200729",
-     "note": "처분서 송달일의 날짜가 판결문에 없어 기간 계산을 할 수 없다. 송달일부터 90일이 지난 뒤 제소했다는 법원의 인정을 낮은 단계 규칙 술어로 받았다."
+     "prop": "∃ b, w.dispNotice = some b ∧ toDays b + 90 < toDays 20200729",
+     "note": "송달일의 날짜는 적혀 있지 않다. 90일이 지난 뒤라는 것만 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.holidays = none"
     }
    ],
+   "assessments": [],
    "goal": "Unlawful w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "service_known"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨b, hb, hl⟩ := ha.a2\nexact unlawful_of_suitLate w (Or.inr ⟨ha.a1, 20200729, .filed _ hf.f1, .known b hf.f2 hf.f4 (Or.inr hb) hl⟩)",
+   "proof": "obtain ⟨b, hb, hlt⟩ := hf.f5\ncases ht : w.tax with\n| national => exact unlawful_of_notExhausted w (notExhausted_of_none w ht hf.f3 hf.f4)\n| localTax =>\n  refine unlawful_of_suitLate w (Or.inr ⟨⟨ht, 20200729, hf.f1, by decide, by decide⟩, 20200729, .filed _ hf.f1,\n    .known b hf.f2 hf.f4 (Or.inr hb) ?_⟩)\n  intro h\n  have hd : toDays 20200729 = toDays 20200728 + 1 := by decide\n  have ho : isOff 20080321 false w.hol (toDays 20200728) = false := by\n    simp only [World.hol, hf.f6]\n    decide\n  have hr := rollEnd_le_of_open _ (toDays b + 90) (toDays 20200728) (by omega) ho\n  simp only [HsaWithin, onTime, decide_eq_true_eq] at h\n  omega",
    "model": "tax := .localTax\ndispNotice := some 20191209\nsuitFiled := some 20200729",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨rfl, 20200729, rfl, by decide, by decide⟩, ⟨20191209, Or.inl rfl, ?_⟩⟩⟩\nsimp only [HsaWithin, World.hol, model, World.base]\ndecide",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, ⟨20191209, rfl, by decide⟩, rfl⟩",
+   "same_case_doctrine": [
+    "service_known"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "행정소송법",
+      "article": "제20조 제1항",
+      "quote": "취소소송은 처분등이 있음을 안 날부터 90일 이내에 제기하여야 한다",
+      "file": "kr/행정소송법/법률.md",
+      "promulgation": "14839"
+     }
+    ]
+   },
+   "note": "판결문은 각 징수(부과)처분·독촉처분의 세목을 적지 않는다. 그래서 세목을 전제로 받지 않고 둘로 나누어 증명했다. 지방세이면(법원이 본 대로 임의적 전치) 처분서 송달일부터 90일을 넘겼고, 국세이면 전심절차를 전혀 거치지 않았으므로 어느 쪽이든 부적법하다. 90일이 지난 날이 쉬는 날이어서 말일이 넘어가는 경우는 제소 전날(2020. 7. 28. 화요일)이 쉬는 날이 아니므로 결론에 영향이 없다."
   },
   {
    "id": "2023두39939-2",

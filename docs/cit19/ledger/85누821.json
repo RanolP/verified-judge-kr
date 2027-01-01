@@ -200,7 +200,11 @@
    "model": "secondaryTaxPaid := true",
    "same_case_doctrine": [
     "own_tax"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제2점(s12)에 대한 판단은 다른 법인의 법인세가 제16조 제3호의 법인세가 아니라는 것뿐이다(s14). 손금에 드는지는 다른 쟁점(85누821-1)이다."
+   }
   }
  ]
 }

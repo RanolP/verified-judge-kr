@@ -136,6 +136,8 @@ inductive ReqFact
   | hiredNotUnemployed
   /-- 신규고용촉진 장려금: 알선을 받기 전에 장려금과 무관하게 즉시 고용하기로 확정했다. -/
   | hireDecidedFirst
+  /-- 신규고용촉진 장려금: 직업안정기관의 알선을 받기 전에 이미 그 사업장에서 근로를 제공하고 있었다. -/
+  | workedBeforeReferral
   /-- 신규고용촉진 장려금: 알선 전에 면접은 했으나 장려금과 무관하게 고용할 의사가 확정됐다고 볼 증거가 없다. -/
   | interviewOnly
   /-- 구직급여: 실업인정을 받은 기간 중에 근로를 제공하거나 취업했다. -/
@@ -156,6 +158,9 @@ inductive ReqFact
   | miscounted
   /-- 직업능력개발훈련: 인정받은 내용대로 훈련을 실제로 실시했고, 훈련실시신고·수료자보고에 관한 규정을 어겼다. -/
   | trainedMisreported
+  /-- 사업주 지원금: 처분사유가, 지원 대상 근로자로 신고한 사람 가운데 일부가 그 사업의 근로자가 아니라는 것이다. 정말 근로자가
+  아닌지는 말하지 않는다(`eligible`이 정한다). 이때 `grossPaid`는 처분사유가 든 사람들 몫으로 받은 금액이다. -/
+  | listedOutsider
   /-- 위 유형 밖의 사실이다. 요건을 갖췄는지는 `eligible`이 정한다. -/
   | other
   deriving Repr, DecidableEq
@@ -168,6 +173,8 @@ inductive Act
   | unreported
   /-- 서식과 제출서류가 요구하는 사항을 모두 사실대로 적었다. -/
   | truthful
+  /-- 고용유지지원금: 계획한 휴직을 대상 근로자 전원에게 시행했다며 신청했다. 그것이 사실인지는 말하지 않는다. -/
+  | claimedFullLeave
   deriving Repr, DecidableEq
 
 /-- 이직의 경위(사실). 제58조. -/
@@ -228,7 +235,7 @@ structure World where
   ordered : Option Won
   /-- 지급받은 금액. 구직급여·육아휴직 급여는 그 수급자격·휴직으로 받은 급여 전부.
   지원금에서 `reqFact`가 `inflated`·`other`이면 다투는 신청으로 받은 금액 전부이고(정당한 몫은 `legitPaid`),
-  그 밖의 유형이면 요건을 못 갖춘 근로자 몫으로 받은 금액만이다(2024두48893: "해당 근로자에 관하여 수령한 전액"). -/
+  그 밖의 유형이면 요건이 문제 된 근로자 몫으로 받은 금액만이다(2024두48893: "해당 근로자에 관하여 수령한 전액"). -/
   grossPaid : Option Won
   /-- 그중 정당하게 받을 수 있었던 금액. -/
   legitPaid : Option Won
@@ -328,20 +335,24 @@ structure World where
 
 /-! ## 거짓이나 그 밖의 부정한 방법: 제35조 제1항, 제61조 제1항, 제62조 제1항, 제73조 제4항
 
-[법리] 지급받을 자격이 없는데 자격을 가장하거나 자격이 없음을 감추기 위한 일체의 부정행위로서, 지급에 관한 의사결정에
+[법리 fraud_def] 지급받을 자격이 없는데 자격을 가장하거나 자격이 없음을 감추기 위한 일체의 부정행위로서, 지급에 관한 의사결정에
 영향을 미칠 수 있는 적극적·소극적 행위다(2009두4272, 2015두51651, 2002두7494). 그래서 자격 없음(`Unqualified`)과
 속인 행위(`Deceptive`)를 모두 요구한다. 요건을 못 갖춘 것만으로는 부정이 아니다(2015두51651). -/
 
 /-- 받은 대로 지급받을 자격이 없었다.
 * 고용유지지원금의 휴직은 연속 1개월 이상이어야 한다(구 영 제19조 제1항 제3호, 2024두48893).
 * 고용촉진 지원금은 실업자를 고용해야 한다(구 영 제26조 제1항, 2018두63143).
+* 신규고용촉진 장려금은 실업상태에 있는 자를 직업안정기관 등의 알선에 의하여 새로 고용해야 한다(구 영 제26조 제1항, 2008. 6. 5.
+  대통령령 제20799호 판 확인). 알선 전에 이미 그 사업장에서 일하고 있던 사람은 여기 들지 않는다.
 * 신규고용촉진 장려금과 무관하게 즉시 고용하기로 확정한 사람을 형식적으로 알선받으면 대상이 아니다(2010두28373).
 * 실업인정을 받은 날에 실업 상태여야 하고(제44조 제1항), 신고는 본인이 해야 한다(제44조 제2항, 구 규칙 제89조 제6항).
 * 실제보다 부풀린 비용을 적어 받았으면 부풀린 만큼 자격이 없다(2004두6105).
 * 해고가 소급해 취소되면 이직이 없어 처음부터 수급 요건이 없다(제2조 제2호·제3호, 제40조 제1항). -/
 def Unqualified (w : World) : Prop :=
   match w.reqFact with
-  | some .leaveUnderMonth | some .hiredNotUnemployed | some .hireDecidedFirst => w.program = .subsidy
+  | some .leaveUnderMonth | some .hiredNotUnemployed | some .hireDecidedFirst | some .workedBeforeReferral =>
+    w.program = .subsidy
+  | some .listedOutsider => w.program = .subsidy ∧ ¬ w.eligible
   | some .workedInPeriod | some .proxyReport | some .reinstated => w.program = .jobseek
   | some .inflated | some .inflatedAllBarred => w.program = .subsidy ∨ w.program = .training
   | some .apartFromChild => w.program = .childcare ∧ ¬ w.caring
@@ -357,19 +368,23 @@ def Entitled (w : World) : Prop :=
   | some .interviewOnly => w.program = .subsidy
   | some .dormantBusiness => w.program = .jobseek
   | some .apartFromChild => w.program = .childcare ∧ w.caring
+  | some .listedOutsider => w.program = .subsidy ∧ w.eligible
   | some .other => w.eligible
   | _ => False
 
-/-- 속인 행위가 있다. 알리지 않은 것은 알릴 의무가 있을 때만 속인 것이다(2015두51651, 2002두7494). -/
+/-- 속인 행위가 있다. 알리지 않은 것은 알릴 의무가 있을 때만 속인 것이다(2015두51651, 2002두7494).
+대상 근로자 전원이 계획대로 휴직했다며 신청했는데 실제 휴직이 연속 1개월이 안 되었으면 그 신청이 사실과 다른 것이다
+([법리 continuous_month] 2024두48893 s24: "마치 계획된 휴직을 모두 시행한 것과 같이 기재하여"). -/
 def Deceptive (w : World) : Prop :=
-  w.act = some .falseEntry ∨ (w.act = some .unreported ∧ w.reportDuty = some true)
+  w.act = some .falseEntry ∨ (w.act = some .unreported ∧ w.reportDuty = some true) ∨
+    (w.act = some .claimedFullLeave ∧ w.reqFact = some .leaveUnderMonth)
 
-/-- 속인 행위가 없다: 요구된 사항을 모두 사실대로 적었거나, 알릴 의무가 없는 사실을 알리지 않았을 뿐이다(2015두51651). -/
+/-- [법리 strict_fraud] 속인 행위가 없다: 요구된 사항을 모두 사실대로 적었거나, 알릴 의무가 없는 사실을 알리지 않았을 뿐이다(2015두51651). -/
 def NoDeceit (w : World) : Prop :=
   w.act = some .truthful ∨ (w.act = some .unreported ∧ w.reportDuty = some false)
 
 /-- 제재의 상대방: 지원을 받은 자(받으려 한 자).
-[법리] 명의를 빌려준 사업주도 명의가 도용되는 등 특별한 사정이 없으면 "지원을 받은 자"다(2009두4272).
+[법리 lent_name] 명의를 빌려준 사업주도 명의가 도용되는 등 특별한 사정이 없으면 "지원을 받은 자"다(2009두4272).
 받으려 한 자에게는 지급 제한만 할 수 있다(제35조 제1항, 제61조 제1항, 제73조 제4항).
 위탁계약의 수탁자는 이 법 제3장의 지원을 받은 자가 아니다(2011두7175, 2011두7564). -/
 def Addressee (w : World) : Prop :=
@@ -378,15 +393,15 @@ def Addressee (w : World) : Prop :=
   | some .applicant => w.measure = .withhold
   | some .stolenName | some .contractor | none => False
 
-/-- [법리] 옛 제35조 제1항의 제재 대상은 "이 장(제3장)의 규정에 따른" 지원을 받은 자(받으려는 자)다. 구 직업능력개발법 제16조 제1항에
+/-- [법리 contractor_not_target] 옛 제35조 제1항의 제재 대상은 "이 장(제3장)의 규정에 따른" 지원을 받은 자(받으려는 자)다. 구 직업능력개발법 제16조 제1항에
 따라 훈련을 위탁받은 수탁자는 대상이 아니다. 제2항 단서의 "훈련을 실시하는 자"도 제1항의 대상 안에서만 말한다(2011두7175, 2011두7564).
 2008. 12. 31. 개정 전의 제35조만 말한다. -/
 def NotSanctionable (w : World) : Prop := w.recipient = some .contractor ∧ w.art35Old = some true
 
-/-- 거짓이나 그 밖의 부정한 방법으로 받았다(받으려 했다). 고의·과실은 요건이 아니다(2009두4272). -/
+/-- [법리 fraud_def] 거짓이나 그 밖의 부정한 방법으로 받았다(받으려 했다). 고의·과실은 요건이 아니다(2009두4272). -/
 def Fraud (w : World) : Prop := Addressee w ∧ Unqualified w ∧ Deceptive w
 
-/-- [법리] 인정받은 내용대로 훈련을 실제로 했으면, 보고 규정을 어기고 훈련비용을 받았어도 거짓이나 부정한 방법으로 받은 것이 아니다
+/-- [법리 trained_misreported] 인정받은 내용대로 훈련을 실제로 했으면, 보고 규정을 어기고 훈련비용을 받았어도 거짓이나 부정한 방법으로 받은 것이 아니다
 (2012두24764). 보고 규정 위반에는 따로 제재 사유가 있다. 지급받을 자격이 있었다(`Entitled`)고 말한 판결은 아니다. -/
 def TrainedMisreported (w : World) : Prop := w.program = .training ∧ w.reqFact = some .trainedMisreported
 
@@ -397,8 +412,9 @@ def NoFraud (w : World) : Prop :=
 /-! ## 부정수급액의 반환 범위: 제35조 제1항, 제62조 제1항 -/
 
 /-- 반환을 명할 수 있는 상한이 `c`원이다.
-* 지원금·훈련비용은 거짓이나 부정한 방법으로 지원받은 금액에 한정된다(제35조 제1항, 2004두6105, 2012두16565, 2024두48893).
+* [법리 fraud_amount_only] 지원금·훈련비용은 거짓이나 부정한 방법으로 지원받은 금액에 한정된다(제35조 제1항, 2004두6105, 2012두16565, 2024두48893).
   요건을 아예 못 갖춘 지원금은 전액이고, 부풀린 지원금은 정당하게 받을 금액을 뺀 부분이다(2004두6105).
+  처분사유가 일부 근로자에 관한 것뿐이면(`listedOutsider`) 그 사람들 몫을 넘지 못한다. 그 사람들이 정말 근로자가 아닌지와 상관없다.
   지침·협약이 거짓 신청에 일부도 지급하지 않도록 정하면 전액이다(2018다242451).
 * 구직급여·육아휴직 급여는 지급받은 급여 전부까지 명할 수 있다(제62조 제1항, 2020두31323).
 * 유형 밖의 사실이면(`other`) 정당하게 받을 금액을 뺀 부분으로 센다. -/
@@ -471,14 +487,14 @@ def GuidelineMatched (w : World) : Prop :=
 
 /-! ## 지급제한기간에 지급된 다른 지원금의 반환: 구 시행령 제35조의4 제2항, 제56조 제2항 -/
 
-/-- [법리] 부정한 방법으로 받은 지원금이면 대상이다(2012두16565). 부정과 무관한 지원금은, 2008. 12. 31. 전의 부정행위로 생긴
+/-- [법리 ban_refund_2008] 부정한 방법으로 받은 지원금이면 대상이다(2012두16565). 부정과 무관한 지원금은, 2008. 12. 31. 전의 부정행위로 생긴
 지급제한기간 안에 지급청구권이 생긴 것만 대상이다(2009두6476, 2012두16565). 하급심에는 이 조항이 위임 취지와 과잉금지원칙에
 어긋나 무효라는 판결도 있다(2011구합14289). -/
 def BanRefundOk (w : World) : Prop :=
   w.tiedToFraud = some true ∨
     (w.accruedInBan = some true ∧ ∃ b, w.receivedTo = some b ∧ b < 20081231)
 
-/-- 부정과 무관한 지원금인데, 지급청구권이 제한기간 밖에서 생겼거나 부정행위가 2008. 12. 31. 이후다. -/
+/-- [법리 ban_refund_2008] 부정과 무관한 지원금인데, 지급청구권이 제한기간 밖에서 생겼거나 부정행위가 2008. 12. 31. 이후다. -/
 def BanRefundBad (w : World) : Prop :=
   w.tiedToFraud = some false ∧
     (w.accruedInBan = some false ∨ ∃ b, w.receivedTo = some b ∧ 20081231 ≤ b)
@@ -531,7 +547,7 @@ def MistakeExceeds (w : World) : Prop :=
 
 /-- 기초일액을 옳은 임금으로 삼았다. 이직일 기준의 평균임금이 원칙이고(제1항), 그것이 통상임금보다 적으면 통상임금이다(제2항).
 기준임금은 이 둘로 산정하기 곤란하거나 보험료를 기준임금으로 납부한 때만 쓴다(제3항).
-[법리] 근로기준법 시행령 제4조(평균임금을 산정할 수 없을 때 장관이 정하는 바)는 여기 적용되지 않고, 제1·2항으로 셈할 수 있으면 이직 직전
+[법리 base_wage_order] 근로기준법 시행령 제4조(평균임금을 산정할 수 없을 때 장관이 정하는 바)는 여기 적용되지 않고, 제1·2항으로 셈할 수 있으면 이직 직전
 임금이 크게 줄었어도 그대로 쓴다(2006두2121). 최저기초일액·상한액(제4·5항)은 말하지 않는다. -/
 def BaseWageRight (w : World) : Prop :=
   (w.avgBelowOrdinary = some false ∧ w.baseWage = some .average) ∨
@@ -565,7 +581,7 @@ def Disqualified (w : World) : Prop :=
 /-- 신청기간의 개월 수. 2006. 1. 1.(법률 제7705호, 부칙 제2조) 뒤에 육아휴직을 시작하면 12개월, 그 전은 6개월(2007구합48155의 인용). -/
 def filingMonths (start : Date) : Nat := if 20060101 ≤ start then 12 else 6
 
-/-- 육아휴직 급여에서 보는 휴직의 종료일. 2008. 1. 1. 전에 태어난 자녀는 생후 1년이 되는 날까지만 육아휴직이다
+/-- [법리 leave_until_one] 육아휴직 급여에서 보는 휴직의 종료일. 2008. 1. 1. 전에 태어난 자녀는 생후 1년이 되는 날까지만 육아휴직이다
 (구 남녀고용평등법 제19조 제2항, 법률 제7823호 부칙 제3조, 2007구합48155). 나이는 출생일을 넣어 세므로(민법 제158조)
 2004. 11. 17. 출생이면 2005. 11. 16.이다. 그런 자녀의 휴직은 2009년 전에 시작했을 수밖에 없으므로, 2009. 1. 1. 뒤에 시작한 휴직은
 출생일을 묻지 않는다. 그 전에 시작했고 출생일을 모르면 종료일을 정하지 않는다. -/
@@ -577,7 +593,7 @@ def leaveEnd (w : World) (s : Span) : Option Date :=
 
 def spanDays (w : World) (s : Span) : Option Nat := (leaveEnd w s).map fun e => dayNum e + 1 - dayNum s.1
 
-/-- 육아휴직을 합산한 일수. [법리] 30일은 한 번에 이어 쓰지 않아도 합산해 센다(2019누12509). -/
+/-- 육아휴직을 합산한 일수. [법리 aggregate30] 30일은 한 번에 이어 쓰지 않아도 합산해 센다(2019누12509). -/
 def totalDays (w : World) : List Span → Option Nat
   | [] => some 0
   | s :: rest => (spanDays w s).bind fun a => (totalDays w rest).map fun b => a + b
@@ -589,7 +605,7 @@ def reach30 (w : World) : Nat → List Span → Option Span
     (spanDays w s).bind fun a => if 30 ≤ acc + a then some s else reach30 w (acc + a) rest
 
 /-- 신청기간을 세는 기준 종료일. 청구한 휴직이 끝났을 때 이미 합산 30일이 되었으면 그 종료일이다.
-[법리] 그때 30일이 안 되어 권리가 없었으면 그 종료일부터 세지 않는다(2026구합50114). 이 판결은 기산점을 30일을 채운 휴직의
+[법리 accrual30] 그때 30일이 안 되어 권리가 없었으면 그 종료일부터 세지 않는다(2026구합50114). 이 판결은 기산점을 30일을 채운 휴직의
 종료일이라고 말하지는 않았다. 권리가 그 휴직 중에 생기므로 그 종료일부터 12개월 안의 신청은 기간 안이라고 추론한 것이고,
 늦었다는 결론(`FiledLate`)에는 쓰지 않는다. -/
 def FilingBase (w : World) (d : Date) : Prop :=
@@ -605,9 +621,11 @@ def FiledLate (w : World) : Prop :=
   ∃ c d x, w.claimedLeave = some c ∧ FilingBase w d ∧ leaveEnd w c = some d ∧
     w.benefitClaimOn = some x ∧ OverMonths d (filingMonths c.1) x
 
-/-- [법리] 휴직 기간의 일부에 대해 이미 신청해 지급받았으면 나머지에는 신청기간이 아니라 제107조의 소멸시효 3년이 적용된다
-(2017두45919, 2019두32764: 원문을 보지 못하고 2026구합50114의 인용으로 확인). 받은 급여의 차액을 청구하는 때도 같다(2015두48976).
-휴직이 끝나기 전에 지급결정이 있었으면 기산점은 휴직이 끝난 날이고, 그 뒤면 결정 송달일이어서 더 늦다(2015두48976).
+/-- 일부를 이미 신청해 지급받은 뒤의 청구는 신청기간이 아니라 제107조의 소멸시효 3년만 지키면 된다.
+* [법리 part_claim] 휴직 기간의 일부에 대해 신청해 지급받았으면 나머지 기간의 급여(2017두45919, 2019두32764: 원문을 보지 못하고
+  2026구합50114의 인용으로 확인).
+* [법리 part_diff] 받은 급여와 정당한 급여의 차액(2015두48976, 2015두49481).
+* [법리 part_start] 휴직이 끝나기 전에 지급결정이 있었으면 기산점은 휴직이 끝난 날이고, 그 뒤면 결정 송달일이어서 더 늦다(2015두48976).
 2019. 1. 15. 뒤의 제107조 제1항은 급여를 지급받을 권리를 적지 않는다. 옛 조문의 3년이다. -/
 def SavedByPartClaim (w : World) : Prop :=
   w.partPaidBefore = some true ∧
@@ -699,7 +717,7 @@ theorem noFraud_not_fraud (w : World) (h : NoFraud w) : ¬ Fraud w := by
   rcases h with h | h | h | h | h
   · unfold Entitled at h; unfold Unqualified at hu
     split at h <;> simp_all
-  · rcases h with h | ⟨h, h'⟩ <;> rcases hd with g | ⟨g, g'⟩ <;> simp_all
+  · rcases h with h | ⟨h, h'⟩ <;> rcases hd with g | ⟨g, g'⟩ | ⟨g, g'⟩ <;> simp_all
   · simp [Addressee, h] at ha
   · simp [Addressee, h.1] at ha
   · simp [Unqualified, h.2] at hu

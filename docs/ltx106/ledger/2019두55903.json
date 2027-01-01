@@ -194,11 +194,24 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
-   "goal": "¬ SepSchoolOwned w",
-   "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
+   "goal": "¬ w.otherNonprofit → ¬ SepSchoolOwned w",
+   "proof": "intro ho h\nrcases h.1 with h | h\n· rw [hf.f1] at h; simp at h\n· exact ho h",
    "model": "schoolKind := some .kindergarten\nacqDate := some 19951231",
    "same_case_doctrine": [],
-   "note": "s26은 원심 판단이고 s27이 수긍했다."
+   "note": "s26은 원심 판단이고 s27이 수긍했다. 유아교육법의 유치원은 2005. 1. 30.부터 초·중등교육법의 학교에서 빠졌다(s19).",
+   "strength": {
+    "goal_matches": "s26·s27이 판단한 것은 유치원 경영자가 제22조의 비영리사업자가 아니어서 이 토지가 제102조 제5항 제13호의 분리과세대상이 아니라는 것뿐이다. 제22조의 다른 호에 든다는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제22조 제2호",
+      "quote": "「초ㆍ중등교육법」 및 「고등교육법」에 따른 학교",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "27710"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

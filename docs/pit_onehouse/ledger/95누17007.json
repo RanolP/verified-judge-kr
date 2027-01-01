@@ -152,7 +152,7 @@
    "status": "proved",
    "proof": "apply not_oneHouse_of_not_subject\nsimp [SubjectOk, hf.f3]",
    "model": "lawBefore := some 4281\ndecreeBefore := some 13194\nsubject := .right\nprice := some 53000000",
-   "note": "양도시기는 판결문이 정하지 않아(1990. 7. 10. 매도, 같은 달 31. 잔금 수령) transfer로 옮기지 않았다. 이 사건 주택 등(1987. 5. 15.경 매수, 1990. 12. 28. 공사에 매도)은 이 쟁점의 양도 자산이 아니고 결론에 쓰이지 않아 others로 옮기지 않았다.",
+   "note": "양도시기는 판결문이 정하지 않아(1990. 7. 10. 매도, 같은 달 31. 잔금 수령) transfer로 옮기지 않았다. 이 사건 주택 등(1987. 5. 15.경 매수, 1990. 12. 28. 공사에 매도)은 이 쟁점의 양도 자산이 아니고 결론에 쓰이지 않아 others로 옮기지 않았다. [검토] 이주자택지분양권이 수용된 주택의 대가가 아니라 따로 받은 권리에 지나지 않는다는 점이 다툰 점인데 그것을 말하는 다른 판결은 찾지 못했다(2004두9456은 재건축 분양권이라 일부 근거).",
    "same_case_doctrine": [
     "right_not_house"
    ],

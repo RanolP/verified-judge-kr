@@ -25,7 +25,7 @@ namespace I3
 **미증명** (no_facts): s19의 전치절차 표현을 priorMerits로 받을지 정해지지 않음. 정당한 사유(Excused)의 두 갈래 모두 w.priorMerits = true(다투는 처분이 아닌 다른 처분에 대한 심사청구·심판청구에 각하 아닌 본안 결정이 있었다)를 요구한다. 판결문은 최초처분에 대하여 "이의신청을 제기하여 전심절차를 밟았"다(s17), "전치절차를 적법하게 거쳐"(s19)라고만 하고, 심사청구·심판청구에 대한 결정이 있었는지와 그 내용(기각·각하·기각 간주)을 말하는 구절이 없다. "적법하게 거쳐"는 평가이고 본안 결정의 존재를 말하지 않으므로 priorMerits로 옮기지 않았다. 나머지 요건(소송 중 변경 처분, 위법사유 공통, 판단 기회, 가혹함)은 모두 구절이 있어, priorMerits만 있으면 결론이 나온다는 것을 부분 증명으로 남겼다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "이 사건 소송계속중인 1997. 6. 30. 종전 처분을 전부 취소한 후 최종적으로 같은 해 7월 8일 같은 금액인 938,079,720원을 협의분할 내용에 따라 다시 안분하여 상속세 부과처분을 한 사실" -/
   f1 : w.tax = .national
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : (w.claim .review).made = false
   /-- [s17] 원문: "이 사건 최종처분에 대하여는 따로 전심절차를 밟지 않은 사실" -/
   f6 : (w.claim .tribunal).made = false
+  /-- [s17] 원문: "이 사건 소송계속중인 1997. 6. 30. 종전 처분을 전부 취소한 후 최종적으로 같은 해 7월 8일 같은 금액인 938,079,720원을 협의분할 내용에 따라 다시 안분하여 상속세 부과처분을 한 사실" -/
+  f7 : w.priorPair = some .raised
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -52,7 +54,7 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.priorMerits = true → ExhaustOk w := by
   intro h
-  exact exhaustOk_of_excused w (.general h ha.a2 ha.a3)
+  exact exhaustOk_of_excused w (.general h ha.a2 ha.a3 (by simp [IndependentPair, hf.f7]))
 
 #assert_no_extra_axioms partial_holding
 
@@ -63,10 +65,11 @@ def model : World :=
     supersedes := true
     commonGround := True
     opportunity := True
-    harsh := True }
+    harsh := True
+    priorPair := some .raised }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: buyer_borne_tax
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1992. 12. 8. 법률 제4520호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 4520
@@ -33,14 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.decreeBefore = some 13540
   /-- [s14] 원문: "원고가 이 사건 토지를 소유권이전등기 접수일인 1991. 12. 28. 양도한 것으로 보고" -/
   f4 : w.premise = some (.on 19911228)
+  /-- [s13] 원문: "원고는 1985. 5. 31. 소외 2로부터 잔금 12,000,000원을 지급받았으나" -/
+  f5 : w.pricePaid = some 19850531
+  /-- [s16] 원문: "소외 2가 그와 같은 양도소득세 상당액을 원고에게 지급하였음을 인정할 아무런 증거가 없으므로" -/
+  f6 : w.buyerTaxLeft = true
+  /-- [s13] 원문: "같은 해 12. 28. 소외 2 명의의 소유권이전등기가 경료되었다" -/
+  f7 : w.reg = some 19911228
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "이 사건 토지의 양도시기는 원고와 소외 2 사이의 1985. 5. 1. 자 매매계약에 따라 그 매매대금이 청산된 1985. 5. 31.이라고 보아야 할 것" -/
-  a1 : w.paid = some 19850531
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact (Timing.payment 19850531 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) ha.a1).unlawful hf.f4 (by simp [Premise.Fits])
+theorem holding (w : World) (hf : Findings w) : (¬ PaymentExcepted w → Unlawful w) ∧ ¬ RegEarlier w 19850531 := by
+  refine ⟨fun h => (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.buyerTax 19850531 hf.f5 hf.f6)).unlawful hf.f4 (by simp [Premise.Fits]), ?_⟩
+  rintro ⟨r, hr, _, hlt⟩
+  rw [hf.f7] at hr
+  cases hr
+  exact absurd hlt (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +54,13 @@ def model : World :=
   { World.base with
     lawBefore := some 4520
     decreeBefore := some 13540
-    paid := some 19850531
+    pricePaid := some 19850531
+    buyerTaxLeft := true
+    reg := some 19911228
     premise := some (.on 19911228) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

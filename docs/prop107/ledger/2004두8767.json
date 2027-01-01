@@ -147,7 +147,7 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로",
+     "quote": "원시취득하였다고 한 부분이 수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로",
      "prop": "w.holding = some .trustee"
     },
     {
@@ -170,13 +170,16 @@
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩",
+   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) hf.f4⟩",
    "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false\ntitleRegistered := some true",
    "same_case_doctrine": [
     "trust_registered_only",
     "trust_vests_in_trustee"
    ],
-   "note": "법원의 결론 문장(s9)은 과세대장 소유자 갈래(제182조 ①)로 말한다. 여기서는 신탁등기 없는 수탁자의 사실상 소유로 증명한다. (전제 대조) 수탁자 지위의 인용을 s9의 가처분 피보전권리 구절에서 s12로 바꿨다."
+   "note": "법원의 결론 문장(s9)은 과세대장 소유자 갈래(제182조 ①)로 말한다. 여기서는 신탁등기 없는 수탁자의 사실상 소유로 증명한다. (전제 대조) 수탁자 지위의 인용을 s9의 가처분 피보전권리 구절에서 s12로 바꿨다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2004두8767-2",
@@ -198,36 +201,41 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로",
+     "quote": "원시취득하였다고 한 부분이 수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로",
      "prop": "w.holding = some .trustee"
     },
     {
      "name": "f3",
      "src": "s15",
      "quote": "이 사건 과세기준일에는 이 사건 건물은 여전히 미등기 상태였던 것",
-     "prop": "w.trustRegistered = some false"
+     "prop": "w.trustRegistered = some false",
+     "note": "\"과세기준일에는 여전히 미등기 상태였다\"는 것은 등기 날짜(보존등기 2002. 10. 17., 경정등기 2003. 5. 19.)에서 나온다. 뒤의 경정등기가 과세기준일로 거슬러 올라가지 않는다는 것이 이 쟁점의 결론이고, 규칙은 과세기준일의 등기만 본다."
     },
     {
      "name": "f4",
      "src": "s12",
-     "quote": "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공함으로써 이 사건 건물을 원시취득",
-     "prop": "w.builtByHolder = some true"
+     "quote": "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공",
+     "prop": "w.builtByHolder = some true",
+     "note": "원시취득했다는 원심의 판단은 전제로 받지 않고, 자기 비용으로 완공했다는 사실만 받는다. 이 법원은 이 인정을 전제로 상고 주장을 배척했다(s12)."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "trust_registered_only",
-    "trust_vests_in_trustee"
+    "original_builder"
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inr hf.f4)⟩",
+   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trusteeBuilt hf.f2 (Or.inl hf.f3) hf.f4⟩",
    "model": "taxDate := 20010501\nholding := some .trustee\ntrustRegistered := some false\nbuiltByHolder := some true",
    "same_case_doctrine": [
-    "trust_registered_only",
-    "trust_vests_in_trustee"
+    "original_builder",
+    "trust_registered_only"
    ],
-   "note": "미등기 점포라 \"이전등기를 마치면\"이라는 법리로는 닿지 않는다. 원심의 원시취득 판단(s12가 다투는 주장을 배척)을 근거로 한다. (전제 대조) 수탁자 지위의 인용을 s9의 가처분 피보전권리 구절에서 s12로 바꿨다."
+   "note": "미등기 점포라 \"이전등기를 마치면\"이라는 신탁 법리로는 닿지 않는다. 자기 비용으로 건물을 완공한 사람이 원시취득한다는 일반 법리와, 신탁등기 없는 신탁재산에는 위탁자 특칙이 적용되지 않는다는 법리로 증명한다. 법원의 결론 문장(s9, s15~s16)은 과세대장 소유자 갈래(제182조 ①)로 말한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

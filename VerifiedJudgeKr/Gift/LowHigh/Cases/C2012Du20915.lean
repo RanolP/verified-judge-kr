@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세할 수 없다(처분이 위법하다)
 [s14] 원문: "원심의 위와 같은 판단은 정당하여 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: justification_burden
+**미증명** (circular): 다툰 점은 거래의 관행상 정당한 사유가 없다고 볼 것인지 하나인데(상고이유도 그 개념과 존부의 증명책임이다), 그 답을 원심 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 제35조 제2항의 요건 하나를 부정하는 것뿐이고 인정사실은 쓰지 않는다. 법원은 협상 경위와 다른 투자자들의 제시 금액 등을 종합해 판단해 규칙으로 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -47,10 +47,12 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "‘거래의 관행상 정당한 사유가 없다’고 볼 수 없으므로" -/
   a2 : ¬ w.noJustification
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
-  exact not_taxable_of_unrelated_justified w ha.a1 (not_unjustified_of_justified w ha.a2)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Related w → ¬ w.noJustification → ¬ Taxable w := by
+  intro hr hj
+  exact not_taxable_of_unrelated_justified w hr (not_unjustified_of_justified w hj)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

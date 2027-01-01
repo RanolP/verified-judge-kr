@@ -25,10 +25,12 @@ namespace I1
 **미증명** (no_facts): 과세관청이 무엇을 근거로 어떤 처분을 했는지(처분의 근거 ground, 세목)를 직접 말하는 문장이 판결문에 없다. Heavy w는 ground에 따라 정해지므로 ¬ Heavy w를 끌어낼 수 없다(시범 97누9154와 같은 기준). 취득 당시 그 용도에 사용되지 않았다는 것(¬ Used w)만 부분 증명했다. ground = .entertainment가 주어지면 not_heavy_of_not_used로 결론이 나온다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "위 건물 2층에 있었던 고급오락장시설인 판시 룸싸롱의 영업시설이 1990.5.3. 이전에 모두 철거된 상태" -/
   f1 : w.operating = false
+  /-- [s8] 원문: "위 건물 2층에 있었던 고급오락장시설인 판시 룸싸롱의 영업시설이 1990.5.3. 이전에 모두 철거된 상태" -/
+  f2 : w.facilitiesKept = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,8 +40,9 @@ structure Assessments (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Used w := by
   intro h
-  rcases h with h | h
+  rcases h with h | h | h
   · simp [hf.f1] at h
+  · simp [hf.f2] at h
   · exact ha.a1 h
 
 #assert_no_extra_axioms partial_holding
@@ -49,7 +52,7 @@ def model : World :=
   World.base
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

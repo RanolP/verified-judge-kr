@@ -42,8 +42,9 @@ structure Assessments (w : World) : Prop where
   a2 : w.waived
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Outflowed w ∧ Insider w ∧ ¬ RecoveryPremised w := by
-  refine ⟨?_, ?_, fun h => h.2 ha.a1⟩ <;> simp [Outflowed, EmployeeRetention, Insider, hf.f1, hf.f2, ha.a2]
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.specialShown ≠ some true → Outflowed w ∧ Insider w ∧ ¬ RecoveryPremised w := by
+  intro hs
+  refine ⟨?_, ?_, fun h => h.2 ha.a1⟩ <;> simp [Outflowed, EmployeeRetention, Insider, hf.f1, hf.f2, ha.a2, hs]
 
 #assert_no_extra_axioms partial_holding
 

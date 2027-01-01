@@ -30,10 +30,16 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "동일 업종의 다른 사업자인 소외 변종화와 권형하는 방법으로 추계조사 결정" -/
   f1 : w.usedPeer = true
   /-- [s10] 원문: "임대계약서 (동 임대계약서는 허위로 작성된 것으로 볼 수 없다)가 제출" -/
-  f2 : w.revenueDocumented = true
+  f2 : w.otherDocuments = true
 
-theorem holding (w : World) (hf : Findings w) : PeerWhenDocumented w := by
-  exact ⟨hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "과세표준이 되는 소득금액을 계산할 수 있는 증빙서류로서 위와 같은 임대계약서" -/
+  a1 : w.computable
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : (¬ w.peerFallback → PeerWhenDocumented w) := by
+  intro h
+  exact ⟨hf.f1, hf.f2, ha.a1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +47,11 @@ theorem holding (w : World) (hf : Findings w) : PeerWhenDocumented w := by
 def model : World :=
   { World.base with
     usedPeer := true
-    revenueDocumented := true }
+    otherDocuments := true
+    computable := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

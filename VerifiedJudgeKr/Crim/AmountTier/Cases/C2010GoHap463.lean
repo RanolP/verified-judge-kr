@@ -98,14 +98,14 @@ namespace I2
 [s104] 원문: "특정경제범죄 가중처벌 등에 관한 법률 제3조 제1항 제2호"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s104] 원문: "특정경제범죄 가중처벌 등에 관한 법률 제3조 제1항 제2호" -/
   f1 : w.law = .property
   /-- [s105] 원문: "형법 제347조 제1항" -/
   f2 : w.base = some .fraud
   /-- [s39] 원문: "합계 530,088,500원을 송금받아 이를 편취하였다" -/
-  f3 : w.acts = [⟨.cash 530088500, .self, none, none, none⟩]
+  f3 : ∃ r, w.acts = [⟨.cash 530088500, .self, none, r, none⟩]
   /-- [s39] 원문: "합계 530,088,500원을 송금받아 이를 편취하였다" -/
   f4 : w.exhaustive = true
   /-- [s39] 원문: "총 13회에 걸쳐" -/
@@ -120,6 +120,8 @@ structure Findings (w : World) : Prop where
   f9 : w.lowerOn = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.citedOldBefore = none
+  /-- [s268] 원문: "애당초 정비계약서에 없던 부품을 정비한 경우가 있으며 그 합계가 78,275,573원 상당에 달하는 점" -/
+  f11 : ∃ g, w.acts = [⟨g, .self, none, some 78275573, none⟩]
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -131,10 +133,14 @@ structure Assessments (w : World) : Prop where
   a3 : w.sameMethod
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 2 := by
+  obtain ⟨r, h3⟩ := hf.f3
+  obtain ⟨g, h11⟩ := hf.f11
+  have hr : r = some 78275573 := by rw [h3] at h11; simp at h11; exact h11.2
+  subst hr
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 530088500, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),
-      by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩
+      by simp [countedActs, hf.f1, h3, sumActs, Gain.value] <;> decide⟩
   · simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]
     exact ⟨by decide, by decide⟩
 
@@ -145,7 +151,7 @@ def model : World :=
   { World.base0 with
     law := .property
     base := some .fraud
-    acts := [⟨.cash 530088500, .self, none, none, none⟩]
+    acts := [⟨.cash 530088500, .self, none, some 78275573, none⟩]
     exhaustive := true
     multi := some true
     victimsDiffer := some false
@@ -158,7 +164,7 @@ def model : World :=
     sameMethod := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

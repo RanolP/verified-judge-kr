@@ -337,16 +337,29 @@
    ],
    "assessments": [],
    "doctrines_used": [
+    "ideal_concurrence",
     "occurred_once",
-    "suspended_sentence",
-    "real_concurrence"
+    "real_concurrence",
+    "suspended_sentence"
    ],
    "goal": "MustRevoke w",
-   "proof": "have _ := hf.f5\nexact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)",
+   "proof": "exact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)",
    "model": "dispDate := some 20200518\nsentenceFinal := some 20160512\nmedLawCrime := some true\nsentence := some .suspended\ndisqEnded := some true",
-   "note": "의료법 위반죄와 사기죄에 하나의 형이 선고되었다. 두 죄의 경합 관계는 판결문에 적혀 있지 않아 실체적 경합의 법리로 표시했다(상상적 경합이어도 결과는 같다).",
+   "note": "의료법 위반죄와 사기죄에 하나의 형이 선고되었다. 두 죄의 경합 관계는 판결문에 적혀 있지 않아 실체적 경합과 상상적 경합의 법리를 모두 적었다. 어느 쪽이어도 결과는 같다. 유예기간이 지난 것(f5)은 규칙이 묻지 않아 증명에 쓰이지 않는다.",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "16555"
+     }
+    ]
+   }
   },
   {
    "id": "2020구합73594-2",
@@ -393,6 +406,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
+    "ideal_concurrence",
     "no_discretion",
     "occurred_once",
     "real_concurrence",
@@ -402,8 +416,20 @@
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "NoDiscretion w",
-   "proof": "have _ := hf.f5\nexact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))",
-   "note": "법원은 기속행위라고 하고, 덧붙여 달리 보아도 감경사유가 없다고 했다(s51). 덧붙인 이유는 옮기지 않았다."
+   "proof": "exact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))",
+   "note": "법원은 기속행위라고 하고, 덧붙여 달리 보아도 감경사유가 없다고 했다(s51). 덧붙인 이유는 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "16555"
+     }
+    ]
+   }
   }
  ]
 }

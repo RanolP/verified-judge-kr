@@ -1221,7 +1221,7 @@
     {
      "name": "f1",
      "src": "s29",
-     "quote": "홍콩법인의 실질적인 1인 주주였다",
+     "quote": "원고는 홍콩법인의 모든 주식을 자기 또는 타인 명의로 실제 소유하여",
      "prop": "w.holder = true"
     },
     {
@@ -1236,19 +1236,24 @@
      "name": "a1",
      "src": "s24",
      "quote": "위 돈은 원고에게 실질적으로 귀속되었다고 보는 것이 타당하다",
-     "prop": "w.attributed"
+     "prop": "w.attributed",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "attribution"
    ],
    "status": "proved",
-   "goal": "Dividend w",
-   "proof": "exact ⟨Or.inr hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩",
+   "goal": "w.attributionSpecial ≠ some true → Dividend w",
+   "proof": "intro h\nexact ⟨Or.inr hf.f2, Or.inr ⟨hf.f1, ha.a1, h⟩⟩",
    "model": "holder := true\npayer := some .foreignCorp\nattributed := True",
    "same_case_doctrine": [
     "attribution"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "배당소득 해당 여부에 관한 결론(s28·s32)은 귀속된 소득이 배당소득에 해당한다는 것이고 목표가 그것이다. 목표 앞의 가정은 법리(s27)의 유보를 드러낸 것이고, 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

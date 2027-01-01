@@ -974,11 +974,7 @@
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "no_fixity_2024",
-    "over_sched_days",
-    "pure_performance",
-    "extra_qualification",
-    "statutory_allowance"
+    "no_fixity_2024"
    ],
    "status": "proved",
    "model": "schedule := some .periodic\nparallel := some true\nrecipients := some .all\nemployedCond := some true\nproRata := some false\nbasePayShare := some true",
@@ -986,13 +982,12 @@
    "proof": "refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f3, Or.inl (Or.inr hf.f2)⟩\nsimp [NotForWork, OverSchedDays, PurePerformance, hf.f11, hf.f12, hf.f13, hf.f14]",
    "note": "이 판결이 이 사건에 적용하며 세운 법리(regular_bonus, no_fixity_2024)로 증명했다.",
    "same_case_doctrine": [
-    "extra_qualification",
     "no_fixity_2024",
-    "over_sched_days",
-    "pure_performance",
-    "regular_bonus",
-    "statutory_allowance"
-   ]
+    "regular_bonus"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2020다247190-2",

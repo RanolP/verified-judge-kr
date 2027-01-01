@@ -288,7 +288,8 @@
      "accepted": {
       "how": "undisturbed",
       "note": "원심 인정사실(a11 다툼이 없거나 인정). 상고는 지정일의 법리만 다투었고 기각됨(s8, s11)"
-     }
+     },
+     "note": "지정이 농지 외의 토지로의 지정이라는 것은 주택지조성사업의 환지예정지라는 이 구절과, 이 토지가 대지로 환지된 것(a12)에서 읽었다."
     },
     {
      "name": "f4",
@@ -310,9 +311,13 @@
    "same_case_doctrine": [
     "provisional_date"
    ],
-   "goal": "ExcludedByFirstDesignation w",
-   "proof": "refine ⟨19980413, ⟨by simp [hf.f3], ?_⟩, 19980413, 20020410, rfl, hf.f4, ?_⟩\n· intro e he\n  simp [hf.f3] at he\n  exact Nat.le_of_eq he.symm\n· have hb : w.basis = .stta69 := hf.f1\n  have _ := hf.f2\n  simp only [hb]\n  decide",
-   "note": "1998. 4. 13. 지정이 농지 외의 토지로의 지정이라는 점은 주택지조성사업의 환지예정지이고(a15) 대지로 환지된 것(a12)에서 읽었다. 원심은 지정의 효력이 공고일(1998. 4. 20.)에 생겼다고 보았는데(a32) 어느 날로 세어도 3년이 지났다. 판결은 \"특별한 사정이 없는 한\"이라고 했고, 그런 사정이 없다는 구절은 없어 약한 목표로 적는다."
+   "goal": "¬ w.designationSpecial → Excluded w",
+   "proof": "intro hs\nrefine Or.inr ⟨19980413, 20020410, Or.inr ⟨⟨by simp [hf.f3], ?_⟩, hs⟩, hf.f4, ?_⟩\n· intro e he\n  simp [hf.f3] at he\n  exact Nat.le_of_eq he.symm\n· have hb : w.basis = .stta69 := hf.f1\n  simp only [hb]\n  decide",
+   "note": "원심은 지정의 효력이 공고일(1998. 4. 20.)에 생겼다고 보았는데(a32) 어느 날로 세어도 3년이 지났다. 전에는 지정일을 따로 세는 약한 목표였으나, 지정일 규칙(DesignationDate)을 제외 사유에 넣어 감면 제외(Excluded)까지 증명한다. 판결이 붙인 \"특별한 사정이 없는 한\"(s8)은 목표의 조건으로 달았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "당초의 지정일을 쓰지 않을 특별한 사정(s8)은 주장도 판단도 없다. 원고는 변경인가일이 지정일이라고 법리를 다투었고(a20), 이 법원은 그 날로 볼 것이 아니라고 한 뒤 원심이 정당하다고만 했다(s8, s9)."
+   }
   }
  ],
  "lower_sources": [

@@ -163,23 +163,26 @@
      "src": "s9",
      "quote": "이 사건 상가분양에 따른 원고 신고의 부가가치세과세표준인 건물공급가액은 대지공급가액",
      "prop": "w.setting = .landWithBuilding"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s12",
-     "quote": "그 기재의 각 가액은 실지거래가액으로 인정된다",
-     "prop": "¬ w.recordShownFalse"
+     "quote": "관계증거들을 검토하여 보면 그 기재의 각 가액은 실지거래가액으로 인정된다",
+     "prop": "w.recordedPriceIsActual = some true",
+     "note": "대법원이 기록의 증거로 인정한 사실이다. 상고이유는 영 제48조의2 제3항 단서의 법리 오해였다(s18)."
     }
    ],
+   "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega",
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2, hf.f3, hf.f4]",
    "goal": "¬ MethodAllowed w",
-   "model": "recordedSeparately := some true\nbasis := .apportionByStandardValue\nsetting := .landWithBuilding",
+   "model": "recordedSeparately := some true\nbasis := .apportionByStandardValue\nsetting := .landWithBuilding\nrecordedPriceIsActual := some true",
    "same_case_doctrine": [
     "separateRecord"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

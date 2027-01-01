@@ -197,7 +197,8 @@
      "name": "a1",
      "src": "s12",
      "quote": "원심의 판단은 정당하다고 수긍이 되고",
-     "prop": "w.baseCrime"
+     "prop": "w.baseCrime",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -210,7 +211,10 @@
    "proof": "refine ⟨⟨hf.f1, hf.f2, ha.a1, hf.f6, by decide⟩, ?_⟩\nrintro f ⟨a, ⟨_, _, _, h, _⟩, _, hu⟩\nrw [hf.f6] at h\ncases h\nexact hu",
    "same_case_doctrine": [
     "straddle"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011도4260-2",
@@ -277,7 +281,8 @@
      "name": "a1",
      "src": "s12",
      "quote": "원심의 판단은 정당하다고 수긍이 되고",
-     "prop": "w.baseCrime"
+     "prop": "w.baseCrime",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -290,7 +295,10 @@
    "proof": "refine ⟨⟨hf.f1, hf.f2, ha.a1, hf.f6, by decide⟩, ?_⟩\nrintro f ⟨a, ⟨_, _, _, h, _⟩, _, hu⟩\nrw [hf.f6] at h\ncases h\nexact hu",
    "same_case_doctrine": [
     "straddle"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

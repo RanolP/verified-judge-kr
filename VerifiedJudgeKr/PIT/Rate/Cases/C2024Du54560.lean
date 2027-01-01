@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: presale_contract_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 양도에 관하여 1세대 3주택(2주택 및 1분양권)의 중과세율을 적용한 양도소득세 133,399,162원을 신고ㆍ납부하였다" -/
   f1 : w.applied = .multiHouse 3
@@ -35,10 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.houses = some 2
   /-- [s11] 원문: "2021. 10. 1. 그에 관한 분양계약을 체결하였다" -/
   f4 : w.presaleContracts = [20211001]
-  /-- [s10] 원문: "이 사건 종전 주택을 5억 4,500만 원에 양도" -/
-  f5 : w.asset = .realEstate
-  /-- [s10] 원문: "이 사건 종전 주택을 5억 4,500만 원에 양도" -/
-  f6 : w.housing = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Applies w := by
   rw [applies_multiHouse hf.f1]
@@ -52,12 +48,10 @@ def model : World :=
     applied := .multiHouse 3
     transferDate := some 20210930
     houses := some 2
-    presaleContracts := [20211001]
-    asset := .realEstate
-    housing := true }
+    presaleContracts := [20211001] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -471,8 +471,8 @@
     },
     {
      "name": "f2",
-     "src": "s46",
-     "quote": "이 사건 고가매입액 상당의 경제적 이익이 원고 주주들에게 현실적으로 귀속된 것으로 추인할 수 있다고 판단",
+     "src": "s50",
+     "quote": "그 차액에 상응하는 금액이 원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는",
      "prop": "w.outflowAttributed = some true"
     }
    ],
@@ -482,12 +482,16 @@
    ],
    "model": "shareholder := some true\noutflowAttributed := some true",
    "status": "proved",
-   "goal": "DividendIncome w",
-   "proof": "exact Or.inl ⟨hf.f1, hf.f2⟩",
-   "note": "현실귀속은 대법원이 사실심의 사실인정 문제(s44)라고 한 것이라 인정사실로 옮겼다. 원고 주주 3명 중 박성철을 기준으로 했다.",
+   "goal": "¬ w.specialCircumstance → DividendIncome w",
+   "proof": "intro h\nexact Or.inl ⟨hf.f1, hf.f2, h⟩",
+   "note": "현실귀속은 대법원이 사실심의 사실인정 문제(s44)라고 한 것이라 인정사실로 옮겼다. 원고 주주 3명 중 박성철을 기준으로 했다. 규칙에서 빠졌던 \"특별한 사정이 없는 한\"을 넣고 목표의 가정으로 드러냈다.",
    "same_case_doctrine": [
     "outflow_dividend"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "법리 문장(s49)의 \"특별한 사정\"은 원심·대법원의 이 부분 판단(s50, s51)에 주장으로도 판단으로도 나오지 않는다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

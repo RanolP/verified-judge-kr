@@ -282,27 +282,29 @@
      "src": "s31",
      "quote": "차입한 건설자금의 이자로 지급된 것이 있음을 전제로 하여 과세표준으로 삼은 이 사건 과세처분",
      "prop": "w.costInBase = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s31",
      "quote": "그 경락대금 430,000,000원의 지급을 위하여 특별히 금원을 차입하거나 차입한 건설자금의 이자로 지급한 것이 없다는 사실을 인정한 다음",
-     "prop": "¬ w.loanForAcq"
+     "prop": "w.loanUse = some .notForAcq"
     }
    ],
-   "goal": "CostBarredOn w .named",
+   "assessments": [],
+   "goal": "CostUnlawful w",
    "doctrines_used": [
     "construction_interest"
    ],
    "status": "proved",
-   "note": "원심의 인정·판단(s31)을 대법원이 s32에서 수긍했다. 취득일과 시행령 표기가 없어 비용 전체의 위법(CostUnlawful: 모든 포함 근거가 없음)은 끌어낼 수 없고, 건설자금이자라는 이름의 근거(.named)가 충족되지 않는다는 약한 목표만 증명했다. a1은 '취득을 위해 차입한 것이 없다'는 원심 인정으로, loanForAcq가 평가적 술어라 판단 전제로 받았다. 경락은 Cause.sale(경매로 사는 것 포함)로 옮겼다.",
-   "proof": "refine ⟨hf.f5, ?_⟩\nintro h\nsimp only [CostGroundMet, NamedIn, hf.f4] at h\nexact ha.a1 h.2",
-   "model": "lawBefore := some 3757\ncause := some .sale\ncostKind := some .constructionInterest\ncostInBase := some true",
+   "note": "원심의 인정·판단(s31)을 대법원이 s32에서 수긍했다. 경락은 Cause.sale(경매로 사는 것 포함)로 옮겼다. (2027-01 강도 점검) 취득을 위하여 차입한 것도 그 이자로 지급한 것도 없다는 것은 원심이 인정한 사실이므로 판단 전제에서 사실로 옮겼다. 그런 차입금의 이자를 과세표준에 합산할 수 없다는 법리(s24~s28, 2014두46935)로 처분이 위법하다는 결론 전체(CostUnlawful)를 증명했다.",
+   "proof": "exact costUnlawful_of_out w hf.f5 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f4, hf.f6⟩))))))",
+   "model": "lawBefore := some 3757\ncause := some .sale\ncostKind := some .constructionInterest\ncostInBase := some true\nloanUse := some .notForAcq",
    "same_case_doctrine": [
     "construction_interest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -228,7 +228,10 @@
    "proof": "exact liable_of_not_limited w _ hf.f1 (Or.inl hf.f2) (not_limited_of_absent w hf.f3)",
    "same_case_doctrine": [
     "clause_required"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -100,26 +100,26 @@
      "prop": "w.item = .debt"
     },
     {
-     "name": "f2",
-     "src": "s11",
-     "quote": "피상속인의 진정한 채무로 인정할 수 없다고 한 판단은 정당하고",
-     "prop": "w.owed = false"
-    },
-    {
      "name": "f3",
      "src": "s9",
      "quote": "소외 망 허철(1983.1.5 사망)",
      "prop": "w.death = some 19830105"
     }
    ],
-   "assessments": [],
-   "goal": "¬ Deductible w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, hf.f2]",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "피상속인의 진정한 채무로 인정할 수 없다고 한 판단은 정당하고",
+     "prop": "w.owed = false"
+    }
+   ],
+   "status": "unproved",
    "model": "item := .debt\nowed := false\ndeath := some 19830105",
    "note": "owed = false는 '법원이 채무 부담 사실을 인정하지 않았다'는 뜻이다(Rules.lean의 Bool 필드 설명). 허위가공의 채무라고 의심하기에 충분하다는 증거 평가를 그렇게 옮겼다. 결론 문장(s11)도 같은 불인정을 말하므로, 이 증명은 채무 불인정에서 공제 부인을 끌어내는 한 단계뿐이다. 검토자가 owed를 평가로 보면 판단 전제로 옮겨야 한다. 판결문은 공제라는 말을 쓰지 않았고 조문(상속세법 제4조)은 참조조문에만 있다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "결론 문장(s11 \"피상속인의 진정한 채무로 인정할 수 없다고 한 판단은 정당하고\")을 그대로 전제(owed = false)로 받아야만 증명된다. 친분관계, 증서가 없던 점, 사망 직전의 어음 발행 등(s9, s10)에서 허위채무라고 본 것은 증거를 종합한 판단이라 규칙으로 끌어낼 수 없다."
   }
  ]
 }

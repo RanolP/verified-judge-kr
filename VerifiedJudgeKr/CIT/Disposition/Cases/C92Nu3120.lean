@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 정리회사의 관리인이었던 원고" -/
   f1 : w.position = some .receiver
 
-theorem holding (w : World) (hf : Findings w) : ¬ Representative w := by
-  simp [Representative, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ w.leftTrusteeRole → ¬ DeemedRep w := by
+  simp [DeemedRep, Representative, ReceiverRep, hf.f1]
 
 #assert_no_extra_axioms holding
 

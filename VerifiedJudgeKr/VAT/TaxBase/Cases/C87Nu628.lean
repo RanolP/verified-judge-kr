@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.basis = .buildingRentFormula
 
 theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp [MethodAllowed, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

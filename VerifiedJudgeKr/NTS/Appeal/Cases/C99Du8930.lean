@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 전심 요건의 흠 또는 기간 도과로 부적법하다
 [s11] 원문: "이 사건 소득세 및 방위세 징수처분에 대하여 적법한 전심절차를 거치지 아니하였다고 본 원심 판단은 앞서 본 법리에 따른 것으로서 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: corporate_wage_pair
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 소득세 및 방위세 징수처분에 대하여는 심사청구를 하지 아니한 채" -/
   f1 : w.tax = .national
@@ -33,17 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : (w.claim .tribunal).made = true
   /-- [s11] 원문: "바로 같은 해 12월 11일 심판청구를 하였음이 명백하므로" -/
   f4 : (w.claim .tribunal).filed = some 19921211
+  /-- [s11] 원문: "위 법인세등부과처분과 동일한 법인소득에 근거한 이 사건 소득세 및 방위세 징수처분" -/
+  f5 : w.priorPair = some .corporateAndWage
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "위에서 본 중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다" -/
-  a1 : ¬ Excused w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
+theorem holding (w : World) (hf : Findings w) : Unlawful w ∧ ¬ Excused w := by
+  have hi : IndependentPair w := Or.inl hf.f5
   refine ⟨?_, ?_⟩
-  · exact Or.inl (Or.inl ⟨Or.inl hf.f1,
+  · exact unlawful_of_notExhausted w (Or.inl ⟨Or.inl hf.f1,
       Or.inl ⟨hf.f1, Or.inr ⟨Or.inl ⟨19921211, hf.f4, by decide⟩, Or.inl hf.f2⟩⟩⟩)
-  · exact ha.a1
+  · intro h
+    cases h with
+    | general _ _ _ hn => exact hn hi
+    | superseding _ _ _ hn _ => exact hn hi
 
 #assert_no_extra_axioms holding
 
@@ -52,13 +55,11 @@ def model : World :=
   { World.base with
     claim := fun s => match s with
       | .tribunal => { made := true, filed := some 19921211 }
-      | _ => {} }
+      | _ => {}
+    priorPair := some .corporateAndWage }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun h => by
-    cases h with
-    | general hp _ _ => exact absurd hp (by decide)
-    | superseding hs _ _ => exact absurd hs (by decide)⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

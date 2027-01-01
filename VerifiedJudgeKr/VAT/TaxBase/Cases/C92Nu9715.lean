@@ -29,11 +29,11 @@ structure Findings (w : World) : Prop where
   f1 : w.item = .bondedImportBase
   /-- [s34] 원문: "소외회사가 외국조달 부품을 수입한 것이라면" -/
   f2 : w.recipientImports = some true
-  /-- [s16] 원문: "1981.1.29" -/
-  f3 : w.date = 19810129
+  /-- [m4] 원문: "구 법인세법(1988.12.26. 법률 제4020호로 개정되기 전의 것) 제56조 제1항" -/
+  f3 : w.date < 20010101
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
+  simp [Included, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +42,7 @@ def model : World :=
   { World.base with
     item := .bondedImportBase
     recipientImports := some true
-    date := 19810129 }
+    date := 19850830 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -21,17 +21,19 @@ namespace I1
 
 법원의 결론: 그 산정 방법은 위법하다
 [s13] 원문: "과세처분을 위법하다고 판단한 조처는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: rentFormula
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "원고와 특수관계에 있는 소외 보림실업주식회사" -/
+  /-- [s14] 원문: "원고가 위 소외회사로부터 받은 이 사건 토지의 임대료" -/
   f1 : w.setting = .relatedLease
   /-- [s13] 원문: "건물을 타인에게 임대하여 얻은 총임대료를 기준으로 하고 있어" -/
   f2 : w.basis = .buildingRentFormula
 
 theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp [MethodAllowed, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

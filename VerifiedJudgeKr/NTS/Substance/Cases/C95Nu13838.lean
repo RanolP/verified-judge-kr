@@ -21,15 +21,13 @@ namespace I1
 
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s10] 원문: "특별부가세 면제대상에 해당한다고 볼 수는 없는 것이다"
-
-이 판결이 스스로 세운 법리로 증명함: subsidiary_income
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "극동호텔의 소유재산 일체" -/
   f1 : .third ∈ w.owned
-  /-- [s7] 원문: "극동호텔 소유의 부동산 및 동산과 부대시설 일체를 위 삼성생명보험 주식회사에" -/
+  /-- [s7] 원문: "1990. 3. 26. 극동호텔 소유의 부동산 및 동산과 부대시설 일체를 위 삼성생명보험 주식회사에 대금 25,194,000,000원에 양도하고" -/
   f2 : .third ∈ w.disposed
 
 theorem holding (w : World) (hf : Findings w) : SubsidiaryAssetSaleNotExempt w := by

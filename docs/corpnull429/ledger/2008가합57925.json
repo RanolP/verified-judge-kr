@@ -777,15 +777,32 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "reorg_exclusive_suit"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "note": "f3은 피고가 무효를 소가 아닌 항변으로 주장했다는 소송상의 방법만 옮긴 것이고, 통정허위표시라는 주장 내용은 옮기지 않았다. 실제로는 주주총회가 열리지 않았다는 사정(s40)은 이 항변의 이유로 다투지 않았고, 규칙은 분할합병이 존재하지 않는 정도의 흠을 말하지 않는다.",
    "model": "act := some .split\nsplitMerger := some true\nform := some .indirect\nbyContract := some true\nregistered := some true",
    "same_case_doctrine": [],
    "goal": "ReorgImproperForm w",
-   "proof": "have _ := hf.f2\nexact ⟨Or.inr hf.f1, hf.f4, hf.f3, hf.f5⟩"
+   "proof": "exact ⟨Or.inr hf.f1, hf.f4, hf.f3, hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제529조 제1항",
+      "quote": "합병을 승인하지 아니한 채권자에 한하여 소만으로 이를 주장할 수 있다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6545"
+     },
+     {
+      "law": "상법",
+      "article": "제530조의11 제1항",
+      "quote": "제528조 및 제529조의 규정은 분할 또는 분할합병의 경우에 이를 준용한다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6545"
+     }
+    ]
+   }
   }
  ]
 }

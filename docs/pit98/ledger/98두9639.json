@@ -137,7 +137,7 @@
      "name": "f5",
      "src": "s9",
      "quote": "잔금 2,888,000,000원은 1996. 4. 2.까지",
-     "prop": "w.lastDue = some 19960402"
+     "prop": "w.lastDue = some (.on 19960402)"
     },
     {
      "name": "f6",
@@ -156,30 +156,33 @@
      "src": "s13",
      "quote": "이 사건 토지의 양도는",
      "prop": "w.acquisition = false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "위 매매협정 체결일 이후 매수인인 소외인이 이 사건 토지의 사용권을 가진다고 약정하였으니 같은 날 이 사건 토지의 인도가 가능하였다고 볼 것",
-     "prop": "w.delivery = some 19930802",
-     "note": "'같은 날'은 매매협정 체결일(1993. 8. 2., f3)이다. 특약으로 정한 인도가 가능한 날을 인도시기로 본다는 이 판결의 법리(s12)에 따른 법원의 판단이어서 인정사실이 아니라 판단 전제로 받았다."
+     "name": "f9",
+     "src": "s9",
+     "quote": "계약일 이후 소외인이 이 사건 토지의 사용권을 가지는 것으로 약정한 사실",
+     "prop": "w.useRight = some 19930802",
+     "note": "계약일은 1993. 8. 2.이다(f3)."
     }
    ],
-   "goal": "At w .firstPart",
+   "assessments": [],
+   "goal": "Timing w .firstPart 19930803 ∧ Installment w 19930803",
    "doctrines_used": [
     "delivery_possible",
-    "due_fixed"
+    "due_contract"
    ],
    "status": "proved",
-   "proof": "have hN : NewAct w 19930803 := newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)\nhave hI : Installment w 19930803 := ⟨hN, Or.inl ⟨Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f4], by simp [InstSpan, ha.a1, hf.f5]⟩⟩\nexact (Timing.instFirst 19930803 (Or.inl (by simp [decreeLacks, hf.f2])) hI hf.f6).toAt",
-   "model": "lawBefore := some 4661\ndecreeBefore := some 14083\ncontract := some 19930802\nnInst := some 3\nlastDue := some 19960402\nfirstPart := some 19930803\npaid := some 19950620\ndelivery := some 19930802",
-   "note": "처분이 양도시기로 본 날을 말하는 구절이 없어 약한 목표(시기가 첫회 부불금 지급일로 정해진다)만 증명했다. 연불조건: 3회 분할(f4), 인도 가능일 1993. 8. 2.(a1)의 다음날부터 약정 최종 부불금 지급일 1996. 4. 2.(f5)까지 2년 이상(19930802 + 20000 ≤ 19960402). 최종 지급기일은 매매협정에서 정한 날이고, 1995년에 잔금 지급이 앞당겨진 것(실제 완납 1995. 6. 20., f7)은 지급방법의 변경일 뿐이라는 것이 이 판결의 법리다(s12, s13). f7(대금 완납일)이 있어 본문(대금청산일)으로도 시기가 나오지만 법원은 제3호(연불조건)를 적용했다. s9의 사실은 원심 인정사실이고 대법원이 s10에서 정당하다고 수긍했다. 소유권이전등기일은 '1995. 6. 2. … 지급한 채 … 소유권이전등기를 경료받은 뒤'라고만 되어 있어 접수일로 옮기지 않았다.",
+   "proof": "have hN : NewAct w 19930803 := (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide))\nhave hI : Installment w 19930803 := ⟨hN, Or.inl ⟨Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f4], 19930802, Or.inr hf.f9, by simp [InstSpan, hf.f5]⟩⟩\nexact ⟨.instFirst 19930803 (Or.inl (by simp [decreeLacks, hf.f2])) hI hf.f6 (fun h => absurd h.1 (by simp [decreeAllows, hf.f2])), hI⟩",
+   "model": "lawBefore := some 4661\ndecreeBefore := some 14083\ncontract := some 19930802\nnInst := some 3\nlastDue := some (.on 19960402)\nfirstPart := some 19930803\npaid := some 19950620\nuseRight := some 19930802",
+   "note": "연불조건 해당과 그에 따른 양도시기(첫회 부불금 지급일 1993. 8. 3.)를 증명했다. 인도가 가능했다는 판단(s13)을 받지 않고 계약일부터 매수인이 사용권을 갖기로 한 약정(f9)에서 끌어냈다. 1993. 8. 2.부터 약정 최종 지급일 1996. 4. 2.까지 2년 이상이다. 1995년에 잔금 지급이 앞당겨진 것(실제 완납 1995. 6. 20., f7)은 지급방법의 변경일 뿐이라는 것이 이 판결의 법리다(s12·s13). 소유권이전등기일은 날짜가 분명하지 않아 옮기지 않았다.",
    "same_case_doctrine": [
     "delivery_possible",
-    "due_fixed"
-   ]
+    "due_contract"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s13은 이 사건 토지의 양도가 연불조건부 양도에 해당한다는 것이고 목표는 그것과 그에 따른 시기(첫회 부불금 지급일)를 말한다. 처분이 본 날은 판결문에 없고 결론 문장도 말하지 않는다."
+   }
   }
  ]
 }

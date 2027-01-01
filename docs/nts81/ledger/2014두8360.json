@@ -191,20 +191,21 @@
      "src": "whole",
      "quote": "",
      "prop": "w.reauditRaised = none"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "컴퓨터 하드디스크를 임의로 제출받고 노트와 메모를 점검하여 차명계좌로 의심되는 계좌에 관한 정보 등을 얻거나 2008. 12. 26. 원고로부터 일별판매전표 및 지로판매에 의한 2005년 제1기부터 2008년 제1기까지의 매출금액에 관한 확인서를 작성 받는 등의 현장조사",
+     "prop": "w.priorInspected = true"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s17",
-     "quote": "9일간에 걸쳐 2005년 제1기부터 2008년 제1기까지의 매출사실에 대하여 포괄적으로 질문조사권을 행사하고",
-     "prop": "w.priorSubstantialDuration"
-    },
-    {
-     "name": "a2",
-     "src": "s17",
      "quote": "실질적으로 원고의 총 매출누락 금액을 확인하기 위하여",
-     "prop": "w.priorAimedAtAssessment"
+     "prop": "w.priorAimedAtAssessment",
+     "disputed": true
     }
    ],
    "goal": "ReauditDefect w",
@@ -213,11 +214,16 @@
     "reaudit_void"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inl ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩\n· rintro ⟨l, hl, _⟩\n  rw [hf.f10] at hl\n  cases hl",
-   "model": "dispTax := .vat\nauditStart := some 20090202\npriorCollected := some true\npriorDirectContact := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.vat, 20051)]\nlaterScope := [(.vat, 20051)]\npriorSubstantialDuration := True\npriorAimedAtAssessment := True",
+   "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inr hf.f4, ha.a1⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩\n· rintro ⟨l, hl, _⟩\n  rw [hf.f10] at hl\n  cases hl",
+   "model": "dispTax := .vat\nauditStart := some 20090202\npriorCollected := some true\npriorDirectContact := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.vat, 20051)]\nlaterScope := [(.vat, 20051)]\npriorInspected := true\npriorAimedAtAssessment := True",
    "same_case_doctrine": [
-    "conduct"
-   ]
+    "conduct",
+    "reaudit_void"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "(2027-01 강도 점검) 상당한 시일이라는 판단 전제를 빼고, 일정한 기간의 장부·물건을 검사했다는 사실(f4)로 바꿨다. 남은 판단은 실질적으로 세액을 결정하기 위한 것이었다는 점이다."
   }
  ]
 }

@@ -50,8 +50,8 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.parallel = some false → NotOrdinary w := by
   intro hp
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, hp⟩,
-    Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, hp⟩,
+    Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩))))
 
 #assert_no_extra_axioms partial_holding
 

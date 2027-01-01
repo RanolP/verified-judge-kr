@@ -43,7 +43,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : MerchantSale w := by
-  refine ⟨ha.a1, ha.a2, ?_, 20130125, Or.inl ?_, by decide⟩
+  refine ⟨Or.inl ha.a1, Or.inl ha.a2, ?_, 20130125, Or.inl ?_, by decide⟩
   · exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))
   · simp [hf.f2, onDay]
 

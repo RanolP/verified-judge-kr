@@ -168,6 +168,13 @@
      "quote": "원고 회사는 조세심판원에 이 사건 제1차 처분의 취소를 구하는 심판청구를 제기하였으나 기각되었고",
      "prop": "w.priorMerits = true",
      "note": "다투는 처분(제2차 처분)이 아닌 제1차 처분에 대한 심판청구의 기각결정. 증명에는 쓰이지 않는다."
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "원고 회사의 과점주주인 원고 2, 3, 4를 제2차 납세의무자로 지정하고 이들에게 위 부가가치세와 법인세를 부과하는 이 사건 제2차 처분",
+     "prop": "w.priorPair = some .principalAndSecondary",
+     "note": "전심을 거친 제1차 처분은 원고 회사(주된 납세의무자)에 대한 것이다."
     }
    ],
    "assessments": [
@@ -176,31 +183,35 @@
      "src": "s11",
      "quote": "이 사건 제2차 처분에 대하여는 국세청장과 조세심판원으로 하여금 다시 판단할 수 있는 기회를 부여하였다고 볼 수 없을 뿐만 아니라",
      "prop": "¬ w.opportunity",
-     "note": "원심의 판단이고 s13에서 대법원이 수긍했다. 증명에는 쓰이지 않는다(Unlawful은 본문 요건의 흠만 본다)."
-    },
-    {
-     "name": "a2",
-     "src": "s11",
-     "quote": "원고 2, 3, 4로 하여금 굳이 또 전심절차를 거치게 하는 것이 가혹하다고 볼 만한 사정도 없다",
-     "prop": "¬ w.harsh",
-     "note": "원심의 판단이고 s13에서 대법원이 수긍했다. 증명에는 쓰이지 않는다."
-    },
-    {
-     "name": "a3",
-     "src": "s11",
-     "quote": "제2차 납세의무자에 대한 부과처분은 주된 납세의무자에 대한 부과처분과는 독립된 부과처분에 해당",
-     "prop": "w.supersedes = false",
-     "note": "당초 처분을 증액경정·변경한 처분이 아니라는 뜻이다. 독립된 처분인지는 법적 성격 판단이어서 판단 전제로 받는다(원심, s13 수긍)."
+     "note": "원심의 판단이고 s13에서 대법원이 수긍했다. 증명에는 쓰이지 않는다(Unlawful은 본문 요건의 흠만 본다).",
+     "disputed": true
     }
    ],
    "goal": "Unlawful w ∧ ¬ Excused w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "excuse",
+    "secondary_separate"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)\n· intro h\n  cases h with\n  | general _ ho _ => exact ha.a1 ho\n  | superseding hs _ _ => simp [ha.a3] at hs",
-   "model": "dispDate := some 20100716\npriorMerits := true",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, fun h => h, rfl⟩⟩",
-   "same_case_doctrine": [],
-   "note": " (2026-12-25: 다툰 정당한 사유의 부정을 목표에 넣었다. 앞의 \"전제/목표에 넣지 않았다\"는 설명은 이 변경 전의 것이다.)"
+   "proof": "refine ⟨?_, ?_⟩\n· exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)\n· intro h\n  cases h with\n  | general _ ho _ _ => exact ha.a1 ho\n  | superseding _ _ _ _ hp => exact hp hf.f6",
+   "model": "dispDate := some 20100716\npriorMerits := true\npriorPair := some .principalAndSecondary",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
+   "same_case_doctrine": [
+    "excuse",
+    "secondary_separate"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제56조 제2항",
+      "quote": "심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 제기할 수 없다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "9911"
+     }
+    ]
+   }
   }
  ]
 }

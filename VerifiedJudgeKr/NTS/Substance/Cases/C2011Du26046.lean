@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "원고 1이 30,000주(50%), 원고 2가 27,000주(45%)" -/
+  /-- [s9] 원문: "주주명부에는 대표이사인 원고 1이 30,000주(50%), 원고 2가 27,000주(45%)" -/
   f1 : w.familyRegisteredPct = some 95
   /-- [s9] 원문: "소외 1이 3,000주(5%" -/
   f2 : w.nomineeTitledPct = some 5

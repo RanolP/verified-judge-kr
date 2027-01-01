@@ -32,8 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "개인자금(비자금)을 조성하여 이를 마음대로 사용하였음을 알 수 있으므로" -/
   f2 : w.gain = some .personalUse
 
-theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s18] 원문: "소외 1에게 귀속된 금액 중에서 지출된 것이라는 점에 관한 입증이 없으므로" -/
+  a1 : w.fundUse = some .unproven
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.specialShown ≠ some true → ActualChargeable w := by
+  exact fun h => ⟨Or.inl hf.f1, Or.inl hf.f2, by simp [ActualExempt, CompanyUse, ha.a1, h]⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
 def model : World :=
   { World.base with
     position := some .registeredRep
-    gain := some .personalUse }
+    gain := some .personalUse
+    fundUse := some .unproven }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 비과세·감면 요건을 갖추었다
 [s9] 원문: "원심의 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: contract_date
+이 판결이 스스로 세운 법리로 증명함: contract_date_pit
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,7 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원판시 매매계약체결일인 1987.11.13.까지 계속하여 벼농사를 지어 왔는데" -/
   f4 : w.tilledAtContract = some true
 
-theorem holding (w : World) (hf : Findings w) : Requisite w := by
+theorem holding (w : World) (hf : Findings w) : Exempt w := by
+  refine ⟨?_, not_excluded_of_decree w hf.f1 ⟨_, hf.f2, by decide⟩⟩
   simp only [Requisite, hf.f1]
   refine ⟨years_of_mem w _ hf.f3 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inl ⟨⟨_, hf.f3⟩, Or.inl (by simp [hf.f1])⟩⟩
   simp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]

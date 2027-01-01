@@ -596,7 +596,19 @@
    "same_case_doctrine": [],
    "same_litigation_doctrine": [
     "occurred_once"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "16555"
+     }
+    ]
+   }
   },
   {
    "id": "2021누47136-2",

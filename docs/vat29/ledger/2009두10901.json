@@ -112,7 +112,8 @@
      "name": "f1",
      "src": "s12",
      "quote": "공급을 받은 마이크로파이어스의 이 사건 재화의 수입에 대한 부가가치세의 과세표준에 해당하는 금액",
-     "prop": "w.item = .bondedImportBase"
+     "prop": "w.item = .bondedImportBase",
+     "note": "원고가 보세구역 안에서 보세구역 밖의 국내 사업자에게 공급한 재화다(s11)."
     },
     {
      "name": "f2",
@@ -125,21 +126,28 @@
      "src": "s11",
      "quote": "그 부가가치세를 징수당한 사실",
      "prop": "w.customsCollected = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "2003년 제1기분 부가가치세 과세기간",
-     "prop": "w.date = 20030101"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega",
+   "proof": "simp [Included, hf.f1, hf.f2, hf.f3]",
    "goal": "¬ Included w",
-   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true\ndate := 20030101",
+   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제48조 제8항",
+      "quote": "세관장이 법 제23조제3항의 규정에 의하여 부가가치세를 징수한 때에는 공급가액중 법 제13조제4항에 규정하는 금액은 과세표준에 포함하지 아니한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "17041"
+     }
+    ],
+    "reviewed": "2027-01"
+   },
+   "note": "세관장이 징수했으므로 공급 시기와 관계없이 선다. 공급가액 합계가 0원이라는 결론(s12)은 받은 대가와 수입 과세표준의 합계액이 같다는 같은 문장의 사실에서 나온다."
   }
  ]
 }

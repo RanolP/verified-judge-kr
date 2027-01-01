@@ -194,11 +194,23 @@
    "status": "proved",
    "goal": "EstimateAfterReview w",
    "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩",
-   "note": "원심 인정은 s11이 수긍했다. 표준소득률 적용 방식, 신의칙, 가산세는 다루지 않는다.",
+   "note": "원심 인정은 s11이 수긍했다. 표준소득률 적용 방식, 신의칙, 가산세는 다루지 않는다. 추계사유 부분은 구 시행령 제169조 제1항 제1호의 문언에 기댄다. 장부가 없다는 점은 상고심에서 다투지 않았다.",
    "model": "writtenReview := true\nomittedNeverReported := true\nnothingSubmitted := true",
    "same_case_doctrine": [
     "written_review"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제169조",
+      "quote": "과세표준을 계산함에 있어서 필요한 장부와 증빙서류가 없거나 중요한 부분이 미비 또는 허위인 때",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12899"
+     }
+    ]
+   }
   }
  ]
 }

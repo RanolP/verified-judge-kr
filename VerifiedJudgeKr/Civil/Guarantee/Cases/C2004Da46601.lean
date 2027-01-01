@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 주채무자인 참가인과 사이에 체결된 이 사건 기업개선작업약정에 의하여 이 사건 회사채의 이자 중 연 11%를 초과하는 잔여 4%의 이자 금 1,010,869,563원에 대한 구상금채권을 포기하였거나 그 채무를 면제하였으므로" -/
   f1 : w.cut = .agreement
 
-theorem holding (w : World) (hf : Findings w) : CutReaches w := by
+theorem holding (w : World) (hf : Findings w) : w.fullPromise ≠ some true → CutReaches w := by
   exact cutReaches_of_agreement w hf.f1
 
 #assert_no_extra_axioms holding

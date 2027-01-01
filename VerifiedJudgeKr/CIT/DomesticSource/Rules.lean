@@ -33,7 +33,7 @@ inductive Object
 inductive AssetRel
   | domestic       -- 국내에 있는 부동산·자산
   | abroad         -- 국외에 있는 자산·물건
-  | damagesClaim   -- 내국법인에 대한 손해배상청구권뿐이다
+  | damagesClaim   -- 내국법인에 대한 손해배상청구권
   | unknown
   deriving Repr, DecidableEq
 
@@ -61,13 +61,6 @@ inductive TaxedAs
   | members          -- 단체의 구성원
   deriving Repr, DecidableEq
 
-/-- 국내 미등록 특허의 '사용'에 관한 해석. 대법원 2025. 9. 18. 2021두59908 전원합의체가 종전 해석을 바꾸었다.
-어느 해석으로 증명했는지는 theorem의 목표에 드러난다. -/
-inductive PatentView
-  | territorial   -- [법리] 종전: 등록국 밖에서는 특허의 사용을 관념할 수 없다(91누6887, 2005두8641, 2012두18356 등)
-  | factualUse    -- [법리] 변경: 특허기술의 국내 사실상 사용도 사용이다(2021두59908)
-  deriving Repr, DecidableEq
-
 structure World where
   -- 조문 버전
   -- 판결문이 "구 법인세법(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n
@@ -90,14 +83,16 @@ structure World where
   swSourceCode : Option Bool    -- 비공개 원시코드를 받았다
   swCustomMade : Option Bool    -- 개별 주문에 따라 제작·개작했다
   swUsageBasedFee : Option Bool -- 대가가 사용형태·재생산량에 따라 정해진다
-  swOwnCopiesAsIs : Bool        -- 외국 공급자가 스스로 복제한 것을 그대로 수입했다
+  swOwnCopiesAsIs : Bool        -- 외국 공급자가 스스로 복제하여 판매한 것이다
+  swOffTheShelf : Bool          -- 경쟁제품이 여럿이고 가격이 정형화된 범용 제품으로 시중에서 팔린다
+  swTraining : Option Bool      -- 도입에 따로 기술지원·기술전수(특별한 교육·훈련)가 있었다
   leasedAndUsed : Bool          -- 장비·용구를 빌려 지급자가 썼다
   -- 사업·해운
   workDoneInKR : Bool           -- 계약은 국외, 건설·설치·조립 작업은 국내에서 했다
   shipsForeignCargo : Bool      -- 국외에서 선적한 화물·탑승객도 운송한다
   allDomesticProven : Bool      -- 과세표준 전부가 국내 선적분임을 과세관청이 주장·증명했다
   -- 기타소득·위약금·자본거래
-  relatedAsset : AssetRel
+  relatedAsset : AssetRel       -- 지급금이 관련된 자산으로 다투어진 것. 다른 자산이 없다는 뜻은 아니다
   contractBreachDamages : Bool  -- 재산권에 관한 계약의 위약·해약으로 받는 손해배상
   relatedHolder : Bool          -- 국외특수관계인이 가진 내국법인 주식
   capitalTx : CapitalTx
@@ -116,9 +111,13 @@ structure World where
   ownerState : Option State     -- 법원이 실질귀속자로 지목한 자의 거주지·설립지국
   usCorporation : Bool          -- 미국법에 따라 설립된 법인(한·미 협약 제2조 제1항 (e))
   contingentPrice : Option Bool -- 대가가 장래의 불확정 조건에 달려 있다
+  fixedPricePaid : Bool         -- 계약에서 정한 일정 금액을 대가로 다 지급했다
   usedInBusiness : Bool         -- 양도한 재산을 양도인이 사업에 사용했다
   trademarkSold : Bool          -- 양도한 것이 상표
   delayDamages : Bool           -- 지급금이 지연손해금
+  treatyPct : Option Nat        -- 그 조약이 그 소득에 정한 제한세율(%)
+  appliedPct : Option Nat       -- 과세관청이 적용한 세율(%)
+  topUpOnly : Bool              -- 처분이 제한세율로 이미 낸 세액과의 차액만을 물린 것이다
   -- 납세의무자
   taxedAs : TaxedAs
   distributes : Bool            -- 단체가 얻은 이익을 구성원에게 분배하는 영리단체
@@ -152,6 +151,7 @@ def World.base : World :=
     excessShareholderDebtInterest := false,
     object := .right, usedInKR := false, paidInKR := false, patentUnregisteredInKR := false,
     swSourceCode := none, swCustomMade := none, swUsageBasedFee := none, swOwnCopiesAsIs := false,
+    swOffTheShelf := false, swTraining := none,
     leasedAndUsed := false,
     workDoneInKR := false, shipsForeignCargo := false, allDomesticProven := false,
     relatedAsset := .unknown, contractBreachDamages := false, relatedHolder := false, capitalTx := .none, benefitDate := none,
@@ -159,6 +159,7 @@ def World.base : World :=
     realEstatePct := none, listed := none,
     claimed := none, recipientState := none, ownerState := none, usCorporation := false,
     contingentPrice := none, usedInBusiness := false, trademarkSold := false, delayDamages := false,
+    fixedPricePaid := false, treatyPct := none, appliedPct := none, topUpOnly := false,
     taxedAs := .recipient, distributes := false,
     shippingIncome := false, carryingCharge := false, soldGoodsInKR := none,
     inEarlierItem := False, domesticBenefit := False, similarDecreeIncome := False,
@@ -181,46 +182,46 @@ def Has (w : World) (amend : Nat) (from_ : Date) : Prop :=
 
 /-! ## 사용료: 구 §55① 9호(1998년까지), §93 9호(1999~2010), 8호(2011~) -/
 
-/-- 사용지를 기준으로 원천을 정하는 조약. [법리] 한·미 협약 제6조 제3항(91누6887, 2021두59908). -/
+/-- 사용지를 기준으로 원천을 정하는 조약. 한·미 협약 제6조 제3항(91누6887, 2021두59908). -/
 def UsePlaceTreaty (w : World) : Prop := w.claimed = some .us
 
-/-- 국내에서 사용했다. 국외에만 등록된 특허는 해석에 따라 갈린다. 2009년 이후의 후문(법률 제9267호)을
-사용지 조약 아래에서 어떻게 읽는지가 바로 `PatentView`다. -/
-def UsedInKorea (v : PatentView) (w : World) : Prop :=
-  w.usedInKR = true ∧
-    (w.object ≠ .patent ∨ v = .factualUse ∨ w.patentUnregisteredInKR = false ∨ ¬ UsePlaceTreaty w)
+/-- 국내에서 사용했다. [법리 factual_use] 국내에 등록되지 않은 특허권도 그 특허기술이 국내에서 제조·판매 등에 사실상
+사용되면 국내에서 사용된 것이다(2021두59908 전원합의체. 등록국 밖의 사용을 관념할 수 없다던 91누6887, 2005두8641,
+2012두18356 등은 변경되었다). 그래서 미등록(`patentUnregisteredInKR`)은 결론을 가르지 않는다. -/
+def UsedInKorea (w : World) : Prop := w.usedInKR = true
 
-/-- [법리] 외국 공급자가 스스로 복제한 소프트웨어를 그대로 수입한 것은, 원시코드 제공·개별 주문 제작·
-사용 기준 대가가 없으면 상품 수입이다(97누4005가 수긍한 원심 기준). -/
+/-- [법리 software_merchandise] 불특정 다수가 쓰도록 상용화된 범용 소프트웨어를 특별한 교육·훈련 없이, 따로 주문한
+제작·개작 없이 산 것은 노하우의 도입이 아니라 상품의 수입이다(97누11065). 비공개 원시코드를 받았거나 대가가 사용형태·
+재생산량에 따라 정해지거나 복제판매권을 받은 경우는 다르게 볼 수 있으므로(97누4005) 그런 경우를 뺀다. -/
 def MerchandiseSoftware (w : World) : Prop :=
-  w.swOwnCopiesAsIs = true ∧ w.swSourceCode = some false ∧ w.swCustomMade = some false ∧
-    w.swUsageBasedFee = some false
+  w.swOffTheShelf = true ∧ w.swTraining = some false ∧ w.swCustomMade = some false ∧
+    w.swOwnCopiesAsIs = true ∧ w.swSourceCode = some false ∧ w.swUsageBasedFee = some false
 
 /-- 사용료의 대상이 된다. -/
 def RoyaltyObject (w : World) : Prop :=
   match w.object with
   | .right | .patent => True
-  -- 나목. [법리] 노하우는 비공개 기술정보다(94누15653, 97누11065)
+  -- 나목. [법리 knowhow_secret] 노하우는 비공개 기술정보다(94누15653, 97누11065)
   | .knowhow => w.secretInfo ∧ ¬ w.ordinaryService
   -- 다목. 2004. 1. 1.(법률 제7005호)부터 삭제. 삭제는 그 개정을 포함한 판이라고 확인될 때만 적용한다.
   | .equipment => w.leasedAndUsed = true ∧ w.isImplement ∧ ¬ Has w 7005 20040101
   | .software => ¬ MerchandiseSoftware w ∧ w.secretInfo
-  -- [법리] 통상의 지식·기능으로 하는 용역은 인적용역이지 노하우 사용료가 아니다(86누212, 86누225)
+  -- [법리 ordinary_service] 통상의 지식·기능으로 하는 용역은 인적용역이지 노하우 사용료가 아니다(86누212, 86누225)
   | .service => ¬ w.ordinaryService ∧ w.secretInfo
 
 /-- 사용료의 국내원천. 1988년까지는 국내 사용, 1989. 1. 1.(법률 제4020호)부터 국내 지급도,
-사용지 기준 조약이면 지급지와 상관없이 국내 사용분만이다. [법리] 조약의 사용지 기준이 국내법의 지급지에 앞선다
+사용지 기준 조약이면 지급지와 상관없이 국내 사용분만이다. 조약의 사용지 기준이 국내법의 지급지에 앞선다
 (91누6887은 1989년 지급분에 적용했다. 1997. 1. 1. 시행 법률 제5192호의 단서는 이를 국내법에 적은 것으로 읽었다). -/
-def RoyaltySource (v : PatentView) (w : World) : Prop :=
+def RoyaltySource (w : World) : Prop :=
   RoyaltyObject w ∧
-    (UsedInKorea v w ∨
+    (UsedInKorea w ∨
       (w.paidInKR = true ∧ Has w 4020 19890101 ∧ ¬ UsePlaceTreaty w))
 
 /-! ## 그 밖의 소득 구분 -/
 
 /-- §93 1호(구 §55① 1호). 거주자·내국법인의 국외사업장이 직접 차용한 것은 뺀다.
-[법리] 해외 자회사는 별개의 법인이지 국외사업장이 아니다(2013두10267).
-[법리] 거래의 실질이 차입이면 그 대가는 이자다(2008두9959는 원심 판단을 지지). -/
+[법리 subsidiary_not_branch] 주채무자가 해외 자회사라도 내국법인이 보증인으로 지급한 이자는 원칙(지급지)대로다(2013두10267).
+[법리 interest_substance] 거래의 실질이 차입이면 그 대가는 이자다(2008두9959는 원심 판단을 지지). -/
 def InterestSource (w : World) : Prop :=
   w.payerIsKorean = true ∧
     (w.ownForeignBranchLoan = some false ∨ w.borrowerSeparateCorp = true ∨ w.loanInSubstance)
@@ -228,7 +229,7 @@ def InterestSource (w : World) : Prop :=
 /-- §93 2호(구 §55① 2호): 내국법인 배당. 국제조세조정법 제14조: 국외지배주주 차입금의 배수 초과분 이자는 배당으로 본다. -/
 def DividendSource (w : World) : Prop := w.payerIsKorean = true ∨ w.excessShareholderDebtInterest = true
 
-/-- §93 5호, 시행령 §132① 4호(국외 계약·국내 작업). [법리] 용역의 중요하고 본질적인 부분이 국내에서
+/-- §93 5호, 시행령 §132① 4호(국외 계약·국내 작업). [법리 essential_service] 용역의 중요하고 본질적인 부분이 국내에서
 이루어지면 국내원천이다(95누8904). -/
 def BusinessSource (w : World) : Prop := w.workDoneInKR = true ∨ w.coreServiceInKR
 
@@ -236,11 +237,13 @@ def BusinessSource (w : World) : Prop := w.workDoneInKR = true ∨ w.coreService
 def TransportSource (w : World) : Prop := w.shipsForeignCargo = false ∨ w.allDomesticProven = true
 
 /-- §93 10호(구 §55① 10호): 내국법인 발행 주식 양도. 국내사업장 없는 법인의 증권시장 양도로 지분 25% 미만이면
-제외(시행령 §132⑦ 2호). [법리] 합병에 따른 이전도 양도다(2010두7208).
+제외(시행령 §132⑦ 2호: 증권시장을 통하여 양도한 경우만). [법리 merger_transfer] 합병에 따른 이전도 양도다(2010두7208,
+2015두1984). 합병으로 승계된 주식은 증권시장을 통하여 양도된 것이 아니므로 이 제외에 들지 않는다
+(2015두1984 [s34-s35]도 상장주식의 합병 이전을 유가증권시장 밖의 양도로 다루었다).
 2001. 1. 1.(법률 제6293호, 부칙 §11①: 그 뒤 양도분)부터 국내 증권시장에 상장된 외국법인 주식도 든다(현행 9호 나목). -/
 def SecuritiesSource (w : World) : Prop :=
   (w.krShares = true ∨ (w.listed = some true ∧ ∃ d, w.transferDate = some d ∧ 20010101 ≤ d)) ∧ w.transfer ≠ .none ∧
-    (w.marketTrade = some false ∨ w.hasKRPE = some true ∨ (∃ p, w.holdingPct = some p ∧ 25 ≤ p))
+    (w.marketTrade = some false ∨ w.transfer = .merger ∨ w.hasKRPE = some true ∨ (∃ p, w.holdingPct = some p ∧ 25 ≤ p))
 
 /-- 부동산주식: 사업연도 개시일 현재 부동산 등 50% 이상, 상장 제외(구 시행령 §132⑩, 2009년부터 법 §93 7호 나목). -/
 def RealEstateShareSource (w : World) : Prop :=
@@ -250,27 +253,27 @@ def RealEstateShareSource (w : World) : Prop :=
 본래 지급 자체의 손해를 넘는 부분. -/
 def PenaltySource (w : World) : Prop := w.contractBreachDamages = true ∧ w.beyondActualLoss
 
-/-- 캐링차지로서 국내원천이 아닌 것. [법리] 판매자인 외국법인에게 국내사업장이 없고 판매한 물건도 국내에 있지 않으면,
+/-- 캐링차지로서 국내원천이 아닌 것. [법리 carrying_charge] 판매자인 외국법인에게 국내사업장이 없고 판매한 물건도 국내에 있지 않으면,
 수입계약의 약정에 따라 받은 캐링차지는 구 시행령 §122⑤ 1호(국내 자산·국내 영위 사업 관련 배상금)에도
 7호(국내 사업·인적용역·자산 관련 경제적 이익)에도 들지 않는다(85누880 [s9-s12]. 95누15438이 참조로 인용). -/
 def CarryingChargeAbroad (w : World) : Prop :=
   w.carryingCharge = true ∧ w.hasKRPE = some false ∧ w.soldGoodsInKR = some false
 
 /-- 국내 자산 관련 손해배상금·경제적 이익(구 시행령 §122④·⑦·⑧, 법 §93 기타소득 가목·카목).
-[법리] 내국법인에 대한 손해배상청구권은 국내에 있는 자산이 아니다(95누15438, 97누966). -/
+[법리 damages_claim_not_asset] 외국법인이 내국법인에 가지는 손해배상청구권은 국내에 있는 '자산'이 아니다(97누966). -/
 def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic ∧ ¬ CarryingChargeAbroad w
 
-/-- 국내에서 행하는 사업 관련 경제적 이익. [법리] 사업은 소득자 자신의 것이다(2004두2059). -/
+/-- 국내에서 행하는 사업 관련 경제적 이익. [법리 own_business] 사업은 소득자 자신의 것이다(2004두2059). -/
 def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR ∧ ¬ CarryingChargeAbroad w
 
-/-- 자본거래로 인한 주식가치 증가(기타소득 자목). [법리] 시행령이 든 자본거래만이고, 제3자 직접배정
-저가발행은 들어 있지 않았다(2015두50085). 2009. 2. 4. 시행령 제21302호가 §88① 8의2호 거래를 더해,
+/-- 자본거래로 인한 주식가치 증가(기타소득 자목). 시행령 §132⑭이 든 §88① 8호의 자본거래만이다.
+[법리 capital_tx] 그 (나)목에는 제3자 직접배정 저가발행이 들어 있지 않았다(2011두29779, 2015두50085). 2009. 2. 4. 시행령 제21302호가 §88① 8의2호 거래를 더해,
 그 뒤 이익을 분여받는 분(부칙 §23)부터는 제3자 직접배정 저가발행도 든다. -/
 def CapitalIncreaseSource (w : World) : Prop :=
   w.relatedHolder = true ∧ (w.capitalTx = .rightsWaiver ∨ w.capitalTx = .highPriceSubscription ∨
     (w.capitalTx = .thirdPartyLowPriceIssue ∧ ∃ d, w.benefitDate = some d ∧ 20090204 ≤ d))
 
-/-- 양도소득이 사용료로 취급되는 것: [법리] 한·미 협약 제14조 제4항 (b)의 조건부 변동대가만(2022두33507 등).
+/-- 양도소득이 사용료로 취급되는 것: [법리 contingent_royalty] 한·미 협약 제14조 제4항 (b)의 조건부 변동대가만(2022두33507 등).
 국내법으로는 권리의 양도도 사용료 호에 든다. -/
 def IntangibleSaleSource (w : World) : Prop :=
   RoyaltyObject w ∧ (w.usedInKR = true ∨ w.paidInKR = true)
@@ -280,13 +283,13 @@ def IntangibleSaleSource (w : World) : Prop :=
 def OtherSource (w : World) : Prop := ¬ w.inEarlierItem ∧ (w.domesticBenefit ∨ w.similarDecreeIncome)
 
 /-- 선박 국제운송업의 매출 전부가 국내원천소득이다: 사업소득(5호)으로든 포괄 기타소득((차)목)으로든.
-[법리] 국내 및 국외에 걸친 국제운송업에서는 국내 승선·선적분만 5호의 국내원천 사업소득이고, (차)목을 근거로 하여서도 그 소득
+[법리 shipping_not_other] 국내 및 국외에 걸친 국제운송업에서는 국내 승선·선적분만 5호의 국내원천 사업소득이고, (차)목을 근거로 하여서도 그 소득
 전부가 국내원천이라고 할 수 없다(2022두51031 [s25-s26]). 그래서 (차)목 갈래는 국외 선적분이 없을 때만 전부에 미친다.
 그 소득의 일부가 (차)목에 들 수 있는지는 말하지 않는다. -/
 def ShippingAllSource (w : World) : Prop :=
   w.shippingIncome = true ∧ (TransportSource w ∨ (OtherSource w ∧ w.shipsForeignCargo = false))
 
-def Source (v : PatentView) (w : World) : Prop :=
+def Source (w : World) : Prop :=
   match w.asserted with
   | .interest => InterestSource w
   | .dividend => DividendSource w
@@ -294,7 +297,7 @@ def Source (v : PatentView) (w : World) : Prop :=
   | .seaTransport => TransportSource w
   | .securities => SecuritiesSource w
   | .realEstateShare => RealEstateShareSource w
-  | .royalty => RoyaltySource v w
+  | .royalty => RoyaltySource w
   | .intangibleSale => IntangibleSaleSource w
   | .penalty => PenaltySource w
   | .capitalIncrease => CapitalIncreaseSource w
@@ -304,11 +307,12 @@ def Source (v : PatentView) (w : World) : Prop :=
 
 /-! ## 조세조약 -/
 
-/-- [법리] 실질과세: 명의자에게 지배·관리 능력이 없고, 다른 자가 지배력으로 실질적으로 지배·관리하며, 그 괴리가
-조세회피 목적에서 비롯되면 그 다른 자에게 귀속된다. 조약 적용에도 같다(2010두11948 등). -/
+/-- [법리 substance] 실질과세: 명의자에게 지배·관리 능력이 없고, 다른 자가 지배력으로 실질적으로 지배·관리하며, 그 괴리가
+조세회피 목적에서 비롯되면 그 다른 자에게 귀속된다. 배제하는 특별한 조약 규정이 없는 한 조약 적용에도 같다(2010두11948 등).
+[법리 nominal_owner] 명의와 실질의 괴리가 없으면 귀속명의자에게 귀속된다(2017두33008, 2018두38376). -/
 def Disregarded (w : World) : Prop := w.nominalLacksControl ∧ w.otherControls ∧ w.avoidancePurpose
 
-/-- 양도한 무형자산이 한·미 협약 제16조의 자본적 자산이다. [법리] 1976년 미국 내국세법 §1221 기준:
+/-- 양도한 무형자산이 한·미 협약 제16조의 자본적 자산이다. [법리 capital_asset_us] 1976년 미국 내국세법 §1221 기준:
 사업에 쓰는 감가상각 대상 재산(특허·노하우)은 아니고, 상표는 감가상각 대상이 아니어서 맞다(2022두33507 등). -/
 def CapitalAssetUS (w : World) : Prop := w.trademarkSold = true ∨ w.usedInBusiness = false
 
@@ -317,12 +321,17 @@ def TreatyExcluded (s : State) (w : World) : Prop :=
   (s = .luxembourg ∧ w.excludedHolding) ∨ (s = .germany ∧ w.mainPurposeTreatyUse)
 
 /-- 조약이 그 소득 구분에 혜택(면제·제한세율)을 주는 것. 조약 문언은 저장소에 없어 판결이 적거나 그 사건에서
-혜택이 다투어진 (나라, 구분)만 옮겼다. 목록에서 빠진 조합은 `¬ Shielded`가 공허해지므로, 다투어진 조합은 넣는다. -/
+혜택이 다투어진 (나라, 구분)만 옮겼다. 목록에서 빠진 조합은 `¬ Shielded`가 공허해지므로, 다투어진 조합은 넣는다.
+근거가 된 조약 조항: 한·미 제16조 제1항(주식·자본적 자산), 제12조(배당), 제13조(이자), 한·벨 제13조 제3항, 한·룩 제10조 제2항·
+제11조 제2항, 한·헝가리 제10조 제2항 (가)목(배당)·제12조 제1항(사용료).
+[법리 delay_interest] 지연손해금은 한·미 조약 제13조의 이자가 아니다(2014두39784).
+[법리 contingent_royalty] 제14조 제4항 제b호의 사용료는 조건부 변동대가뿐이다(2022두33507, 2022두66002). -/
 def Relief (s : State) (w : World) : Prop :=
   ¬ TreatyExcluded s w ∧
   match w.asserted with
-  -- 한·미 협약 제16조 제1항
-  | .intangibleSale => s = .us ∧ w.contingentPrice = some false ∧ CapitalAssetUS w
+  -- 한·미 협약 제16조 제1항(부동산 등의 예외는 무형자산과 상관없다). [법리 contingent_royalty] 제14조 제4항 제b호의 사용료로
+  -- 빠지는 것은 조건부 변동대가뿐이므로, 정한 금액을 다 치른 대가는 그대로 제16조에 든다
+  | .intangibleSale => s = .us ∧ (w.contingentPrice = some false ∨ w.fixedPricePaid = true) ∧ CapitalAssetUS w
   -- 주식 양도소득은 거주지국 과세(한·벨 제13조 제3항: 2010두11948 등, 한·미 제16조 제1항: 2015두55134)
   | .securities => s = .belgium ∨ s = .malaysia ∨ s = .us
   -- 부동산주식. 한·미는 1999년 상호합의로 소재지국이 과세하므로 넣지 않는다(2015두2611)
@@ -330,7 +339,7 @@ def Relief (s : State) (w : World) : Prop :=
   -- 배당 제한세율
   | .dividend => s = .belgium ∨ s = .germany ∨ s = .netherlands ∨ s = .us ∨ s = .malaysia ∨ s = .luxembourg ∨
       s = .hungary
-  -- 이자 제한세율. [법리] 지연손해금은 조약의 이자가 아니다(2014두39784)
+  -- 이자 제한세율. [법리 delay_interest] 지연손해금은 조약의 이자가 아니다(한·미 제13조 제6항, 2014두39784)
   | .interest => w.delayDamages = false
   -- 사용료 면제·제한세율(한·아일랜드 제12조, 한·헝가리 제12조 등)
   | .royalty => s = .ireland ∨ s = .netherlands ∨ s = .hungary
@@ -344,8 +353,9 @@ def PassiveIncome (w : World) : Prop :=
 
 /-- `s`국과의 조약 혜택을 받을 자가 있다. 소득은 명의대로 귀속되고, 과세관청이 다른 자를 납세의무자로 삼아
 실질과세가 인정될 때만 그 자에게 옮아간다(과세관청 스스로 명의자에게 과세했으면 명의자가 귀속자다).
-[법리] 거주자는 포괄적 납세의무자(2013두7711), 미국법인은 거주자(한·미 제3조), 수익적 소유자는 이전 의무가
-없는 자(2016두30132 등). 실질과세로 인정된 실질귀속자는 지배·관리자이므로 이전 의무를 따로 묻지 않는다. -/
+[법리 treaty_resident] 거주자는 포괄적 납세의무자(2013두7711), 미국법인은 거주자(한·미 제3조),
+[법리 transparent_resident] 투과과세 단체는 구성원이 미국에서 납세의무를 지는 범위에서 미국 거주자(한·미 제3조 제1항 (b)호
+(ii)목, 2015두55134, 2024두65607), [법리 beneficial_owner] 수익적 소유자는 이전 의무가 없는 자(2016두30132 등). 실질과세로 인정된 실질귀속자는 지배·관리자이므로 이전 의무를 따로 묻지 않는다. -/
 def Entitled (s : State) (w : World) : Prop :=
   (((¬ Disregarded w ∨ w.taxedAs = .recipient) ∧ w.recipientState = some s ∧
         (PassiveIncome w → ¬ w.obligedToPass)) ∨
@@ -355,9 +365,16 @@ def Entitled (s : State) (w : World) : Prop :=
 /-- 다투어지는 조약이 과세를 (그만큼) 막는다. -/
 def Shielded (w : World) : Prop := ∃ s, w.claimed = some s ∧ Entitled s w ∧ Relief s w
 
+/-- 조약의 제한세율이 적용되는데 그보다 높은 세율로 매긴 차액의 과세. 이자·배당·사용료에는 조약의 제한세율과 법인세법
+제98조의 세율 중 낮은 세율을 적용한다(구 국제조세조정에 관한 법률 제29조 제1항). 처분이 그 차액만 물린 것이면 처분 전부가
+위법하다. -/
+def OverTreatyRate (w : World) : Prop :=
+  Shielded w ∧ PassiveIncome w ∧ w.topUpOnly = true ∧
+    ∃ t a, w.treatyPct = some t ∧ w.appliedPct = some a ∧ t < a
+
 /-! ## 납세의무자 -/
 
-/-- [법리] 구성원에게 이익을 분배하는 영리단체에는 1거주자로 소득세를 매길 수 없고, 구성원과 별개의 주체면
+/-- [법리 entity] 구성원에게 이익을 분배하는 영리단체에는 1거주자로 소득세를 매길 수 없고, 구성원과 별개의 주체면
 외국법인으로 단체에, 아니면 구성원에게 과세한다(2010두5950). -/
 def ProperTaxpayer (w : World) : Prop :=
   match w.taxedAs with
@@ -368,15 +385,15 @@ def ProperTaxpayer (w : World) : Prop :=
   | .members => ¬ w.separateSubject
 
 /-- 과세(원천징수 포함)가 적법하기 위한 세 요건. -/
-def Taxable (v : PatentView) (w : World) : Prop := Source v w ∧ ¬ Shielded w ∧ ProperTaxpayer w
+def Taxable (w : World) : Prop := Source w ∧ ¬ Shielded w ∧ ProperTaxpayer w
 
-theorem not_taxable_of_source {v : PatentView} {w : World} (h : ¬ Source v w) : ¬ Taxable v w :=
+theorem not_taxable_of_source {w : World} (h : ¬ Source w) : ¬ Taxable w :=
   fun t => h t.1
 
-theorem not_taxable_of_shield {v : PatentView} {w : World} (h : Shielded w) : ¬ Taxable v w :=
+theorem not_taxable_of_shield {w : World} (h : Shielded w) : ¬ Taxable w :=
   fun t => t.2.1 h
 
-theorem not_taxable_of_taxpayer {v : PatentView} {w : World} (h : ¬ ProperTaxpayer w) : ¬ Taxable v w :=
+theorem not_taxable_of_taxpayer {w : World} (h : ¬ ProperTaxpayer w) : ¬ Taxable w :=
   fun t => h t.2.2
 
 /-- 조약 혜택을 주장하는 나라가 명의자의 나라도 실질귀속자의 나라도 아니면 혜택이 없다. -/

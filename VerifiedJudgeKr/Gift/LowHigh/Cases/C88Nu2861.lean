@@ -38,19 +38,17 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1985.6.26. 위 회사의 상무로 있던 소외 5가 그 소유하던 위 회사주식 6,437주를 위 소외 4에게 역시 주당 금 1,000원씩 양도한 사실" -/
   f5 : (1000 : Int) ∈ w.comparables
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "친한 사실이 객관적으로 명백하다는데 대하여는 그 이상의 입증이 없다는 이유로" -/
-  a1 : ¬ w.closeFriend
-  /-- [s8] 원문: "보충적 평가방법에 의할 수밖에 없었다는 점에 관한 입증책임은 과세관청인 피고에게 있다 할 것인데(당원 1987.9.8. 선고 87누439 판결 참조) 이 점에 관하여 아무런 입증이 없는" -/
-  a2 : ¬ w.hardToValue
+  /-- [s8] 원문: "두사람이 동일직장관계에 있는 사실은 이를 인정할 수 있으나 그로 인하여 두사람이 서로 주식을 현저히 저렴한 가격으로 양수도 할 만큼 친한 사실이 객관적으로 명백하다는데 대하여는 그 이상의 입증이 없다" -/
+  a1 : w.friendShown = some [.workplace]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : GroundsFail w := by
-  refine ⟨by simp [hf.f3], ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
+  refine ⟨Or.inl hf.f1, by simp [hf.f3], ?_⟩
   intro g hg
   simp [hf.f3] at hg
   subst hg
-  exact ⟨Or.inr rfl, fun h => ha.a1 h.2⟩
+  exact Or.inr ⟨hf.f1, _, ha.a1, by simp⟩
 
 #assert_no_extra_axioms holding
 
@@ -63,10 +61,11 @@ def model : World :=
     qty := 3000
     grounds := [.direct .acquaintance]
     ties := [.acquaintance]
-    comparables := [1000] }
+    comparables := [1000]
+    friendShown := some [.workplace] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

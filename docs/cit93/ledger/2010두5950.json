@@ -137,12 +137,15 @@
     "quote": "이러한 원심의 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
+   "goal": "¬ Taxable w",
    "proof": "refine not_taxable_of_taxpayer ?_\nsimp [ProperTaxpayer, hf.f1, hf.f2]",
    "note": "원고를 외국법인으로 볼 수 있는지와 무관하게, 분배하는 영리단체에는 1인의 소득세를 매길 수 없다는 근거다.",
    "same_case_doctrine": [
     "entity"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

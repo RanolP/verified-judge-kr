@@ -175,11 +175,13 @@
    "goal": "¬ OpinionUnlawful w",
    "status": "proved",
    "doctrines_used": [
-    "general_notice"
+    "general_notice",
+    "benefit_notice"
    ],
    "proof": "have h : ¬ Adverse w := by simp [Adverse, hf.f1]\nexact not_opinion_of_not_adverse w h",
    "model": "act := .benefitStandardNotice\ndispDate := 20100528",
    "same_case_doctrine": [
+    "benefit_notice",
     "general_notice"
    ],
    "note": "건강보험 상대가치점수를 정한 고시를 고쳤다는 사실(s14)만 받고, 그런 고시가 불특정 다수인을 상대로 한 처분이라는 것은 규칙(general_notice)으로 끌어냈다.",

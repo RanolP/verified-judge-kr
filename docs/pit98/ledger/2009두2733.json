@@ -230,22 +230,29 @@
      "name": "f5",
      "src": "s21",
      "quote": "이 사건 경락대금이 완납된 1991. 2. 8.경",
-     "prop": "w.paid = some 19910208",
-     "note": "판결문은 '1991. 2. 8.경'이라고 적었다. '경'을 떼고 그 날로 옮겼다. 완납한 사람은 원고로부터 명의를 수탁받은 자다."
+     "prop": "∃ d, w.paid = some d ∧ d / 100 = 199102",
+     "note": "판결문이 '경'을 붙여 적었으므로 1991년 2월 중의 어느 날이라고만 옮겼다. 완납한 사람은 원고로부터 명의를 수탁받은 자다."
     }
    ],
    "assessments": [],
-   "goal": "At w .payment",
+   "goal": "∃ d, d / 100 = 199102 ∧ (¬ PaymentExcepted w → Timing w .payment d)",
    "doctrines_used": [
-    "by_law_transfer"
+    "by_law_transfer",
+    "auction_paid"
    ],
    "status": "proved",
-   "proof": "exact (Timing.payment 19910208 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f5).toAt",
+   "proof": "obtain ⟨d, hd, hy⟩ := hf.f5\nhave h83 : 19830101 ≤ d := Nat.le_trans (by decide) (hy ▸ Nat.div_mul_le_self d 100 : 199102 * 100 ≤ d)\nexact ⟨d, hy, fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) (.paid d hd)⟩",
    "model": "decreeBefore := some 18705\nacquisition := true\nkind := .auction\npaid := some 19910208",
-   "note": "처분이 전제한 시기를 말하는 구절이 없어 약한 목표(취득시기가 대금청산일, 곧 경락대금 완납일로 정해진다)만 증명했다. 소득세법에는 '개정되기 전의 것' 표기가 없다(그 표기는 시행령과 구 민사소송법에만 있다). 사실은 원심 인정을 소개한 문장(s21)에 있고 대법원이 그 판단을 수긍했다(s22). 청산일에 '경'이 붙어 있으나 버전 판정(1983. 1. 1. 이후)은 하루 이틀 차이로 달라지지 않는다.",
+   "note": "처분이 전제한 시기를 말하는 구절은 없다. 취득시기가 경락대금 완납일(1991년 2월 중)이라는 결론을 그대로 증명했다. 사실은 원심 인정을 소개한 문장(s21)에 있고 대법원이 그 판단을 수긍했다(s22). 재경매명령 취소결정의 효력(s20)은 민사소송법의 문제여서 옮기지 않았다.",
    "same_case_doctrine": [
+    "auction_paid",
     "by_law_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s22는 취득시기가 경락대금 완납일 1991. 2. 8.경이라는 원심(s21)을 수긍한 것이고 이 쟁점에서 판단한 것은 그것뿐이다. 각 호나 미완성·미확정 자산에 해당한다는 사정은 주장도 판단도 없다."
+   },
+   "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨19910208, by simp [model, World.base], by decide⟩⟩"
   }
  ]
 }

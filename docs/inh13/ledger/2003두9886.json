@@ -152,8 +152,20 @@
    "status": "proved",
    "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, hf.f2]",
    "model": "item := .debt\nowed := false",
-   "note": "f1은 공제를 구한 항목의 종류(임대보증금 반환채무)를 적은 것이다. 구절은 원고들 주장을 소개한 부분이지만 무엇이 쟁점 항목인지를 정할 뿐 채무의 존재를 전제하지 않는다. 채무 부담 사실은 원심이 인정하지 않았고 대법원이 그 판단을 정당하다고 했다(owed = false). (검토) f1의 구절을 원고들 주장을 소개한 부분에서 원심이 배척 이유로 든 구절(항목을 채무로 부른 부분)로 바꿨다.",
-   "same_case_doctrine": []
+   "note": "f1은 공제를 구한 항목의 종류(임대보증금 반환채무)를 적은 것이다. 구절은 원고들 주장을 소개한 부분이지만 무엇이 쟁점 항목인지를 정할 뿐 채무의 존재를 전제하지 않는다. 채무 부담 사실은 원심이 인정하지 않았고 대법원이 그 판단을 정당하다고 했다(owed = false). (검토) f1의 구절을 원고들 주장을 소개한 부분에서 원심이 배척 이유로 든 구절(항목을 채무로 부른 부분)로 바꿨다. (2027-01 강도 점검) 채무 부담 사실이 인정되지 않는다는 것은 법원이 사실로 부른 인정이다. 거기서 조문(입증된 채무만 공제)까지 한 걸음뿐인 얕은 증명이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제14조 제4항",
+      "quote": "상속재산의 가액에서 차감하는 채무의 금액은 대통령령이 정하는 방법에 의하여 입증된 것이어야 한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "5582"
+     }
+    ]
+   }
   },
   {
    "id": "2003두9886-4",
@@ -178,22 +190,24 @@
      "name": "a1",
      "src": "s16",
      "quote": "위 원고들에게 위와 같은 특별한 사정이 있다는 사실을 인정하기 어렵다",
-     "prop": "¬ w.principalInsolvent"
+     "prop": "¬ w.principalInsolvent",
+     "disputed": true
     }
    ],
    "goal": "¬ Deductible w",
    "doctrines_used": [
-    "guaranty",
-    "certain_debt"
+    "guaranty"
    ],
    "status": "proved",
    "proof": "apply not_deductible_of_not_resident_rule\nsimp only [ResidentDeduction, hf.f1]\nexact fun h => ha.a1 h.2",
    "model": "item := .guaranty",
    "note": "'위와 같은 특별한 사정'은 주채무자인 원고 2·원고 5가 변제할 능력이 없었다는 사정이다. 원심이 망인을 주채무자로 인정할 수 없다고 한 부분은 항목을 보증채무(guaranty)로 본 근거로만 썼다. (검토) f1의 구절을 원고들 주장 소개 부분에서 원심 판단 구절로 바꿨다.",
    "same_case_doctrine": [
-    "certain_debt",
     "guaranty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003두9886-5",
@@ -225,8 +239,20 @@
    "status": "proved",
    "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, hf.f2]",
    "model": "item := .debt\nowed := false",
-   "note": "f1은 공제를 구한 항목의 종류(대여금 채무)를 적은 것이다. 채무 부담 사실은 인정되지 않았다. (검토) f1의 구절을 원고들 주장을 소개한 부분에서 원심이 배척 이유로 든 구절(항목을 채무로 부른 부분)로 바꿨다.",
-   "same_case_doctrine": []
+   "note": "f1은 공제를 구한 항목의 종류(대여금 채무)를 적은 것이다. 채무 부담 사실은 인정되지 않았다. (검토) f1의 구절을 원고들 주장을 소개한 부분에서 원심이 배척 이유로 든 구절(항목을 채무로 부른 부분)로 바꿨다. (2027-01 강도 점검) 채무 부담 사실이 인정되지 않는다는 것은 법원이 사실로 부른 인정이다. 거기서 조문(입증된 채무만 공제)까지 한 걸음뿐인 얕은 증명이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제14조 제4항",
+      "quote": "상속재산의 가액에서 차감하는 채무의 금액은 대통령령이 정하는 방법에 의하여 입증된 것이어야 한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "5582"
+     }
+    ]
+   }
   }
  ]
 }

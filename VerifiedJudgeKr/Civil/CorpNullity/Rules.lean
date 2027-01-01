@@ -200,7 +200,7 @@ structure World where
   baseOn : Option Date
   transferOn : Option Date
   era : Option Era
-  /-- 주식 양도의 합의가 있었다. -/
+  /-- 주식 양도의 합의가 있었다(매매이든 채권의 담보로 한 양도이든 같다. `HoldsShares`의 [법리 security_transfer]). -/
   transferMade : Option Bool
   /-- 양도 당시 주권이 발행되어 있었다. -/
   certIssued : Option Bool
@@ -264,6 +264,17 @@ structure World where
   resold : Option Bool := none
   /-- 그 재양도에 확정일자 있는 통지·승낙이 있었다고 인정되었다(`some false`: 그렇게 볼 증거가 없다고 법원이 판단했다). -/
   resalePerfected : Option Bool := none
+  -- 명의개서 청구
+  /-- [평가] 그 양도계약이 통정허위표시여서 무효다. -/
+  sham : Prop := False
+  -- 신주의 배정
+  /-- 회사가 신주를 주주명부에 기재된 주주에게 배정했다(실질상의 주주가 따로 있는지는 말하지 않는다). -/
+  allottedToRegistered : Option Bool := none
+  -- 주주총회의 참석
+  /-- 총회가 열릴 무렵 주주명부에 주주로 적혀 있던 사람들. -/
+  registerNames : Option (List String) := none
+  /-- 그 총회를 함께 연 사람들. -/
+  metBy : Option (List String) := none
 
 /-! ## 기간 계산: 민법 제157조·제159조·제160조·제161조 -/
 
@@ -306,7 +317,7 @@ instance (d u k) : Decidable (PastPeriod d u k) := by unfold PastPeriod; infer_i
 /-! ## 제소기간과 원고적격: 제429조, 제529조, 제530조의11 제1항 -/
 
 /-- 신주·사채 발행이다. 제429조는 신주발행에 적용되고, 전환사채·신주인수권부사채 발행에는 유추적용된다
-([법리] 2000다37326, 2015다202919). -/
+([법리 bond_analogy] 2000다37326, 2003다9636. 신주인수권부사채는 2015다202919). -/
 def IssuanceAct (w : World) : Prop :=
   w.act = some .shares ∨ w.act = some .bond ∨ w.act = some .exercise
 
@@ -318,8 +329,8 @@ def ReorgAct (w : World) : Prop := w.act = some .merger ∨ w.act = some .split
 def ReorgSuit (w : World) : Prop :=
   ReorgAct w ∧ (w.route = some .resolution ∨ (w.route = some .rehabPlan ∧ w.counterparty = some true))
 
-/-- 무효의 소를 발행일·등기일부터 6월 안에 냈다. 발행부존재 확인의 소에는 기간 제한이 없다([법리] 2003다9636, 87다카2316).
-전환권·신주인수권 행사로 낸 신주는 그 신주의 발행일부터 센다([법리] 2021다201054). -/
+/-- 무효의 소를 발행일·등기일부터 6월 안에 냈다. 발행부존재 확인의 소에는 기간 제한이 없다([법리 nonexistence_no_period] 2003다9636, 87다카2316).
+전환권·신주인수권 행사로 낸 신주는 그 신주의 발행일부터 센다([법리 exercise_period] 2021다201054). -/
 def Timely (w : World) : Prop :=
   (w.form = some .nullity ∧ (IssuanceAct w ∨ ReorgSuit w) ∧
     ∃ a f, w.actOn = some a ∧ w.filedOn = some f ∧ InPeriod a f 6) ∨
@@ -334,7 +345,7 @@ def Late (w : World) : Prop :=
 채권자가 든다(2011다38516). -/
 def Known (w : World) : Prop := w.onBooks = some true ∨ w.knownToRep = some true ∨ w.knownCreditor
 
-/-- 회사에 대하여 주주권을 행사할 수 있다. [법리] 적법한 주주명부에 적힌 사람만 할 수 있고, 명의개서 청구가 부당하게
+/-- 회사에 대하여 주주권을 행사할 수 있다. [법리 register_only] 적법한 주주명부에 적힌 사람만 할 수 있고, 명의개서 청구가 부당하게
 거절되거나 미루어졌으면 다르다(2015다248342 전원합의체. 회사가 명부 밖의 양수인을 스스로 인정할 수 있다던
 종전 법리는 폐기되었다). -/
 def MayExercise (w : World) : Prop :=
@@ -369,7 +380,7 @@ def Standing (w : World) : Prop :=
 
 /-! ## 주장할 수 없는 무효사유와 다투는 방법 -/
 
-/-- [법리] 6월이 지난 뒤에 새로 주장한 무효사유다(2000다37326, 2010다49380). 발행일이 없으면 소를 낸 날부터 센다.
+/-- [법리 new_ground_barred] 6월이 지난 뒤에 새로 주장한 무효사유다(2000다37326, 2010다49380). 발행일이 없으면 소를 낸 날부터 센다.
 소는 발행 뒤에 내므로 발행일부터 세면 더 일찍 끝난다. 합병·분할에는 이 법리를 말한 판결을 확인하지 못해 넣지 않았다. -/
 def GroundLate (w : World) : Prop :=
   IssuanceAct w ∧ w.form = some .nullity ∧ ∃ g, w.groundOn = some g ∧
@@ -399,8 +410,8 @@ def ExistenceShown (w : World) : Prop :=
 
 /-! ## 신주인수권 침해와 무효: 제418조, 제513조 제3항, 제516조의2 제4항 -/
 
-/-- 제3자배정이다. [법리] 주주들에게 가진 주식 수에 따라 먼저 인수할 기회를 주었는지로 정한다. 실권한 신주를
-제3자에게 처분해도 주주배정이다(2010다49380). -/
+/-- 제3자배정이다. [법리 pro_rata_test] 주주들에게 가진 주식 수에 따라 먼저 인수할 기회를 주었는지로 정한다. 실권한 신주를
+제3자에게 처분해도 주주배정이다(2010다49380, 2007도4949 전원합의체). -/
 def ThirdParty (w : World) : Prop := w.offeredProRata = some false
 
 /-- 주주의 신주인수권을 침해했다. 2001. 7. 24. 시행 법률 제6488호부터는 정관의 근거에 더해 경영상 목적이 필요하다.
@@ -423,14 +434,15 @@ def Void (w : World) : Prop :=
 /-! ## 분할 당사회사의 책임: 제530조의9, 제530조의11 제2항, 제527조의5 -/
 
 /-- 분할 전에 성립한 채무다. 분할은 등기로 효력이 생긴다(제530조의11 제1항, 제234조).
-[법리] 분할 전에 체결된 계약에서 생긴 채무이면 공급과 변제기가 분할 뒤여도 든다(2007다73321). -/
+[법리 contract_before_split] 분할 전에 체결된 계약에서 생긴 채무이면 공급과 변제기가 분할 뒤여도 든다(2007다73321). -/
 def PreSplit (w : World) : Prop :=
   w.debtBefore = some true ∨ w.basisBefore = some true ∨
   (∃ d s, w.debtOn = some d ∧ w.splitOn = some s ∧ d < s) ∨
   (∃ d s, w.basisOn = some d ∧ w.splitOn = some s ∧ d < s)
 
 /-- 책임 제한 조항이 법이 허용하는 것이다. 2016. 3. 2. 시행 법률 제13523호 전에는 "출자한 재산에 관한 채무"만
-부담한다고 정할 수 있었고, 그 뒤에는 승계하기로 정한 채무만 부담한다고 정할 수 있다. [법리] 채무를 전혀 승계하지 않는다는 정함은 구법 제530조의9에
+부담한다고 정할 수 있었고, 그 뒤에는 승계하기로 정한 채무만 부담한다고 정할 수 있다. [법리 clause_required] 그런 취지가 적힌
+계획서·계약서를 승인결의로 정해야 한다(제530조의9 제2항·제3항, 2009다95769). [법리 no_assumption_void] 채무를 전혀 승계하지 않는다는 정함은 구법 제530조의9에
 어긋나 채권자에게 효력이 없다(2008다96291). 새 법에서는 확인한 판결이 없어 `designatedOk` 평가에 맡긴다. -/
 def ClauseValid (w : World) : Prop :=
   w.clause = some .contributed ∨
@@ -467,7 +479,7 @@ def SplitLiable (w : World) : Prop :=
 
 /-! ## 연대채무의 소멸시효: 민법 제165조, 제178조 -/
 
-/-- 시효가 `s`부터 `p`년 동안 진행한다. [법리] 받는 회사의 연대채무는 분할 전 회사의 채무와 시효의 기산점·기간이
+/-- 시효가 `s`부터 `p`년 동안 진행한다(판결로 확정된 채권은 민법 제165조 제1항·제178조 제2항). [법리 same_prescription] 받는 회사의 연대채무는 분할 전 회사의 채무와 시효의 기산점·기간이
 같다. 분할 전에 그 회사를 상대로 판결이 확정되었으면 확정된 때부터 10년이다(2017다213197, 2016다34687). -/
 def RunsFrom (w : World) (s : Date) (p : Nat) : Prop :=
   (w.finalJudgmentOn = some s ∧ p = 10 ∧ ∃ t, w.splitOn = some t ∧ s < t) ∨
@@ -484,7 +496,7 @@ def Prescribed (w : World) : Prop :=
 /-! ## 주권발행 전 주식 양도: 제335조 제3항, 제336조 제1항 -/
 
 /-- 6월 경과 단서가 적용되는 양도다. 단서는 1984. 9. 1. 시행 법률 제3724호가 두었고 부칙 제6조가 그 전의 양도에도
-적용했다. [법리] 시행 전에 이미 주권이 발행되어 양수인이 아닌 사람에게 교부되었으면 적용하지 않는다(87다카2316). -/
+적용했다. [법리 era_limit] 시행 전에 이미 주권이 발행되어 양수인이 아닌 사람에게 교부되었으면 적용하지 않는다(87다카2316). -/
 def EraOk (w : World) : Prop :=
   (∃ t, w.transferOn = some t ∧ 19840901 ≤ t) ∨ w.era = some .transferAfter ∨ w.era = some .noCertAtAct
 
@@ -493,22 +505,43 @@ def AfterSix (w : World) : Prop :=
   w.sixPassed = some true ∨
   ∃ b t, w.baseOn = some b ∧ w.transferOn = some t ∧ dayNum (periodEnd b 6) < dayNum t
 
-/-- [법리] 6월 전의 양도라도 6월이 지나도록 주권이 발행되지 않았으면 흠이 치유된다(2000두1850). -/
+/-- [법리 cure_after_six] 6월 전의 양도라도 6월이 지나도록 주권이 발행되지 않았으면 흠이 치유된다(2000두1850, 2011다62076). -/
 def Cured (w : World) : Prop :=
   w.sixPassedLater = some true ∨
   ∃ b u, w.baseOn = some b ∧ w.noCertThrough = some u ∧ dayNum (periodEnd b 6) < dayNum u
 
-/-- 주식 양도가 제335조 제3항·제336조의 제한에 걸리지 않는다. 이사회 승인(제335조 제2항)은 따로 보지 않는다. -/
+/-- 주식 양도가 제335조 제3항·제336조의 제한에 걸리지 않는다. 주권이 발행되었으면 그 교부가 있어야 하고(제336조 제1항), 발행되기
+전이면 [법리 transfer_by_intent] 지명채권 양도의 일반원칙에 따라 의사표시만으로 양도된다. 이사회 승인(제335조 제2항)은 따로 보지 않는다. -/
 def TransferOk (w : World) : Prop :=
   (w.certIssued = some false ∧ EraOk w ∧ (AfterSix w ∨ Cured w)) ∨ (w.certIssued = some true ∧ w.delivered = some true)
 
-/-- 회사에 대한 관계에서 양수인이 주주다. 경합하는 양수인·압류채권자와의 우열은 따로 본다(`Prior`, `Loses`). [법리] 주권발행 전 주식은 의사표시만으로 양도되고, 명의개서는 대항요건일 뿐 양도의 효력
-요건이 아니다(99다67529, 2017다221501). 주권발행 전 양수인은 양수 사실을 증명해 혼자 명의개서를 청구할 수 있다. -/
+/-- 회사에 대한 관계에서 양수인이 (명의개서와 별개로) 주주가 되었다. 경합하는 양수인·압류채권자와의 우열은 따로 본다(`Prior`, `Loses`).
+양도계약의 무효(`sham`)와 그 뒤에 권리를 잃은 사정은 말하지 않는다. [법리 transfer_by_intent] 주권발행 전 주식은 의사표시만으로 양도되고,
+명의개서는 대항요건일 뿐 양도의 효력 요건이 아니다(99다67529, 2017다221501). [법리 security_transfer] 채권의 담보로 한 양도도 바로
+양도담보의 효력이 생겨 양도담보권자가 대외적으로 주주다(2017다221501, 93다8719). -/
 def HoldsShares (w : World) : Prop := w.transferMade = some true ∧ TransferOk w
+
+/-- 주권발행 전 주식의 양수인이 회사에 명의개서를 청구할 수 있다. [법리 register_demand] 양도인의 협력 없이 양수 사실을 증명해 혼자
+청구할 수 있다(92다16386, 2005다45537). 양도계약이 통정허위표시이면 다르다. [법리 attachment_no_bar] 그 주식이 가압류되어 있어도
+청구를 배척하지 못하므로 가압류가 있는지는 묻지 않는다(채권 2001다59033, 주식 2021다238711). -/
+def RegistrationDue (w : World) : Prop := w.certIssued = some false ∧ HoldsShares w ∧ ¬ w.sham
+
+/-- 주주명부상의 주주가 배정받은 신주의 주주가 되었다. [법리 new_shares_to_registered] 회사가 명부에 기재된 주주에게 배정하기로 한 신주의
+인수권은 실질상의 주주인지와 관계없이 명부에 기재된 주주에게 귀속되고(94다25735, 2008다96963), 인수하여 대금을 납입하면 주주가 된다
+(제423조 제1항). -/
+def AcquiresNewShares (w : World) : Prop :=
+  w.allottedToRegistered = some true ∧ w.onRegister = some true ∧ w.subscribed = some true ∧ w.paid = some true
+
+/-- 주주명부상의 주주 전원이 모인 총회가 아니다. [법리 register_only] 누가 주주로서 모였는지는 명부로 정하므로, 명의를 복구하지 않은 종전
+주주가 모인 것은 명부상 주주의 참석이 아니다. 전원이 모여 동의했다면 소집절차의 흠이 치유되는지는 이 정의가 말하지 않는다. -/
+def NotAllRegisteredMet (w : World) : Prop :=
+  ∃ r m x, w.registerNames = some r ∧ w.metBy = some m ∧ x ∈ r ∧ x ∉ m
 
 /-! ## 경합하는 양수인·압류채권자 -/
 
-/-- [법리] 주권발행 전 주식에서 경합하는 사람보다 앞선다: 확정일자 있는 통지·승낙을 갖춘 날이 상대방의 그것이나 압류명령 송달일보다
+/-- 주권발행 전 주식에서 경합하는 사람보다 앞선다. [법리 dated_certificate] 회사 이외의 제3자에게 대항하려면 지명채권의 양도와 마찬가지로
+확정일자 있는 통지·승낙이 있어야 하고(94다36421, 2005다45537), [법리 order_by_arrival] 지명채권의 이중양수인·(가)압류채권자와의 우열은
+통지의 도달 또는 승낙과 결정 송달의 앞뒤로 정한다(93다24223 전원합의체). 그래서 확정일자 있는 통지·승낙을 갖춘 날이 상대방의 그것이나 압류명령 송달일보다
 빠르거나, 상대방 양수인이 갖추지 못했다(94다36421, 2009다88631, 2017다221501). 같은 날이면 앞뒤를 말하지 않는다. -/
 def Prior (w : World) : Prop :=
   w.certIssued = some false ∧ ∃ a, w.perfectedOn = some a ∧
@@ -538,7 +571,8 @@ theorem not_prior_and_loses (w : World) (hc : Coherent w) : ¬ (Prior w ∧ Lose
 /-- 가압류·압류가 양수한 주식에 미친다. [법리: attachment_whole] 목적물의 범위에 특별한 제한을 두지 않았으면 효력은 그 전부에 미치고
 (금전채권의 압류 91다12233, 주식 가압류 2021다238711 s23. 청구금액이 목적물의 가액보다 적어도 같다),
 [법리: attachment_before_notice] 양도의 합의가 먼저 있었어도 대항요건을 갖추기 전에 가압류되면 양수인은 권리가 제한된 상태로
-양수한다(채권 2001다59033, 주식 2021다238711 s25). 효력은 회사에 송달된 때 생긴다(민사집행법 제227조 제3항, 제251조, 제291조).
+양수한다(채권 2001다59033, 주식 2021다238711 s25. 주권발행 전 주식의 양도는 지명채권 양도의 일반원칙에 따르고 확정일자 있는 통지·승낙을 갖추어야
+제3자에게 대항한다. [법리 dated_certificate]). 효력은 회사에 송달된 때 생긴다(민사집행법 제227조 제3항, 제251조, 제291조).
 처음 도달한 양도통지가 송달보다 늦으면 그 통지가 적법한 대항요건인지와 상관없이 결론이 같다. -/
 def AttachmentReaches (w : World) : Prop :=
   w.certIssued = some false ∧ w.rivalIsTransferee = some false ∧
@@ -887,5 +921,19 @@ example (w : World) (h1 : w.resold = some true) (h2 : w.resalePerfected = some t
 example : ¬ AttachmentReaches World.base ∧ ¬ FreeOfNullitySuit World.base ∧ ¬ ReorgImproperForm World.base ∧
     ¬ ReturnsToTransferor World.base := by
   simp [AttachmentReaches, FreeOfNullitySuit, ReorgImproperForm, ReturnsToTransferor, World.base]
+example : ¬ RegistrationDue World.base ∧ ¬ AcquiresNewShares World.base ∧ ¬ NotAllRegisteredMet World.base := by
+  simp [RegistrationDue, AcquiresNewShares, NotAllRegisteredMet, World.base]
+
+/-- 통정허위표시이면 명의개서를 청구할 수 있다고 하지 않는다. -/
+example (w : World) (h : w.sham) : ¬ RegistrationDue w := fun h' => h'.2.2 h
+
+/-- 명부에 없는 실질상의 주주가 대금을 냈다는 것만으로는 이 규칙으로 신주를 취득하지 않는다. -/
+example (w : World) (h : w.onRegister = some false) : ¬ AcquiresNewShares w := by
+  rintro ⟨_, h', _⟩; rw [h] at h'; cases h'
+
+/-- 명부상 주주가 모두 모였으면 서지 않는다. -/
+example (w : World) (r : List String) (h1 : w.registerNames = some r) (h2 : w.metBy = some r) : ¬ NotAllRegisteredMet w := by
+  rintro ⟨r', m, x, h3, h4, hx, hn⟩
+  rw [h1] at h3; rw [h2] at h4; cases h3; cases h4; exact hn hx
 
 end VJK.Civil.CorpNullity

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s45] 원문: "피고들이 임무해태에 따른 책임을 면할 수 없다고 판단한 것은 수긍할 수 있고" -/
+  /-- [s45] 원문: "임무해태에 따른 책임" -/
   f1 : w.basis = .mandateBreach
 
 theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by

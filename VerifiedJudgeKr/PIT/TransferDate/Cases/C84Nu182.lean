@@ -36,8 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1980.3.27. 소외 1에게 양도하기로 매매계약을 체결" -/
   f5 : w.contract = some 19800327
 
-theorem holding (w : World) (hf : Findings w) : At w .firstPartDue := by
-  exact (Timing.oldFirstPartDue 19800410 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f4).toAt
+theorem holding (w : World) (hf : Findings w) : Timing w .firstPartDue 19800410 ∧ (w.otherHouseUntil = some 19800504 → OtherHouseStillHeld w) := by
+  have ht : Timing w .firstPartDue 19800410 := .oldFirstPartDue 19800410 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f4
+  exact ⟨ht, fun h => ⟨_, _, _, ht, h, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

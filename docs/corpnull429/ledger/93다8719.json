@@ -273,7 +273,19 @@
    "goal": "¬ TransferOk w",
    "proof": "rintro (⟨h, _⟩ | ⟨_, h⟩)\n· rw [hf.f1] at h; cases h\n· rw [hf.f2] at h; cases h",
    "note": "대법원이 관계증거로 스스로 인정한 사실이다. 전부 취득했다고 본 원심의 판단은 이 부분에서 위법하다고 했으나 결론에 영향이 없어 상고를 기각했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제336조 제1항",
+      "quote": "주식의 양도에 있어서는 주권을 교부하여야 한다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "3724"
+     }
+    ]
+   }
   },
   {
    "id": "93다8719-2",

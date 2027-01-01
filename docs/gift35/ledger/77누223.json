@@ -169,12 +169,16 @@
      "note": "원심의 판단. 대법원이 s12에서 수긍했다."
     }
    ],
-   "goal": "¬ Taxable w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "refine not_taxable_old_of_not_gap w hf.f1 ?_\nsimp only [OldGap, hf.f2.2]\nrintro (⟨_, h⟩ | ⟨h, _⟩)\n· exact ha.a1 h\n· simp [From1977, dateFrom, hf.f2.1] at h",
+   "status": "unproved",
    "model": "article := .ita34_2\ndealDate := some 19730315\nprice := 1200\nqty := 15000\nties := [.relative]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 평가액 1,691원인 주식을 1,200원(70.96%)에 산 것이 현저히 저렴한 가액의 양수인지 하나인데, 그 답을 원심 판단의 결론 문장 그대로 전제로 받고 있었다. 1977. 1. 1. 전에는 수치 기준이 없고, 대법원이 따랐다고 한 73누6 판결의 원문은 저장소에 없어 기준을 끌어낼 수 없다.",
+   "partial": {
+    "goal": "¬ w.grosslyLow → ¬ Taxable w",
+    "proof": "intro hl\nrefine not_taxable_old_of_not_gap w hf.f1 ?_\nsimp only [OldGap, hf.f2.2]\nrintro (⟨_, h⟩ | ⟨h, _⟩)\n· exact hl h\n· simp [From1977, dateFrom, hf.f2.1] at h"
+   }
   }
  ]
 }

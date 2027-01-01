@@ -102,11 +102,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : DomesticOk w → Excluded w := by
   intro hd
   have hacts : w.acts = [⟨.cash 13000, .self, none, none, none⟩, ⟨.cash 30000, .self, none, none, none⟩, ⟨.cash 30000, .self, none, none, none⟩] := by
-    have aux : ∀ l : List Act, ∀ x y z : Act, l[0]? = some x → l[1]? = some y → l[2]? = some z → l.length = 3 → l = [x, y, z] := by
-      intro l x y z h0 h1 h2 h3
-      match l, h3 with
-      | [a, b, c], _ => simp at h0 h1 h2; simp [h0, h1, h2]
-    exact aux _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6
+    exact acts_eq_three _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6
   refine ⟨hd, Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hf.f1]; decide, hf.f7, by rw [hacts]; decide, ?_⟩)))⟩
   have hs : sumActs (countedActs w) = 73000 := by simp [countedActs, hacts, sumActs, Gain.value]
   simp only [hs, Applies, hf.f1, hf.f8, hf.f9, hf.f10]

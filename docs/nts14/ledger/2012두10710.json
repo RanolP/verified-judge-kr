@@ -154,13 +154,14 @@
      "name": "a1",
      "src": "s12",
      "quote": "상당한 시간이 경과한 후에",
-     "prop": "w.recoveryTookLong"
+     "prop": "w.recoveryTookLong",
+     "disputed": true
     }
    ],
    "model": "nameAgreement := true,\ndisposedWithoutConsent := true,\nrecoveredByLitigation := true,\nrecoveryTookLong := True,\ntaxed := some .behind,\nsettlementDate := some 20091008",
    "status": "proved",
-   "goal": "TrusterNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f4⟩",
+   "goal": "w.special ≠ some true → TrusterNotTransferor w",
+   "proof": "exact fun _ => ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f4⟩",
    "doctrines_used": [
     "trustee_return",
     "litigation_recovery"
@@ -169,7 +170,11 @@
     "litigation_recovery",
     "trustee_return"
    ],
-   "note": "같은 판결 법리(s11)와 적용(s12). \"상당한 시간\"은 정도의 평가라 a1로 받는다(s12, 이 법원의 판단). f5의 원심 인정은 s12 \"원심이 인정한 사실관계\"가 전제로 삼았다. f2의 s9는 원심의 환원 판단을 소개하는 문장이나 대법원이 배척한 것은 환원 판단이고(s10, s15), 임의 처분은 s12 \"원심이 인정한 사실관계\"와 s15 \"임의로 처분한 경우\"가 전제로 삼았다. s15는 요건 법리를 말하는 문장이라 인용은 당사자를 특정한 s9에 둔다."
+   "note": "같은 판결 법리(s11)와 적용(s12). \"상당한 시간\"은 정도의 평가라 a1로 받는다(s12, 이 법원의 판단). f5의 원심 인정은 s12 \"원심이 인정한 사실관계\"가 전제로 삼았다. f2의 s9는 원심의 환원 판단을 소개하는 문장이나 대법원이 배척한 것은 환원 판단이고(s10, s15), 임의 처분은 s12 \"원심이 인정한 사실관계\"와 s15 \"임의로 처분한 경우\"가 전제로 삼았다. s15는 요건 법리를 말하는 문장이라 인용은 당사자를 특정한 s9에 둔다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "목표 앞의 가정은 법리(s11)의 유보 \"특별한 사정이 없는 한\"이다. 원심이 환원이라고 본 사정은 조정 성립에 따른 지급뿐이고(s9) 이 법원도 다른 특별한 사정을 들지 않았다(s12~s15)."
+   }
   }
  ]
 }

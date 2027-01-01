@@ -610,10 +610,13 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s26",
-     "quote": "이 사건 부칙조항에 따라 이 사건 가중세율조항을 적용하여 이 사건 처분의 위법 여부를 판단한 것",
+     "src": "a15",
+     "quote": "나머지 토지 2,429㎡는 비사업용 토지에 해당한다고 보아 중과세율 60%를 적용하여",
      "prop": "w.applied = .nonBusinessLand",
-     "note": "'이 사건 가중세율조항'은 구 소득세법 제104조 제1항 제2호의7(비사업용 토지 세율)이다(s9). 구절은 원심이 그 조항을 적용해 처분의 위법 여부를 판단했다는 것이고, 처분이 그 세율을 적용했다고 직접 적은 것은 아니다. s16은 장기보유특별공제 배제조항이 '이 사건 처분의 근거가 된 조항이 아니다'라고 하여 가중세율조항과 대비한다. 검토자가 볼 곳이다."
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
     },
     {
      "name": "f2",
@@ -659,10 +662,36 @@
    "doctrines_used": [],
    "status": "proved",
    "model": "applied := .nonBusinessLand\nasset := .realEstate\nacqDate := some 20051206\ntransferDate := some 20071227\nfarmedLand := some true\nurbanDay := some 20061115",
-   "note": "결론은 옛 값(lawful)과 같다. 판결의 대부분은 가중세율조항·부칙·시행령 조항의 합헌성 판단이다. 지목이 농지라는 직접 구절은 없어 landUse는 옮기지 않았다.",
+   "note": "결론은 옛 값(lawful)과 같다. 판결의 대부분은 가중세율조항·부칙·시행령 조항의 합헌성 판단이다. 지목이 농지라는 직접 구절은 없어 landUse는 옮기지 않았다. [2027-01 점검] 적용한 세율(f1)을 처분 경위 문장으로 바꾸고 목표에 묶었다. 판례 법리 없이 조문만으로 선다. 상고이유의 대부분인 위헌 주장에 대한 판단은 이 증명이 다루지 않는다.",
    "same_case_doctrine": [],
-   "goal": "UrbanFarmNonBiz w",
-   "proof": "exact ⟨hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩"
+   "goal": "w.applied = .nonBusinessLand ∧ UrbanFarmNonBiz w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제104조의3 제1항 제1호 나목",
+      "quote": "도시지역(대통령령이 정하는 지역을 제외한다. 이하 이 호에서 같다) 안의 농지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "8144"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제168조의6 제3호",
+      "quote": "토지의 소유기간에서 2년을 차감한 기간을 초과하는 기간",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "20330"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제168조의8 제5항 제1호",
+      "quote": "도시지역에 편입된 날부터 소급하여 1년 이상 재촌하면서 자경하던 농지",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "20330"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

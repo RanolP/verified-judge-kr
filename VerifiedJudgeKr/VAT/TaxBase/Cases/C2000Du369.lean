@@ -29,11 +29,12 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "위 대금은 그 전액이 국고보조금에서 나온 것" -/
   f1 : w.item = .publicGrant
-  /-- [s8] 원문: "수행자인 농경지복구추진위원회로부터 농경지복구공사를 도급받아 공사용역을 제공하고 그 대가를 지급받은 자에 불과" -/
+  /-- [s6] 원문: "공사업자인 원고는 1996년 11월 하순경 강원 철원군 (주소 생략) 등에 거주하는 주민들의 대표들로 구성된 농경지복구추진위원회와 그 피해복구를 위한 공사도급계약을 체결하고" -/
   f2 : w.supplierRunsSubsidizedProject = some false
 
 theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1]
+  exact Or.inl (Or.inl hf.f2)
 
 #assert_no_extra_axioms holding
 

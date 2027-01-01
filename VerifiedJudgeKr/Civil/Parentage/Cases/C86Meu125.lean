@@ -32,10 +32,10 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "중혼의 성립 및 그 취소에 관한 법리를 오해한" -/
   f2 : w.ground = some .bigamy
   /-- [s17] 원문: "위 83드1592호 이혼심판청구사건에 관하여 1983.10.18 선고한 심판을 취소하고" -/
-  f3 : w.priorMarriageSubsisting = some true
+  f3 : w.priorDivorceUndone = some true
 
 theorem holding (w : World) (hf : Findings w) : Cancellable w := by
-  exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩
+  exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, Or.inr hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +44,7 @@ def model : World :=
   { World.base with
     suit := some .marriageCancel
     ground := some .bigamy
-    priorMarriageSubsisting := some true }
+    priorDivorceUndone := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

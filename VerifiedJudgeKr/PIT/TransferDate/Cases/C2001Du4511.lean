@@ -21,9 +21,11 @@ namespace I3
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)
 [s19] 원문: "이 사건 토지의 양도시기는 양도계약에 따른 대금청산이 이루어진 때라고 보아야 하는 것"
+
+이 판결이 스스로 세운 법리로 증명함: land_in_use
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -35,23 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.premise = some (.inYear 1994)
   /-- [s19] 원문: "이 사건 토지의 양도시기는" -/
   f5 : w.acquisition = false
+  /-- [s19] 원문: "원고가 그 지상에 아파트 신축공사 등을 위한 사용승낙까지 하여 공사가 진행 중이라는 것" -/
+  f6 : w.landInUse = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "대금청산 당시 이를 미완성의 자산이라 할 수는 없고, 또한 그 지상에 원고가 도로 등의 도시기반시설공사를 진행 중이라 하여 당해 토지를 양도대상이 확정되지 아니한 자산이라고 할 수도 없는 것" -/
-  a1 : ¬ w.unfinished
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ w.unfinished := by
-  refine ⟨?_, ?_⟩
-  · obtain ⟨d, hd, hy⟩ := hf.f3
-    have hy' : Nat.div d 10000 = 1994 := hy
-    have h83 : 19830101 ≤ d := by
-      have := Nat.div_mul_le_self d 10000
-      have h2 : d / 10000 = 1994 := hy
-      rw [h2] at this
-      exact Nat.le_trans (by decide) this
-    exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])
-  · exact ha.a1
+theorem holding (w : World) (hf : Findings w) : (¬ PaymentExcepted w → Lawful w) ∧ ¬ Unfinished w := by
+  refine ⟨fun h => ?_, fun h => h.2.2 hf.f6⟩
+  obtain ⟨d, hd, hy⟩ := hf.f3
+  have h83 : 19830101 ≤ d := Nat.le_trans (by decide) (hy ▸ Nat.div_mul_le_self d 10000 : 1994 * 10000 ≤ d)
+  exact (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) (.paid d hd)).lawful hf.f4 (by simp [Premise.Fits, hy])
 
 #assert_no_extra_axioms holding
 
@@ -60,10 +53,11 @@ def model : World :=
   { World.base with
     decreeBefore := some 14467
     paid := some 19941231
-    premise := some (.inYear 1994) }
+    premise := some (.inYear 1994)
+    landInUse := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

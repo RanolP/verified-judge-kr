@@ -91,9 +91,9 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "피고인에 대하여 면소를 선고하면서",
+     "quote": "이 사건 공소사실이 확정판결이 있는 경우에 해당한다는 이유로 피고인에 대해 벌금 300만 원 및 몰수형을 선고한 제1심판결을 파기하여 피고인에 대하여 면소를 선고하면서",
      "prop": "w.crimeFact = some .menso",
-     "note": "확정판결이 있다는 이유의 면소다. 면소 자체는 다투지 않았다."
+     "note": "확정판결이 있다는 이유의 면소라 실체판단에 들어가지 않았다. 면소 자체는 다투지 않았다."
     }
    ],
    "assessments": [],
@@ -101,13 +101,17 @@
    "doctrines_used": [
     "adjunct_no_guilt"
    ],
-   "goal": "¬ Confiscable w",
-   "proof": "apply not_confiscable_of_nexus\nsimp [NexusOk, hf.f1]",
+   "goal": "¬ w.mensoSpecial → ¬ Confiscable w",
+   "proof": "intro hs\napply not_confiscable_of_nexus\nsimp [NexusOk, hf.f1, hs]",
    "model": "crimeFact := some .menso",
-   "note": "판결은 원칙적으로 몰수할 수 없다고 적었다(s7). 규칙에는 예외가 없다.",
+   "note": "판결은 \"원칙적으로\" 몰수할 수 없다고 적었다(s7). 그 말이 남긴 예외 사정이 없다는 조건을 목표에 달았다.",
    "same_case_doctrine": [
     "adjunct_no_guilt"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원칙의 예외가 되는 사정은 주장도 판단도 없고, 결론 문장(s10)은 면소를 선고하면서 몰수형을 선고하지 않은 것이 정당하다는 것뿐이다."
+   }
   }
  ]
 }

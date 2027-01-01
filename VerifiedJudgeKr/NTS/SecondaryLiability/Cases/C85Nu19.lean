@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.role = .shareholder
   /-- [s9] 원문: "회사의 주주명부상으로는 그 발행주식 총 70,000주 중 소외 회사 대표이사인 위 소외 1이 30,000주, 동 소외인의 친형인 원고 2가 8,000주, 동 소외인의 매형인 원고 1이 7,000주를 각 소유하고 있는 것으로 등재되어 있고" -/
   f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
-  /-- [s9] 원문: "소외 회사는 주식소유의 면이나 경영면에 있어서 위 소외 1의 1인 회사이고" -/
+  /-- [s9] 원문: "소외 부일전기공업주식회사는 소외 1이 소외 2로부터 1975.9.18. 인수한 회사인데" -/
   f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true
   /-- [s9] 원문: "소외 회사에 출자하거나 주주로서 주주권을 행사하여 주주총회에 참석 내지 배당을 받은 일이 없음은 물론" -/
   f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false

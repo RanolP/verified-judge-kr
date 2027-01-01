@@ -182,36 +182,47 @@
     },
     {
      "name": "f3",
-     "src": "s14",
-     "quote": "원고 명의의 소유권이전등기를 하지 아니한 채 곧바로 소외 3에게 소유권이전등기를 마쳐 주었으므로",
-     "prop": "w.reg = .absent"
+     "src": "s13",
+     "quote": "소외 1로부터 소외 3에게 직접 소유권이전등기를 경료하기 위하여",
+     "prop": "w.reg = .absent",
+     "note": "원고를 거치지 않고 소외 3 명의의 소유권이전등기가 마쳐졌다(같은 문장)"
     },
     {
      "name": "f4",
-     "src": "s14",
-     "quote": "소외 1에게 잔금을 완납함으로써",
+     "src": "s13",
+     "quote": "소외 1에게 그중 7억 원을 제1 매매계약에 기한 잔금으로 지급하였고",
      "prop": "w.pricePaid = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s14",
-     "quote": "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던 이상",
-     "prop": "w.buyer = .kept"
+     "name": "f5",
+     "src": "s13",
+     "quote": "소외 2와 사이에 이 사건 토지를 대금 24억 원에 매도한다는 내용의 부동산 매매계약을 체결하고",
+     "prop": "w.resoldAsSeller = some true",
+     "note": "소외 1에게 계약금 1억 원만 준 상태였다(같은 문장)"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "소외 1에게 그중 7억 원을 제1 매매계약에 기한 잔금으로 지급하였고",
+     "prop": "w.paidOwnSeller = some true"
     }
    ],
+   "assessments": [],
    "goal": "Applies w",
    "doctrines_used": [
-    "buyer_position"
+    "buyer_kept"
    ],
    "status": "proved",
-   "proof": "rw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inr (Or.inr (Or.inr (Or.inl ha.a1))), ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f3]\n· simp [RegImpossible, hf.f4]",
-   "model": "transferDate := some 20020802\nbuyer := .kept",
-   "note": "검토자가 볼 곳 셋. (1) f1: 처분의 내용을 직접 적은 구절은 없다. 원심이 미등기 중과세율을 적용할 수 없다는 이유로 처분 중 36% 세율 세액을 넘는 부분을 위법하다고 하였다는 구절(s15)에서 처분이 미등기 중과세율을 적용했다고 옮겼다. (2) f2: 판결문은 '양도일'이라는 말을 쓰지 않는다. 원고가 최종 매수인에게서 잔금을 받은 날(2002. 8. 2.)을 양도일로 옮겼다. 증명에서는 1979. 1. 1. 이후라는 점에만 쓰이고, 판결문의 모든 거래 날짜(2002. 5.경~2002. 8. 2.)가 그 뒤다. (3) a1: 매수인의 지위를 유지했다는 것은 buyer 필드(사실)이지만, 원심과 대법원이 달리 본 성격 규정이어서 인정사실이 아니라 판단 전제로 받았다. 뒷받침하는 사실은 s13의 ②(원고가 소외 2와 이 사건 토지를 매도하는 계약 체결)와 ⑤(원고가 직접 소외 1에게 잔금 지급)다. 등기 불능(RegImpossible)의 부정은 f4(잔금 완납)에서 나온다. 단서·예외(UnregExcepted)는 판결문이 다루지 않았다.",
+   "proof": "rw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f5, hf.f6⟩)))), ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f3]\n· simp [RegImpossible, hf.f4]",
+   "model": "transferDate := some 20020802\nresoldAsSeller := some true\npaidOwnSeller := some true",
+   "note": "검토자가 볼 곳 셋. (1) f1: 처분의 내용을 직접 적은 구절은 없다. 원심이 미등기 중과세율을 적용할 수 없다는 이유로 처분 중 36% 세율 세액을 넘는 부분을 위법하다고 하였다는 구절(s15)에서 처분이 미등기 중과세율을 적용했다고 옮겼다. (2) f2: 판결문은 '양도일'이라는 말을 쓰지 않는다. 원고가 최종 매수인에게서 잔금을 받은 날(2002. 8. 2.)을 양도일로 옮겼다. 증명에서는 1979. 1. 1. 이후라는 점에만 쓰이고, 판결문의 모든 거래 날짜(2002. 5.경~2002. 8. 2.)가 그 뒤다. (3) a1: 매수인의 지위를 유지했다는 것은 buyer 필드(사실)이지만, 원심과 대법원이 달리 본 성격 규정이어서 인정사실이 아니라 판단 전제로 받았다. 뒷받침하는 사실은 s13의 ②(원고가 소외 2와 이 사건 토지를 매도하는 계약 체결)와 ⑤(원고가 직접 소외 1에게 잔금 지급)다. 등기 불능(RegImpossible)의 부정은 f4(잔금 완납)에서 나온다. 단서·예외(UnregExcepted)는 판결문이 다루지 않았다. [2027-01 점검] \"매수인의 지위를 유지했다\"는 다툰 판단 전제를 빼고, 다시 맺은 매매계약(f5)과 자기 계약에 기한 잔금 지급(f6)에서 끌어냈다. 앞의 note가 말하는 a1은 이제 없다.",
    "same_case_doctrine": [
-    "buyer_position"
-   ]
+    "buyer_kept"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 미등기 양도자산의 중과세율을 적용하여야 한다는 것이고, 단서·예외 사유는 상고이유도 판결도 다루지 않았다(s12~s15)"
+   }
   }
  ]
 }

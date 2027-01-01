@@ -44,9 +44,10 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고에게 2002 사업연도 법인세를 부과" -/
   f8 : w.corpReceiver = true
 
-theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialReason → UpheldX w := by
+  intro hx
   obtain ⟨d, hd, h1, h2⟩ := hf.f3
-  exact Or.inl ⟨hf.f5, Or.inr (.spcDividend d hf.f4 hf.f6 hf.f7 hf.f8 hd ⟨_, _, hf.f1, hf.f2, h1, h2⟩ ⟨_, hf.f1, by decide⟩ ⟨_, hf.f1, by decide⟩)⟩
+  exact Or.inl ⟨hf.f5, Or.inr (.spcDividend d hf.f4 hf.f6 hf.f7 hf.f8 hd ⟨_, _, hf.f1, hf.f2, h1, h2⟩ ⟨_, hf.f1, by decide⟩ ⟨_, hf.f1, by decide⟩ hx)⟩
 
 #assert_no_extra_axioms holding
 

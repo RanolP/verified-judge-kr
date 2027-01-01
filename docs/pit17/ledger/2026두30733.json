@@ -203,7 +203,11 @@
    "model": "bonusShares := true\nholder := true\nevent := some .capitalization\nsource := some .transferGain",
    "same_case_doctrine": [
     "surplus"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 결론(s24)은 제17조 제2항 제2호 본문의 잉여금에 관한 법리뿐이고, 처분이 적법하다는 원심 판단(s23)도 무상주의 가액이 의제배당에 해당한다는 이유다."
+   }
   }
  ]
 }

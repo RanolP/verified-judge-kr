@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s22] 원문: "과세표준에서 제외되어야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: passThrough
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.collectedIsActualCharge = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
+  simp [Included, PassThrough, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

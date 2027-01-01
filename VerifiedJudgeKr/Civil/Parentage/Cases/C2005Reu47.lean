@@ -23,7 +23,7 @@ namespace I1
 [s73] 원문: "민법 제844조 제1항에 의한 친생추정의 효력이 미치지 않는다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s88] 원문: "이 사건 인지청구" -/
   f1 : w.suit = some .recognition
@@ -35,11 +35,14 @@ structure Findings (w : World) : Prop where
   f4 : w.marriedOn = some 19870829
   /-- [s18] 원문: "2003. 2. 14. 협의이혼신고를 마친" -/
   f5 : w.marriageEnded = some 20030214
-  /-- [s69] 원문: "소외 3은 사실상 이혼한 상태에서 별거하고 있었던 것으로 보이므로" -/
-  f6 : w.living = some .deFactoDivorced
 
-theorem holding (w : World) (hf : Findings w) : OpenAction w := by
-  exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl hf.f6))))⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s69] 원문: "소외 3은 사실상 이혼한 상태에서 별거하고 있었던 것으로 보이므로" -/
+  a1 : w.living = some .deFactoDivorced
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OpenAction w := by
+  exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl ha.a1))))⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,8 +57,8 @@ def model : World :=
     marriageEnded := some 20030214
     living := some .deFactoDivorced }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

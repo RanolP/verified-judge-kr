@@ -272,7 +272,7 @@
    "unproved_reason": "이 임금에 관한 부분이 파기환송되어(주문 s5) 2024. 12. 19.에 계속 중이었는지 판결문으로 알 수 없다. 규칙이 병행사건인지 모를 때 \"아님\"으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 병행사건이 아니라면 통상임금이 아니라는 조건부로만 부분 증명한다.",
    "partial": {
     "goal": "w.parallel = some false → NotOrdinary w",
-    "proof": "intro hp\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, hp⟩,\n  Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩)))"
+    "proof": "intro hp\nexact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, hp⟩,\n  Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩))))"
    }
   },
   {

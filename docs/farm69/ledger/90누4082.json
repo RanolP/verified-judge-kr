@@ -121,7 +121,7 @@
    "goal": "Exempt w",
    "doctrines_used": [
     "actual_acquisition",
-    "contract_date",
+    "contract_date_pit",
     "farm_taxable"
    ],
    "status": "proved",
@@ -130,7 +130,10 @@
    "note": "양도일 현재의 농지는 매매계약 당시 농지였다는 인정(법리 contract_date)으로, 농지세 과세대상은 경작 사실에서 법리 farm_taxable로 끌어냈다. 1988년 양도분에는 시행령의 제외 사유가 없다.",
    "same_case_doctrine": [
     "actual_acquisition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

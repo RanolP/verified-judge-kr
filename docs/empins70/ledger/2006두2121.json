@@ -148,7 +148,10 @@
    ],
    "assessments": [],
    "goal": "w.paidOnStandard ∨ BaseWageRight w",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f2, hf.f3⟩)"
+   "proof": "exact Or.inr (Or.inr ⟨hf.f2, hf.f3⟩)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

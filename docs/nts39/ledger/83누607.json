@@ -118,12 +118,6 @@
     {
      "name": "f3",
      "src": "s13",
-     "quote": "실질적으로는 소외 망 정승오의 1인 회사이지만",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s13",
      "quote": "주식회사의 설립요건을 갖추기 위하여 원고도 출자하여 주주가 된 것처럼 주주명부에 등재되어 있음에 불과하여",
      "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
      "note": "\"출자하여 주주가 된 것처럼 … 불과하여\"는 출자한 일이 없다는 인정이다."
@@ -134,13 +128,23 @@
     "register_proof"
    ],
    "status": "proved",
-   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다.",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "note": "원고는 출자한 것처럼 올랐을 뿐이라는 인정사실과, 회사가 실질적으로 망 정승오의 1인 회사라는 판단(a1, 다툰 점)에서 차명 등재 법리로 끌어낸다(2027-01). 누가 주금을 냈는지를 말하는 구절은 없다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨ha.a1 x hx hs e he, hf.f3 x hx hs e he⟩)",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }]",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "실질적으로는 소외 망 정승오의 1인 회사이지만",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true",
+     "disputed": true,
+     "note": "\"실질적으로는 … 1인 회사\"는 누가 돈을 냈거나 주식을 가졌는지를 말하는 사실이 아니라 다툰 점(원고가 주주인가)에 대한 평가다."
+    }
+   ]
   }
  ]
 }

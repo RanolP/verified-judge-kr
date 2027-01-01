@@ -333,39 +333,35 @@
      "src": "s15",
      "quote": "이에 대한 전심절차를 따로 거치지 아니한 채 바로 이 사건 소송을 제기하였다",
      "prop": "(w.claim .tribunal).made = false"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바",
-     "prop": "w.commonGround"
     },
     {
-     "name": "a2",
-     "src": "s16",
-     "quote": "이러한 공통사유에 대하여는 국세심판원에게 그 판단 기회가 이미 부여되었을 뿐만 아니라",
-     "prop": "w.opportunity"
+     "name": "f6",
+     "src": "s15",
+     "quote": "위 2002. 10. 2.자 증액경정처분에 의하여 증액된 세액을 다시 증액하는 내용의 이 사건 증액재경정처분",
+     "prop": "w.priorPair = some .raised"
     },
     {
-     "name": "a3",
+     "name": "f7",
      "src": "s16",
-     "quote": "굳이 다시 전심절차를 거치게 하는 것은 가혹하다고 보이므로",
-     "prop": "w.harsh"
+     "quote": "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바",
+     "prop": "w.pleaCarried = true",
+     "note": "판결문은 이것을 \"위 사실관계에 의하면 … 공통된다는 것인바\"로 적는다. 두 절차에서 한 주장의 내용을 견준 것이고, 판단 기회나 가혹함의 평가는 아니다."
     }
    ],
+   "assessments": [],
    "goal": "ExhaustOk w",
    "doctrines_used": [
-    "excuse"
+    "superseding"
    ],
    "status": "proved",
-   "proof": "exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3)",
-   "model": "priorMerits := true\nsupersedes := true\ncommonGround := True\nopportunity := True\nharsh := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩",
-   "same_case_doctrine": [
-    "excuse"
-   ]
+   "proof": "exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inr hf.f7) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))",
+   "model": "priorMerits := true\nsupersedes := true\npriorPair := some .raised\npleaCarried := true",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s17)은 따로 전심절차를 거치지 않았다는 이유로 소가 부적법하지는 않다는 것이고, 이 상고이유는 전심절차의 요부뿐이다(s8, s25)"
+   }
   },
   {
    "id": "2005두10170-2",
@@ -402,6 +398,12 @@
      "src": "s20",
      "quote": "이에 불복하여 따로 전심절차를 거치지 아니한 채 바로 이 사건 소송을 제기하였으나",
      "prop": "(w.claim .tribunal).made = false"
+    },
+    {
+     "name": "f5",
+     "src": "s20",
+     "quote": "원고는 1998년도, 1999년도 및 2001년도 귀속 법인세에 관한 2002. 10. 2.자 증액경정처분에 불복하여 국세심판청구를 할 당시 2000년도 귀속 법인세에 관한 피고의 과세표준 변경 결정 내용에 대하여도 다투었고",
+     "prop": "w.priorPair = some .otherPeriod"
     }
    ],
    "assessments": [
@@ -409,13 +411,15 @@
      "name": "a1",
      "src": "s21",
      "quote": "사실상 필요한 심리가 마쳐져 국세심판원에게 그 판단의 기회가 부여되었다고 봄이 상당하고",
-     "prop": "w.opportunity"
+     "prop": "w.opportunity",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s21",
      "quote": "굳이 따로 전심절차를 밟게 하는 것은 가혹한 것으로 보이는바",
-     "prop": "w.harsh"
+     "prop": "w.harsh",
+     "disputed": true
     }
    ],
    "goal": "ExhaustOk w",
@@ -423,12 +427,16 @@
     "excuse"
    ],
    "status": "proved",
-   "proof": "exact exhaustOk_of_excused w (.general hf.f2 ha.a1 ha.a2)",
-   "model": "priorMerits := true\nopportunity := True\nharsh := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
+   "proof": "exact exhaustOk_of_excused w (.general hf.f2 ha.a1 ha.a2 (by simp [IndependentPair, hf.f5]))",
+   "model": "priorMerits := true\nopportunity := True\nharsh := True\npriorPair := some .otherPeriod",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": [
     "excuse"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s24)은 2000년도분에 전심절차를 거치지 않았다는 이유로 소가 부적법하지는 않다는 것이고, 이 상고이유는 전심절차의 요부뿐이다(s8, s25)"
+   }
   }
  ]
 }

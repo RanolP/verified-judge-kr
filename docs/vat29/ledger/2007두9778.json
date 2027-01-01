@@ -104,7 +104,7 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "한국전력공사 및 도시가스사업자와 각 전기 및 가스공급계약을 체결한 후",
+     "quote": "입주업체들에 대한 전기·가스요금의 부과징수와 관련하여서는",
      "prop": "w.item = .utilityCharge"
     },
     {
@@ -116,18 +116,22 @@
     {
      "name": "f3",
      "src": "s10",
-     "quote": "전체 사용량과 무관하게 부과징수되거나 원고가 전기 및 가스사업자들에게 지급한 전기·가스요금(거래징수 당한 부가가치세액을 제외한 금액) 외에 어떠한 수수료나 징수료 등이 포함된 바가 없음",
-     "prop": "w.collectedIsActualCharge = some true"
+     "quote": "해당 입주업체들의 전체 사용량에 해당하는 전기·가스요금을 면적비례로 나눈 것에 불과할 뿐, 전체 사용량과 무관하게 부과징수되거나 원고가 전기 및 가스사업자들에게 지급한 전기·가스요금(거래징수 당한 부가가치세액을 제외한 금액) 외에 어떠한 수수료나 징수료 등이 포함된 바가 없음",
+     "prop": "w.collectedIsActualCharge = some true",
+     "note": "개별계량기가 있는 상가동은 실제 사용량에 따라 부과했다(같은 문장)."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp [Included, PassThrough, hf.f1, hf.f2, hf.f3]",
    "goal": "¬ Included w",
    "model": "item := .utilityCharge\nbilledApartFromPrice := some true\ncollectedIsActualCharge := some true",
    "same_case_doctrine": [
     "passThrough"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

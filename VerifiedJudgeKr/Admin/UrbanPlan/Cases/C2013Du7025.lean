@@ -24,7 +24,7 @@ namespace I1
 [s11] 원문: "원심의 위와 같은 판단은 수긍할 수 있고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "국토계획법 시행령 제96조 제2항에 의한 사업시행자 지정 요건의 미충족" -/
   f1 : w.law = some .land
@@ -32,11 +32,13 @@ structure Findings (w : World) : Prop where
   f2 : w.applicant = some .priv
   /-- [원심 서울고등법원 2013-03-14 선고 2012누10040 · a40] 원문: "원고 앞으로는 전혀 그 소유권이전 등기가 마쳐지지 않았고, 단지 이 사건 토지들에 관하여 원고의 대표자 소외 1 등 원고가 아닌 제3자가 모두 소유하고 있었음"
   상급심이 수긍함: [s11] "원심의 위와 같은 판단은 수긍할 수 있고" -/
-  f3 : ∃ b, 0 < b ∧ w.ownShare = some (0, b)
+  f3 : ∃ b, 0 < b ∧ w.ownShare 20091209 = some (0, b)
+  /-- [s22] 원문: "피고는 2009. 12. 9. 이 사건 사업에 관하여 원고를 사업시행자로 지정함과 동시에 그 실시계획을 인가" -/
+  f4 : w.displayedOn = some 20091209
 
 theorem holding (w : World) (hf : Findings w) : DesignationDefect w := by
   obtain ⟨b, hb, hs⟩ := hf.f3
-  exact ⟨hf.f1, hf.f2, Or.inl ⟨0, b, hs, by omega⟩⟩
+  exact ⟨hf.f1, hf.f2, Or.inl ⟨_, 0, b, hf.f4, hs, by omega⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     law := some .land
     applicant := some .priv
-    ownShare := some (0, 6257) }
+    displayedOn := some 20091209
+    ownShare := fun _ => some (0, 6257) }
 
 theorem consistent : Findings model := by
-  exact ⟨by simp [model, World.base], by simp [model, World.base], 6257, by decide, rfl⟩
+  exact ⟨by simp [model, World.base], by simp [model, World.base], ⟨6257, by decide, rfl⟩, by simp [model, World.base]⟩
 
 #assert_no_extra_axioms consistent
 

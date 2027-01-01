@@ -218,7 +218,24 @@
    "goal": "Deductible w",
    "proof": "exact .carryover 19631001 19611001 19620930 hf.f1 hf.f2 hf.f3 hf.f4 (by decide) (by decide) (by decide)\n",
    "model": "fyStart := some 19631001\nlossFyStart := some 19611001\nlossFyEnd := some 19620930\nlossRemaining := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "decree_conflict"
+   ],
+   "doctrines_used": [
+    "decree_conflict"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제9조 제5항",
+      "quote": "법인의 각사업연도 개시일이전 2년내에 개시한 사업연도에서 발생한 이월결손금으로서 각령으로써 정하는 금액은 제1항의 소득계산상 이를 손금에 산입한다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "823"
+     }
+    ]
+   }
   }
  ]
 }

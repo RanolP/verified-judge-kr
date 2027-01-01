@@ -288,24 +288,28 @@
      "name": "a1",
      "src": "s38",
      "quote": "한·헝가리 조세조약의 거주자로서",
-     "prop": "w.liable"
+     "prop": "w.liable",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s38",
      "quote": "타인에게 이전할 법적 또는 계약상의 의무를 부담한 바 없이",
-     "prop": "¬ w.obligedToPass"
+     "prop": "¬ w.obligedToPass",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s40",
      "quote": "사용료 소득을 실질적으로 지배·관리하였다고 봄이 타당하다",
-     "prop": "¬ w.nominalLacksControl"
+     "prop": "¬ w.nominalLacksControl",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "beneficial_owner",
-    "substance"
+    "nominal_owner",
+    "treaty_resident"
    ],
    "model": "asserted := .royalty\nclaimed := some .hungary\nrecipientState := some .hungary\nliable := True\nobligedToPass := False\nnominalLacksControl := False",
    "conclusion": {
@@ -313,12 +317,23 @@
     "quote": "이러한 원심의 판단에는 한·헝가리 조세조약 제12조 제1항의 수익적 소유자의 의미"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
+   "goal": "¬ Taxable w",
    "proof": "refine not_taxable_of_shield ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
    "same_case_doctrine": [
     "beneficial_owner",
-    "substance"
-   ]
+    "nominal_owner"
+   ],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "한·헝가리 조세조약",
+      "article": "제12조 제1항",
+      "quote": "동 거주자가 사용료의 수익적 소유자인 경우 동 타방체약국에서만 과세한다",
+      "via": "2017두33008 s15"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

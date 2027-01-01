@@ -122,7 +122,8 @@ inductive CrimeFact
   | notGuiltyFactFound
   /-- 공소사실이 인정되지 않는다. -/
   | notProven
-  /-- 이 재판에서 유죄로 인정한 범죄사실에 들어 있지 않다(공소가 제기되었는지는 말하지 않았다). -/
+  /-- 유죄를 선고한 이 재판의 범죄사실에 들어 있지 않다(공소가 제기되었는지는 말하지 않았다). 무죄·면소로 끝난 공소사실과
+  관련된 사실이면 형법 제49조 단서가 걸리므로(92도700, 2020도960) 이 값이 아니라 위의 값들로 적는다. -/
   | notInFindings
   /-- 공소가 제기되지 않은 별개의 범죄사실이다. -/
   | uncharged
@@ -209,7 +210,7 @@ inductive Split
 inductive ValueTime
   /-- 재판(판결) 선고시. -/
   | ruling
-  /-- 시가가 변하는 물건을 범행·취득 당시로 매겼다. -/
+  /-- 범행·취득 당시의 가격으로 매겼다(그 뒤 가격이 실제로 변했는지는 말하지 않는다). -/
   | crime
   /-- 재판 선고일에 가까운 날. -/
   | nearRuling
@@ -217,7 +218,7 @@ inductive ValueTime
   | salePrice
   /-- 처분했으나 처분가액을 알 수 없어, 시가가 가장 낮았던 때. -/
   | lowestUnknownSale
-  /-- 시가가 변하는 물건을 재판 선고 전의 다른 시점으로 매겼다. -/
+  /-- 재판 선고 전의 다른 시점(몰수할 수 없게 된 때 등)의 가격으로 매겼다. -/
   | otherTime
   deriving Repr, DecidableEq
 
@@ -248,6 +249,10 @@ structure World where
   state : Option State
   side : Option Side
   flow : Option Flow
+  /-- 제3자가 직접 받은 것(`neverReceived`)을 피고인이 나중에 그 제3자로부터 건네받아 보유하게 되었는지. -/
+  laterHeld : Option Bool
+  /-- 경제적 가치를 디지털로 표상하여 전자적으로 이전·저장·거래할 수 있는 가상자산인지(가상자산의 성질에 관한 사실). -/
+  tradableToken : Option Bool
   /-- 피고인이 그 마약류를 취급한 범위에 이 몫이 든다. -/
   handled : Option Bool
   /-- 이 몫은 이미 가액을 추징한 바로 그 마약류를 다시 취급한 것이다. -/
@@ -286,6 +291,12 @@ structure World where
   inappropriate : Prop
   /-- [평가] 유죄는 아니지만 형법 제49조 단서에 따라 몰수·추징만 선고할 수 있는 경우다. -/
   standaloneFits : Prop
+  /-- [평가] 실체판단 없이 면소하면서도 몰수·추징만 선고할 수 있는 예외 사정이 있다(2007도4556은 "원칙적으로" 할 수 없다고만 했다). -/
+  mensoSpecial : Prop
+  /-- [평가] 재판 선고시의 가격을 기준으로 하지 않을 다른 특별한 사정이 있다(2008도6944, 2020도2883). -/
+  timeSpecial : Prop
+  /-- [평가] 그런 특별한 사정이 있는 사건에서 실제로 쓴 산정 시점이 옳다. -/
+  specialTimeFits : Prop
   /-- [평가] 제3자의 취득이 범죄수익은닉규제법 제4조 단서(법령상 의무 이행 등)에 해당한다. -/
   section4Proviso : Prop
   /-- [평가] 처분가액으로 매긴 것이 옳다. -/
@@ -339,7 +350,7 @@ def Discretionary (w : World) : Prop :=
 
 /-- 물건이다.
 [법리] 형법 제48조의 물건은 민법 제98조의 물건, 곧 유체물과 관리할 수 있는 자연력이다. 무형의
-재산은 물건이 아니고(2021도7168), 계좌로 송금받은 돈도 물건이 아니다(2020도2154). [법리] 저장매체에 든 전자기록은 물건으로 몰수할 수 있다(2017도5905). -/
+재산은 물건이 아니고(2021도7168), 계좌로 송금받은 돈도 물건이 아니다([법리 account_not_thing] 2020도2154). [법리] 저장매체에 든 전자기록은 물건으로 몰수할 수 있다(2017도5905). -/
 def IsThing (w : World) : Prop :=
   w.asset = some .tangible ∨ w.asset = some .record
 
@@ -370,12 +381,15 @@ def MajorCrime (w : World) : Prop :=
   | none => False
 
 /-- 범죄수익은닉규제법의 재산이다. 유체물에 한하지 않는다.
-[법리] 재산적 가치가 인정되면 무형재산도 든다(2018도3619). 재산의 종류를 판결문에서 옮기지 못했으면 서지 않는다. -/
+[법리 intangible] 재산적 가치가 인정되면 무형재산도 든다(2018도3619). 재산의 종류를 판결문에서 옮기지 못했으면 서지 않는다.
+[법리 token_value] 경제적 가치를 디지털로 표상하여 전자적으로 이전·저장·거래할 수 있는 가상자산은 재산상 이익이므로(2021도9855)
+재산적 가치가 있는지를 따로 판단받지 않는다(`tradableToken`). 그 밖의 무형재산은 `hasValue`를 판단으로 받는다. -/
 def PocaProperty (w : World) : Prop :=
-  ∃ a, w.asset = some a ∧ (a = .virtual ∨ a = .benefit → w.hasValue)
+  ∃ a, w.asset = some a ∧
+    (a = .virtual ∨ a = .benefit → w.hasValue ∨ (a = .virtual ∧ w.tradableToken = some true))
 
 /-- 범죄수익은닉규제법 제8조 제1항 각 호의 재산(`PocaProperty`)이다.
-[법리] 범죄행위에 의하여 생긴 재산에는 그 범죄행위로 취득한 재산도 든다(2004도5652).
+[법리 acquired_included] 범죄행위에 의하여 생긴 재산에는 그 범죄행위로 취득한 재산도 든다(2004도5652).
 제2조 제2호 나목의 죄에 관계된 자금·재산과 제3호·제4호의 은닉·수수 범죄에 관계된 재산은 중대범죄를 다시 묻지 않는다.
 제2조 제1호의 "재산상의 부정한 이익을 취득할 목적"은 따로 요건으로 두지 않았다(한계). -/
 def PocaObject (w : World) : Prop :=
@@ -384,7 +398,7 @@ def PocaObject (w : World) : Prop :=
     w.link = some .drugProceeds)) ∨ w.link = some .listedFund ∨ w.link = some .concealed)
 
 /-- 빌려 받은 돈의 원금이 아니다.
-[법리] 금품을 무상으로 빌려 받은 것이 이익이면 몰수·추징의 대상은 원금이 아니라 금융이익 상당액이다
+[법리 loan_interest] 이자와 반환의 약정 없이 금품을 빌려 받은 것이 이익이면 몰수·추징의 대상은 원금이 아니라 금융이익 상당액이다
 (2001도1570, 2014도1547). -/
 def NotPrincipal (w : World) : Prop :=
   ∃ a, w.asset = some a ∧ a ≠ .loanPrincipal
@@ -414,13 +428,15 @@ def OwnerOk (w : World) : Prop :=
 /-- 몰수·추징의 원인 사실이 이 재판에서 다룰 수 있는 것이다.
 본문: 유죄의 형에 붙인다. 단서: 유죄의 재판을 하지 않을 때에도 요건이 있으면 몰수만 할 수 있다(추징도 같다: 92도700).
 * [법리] 주형의 선고를 유예하는 경우가 단서에 든다(73도1133).
-* [법리] 공소시효가 완성되어 유죄를 선고할 수 없으면 할 수 없다(92도700). 면소도 "원칙적으로" 같다(2007도4556).
+* [법리 adjunct_no_guilt] 공소시효가 완성되어 유죄를 선고할 수 없으면 할 수 없다(92도700). 실체판단에 들어가지 않은 면소도
+  "원칙적으로" 같다(2007도4556). 그 말이 남긴 예외 사정은 `mensoSpecial`로 드러낸다.
   실체를 심리해 범죄사실을 인정한 면소와 책임이 없는 무죄는 `standaloneFits`로 받는다. 공소사실이 인정되지 않는 경우(`notProven`)도 막는다.
-* [법리] 법원이 범죄사실에서 인정하지 않은 사실로는 할 수 없다(2016도16170).
-* [법리] 공소가 제기되지 않은 별개의 범죄사실로는 할 수 없다(92도700, 2009도11732). -/
+* [법리 adjunct_not_found] 법원이 (유죄로 인정한) 범죄사실에서 인정하지 않은 사실로는 할 수 없다(2009도4391, 2016도16170).
+* [법리 adjunct_uncharged] 공소가 제기되지 않은 별개의 범죄사실로는 할 수 없다(92도700, 2009도11732). -/
 def NexusOk (w : World) : Prop :=
   w.crimeFact = some .convicted ∨ w.crimeFact = some .suspended ∨
-  ((w.crimeFact = some .mensoFactFound ∨ w.crimeFact = some .notGuiltyFactFound) ∧ w.standaloneFits)
+  ((w.crimeFact = some .mensoFactFound ∨ w.crimeFact = some .notGuiltyFactFound) ∧ w.standaloneFits) ∨
+  (w.crimeFact = some .menso ∧ w.mensoSpecial)
 
 /-! ## 범죄피해재산: 범죄수익은닉규제법 제8조 제3항, 제10조 제2항 -/
 
@@ -454,7 +470,8 @@ def ProportionBar (w : World) : Prop := Discretionary w ∧ w.disproportionate
 적절하지 않은 때도 든다.
 [법리] 받은 돈을 예금하거나 소비한 뒤 같은 금액을 돌려준 것은 그것을 돌려준 것이 아니므로 몰수할 수 없는 때다(69도2461).
 다른 취급자로부터 이미 몰수되었거나 수사기관이 압수해 폐기한 것은 추징할 "몰수할 수 없는 때"가 아니다
-([법리] 2009도2819, 2025도6739). -/
+([법리 drug_taken_from_other] 2009도2819, [법리 drug_destroyed] 2025도6739).
+형법 제134조 후단, 마약류관리법 제67조 단서, 변호사법 제116조 후단이 모두 "몰수할 수 없는 때"에 추징하게 한다. -/
 def CannotConfiscate (w : World) : Prop :=
   w.state = some .gone ∨ w.state = some .neverThing ∨ (w.basis = .poca ∧ w.inappropriate)
 
@@ -469,13 +486,16 @@ def Recovery (w : World) : Prop :=
 
 /-- 받은 쪽에게 그 몫이 귀속되었다.
 * 비용으로 쓴 몫도 귀속된다. [법리] 받는 데 지출한 부수적 비용은 빼지 않는다(99도1638, 뇌물 사건).
-* 독자적인 판단으로 쓴 몫도 귀속된다. [법리] (99도963)
+* 독자적인 판단으로 쓴 몫도 귀속된다. [법리] (99도963) 뇌물을 받은 사람이 써 버린 몫도 같다([법리 spent_bribe] 2011도9585).
+* 써 버린 뒤 같은 금액을 돌려준 것은 뇌물 그 자체를 돌려준 것이 아니어서 귀속이 그대로다([법리 returned_equivalent] 69도2461, 98도3584).
+* 공범에게 분배된 몫은 그 공범의 것이다([법리 share_bribe] 93도2056, [법리 share_attorney] 98도4374, [법리 share_poca] 2007도635).
 * 받은 취지에 따라 그대로 건넨 몫은 귀속되지 않는다. [법리] (2002도1283)
-* 그대로 돌려준 뇌물은 받은 쪽에 귀속되지 않는다. [법리] 준 사람으로부터 몰수·추징한다(83도2783).
+* 그대로 돌려준 뇌물은 받은 쪽에 귀속되지 않는다. [법리 returned_same] 준 사람으로부터 몰수·추징한다(83도2783).
   뇌물 사건의 법리다. 변호사법에서는 의뢰인에게 돌려주었어도 추징한다([법리] 87도1051, 원물 반환인지는 구분하지 않았다).
   범죄수익은닉규제법은 정한 것이 없어 `returnedStill`로 받는다.
 * 급여는 직원에게 귀속된 범죄수익이면(`wageIsProceeds`) 직원의 몫이고, 단순한 비용이면 주범의 몫에서 빼지 않는다.
-* 피고인을 거치지 않고 제3자가 직접 받은 몫은 귀속되지 않는다. [법리] (98도4313) -/
+* 피고인을 거치지 않고 제3자가 직접 받은 몫은, 피고인이 나중에 그 제3자로부터 건네받아 보유한 때(`laterHeld`)가 아니면
+  귀속되지 않는다. [법리 never_received] (98도4313) -/
 def TakerKeeps (w : World) : Prop :=
   match w.flow with
   | some .toDefendant => True
@@ -487,7 +507,7 @@ def TakerKeeps (w : World) : Prop :=
   | some .toAccomplice => False
   | some .passedAsIntended => False
   | some .returnedSame => w.basis = .attorney116 ∨ (w.basis = .poca ∧ w.returnedStill)
-  | some .neverReceived => False
+  | some .neverReceived => w.laterHeld = some true
   | none => False
 
 /-- 피고인이 스스로 취득한 몫이다. 취득한 뒤 쓰거나, 취득하는 데 비용을 들였거나, 처분한 뒤 같은 금액을 돌려주었어도 같다. -/
@@ -528,10 +548,11 @@ def Net (w : World) (t x : Won) : Prop :=
   (∃ p, w.passed = some p ∧ x = t - p) ∨ (w.passed = none ∧ w.nothingPassed ∧ x = t)
 
 /-- 이 피고인으로부터 추징할 금액이 `a`다. `total`에서 받은 취지에 따라 건넨 금액을 빼고 나눈다.
-* 징벌적 추징은 나누지 않고 가액 전부를 각자에게서 추징한다. [법리] (2006도9314) 그 법리는 마약류의 가액에 관한
+* 징벌적 추징은 나누지 않고 가액 전부를 각자에게서 추징한다. [법리 punitive_drug] (2006도9314) 그 법리는 마약류의 가액에 관한
   것이라, 공범이 나눈 수익금 전액을 추징하려면 `proceedsWhole`을 받는다. 그 판단이 아니고 피고인의 몫이 밝혀졌으면 그 몫이다
   (수익금을 나눈 사건을 정면으로 다룬 판결은 찾지 못한 해석이다). 몫을 모르는 수익금의 금액은 정하지 않았다(한계).
-* 이익을 빼앗는 추징은 혼자 받았으면 전부, 나누었으면 분배받은 금액이다. [법리] (93도2056)
+* 이익을 빼앗는 추징은 혼자 받았으면 전부, 나누었으면 분배받은 금액이다. [법리 share_bribe] (형법 제134조: 93도2056),
+  [법리 share_attorney] (변호사법: 98도4374), [법리 share_poca] (범죄수익은닉규제법: 2007도635)
 * [법리] 각자의 몫을 알 수 없으면 똑같이 나눈다(73도1963, 2007도170). 원 미만은 버린다. -/
 def DueAmount (w : World) (a : Won) : Prop :=
   ∃ t, w.total = some t ∧
@@ -557,16 +578,19 @@ theorem not_right_of_mismatch (w : World) (h : ¬ AmountMatches w) : ¬ AmountRi
 /-! ## 가액 산정의 시점 -/
 
 /-- 가액을 옳은 시점으로 매겼다.
-[법리] 추징은 몰수에 갈음하므로 범인이 그 물건을 가지고 있다가 몰수의 선고를 받았더라면 잃었을 이득, 곧
-재판 선고시의 가격이 기준이다(91도352). [법리] 선고일에 가까운 날의 가격(환율)도 된다(91도352, 2020도2883). [법리] 이미 처분했고 처분가액을 정확히 알 수 없으면 가장 낮은 때의
+[법리 value_at_ruling] 추징은 몰수에 갈음하므로 범인이 그 물건을 가지고 있다가 몰수의 선고를 받았더라면 잃었을 이득, 곧
+재판 선고시의 가격이 기준이다(91도352). [법리 value_near_ruling] 선고일에 가까운 날의 가격(환율)도 된다(91도352, 2020도2883).
+뒤의 판결은 "다른 특별한 사정이 없는 한"이라는 말을 붙였다(2008도6944, 2020도2883). 그 사정은 `timeSpecial`로 드러내고, 그런 사정이
+있는 사건에서는 쓴 시점이 옳은지를 판단(`specialTimeFits`)으로 받는다. [법리 value_lowest] 이미 처분했고 처분가액을 정확히 알 수 없으면 가장 낮은 때의
 시가로 해도 된다(2003도4293). -/
 def TimeRight (w : World) : Prop :=
-  w.valuedAt = some .ruling ∨ w.valuedAt = some .nearRuling ∨ w.valuedAt = some .lowestUnknownSale ∨
-  (w.valuedAt = some .salePrice ∧ w.salePriceFits)
+  (¬ w.timeSpecial ∧ (w.valuedAt = some .ruling ∨ w.valuedAt = some .nearRuling)) ∨
+  w.valuedAt = some .lowestUnknownSale ∨ (w.valuedAt = some .salePrice ∧ w.salePriceFits) ∨
+  (w.timeSpecial ∧ w.specialTimeFits)
 
 /-! ## 선고유예 -/
 
-/-- 몰수·추징의 선고를 유예할 수 있다. [법리] 부가형이므로 주형의 선고를 유예할 때에만 함께 유예할 수 있다(78도3098).
+/-- 몰수·추징의 선고를 유예할 수 있다. [법리 suspend_with_main] 부가형이므로 주형의 선고를 유예할 때에만 함께 유예할 수 있다(78도3098).
 형법 제59조 제2항. -/
 def SuspensionOk (w : World) : Prop := w.mainSuspended = some true
 
@@ -664,6 +688,8 @@ def World.base : World where
   state := none
   side := none
   flow := none
+  laterHeld := none
+  tradableToken := none
   handled := none
   sameItemAgain := none
   quantifiable := none
@@ -685,6 +711,9 @@ def World.base : World where
   returnedStill := False
   inappropriate := False
   standaloneFits := False
+  mensoSpecial := False
+  timeSpecial := False
+  specialTimeFits := False
   section4Proviso := False
   salePriceFits := False
   nothingPassed := False
@@ -790,7 +819,13 @@ example : Confiscable (intangible (some .virtual) True) := by
   simp [Confiscable, intangible, World.base, InForce, ObjectOk, PocaObject, PocaProperty, MajorCrime, OwnerOk, NexusOk,
     VictimBar, SpecialExcludes]
 example : ¬ Confiscable (intangible (some .virtual) False) := by
-  simp [Confiscable, intangible, ObjectOk, PocaObject, PocaProperty]
+  simp [Confiscable, intangible, World.base, ObjectOk, PocaObject, PocaProperty]
+/-- 전자적으로 이전·저장·거래할 수 있는 가상자산은 재산적 가치 판단 없이 든다. 그 성질은 가상자산에만 쓴다. -/
+example : Confiscable { intangible (some .virtual) False with tradableToken := some true } := by
+  simp [Confiscable, intangible, World.base, InForce, ObjectOk, PocaObject, PocaProperty, MajorCrime, OwnerOk, NexusOk,
+    VictimBar, SpecialExcludes]
+example : ¬ Confiscable { intangible (some .benefit) False with tradableToken := some true } := by
+  simp [Confiscable, intangible, World.base, ObjectOk, PocaObject, PocaProperty]
 example : ¬ Confiscable (intangible none True) := by
   simp [Confiscable, intangible, ObjectOk, PocaObject, PocaProperty]
 

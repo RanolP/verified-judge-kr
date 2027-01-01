@@ -230,19 +230,24 @@
      "name": "a1",
      "src": "s12",
      "quote": "최초 세무조사에서 획득한 자료만에 의하여 원고가 분양대행수수료를 과다계상한 혐의",
-     "prop": "w.materialOnlyPrior"
+     "prop": "w.materialOnlyPrior",
+     "disputed": true
     }
    ],
    "goal": "ReauditDefect w",
    "doctrines_used": [
-    "prior_material"
+    "prior_material",
+    "reaudit_void"
    ],
    "status": "proved",
    "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inl hf.f3⟩, ?_, ?_⟩, Or.inl hf.f4, hf.f5⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· exact Or.inl ⟨20032, by rw [hf.f6]; exact hf.f7, by rw [hf.f6]; exact hf.f8⟩\n· rintro ⟨l, hl, g, hg, he⟩\n  rw [hf.f9] at hl\n  cases hl\n  simp at hg\n  subst hg\n  exact he.2 ha.a1",
    "model": "dispTax := .vat\nauditStart := some 20060904\npriorCollected := some true\npriorFormalAudit := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.vat, 20032)]\nlaterScope := [(.vat, 20032)]\nreauditRaised := some [.clearMaterial]\nmaterialOnlyPrior := True",
    "same_case_doctrine": [
     "prior_material"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

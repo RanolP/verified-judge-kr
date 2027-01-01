@@ -111,7 +111,10 @@
     "exempted_part_gone"
    ],
    "goal": "¬ LaterCutReaches w",
-   "proof": "intro h\nhave := h.2\nrw [hf.f1] at this\ncases this"
+   "proof": "intro h\nhave := h.2\nrw [hf.f1] at this\ncases this",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

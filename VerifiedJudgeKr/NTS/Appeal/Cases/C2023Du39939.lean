@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 전심 요건의 흠 또는 기간 도과로 부적법하다
 [s12] 원문: "주위적 청구 부분은 달리 행정소송법 제20조 제1항 단서에 규정된 특별한 사정이 있음을 인정할 자료가 없으므로, 제소기간의 경과로 부적법하다"
+
+이 판결이 스스로 세운 법리로 증명함: service_known
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 소를 2020. 7. 29. 제기한 사실" -/
   f1 : w.suitFiled = some 20200729
@@ -33,17 +35,26 @@ structure Findings (w : World) : Prop where
   f3 : (w.claim .review).made = false
   /-- [s11] 원문: "위 각 징수(부과)처분과 각 독촉처분에 대해서는 심판청구 등의 임의적 전심절차를 거치지 않은 사실" -/
   f4 : (w.claim .tribunal).made = false
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "심판청구 등의 임의적 전심절차를 거치지 않은 사실" -/
-  a1 : Optional w
   /-- [s11] 원문: "위 각 징수(부과)처분과 각 독촉처분의 처분서 송달일부터는 90일이 경과한 후에 제기된 사실" -/
-  a2 : ∃ b, DispNoticed w b ∧ ¬ HsaWithin w b 20200729
+  f5 : ∃ b, w.dispNotice = some b ∧ toDays b + 90 < toDays 20200729
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.holidays = none
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  obtain ⟨b, hb, hl⟩ := ha.a2
-  exact unlawful_of_suitLate w (Or.inr ⟨ha.a1, 20200729, .filed _ hf.f1, .known b hf.f2 hf.f4 (Or.inr hb) hl⟩)
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  obtain ⟨b, hb, hlt⟩ := hf.f5
+  cases ht : w.tax with
+  | national => exact unlawful_of_notExhausted w (notExhausted_of_none w ht hf.f3 hf.f4)
+  | localTax =>
+    refine unlawful_of_suitLate w (Or.inr ⟨⟨ht, 20200729, hf.f1, by decide, by decide⟩, 20200729, .filed _ hf.f1,
+      .known b hf.f2 hf.f4 (Or.inr hb) ?_⟩)
+    intro h
+    have hd : toDays 20200729 = toDays 20200728 + 1 := by decide
+    have ho : isOff 20080321 false w.hol (toDays 20200728) = false := by
+      simp only [World.hol, hf.f6]
+      decide
+    have hr := rollEnd_le_of_open _ (toDays b + 90) (toDays 20200728) (by omega) ho
+    simp only [HsaWithin, onTime, decide_eq_true_eq] at h
+    omega
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +65,8 @@ def model : World :=
     dispNotice := some 20191209
     suitFiled := some 20200729 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨rfl, 20200729, rfl, by decide, by decide⟩, ⟨20191209, Or.inl rfl, ?_⟩⟩⟩
-  simp only [HsaWithin, World.hol, model, World.base]
-  decide
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, ⟨20191209, rfl, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

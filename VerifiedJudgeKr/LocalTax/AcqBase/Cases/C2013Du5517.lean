@@ -20,10 +20,12 @@ namespace I1
 ## 쟁점 2013두5517-1 — 보정용
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 적법하다
-[s19] 원문: "특정차입금이 실제로 건설자금에 사용되기 전까지 발생한 이자를 취득세의 과세표준에 산입할 건설자금이자에서 제외하여야 한다는 원고의 상고이유 제1, 2점 및 특정차입금의 일시예금에서 생기는 이자수익을 특정차입금에 대한 이자에서 차감하는 방법으로 취득세의 과세표준에 산입할 건설자금이자를 산정할 것이 아니라는 피고의 상고이유 제2점은 모두 받아들일 수 없다"
+[s19] 원문: "특정차입금이 실제로 건설자금에 사용되기 전까지 발생한 이자를 취득세의 과세표준에 산입할 건설자금이자에서 제외하여야 한다는 원고의 상고이유 제1, 2점"
+
+이 판결이 스스로 세운 법리로 증명함: preuse_interest
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것) 제111조 제7항" -/
   f1 : w.lawBefore = some 9924
@@ -35,16 +37,16 @@ structure Findings (w : World) : Prop where
   f4 : w.costInBase = some true
   /-- [s25] 원문: "이 사건 골프장의 취득일인 2007. 9. 6." -/
   f5 : w.acqDate = 20070906
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "이 사건 골프장을 건설할 목적으로 550억 원(이하 ‘이 사건 특정차입금’이라 한다)을 차입하여" -/
-  a1 : w.loanForAcq
+  f6 : w.loanUse = some .direct
+  /-- [s15] 원문: "2006. 1. 24.부터 2007. 9. 6.까지 이 사건 특정차입금에 대한 이자로 합계 6,887,924,599원을 지출하였고" -/
+  f7 : w.costBeforeAcq = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostGrounded w := by
-  refine ⟨hf.f4, .named, ?_⟩
-  simp only [CostGroundMet, NamedIn, hf.f3]
-  exact ⟨by simp [decOn, hf.f2], ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : CostLawful w := by
+  refine costLawful_of_in w .named hf.f4 hf.f7 ?_ ?_
+  · simp only [CostGroundMet, NamedIn, hf.f3]
+    exact ⟨by simp [decOn, hf.f2], by simp [LoanForAcq, hf.f6]⟩
+  · simp [NamedOut, hf.f3, decOn, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +58,11 @@ def model : World :=
     costKind := some .constructionInterest
     costInBase := some true
     acqDate := 20070906
-    loanForAcq := True }
+    loanUse := some .direct
+    costBeforeAcq := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

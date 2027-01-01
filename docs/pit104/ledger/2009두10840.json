@@ -129,7 +129,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "혼인하여 1세대 3주택자가 된 지 10개월여 만에 이 사건 주택을 양도하였는바, 이와 같이 혼인으로 일시적으로 3주택자가 된 경우",
-     "prop": "w.marriageTransient"
+     "prop": "w.marriageTransient",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -139,10 +140,13 @@
    "status": "proved",
    "proof": "rw [excepted_multiHouse hf.f1]\nrefine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, 3, 20050204, 20051213, hf.f4, hf.f2, hf.f3, by decide, ?_, ?_, ha.a1⟩)))\n· simp [hf.f5]\n· simp [hf.f5]",
    "model": "applied := .multiHouse 3\nmarriageDate := some 20050204\ntransferDate := some 20051213\nhouses := some 3\nspouseAtMarriage := 1\nmarriageTransient := True",
-   "note": "처분은 원고가 3주택 중과세율로 신고한 뒤 낸 감액경정청구를 거부한 것이다. 원심 인정사실(s7)은 대법원이 그대로 전제로 삼아 법리만 달리 보았다(s10 ③). f4(양도 당시 3주택)는 혼인으로 3주택자가 된 뒤 10개월여 만에 양도했다는 구절에서 옮겼다(그 사이 주택 수가 바뀌었다는 말은 없다). f5는 혼인 당시 배우자의 주택 수다. '일시적'인지는 판단 전제(a1)로 받았다.",
+   "note": "처분은 원고가 3주택 중과세율로 신고한 뒤 낸 감액경정청구를 거부한 것이다. 원심 인정사실(s7)은 대법원이 그대로 전제로 삼아 법리만 달리 보았다(s10 ③). f4(양도 당시 3주택)는 혼인으로 3주택자가 된 뒤 10개월여 만에 양도했다는 구절에서 옮겼다(그 사이 주택 수가 바뀌었다는 말은 없다). f5는 혼인 당시 배우자의 주택 수다. '일시적'인지는 판단 전제(a1)로 받았다. [2027-01 점검] 혼인으로 3주택이 된 상태가 일시적이라는 평가(a1)는 다툰 점이다. 규칙은 혼인 전 주택 수와 날짜로 혼인 때문에 3주택이 되었는지를 따로 따진다.",
    "same_case_doctrine": [
     "marriage_transient"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

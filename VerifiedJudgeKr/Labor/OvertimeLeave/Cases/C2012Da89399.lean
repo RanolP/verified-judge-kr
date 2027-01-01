@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s98] 원문: "정기적·일률적으로 지급되는 고정적인 임금인 통상임금에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: fixity_2013, prorata_fixed, regular_any_interval
+이 판결이 스스로 세운 법리로 증명함: prorata_fixed, regular_any_interval
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/

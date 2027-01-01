@@ -149,7 +149,7 @@
      "name": "f1",
      "src": "s10",
      "quote": "1984, 1985 사업연도의 이 사건 과세처분의 익금에서 공제를 구할 수 없다",
-     "prop": "w.yName = some 1984"
+     "prop": "∃ n, w.yName = some n ∧ 1984 ≤ n ∧ n ≤ 1985"
     }
    ],
    "assessments": [],
@@ -163,11 +163,15 @@
     "quote": "익금에서 공제를 구할 수 없다는 원심의 판단도 정당"
    },
    "goal": "w.errorName = some 1983 → Outside w",
-   "proof": "exact fun h => Or.inr (.priorError _ _ h hf.f1 (by decide))",
+   "proof": "intro h\nobtain ⟨n, hn, h1, _⟩ := hf.f1\nexact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1))",
    "doctrines_used": [
     "priorError"
    ],
-   "note": "1983 사업연도에 초과계상이 있었다는 것은 법원의 가정(\"있다고 하더라도\", s10)이라 사실로 받지 않고 목표의 조건으로 두었다. 1985 사업연도도 같다."
+   "note": "1983 사업연도에 초과계상이 있었다는 것은 법원의 가정(\"있다고 하더라도\", s10)이라 사실로 받지 않고 목표의 조건으로 두었다. 1984·1985 두 사업연도를 함께 말한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 판단 자체가 \"1983사업연도 귀속분 … 초과계상된 금액이 있다고 하더라도\"라는 가정 아래 1984·1985 사업연도의 익금에서 공제할 수 없다는 것이다."
+   }
   }
  ]
 }

@@ -333,7 +333,7 @@
    "old_note": "제1형 점포는 원고 제출 장부·증빙서류의 기재가 허위여서 경정사유에 해당하고, 이 경우 토지 공급가액과 건물가액은 시행령 제48조의2 제3항의 적용대상이 된다고 하여, 과세시가표준액에 의한 안분계산을 정당하다고 본 원심을 지지하였다(원고 나머지 상고 기각). 감정평가나 금액은 판결문에 없다.",
    "court_conclusion": "methodOk",
    "doctrines_used": [
-    "separateRecord"
+    "falseRecord"
    ],
    "conclusion": {
     "src": "s37",
@@ -358,16 +358,21 @@
      "name": "a1",
      "src": "s36",
      "quote": "원고제출의 장부 기타 증빙서류는 그 기재가 허위라고 아니할 수 없으니",
-     "prop": "w.recordShownFalse"
+     "prop": "w.recordShownFalse ∧ w.recordedPriceIsActual = some false",
+     "disputed": true
     }
    ],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, ha.a1] <;> omega",
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2, ha.a1]",
    "goal": "MethodAllowed w",
-   "model": "setting := .landWithBuilding\nbasis := .apportionByStandardValue\nrecordShownFalse := True",
+   "model": "setting := .landWithBuilding\nbasis := .apportionByStandardValue\nrecordShownFalse := True\nrecordedPriceIsActual := some false",
    "same_case_doctrine": [
-    "separateRecord"
-   ]
+    "falseRecord"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(제1형 점포)에 관한 s37의 결론은 과세시가표준액으로 안분계산한 조치가 정당하다는 것뿐이다. 세액의 당부는 말하지 않는다."
+   }
   },
   {
    "id": "89누169-3",
@@ -406,17 +411,22 @@
     {
      "name": "a1",
      "src": "s38",
-     "quote": "오히려 피고는 그 기재의 분양가액을 실지거래가액으로 그대로 인정하면서",
-     "prop": "¬ w.recordShownFalse"
+     "quote": "달리 그 기재가 허위라고 인정할 만한 아무런 자료가 없을",
+     "prop": "¬ w.recordShownFalse",
+     "disputed": true,
+     "note": "대법원이 기록에 비추어 스스로 한 판단이다(s40의 \"허위 또는 누락이 있다고 인정되지 아니하여\")."
     }
    ],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega",
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2, hf.f3, ha.a1]",
    "goal": "¬ MethodAllowed w",
    "model": "setting := .landWithBuilding\nbasis := .apportionByStandardValue\nrecordedSeparately := some true",
    "same_case_doctrine": [
     "separateRecord"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "89누169-4",

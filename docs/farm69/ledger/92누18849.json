@@ -132,7 +132,7 @@
    "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
-    "contract_date",
+    "contract_date_cit",
     "farm_taxable"
    ],
    "status": "proved",
@@ -140,9 +140,12 @@
    "model": "basis := .cit59\nspells := [{ tiller := .owner, start := 19270704, stop := 19850726 }]\ntilledAtContract := some true",
    "note": "양도일(잔대금 청산일)과 계약 뒤 대지화된 사실은 이 판결문에 날짜가 없어 옮기지 않았다. \"양도할 때\"를 계약 체결 당시로 보는 법리(contract_date)와 농작물 재배 토지는 농지세 부과대상이라는 법리(farm_taxable)는 이 판결이 세운 것이다. 제1토지(제17호 고유목적 사용) 쟁점은 이 영역 밖이다.",
    "same_case_doctrine": [
-    "contract_date",
+    "contract_date_cit",
     "farm_taxable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

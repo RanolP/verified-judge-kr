@@ -24,7 +24,7 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s34] 원문: "법리를 오해함으로써 판결에 영향을 미친 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: rescission
+이 판결이 스스로 세운 법리로 증명함: cancelYearScope, presaleNoPractice, rescission
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -43,9 +43,10 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 아파트 등의 분양계약은" -/
   f6 : w.cancelContract = some .presale
 
-theorem holding (w : World) (hf : Findings w) : StruckX w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialReason → StruckX w := by
+  intro hx
   obtain ⟨d, hd⟩ := hf.f3
-  exact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩)⟩
+  exact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩ hx)⟩
 
 #assert_no_extra_axioms holding
 

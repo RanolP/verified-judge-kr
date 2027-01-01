@@ -365,7 +365,10 @@
    "note": "결론 구절은 원심 판단을 소개한 문장이다. 대법원이 \"같은 취지에서\"라고 하고 s55에서 잘못이 없다고 했다.",
    "same_case_doctrine": [
     "corp_rep"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2019두57831-2",
@@ -427,7 +430,10 @@
    ],
    "goal": "NoDiscretion w",
    "proof": "exact Or.inr (⟨⟨_, hf.f1.1⟩, hf.f1.2, ⟨_, hf.f5, by decide⟩, Or.inl hf.f2, _, hf.f4, _, hf.f3, by decide⟩)",
-   "note": "선택재량이 없다는 결론만 증명했다."
+   "note": "선택재량이 없다는 결론만 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

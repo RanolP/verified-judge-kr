@@ -479,17 +479,26 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "night_surcharge_only"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "model": "atNight := some true\nnightHours := some 117\nhourlyWage100 := some 82",
-   "same_case_doctrine": [
-    "night_surcharge_only"
-   ],
+   "same_case_doctrine": [],
    "goal": "NightSurcharge w 4797",
    "proof": "refine ⟨hf.f1, 117, 82, hf.f2, hf.f3, by decide⟩",
-   "note": "원심(70나2264)의 야간근로시간 117시간과 시급 0.82불에 구 근로기준법 제46조의 100분의 50을 적용해 가산금 47.97불을 끌어냈다. 지급 의무 자체(NightPremium, 상시 근로자 수)는 다투지 않았고 증명하지 않았다."
+   "note": "원심(70나2264)의 야간근로시간 117시간과 시급 0.82불에 구 근로기준법 제46조의 100분의 50을 적용해 가산금 47.97불을 끌어냈다. 계산식은 원심 a42와 같다. 지급 의무 자체(NightPremium, 상시 근로자 수)는 다투지 않았고 증명하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 상고이유는 계산착오이고 결론(s13)은 야간근로수당 47.97불이 기본임금을 뺀 가산금만의 산정액으로 맞다는 것뿐이다. 제11조의 적용 범위는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제46조",
+      "quote": "야간근로(下午 10時부터 上午 6時까지 사이의 勤勞)또는 휴일근로에 대하여는 통상임금의 100분의 50이상을 가산하여 지급하여야 한다",
+      "file": "kr/근로기준법/법률.md",
+      "promulgation": "791"
+     }
+    ]
+   }
   },
   {
    "id": "71다1713-3",

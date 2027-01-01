@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 제2차 납세의무를 진다
 [s10] 원문: "원고는 그 법이 규정한 법인의 경영을 사실상 지배하는 자에 해당한다는 취지로 판시한 원심의 인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: control_individual
+**미증명** (circular): 다툰 점(원고가 법인의 경영을 사실상 지배하는 자인가)에 대한 판단 "경영에 관여하여 이를 사실상 지배하였으므로"를 그대로 전제로 받아야만 나목의 출자자에 해당한다는 결론이 나온다. 결론 문장도 "법인의 경영을 사실상 지배하는 자에 해당한다"로 같은 말이고, 규칙이 더하는 것은 다투지 않은 적용 조문과 70% 소유뿐이다. 경영에 관여한 구체적 사실은 판결문에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -38,12 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "그가 법인의 경영에 관여하여 이를 사실상 지배하였으므로" -/
   a1 : w.controlsMgmt
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w := by
-  refine .control1994 (by simp [Y1994, hf.f1]) ⟨Or.inl hf.f2, ?_⟩ ha.a1
-  exact majority_of_self w _ hf.f3 rfl rfl (Or.inl ⟨by simp [Thr51, hf.f1], by simp⟩)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

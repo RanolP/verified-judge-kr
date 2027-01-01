@@ -218,15 +218,17 @@
     }
    ],
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))",
    "model": "variesWithActual := some true\nlowerRuling := some 20061110\nparallel := some false",
    "doctrines_used": [
     "varies_actual",
-    "fixity_2013",
     "old_until_2024"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006다81974-3",
@@ -264,14 +266,16 @@
    "model": "variesWithActual := some true\nlowerRuling := some 20061110\nparallel := some false",
    "doctrines_used": [
     "varies_actual",
-    "fixity_2013",
     "old_until_2024"
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))",
    "note": "월차수당은 statutoryAllowance의 정의가 드는 법정수당에 없어 그 필드로 옮기지 않았다. 월차휴가일에 실제로 근로했는지에 따라 지급 여부가 달라진다는 구절로 고정성이 없음을 보인다. 대법원의 이유와 같다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

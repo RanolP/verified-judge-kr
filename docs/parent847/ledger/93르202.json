@@ -258,7 +258,11 @@
    "model": "suit := some .deFactoMarriage,\ndefendant := some .prosecutor,\neventOn := some 19920527",
    "same_case_doctrine": [],
    "goal": "ProsecutorProper w",
-   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 검사에게 피고적격이 없다는 항변이고(s23) 결론은 검사가 피고적격을 가진다는 것뿐이다(s26). 확인의 이익은 앞에서 따로 판단했다(s16-s21)."
+   }
   }
  ]
 }

@@ -135,18 +135,16 @@
      "disputed": true
     }
    ],
-   "goal": "¬ Liable39 w",
-   "doctrines_used": [
-    "register_proof"
-   ],
-   "status": "proved",
-   "note": "원심 인정을 대법원이 같은 문장에서 수긍했다(\"원심의 위 사실인정과 판단은 정당하고\"). 납세의무 성립 당시의 등재라는 점이 구절에 있다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다. [2027-01] 등재 경위(누가 출자했는지, 원고가 알았는지)를 말하는 사실이 없어 다툰 판단 a1을 그대로 전제로 받는다. 규칙이 하는 일은 명의만으로는 과점주주로 세지 않는다는 한 걸음뿐이다. 원심 판결문은 원문 저장소에 없다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
+   "doctrines_used": [],
+   "status": "unproved",
+   "note": "원심 인정을 대법원이 같은 문장에서 수긍했다(\"원심의 위 사실인정과 판단은 정당하고\"). 납세의무 성립 당시의 등재라는 점이 구절에 있다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(원고가 그 회사의 주주인가)에 대한 판단 \"실제로는 그 회사의 주주가 아니라고 인정\"를 그대로 전제로 받아야만 제2차 납세의무가 없다는 결론이 나온다. 그 말이 이미 과점주주가 아니라는 말이라 규칙이 하는 일이 없다. 누가 출자했는지, 원고가 알았는지 같은 등재 경위를 말하는 사실이 판결문에 없고 원심 판결문은 원문 저장소에 없다."
   }
  ]
 }

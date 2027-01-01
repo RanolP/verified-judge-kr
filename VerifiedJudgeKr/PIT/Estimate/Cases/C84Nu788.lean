@@ -34,13 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고가 원고에게 그 제시자료의 부당성을 지적하고 새로운 자료의 제시를 요구한 사실이 있음에 대한 아무런 주장 입증이 없을" -/
   f3 : w.noDefectPointedOut = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "총수입금액을 쉽게 산출할 수 있다" -/
-  a1 : w.futilityNotShown
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ProcedureSkipped w := by
-  exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : (¬ w.futilityClear → ProcedureSkipped w) := by
+  intro h
+  exact ⟨hf.f1, hf.f2, Or.inl hf.f3, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +45,10 @@ def model : World :=
   { World.base with
     estimated := true
     submittedForReview := true
-    noDefectPointedOut := true
-    futilityNotShown := True }
+    noDefectPointedOut := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

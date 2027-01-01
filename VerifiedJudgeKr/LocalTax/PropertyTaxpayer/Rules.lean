@@ -38,7 +38,7 @@ inductive Holding
   | builtAsOwner
   /-- 공유수면 매립으로 원시취득하는 토지의 매립자. -/
   | reclaimer
-  /-- 조성이 끝난 매립지를 사업시행자·매립면허취득자로서 보유한다. -/
+  /-- 조성이 끝난 매립지를 사업시행자·매립면허취득자로서, 또는 사업시행자인 지방자치단체에서 인수받아 자기 명의로 보유한다. -/
   | completedReclamation
   /-- 신탁을 원인으로 수탁자가 되어 자기 명의로 보유한다(위탁자가 아니다). -/
   | trustee
@@ -78,7 +78,7 @@ structure World where
   trustRegistered : Option Bool
   /-- 납세의무자로 지목된 사람 명의의 소유권보존·이전등기가 마쳐져 있다. -/
   titleRegistered : Option Bool
-  /-- 납세의무자로 지목된 사람이 그 건물을 원시취득하였다. -/
+  /-- 납세의무자로 지목된 사람이 자기 비용으로 그 건물을 완공하였다. -/
   builtByHolder : Option Bool
   /-- 지역·직장주택조합이 조합원이 낸 금전으로 매수해 신탁등기한 재산이다. -/
   unionMemberMoney : Option Bool
@@ -102,11 +102,15 @@ structure World where
   uses : Option Bool
   /-- 환지예정지 지정의 효력이 발생한 날. -/
   replotEffectiveDate : Option Date := none
+  /-- 매매(분양)대금 가운데 융자금으로 치르기로 한 부분이 대금(잔금)의 일부라고 약정했다. -/
+  loanPartOfPrice : Option Bool := none
+  /-- 그 융자금 부분이 지급되기 시작한 날(그 전에는 지급되지 않았다). -/
+  loanPartPaidFrom : Option Date := none
+  /-- 매립 준공인가에서 이 토지가 국가에 귀속되는 토지와 구분되어 매립면허취득자(사업시행자)에게 귀속되는 토지로 정해졌다. -/
+  awardedToLicensee : Option Bool := none
+  /-- 보유하는 동안 남에게 빌려주거나 경작하게 하고 사용료를 받았다. -/
+  leasedOut : Option Bool := none
   -- 평가적 원시 술어
-  /-- 분양받은 사람이 과세기준일 현재 잔금을 다 치렀다. -/
-  buyerPaidInFull : Prop
-  /-- 매립지가 국가에 귀속되는 농업생산기반시설 등이다. -/
-  publicFacility : Prop
   /-- 주택조합이 조합원용 주택을 사실상 소유한다고 볼 특별한 사정. -/
   unionSpecialCircumstance : Prop
   /-- [평가] 1964. 1. 1.~1966. 8. 2.의 가옥 조항 "공공단체의 재산을 매수한 자"(제1514호)에 대금 완납 전의
@@ -123,27 +127,39 @@ def TrusteePeriod (d : Date) : Prop := 20140101 ≤ d ∧ d < 20210101
 inductive ActualOwner (w : World) : Prop
   /-- 사서 대금을 치르고 등기한 사람. -/
   | purchased (h : w.holding = some .purchasedRegistered)
-  /-- [법리 cancel_relative] 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않으므로 수익자가 그대로 소유자다. -/
+  /-- [법리 cancel_relative] 사해행위취소·말소 판결은 채무자에게 권리를 돌려주지 않으므로 수익자가 그대로 소유자다
+  (98두11458 s14, 2015다217980). -/
   | revoked (h : w.holding = some .purchasedThenRevoked)
   /-- [법리 acquisition_time] 시행령 제73조 제1항: 유상승계취득은 잔금지급일. -/
   | paidBuyer (h : w.holding = some .paidBuyer) (d : Date) (hp : w.balancePaidDate = some d) (hd : d ≤ w.taxDate)
   | built (h : w.holding = some .builtAsOwner)
-  /-- [법리 acquisition_time] 시행령 제73조 제10항 단서: 준공 전 사용허가일이 취득일. -/
+  /-- [법리 acquisition_time] 사실상 소유자가 되는 때는 취득세의 취득 시기를 준용한다(94누13831). 시행령 제73조 제10항 단서:
+  매립으로 원시취득하는 토지는 준공 전 사용허가일이 취득일이다. -/
   | reclaimed (h : w.holding = some .reclaimer) (d : Date) (hp : w.usePermitDate = some d) (hd : d ≤ w.taxDate)
-  /-- [법리 reclaimed_land_owner] -/
-  | completedReclamation (h : w.holding = some .completedReclamation) (hn : ¬ w.publicFacility)
-  /-- [법리 trust_vests_in_trustee] 신탁등기가 없거나 위탁자 특칙 전(1994년 전)이면 수탁자가 소유자다.
-  법리는 수탁자 앞으로 소유권이전등기를 마친 경우를 말하므로 등기를 요구한다. 수탁자가 건물을 원시취득한 경우는
-  등기 없이도 든다(2004두8767이 수긍한 원심의 원시취득 판단). -/
+  /-- [법리 reclaimed_land_owner] 한국농어촌공사(옛 농어촌진흥공사)가 매립지의 소유권을 취득했으면 국고로 사업비를 대고 국가가
+  감독하더라도 소유권은 공사에 있다(98두17623, 2023두37315). 소유권 취득은 공유수면 관리 및 매립에 관한 법률 제46조 제1항에 따라
+  준공인가에서 면허취득자에게 귀속되는 토지로 정해진 것으로 본다. 98두17623이 공사가 경작료를 받은 것을 함께 들었으므로
+  사용료를 받은 토지로 좁혔다. -/
+  | completedReclamation (h : w.holding = some .completedReclamation) (ha : w.awardedToLicensee = some true)
+      (hl : w.leasedOut = some true)
+  /-- [법리 trust_vests_in_trustee] 수탁자 앞으로 소유권등기를 마치면 대내외적으로 수탁자가 소유자다.
+  [법리 trust_registered_only] 신탁등기가 없으면 위탁자 특칙이 적용되지 않는다. 1994년 전에는 특칙이 없었다. -/
   | trustee (h : w.holding = some .trustee)
       (ht : w.trustRegistered = some false ∨ w.taxDate < 19940101)
-      (hr : w.titleRegistered = some true ∨ w.builtByHolder = some true)
-  /-- 소유권이 등기로 돌아왔다. -/
+      (hr : w.titleRegistered = some true)
+  /-- [법리 original_builder] 자기 비용으로 건물을 지은 사람은 등기 없이도 그 소유권을 원시취득한다(89다카18884, 91다34790). 지은 사람이
+  수탁자여도 같다. [법리 trust_registered_only] 신탁등기가 없으면 위탁자 특칙이 적용되지 않는다. -/
+  | trusteeBuilt (h : w.holding = some .trustee)
+      (ht : w.trustRegistered = some false ∨ w.taxDate < 19940101)
+      (hb : w.builtByHolder = some true)
+  /-- 신탁이 끝나 소유권이 등기로 돌아온 사람은 지방세법 제107조 제1항의 "재산을 사실상 소유하고 있는 자"다. -/
   | reRegistered (h : w.holding = some .reRegisteredAfterTrust)
-  /-- [법리 hyanggyo_property] -/
+  /-- [법리 hyanggyo_property] 97누4203 -/
   | hyanggyo (h : w.holding = some .hyanggyoFoundation)
-  /-- [법리 paid_means_transfer] 잔금을 다 받기 전의 매도인. -/
-  | unpaidSeller (h : w.holding = some .seller) (hn : ¬ w.buyerPaidInFull)
+  /-- [법리 paid_means_transfer] 잔금을 다 받기 전의 매도인(93누22043, 98두11458). 대금의 일부인 융자금 부분이 과세기준일 뒤에야
+  지급되기 시작했으면 과세기준일에는 잔금이 다 지급되지 않은 것이다. 매수인이 먼저 입주했는지는 묻지 않는다. -/
+  | unpaidSeller (h : w.holding = some .seller) (hp : w.loanPartOfPrice = some true) (d : Date)
+      (hd : w.loanPartPaidFrom = some d) (ht : w.taxDate < d)
   /-- [법리 union_not_owner] 조합원용 주택의 조합은 특별한 사정이 있어야 소유자다. -/
   | union (h : w.holding = some .unionForMemberUnits) (hs : w.unionSpecialCircumstance)
   /-- [법리 replot_prior_owner] 환지예정지 지정의 효력이 발생하면 종전 토지 소유자가 환지예정지를 사실상 소유한다
@@ -153,7 +169,7 @@ inductive ActualOwner (w : World) : Prop
       (hd : d ≤ w.taxDate)
 
 /-- 과세대장과 무관하게 사실상 소유만으로 납세의무가 생기는 갈래. 1987년 전 재산세는 대장에 오른 재산이어야 한다
-(구 제182조 각호 단서는 대장 등재자의 권리 변동만 말한다). -/
+(제3878호로 고치기 전의 구 지방세법 제182조 제1호·제2호는 "과세대장에 등재된 소유자"에게 부과한다고 했고, 각호 단서는 대장 등재자의 권리 변동만 말한다). -/
 def ActualRoute (w : World) : Prop :=
   (19870101 ≤ w.taxDate ∨ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧ ActualOwner w
 
@@ -164,7 +180,7 @@ def LedgerTaxable (w : World) : Prop :=
     (w.trustRegistered = some false ∨ w.taxDate < 19940101) ∧ (∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate) ∧
     (w.taxDate < 19900101 ∨ w.kind = some .structure_)
 
-/-- 신탁등기된 재산의 위탁자(구 제182조 ⑤, 제234조의9 ② 5호, 제183조 ② 5호, 제107조 ② 5호).
+/-- 신탁등기된 재산의 위탁자(구 지방세법 제182조 ⑤, 제234조의9 ② 5호, 제183조 ② 5호, 제107조 ② 5호).
 2013. 1. 1.(법 제11617호)부터 주택조합이 조합원 금전으로 매수해 신탁등기한 재산은 조합이 납세의무자이므로 뺀다.
 [법리 trust_registered_only] 신탁계약의 특약은 묻지 않는다[법리 covenant_irrelevant]. -/
 def TrusterLiable (w : World) : Prop :=
@@ -200,10 +216,15 @@ def OperatorLiable (w : World) : Prop :=
 def TemporaryManager (w : World) : Prop := w.holding = some .reservedLandOperator
 
 /-- 사용자 납세의무. 토지는 1968. 1. 1.부터(1967. 11. 29. 개정), 건축물은 1977. 1. 1.부터(제2945호).
-[법리 temporary_manager_not_user] 재산을 일시 관리하는 자는 여기의 '사용자'가 아니다(2014두2980 s24, 93누2094). -/
+[법리 temporary_manager_not_user] 재산을 일시 관리하는 자는 여기의 '사용자'가 아니다(2014두2980 s24, 93누2094).
+소유권의 귀속이 분명하지 않을 때만 있는 의무이므로, 국가·지방자치단체에서 사서 대금을 다 치르지 않은 사람(`installmentBuyer`)에게는 없다
+(소유자는 매도인으로 분명하다). 1987년 전에는 사용자를 과세대장에 "등재된 소유자"로 본 것이므로(구 제182조 제1호·제2호의 괄호)
+재산이 과세대장에 올라 있어야 한다. -/
 def UserLiable (w : World) : Prop :=
   w.ownerUnascertainable = some true ∧ w.uses = some true ∧ 19680101 ≤ w.taxDate ∧
-    (19770101 ≤ w.taxDate ∨ w.kind = some .land) ∧ ¬ TemporaryManager w
+    (19770101 ≤ w.taxDate ∨ w.kind = some .land) ∧ ¬ TemporaryManager w ∧
+    w.holding ≠ some .installmentBuyer ∧
+    (19870101 ≤ w.taxDate ∨ ∃ d, w.ledgerFirstEntry = some d ∧ d ≤ w.taxDate)
 
 def Liable (w : World) : Prop :=
   ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
@@ -226,12 +247,11 @@ def World.base : World where
   useFree := none
   ownerUnascertainable := none
   uses := none
-  buyerPaidInFull := False
-  publicFacility := False
   unionSpecialCircumstance := False
   earlyBuyerClause := False
 
-/-- [법리 installment_use] 연부 매수인은 대금 완납 전에는 사실상 소유자가 아니다(해당 관계에 소유자 갈래를 두지 않는다). -/
+/-- [법리 paid_means_transfer] 연부 매수인은 대금을 다 치르기 전에는 사실상 소유자가 아니다(93누22043, 98두11458, 2013두15675 s9.
+해당 관계에 소유자 갈래를 두지 않는다). -/
 theorem not_owner_of_installmentBuyer (w : World) (h : w.holding = some .installmentBuyer) : ¬ ActualOwner w := by
   intro o; cases o <;> simp_all
 
@@ -244,6 +264,6 @@ theorem not_owner_of_reservedLandOperator (w : World) (h : w.holding = some .res
 납세의무도 지지 않는다. 1997. 10. 1.부터의 시행자 과세(`OperatorLiable`)는 따로 본다. -/
 theorem not_user_of_reservedLandOperator (w : World) (h : w.holding = some .reservedLandOperator) :
     ¬ UserLiable w :=
-  fun hu => hu.2.2.2.2 h
+  fun hu => hu.2.2.2.2.1 h
 
 end VJK.LocalTax.PropertyTaxpayer

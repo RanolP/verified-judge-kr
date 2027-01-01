@@ -49,8 +49,8 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.d
   intro a hm
   simp at hm
   rcases hm with rfl | rfl
-  · exact ⟨hf.f2, ha.a2⟩
-  · exact ⟨hf.f3, ha.a1⟩
+  · exact ⟨hf.f2, Or.inl ha.a2⟩
+  · exact ⟨hf.f3, Or.inl ha.a1⟩
 
 #assert_no_extra_axioms partial_holding
 

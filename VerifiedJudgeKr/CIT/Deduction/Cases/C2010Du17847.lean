@@ -25,15 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: goods_payable
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 토지 등에 신축한 상가건물의 분양수익" -/
+  /-- [s10] 원문: "이 사건 토지의 매매대금 121억 원을 이 사건 토지 등에 신축한 상가건물의 분양수익에 대한 손금으로 계상하였으나" -/
   f1 : w.goodsPurchase = true
-  /-- [s13] 원문: "원고가 매입채무로 부담하는 것" -/
-  f2 : w.owes = some true
+  /-- [s10] 원문: "잔금 102억 5,000만 원 중 102억 원만을 지급하고 나머지 5,000만 원을 지급하지 아니한 사실" -/
+  f2 : w.unpaidPrice = true
+  /-- [s13] 원문: "이 사건 분양수익이 익금에 산입된 2002 사업연도" -/
+  f3 : w.revenueYear = some 2002
+  /-- [s10] 원문: "원고는 2002 사업연도 법인세를 신고하면서 이 사건 토지의 매매대금 121억 원을" -/
+  f4 : w.claimYear = some 2002
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .goodsPayable hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : w.specialCircumstance ≠ some true → Deductible w := by
+  intro hs
+  exact .goodsPayable 2002 hf.f1 hf.f2 hf.f3 hf.f4 hs
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +46,12 @@ theorem holding (w : World) (hf : Findings w) : Deductible w := by
 def model : World :=
   { World.base with
     goodsPurchase := true
-    owes := some true }
+    unpaidPrice := true
+    revenueYear := some 2002
+    claimYear := some 2002 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

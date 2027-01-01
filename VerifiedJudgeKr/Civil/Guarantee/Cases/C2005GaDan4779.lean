@@ -23,7 +23,7 @@ namespace I1
 [s32] 원문: "부종성의 법리상 주채무의 감축으로 인하여 연대보증채무의 범위도 그와 동일하게 감축된다 할 것이고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고들은 연대하여 피고에게 5,000만 원 및 이에 대한 지연손해금을 지급하라" -/
   f1 : 50000000 ≤ w.burden
@@ -31,9 +31,14 @@ structure Findings (w : World) : Prop where
   f2 : w.principal = 48500000
   /-- [s22] 원문: "강제조정결정(이하 ‘이 사건 강제조정결정’이라고만 한다)을 하였고, 그 결정은 그 무렵 확정되었다" -/
   f3 : w.cut ≠ .plan ∧ w.cut ≠ .reorgPlan
+  /-- [s17] 원문: "같은 법원으로부터 2002. 10. 2. “원고들은 연대하여" -/
+  f4 : w.guarantorJudgedOn = some 20021002
+  /-- [s20] 원문: "2003. 12. 3. “1. 원고 전순화는 피고에게" -/
+  f5 : w.cutOn = some 20031203
 
-theorem holding (w : World) (hf : Findings w) : Reduced w := by
-  refine Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, ?_⟩)
+theorem holding (w : World) (hf : Findings w) : w.fullPromise ≠ some true → Reduced w ∧ CutAfterJudgment w := by
+  intro hp
+  refine ⟨Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, ?_, Or.inr hp⟩), 20021002, 20031203, hf.f4, hf.f5, by decide⟩
   have h1 := hf.f1
   have h2 := hf.f2
   exact Int.lt_of_lt_of_le (by rw [h2]; decide) h1
@@ -45,10 +50,12 @@ def model : World :=
   { World.base with
     burden := 50000000
     principal := 48500000
-    cut := .agreement }
+    cut := .agreement
+    guarantorJudgedOn := some 20021002
+    cutOn := some 20031203 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

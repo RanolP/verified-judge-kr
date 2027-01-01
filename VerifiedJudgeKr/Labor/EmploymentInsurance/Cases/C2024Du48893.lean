@@ -36,14 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s36] 원문: "계획된 휴직기간 중 원고의 지시에 따라 근로를 제공함으로써 실제로 휴직한 기간이 연속하여 1개월 이상이 되지 않았음" -/
   f4 : w.reqFact = some .leaveUnderMonth
   /-- [s12] 원문: "원고는 위 계획대로 대상 근로자 전원에게 휴직을 시행하였음을 이유로 피고에게 각 고용유지조치기간에 대한 고용유지지원금을 신청하였다" -/
-  f5 : w.act = some .falseEntry
+  f5 : w.act = some .claimedFullLeave
   /-- [s29] 원문: "위 근로자들에 대한 고용유지지원금 전액을 부정수급으로 보아 반환을 명하고" -/
   f6 : ∃ g, w.ordered = some g ∧ w.grossPaid = some g
 
 theorem holding (w : World) (hf : Findings w) : Ground w := by
   obtain ⟨g, h1, h2⟩ := hf.f6
   simp only [Ground, hf.f2]
-  refine ⟨⟨by simp [Addressee, hf.f3], by simp [Unqualified, hf.f4, hf.f1], Or.inl hf.f5⟩, g, g, h1, ?_, Int.le_refl g⟩
+  refine ⟨⟨by simp [Addressee, hf.f3], by simp [Unqualified, hf.f4, hf.f1], Or.inr (Or.inr ⟨hf.f5, hf.f4⟩)⟩, g, g, h1, ?_, Int.le_refl g⟩
   simp only [RefundCap, hf.f1, hf.f4]
   exact h2
 
@@ -54,7 +54,7 @@ def model : World :=
   { World.base with
     recipient := some .self
     reqFact := some .leaveUnderMonth
-    act := some .falseEntry
+    act := some .claimedFullLeave
     ordered := some 1
     grossPaid := some 1 }
 

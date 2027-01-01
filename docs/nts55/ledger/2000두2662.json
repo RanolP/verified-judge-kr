@@ -139,15 +139,20 @@
    "assessments": [],
    "goal": "Lawful w",
    "doctrines_used": [
-    "local_optional"
+    "local_optional",
+    "objection_only"
    ],
    "status": "proved",
    "proof": "have ho : Optional w := ⟨hf.f1, 19980825, hf.f5, by decide, by decide⟩\nrefine lawful_intro w (exhaustOk_of_optional w ho) (Or.inr ⟨ho, 19980825, .filed _ hf.f6 hf.f5, ?_⟩)\nexact .decision .objection 19980704 19980506 hf.f2 (fun h => nomatch h) (noticed_self w hf.f4)\n  (hsaWithin_of_le w _ _ (by decide)) hf.f3 (by decide)",
    "model": "tax := .localTax\nclaim := fun s => match s with\n  | .objection => { made := true, filed := some 19980506, notice := some 19980704 }\n  | _ => {}\nsuitFiled := some 19980825",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
-    "local_optional"
-   ]
+    "local_optional",
+    "objection_only"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

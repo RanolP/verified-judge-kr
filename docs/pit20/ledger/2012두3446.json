@@ -115,7 +115,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "재산권에 관한 계약 위배 등과는 관계가 없는 분쟁 과정에서 성립한 이 사건 소송상 화해",
-     "prop": "¬ w.rootedInPropertyContract"
+     "prop": "¬ w.rootedInPropertyContract",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -127,7 +128,11 @@
    "proof": "intro h\nrcases h.2.1 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1.1) (by decide)\n· exact ha.a1 h1.2",
    "same_case_doctrine": [
     "litigation_settlement"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "판단한 것은 제21조 제1항 제10호의 위약금·배상금에 해당하지 않는다는 것뿐이다(s11).",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

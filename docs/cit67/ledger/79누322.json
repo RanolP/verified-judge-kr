@@ -106,17 +106,20 @@
     }
    ],
    "assessments": [],
-   "goal": "Excluded w",
+   "goal": "¬ Upheld w",
    "doctrines_used": [
-    "nominal_representative"
+    "suspended_representative"
    ],
    "status": "proved",
-   "proof": "exact Or.inr hf.f1",
+   "proof": "exact fun h => h.2 (Or.inl (Or.inr hf.f1))",
    "model": "suspended := some true",
    "same_case_doctrine": [
-    "nominal_representative"
+    "suspended_representative"
    ],
-   "note": "(전제 대조) f1 인용을 상고이유 주장 절(s11)에서 원심 판단 문장(s10)으로 바꿨다."
+   "note": "f1은 원심 판시(s10) 속의 구절이다. 이 판결에는 정지 사실을 따로 인정한 문장이 없다. 정지된 대표자에 관한 법리는 이 판결에만 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

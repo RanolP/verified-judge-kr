@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s24] 원문: "위법하다고 본 부분은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: postEvent
+이 판결이 스스로 세운 법리로 증명함: priceCut
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,12 +36,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을 뿐만 아니라, 용역계약의 내용과 수수료 감액의 경위 등에 비추어 감액에 사업상 정당한 사유도 있다고 인정" -/
-  a1 : w.unrealized
+  /-- [s22] 원문: "감액에 사업상 정당한 사유도 있다고 인정" -/
+  a1 : w.priceCutJustified
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.specialReason → StruckX w := by
+  intro hx
   obtain ⟨c, hc⟩ := hf.f2
-  exact Or.inl ⟨hf.f1, Or.inr ⟨⟨c, hc, ha.a1⟩, Or.inl (by simp [hf.f3])⟩⟩
+  exact Or.inl ⟨hf.f1, Or.inr (.priceCut c hf.f3 hc ha.a1 hx)⟩
 
 #assert_no_extra_axioms holding
 

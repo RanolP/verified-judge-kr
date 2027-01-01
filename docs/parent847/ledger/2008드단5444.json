@@ -660,7 +660,10 @@
    "proof": "exact Or.inl ⟨Or.inr (Or.inl hf.f1), hf.f2⟩",
    "model": "suit := some .nonParentage\ndefendant := some .livingParty",
    "note": "부모로 적힌 두 사람은 1995. 6. 30.과 1997. 12. 30. 사망했고(s34, s35) 자인 피고가 살아 있어 피고가 되었다. 법원은 87므7을 들어 기간의 제한이 없다고 했다. 피고의 다른 주장(양친자관계, 추인, 신의칙)은 이 쟁점이 아니다. s93은 법령 인용 끝과 그 적용이 이어진 문장이라 판단으로 분류했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

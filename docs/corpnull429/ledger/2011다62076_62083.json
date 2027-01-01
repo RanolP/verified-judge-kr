@@ -233,7 +233,19 @@
    "goal": "¬ HoldsShares w",
    "proof": "rintro ⟨_, h⟩\nrevert h\nrintro (⟨h, _⟩ | ⟨_, h⟩)\n· rw [hf.f1] at h; cases h\n· rw [hf.f2] at h; cases h",
    "note": "이 쟁점의 세계는 주식병합(1987. 1. 11.경) 전의 상태다. 재발행 주권은 병합 뒤인 1987. 8.경에 교부되었고 그때는 이미 실효되어 병합 전의 교부가 되지 않는다. 대법원이 원심의 이 부분 판단을 정당하다고 스스로 확정해 말했다. 병합 뒤의 취득은 다음 쟁점이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제336조 제1항",
+      "quote": "주식의 양도에 있어서는 주권을 교부하여야 한다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "3724"
+     }
+    ]
+   }
   },
   {
    "id": "2011다62076_62083-2",

@@ -123,12 +123,16 @@
     "quote": "원심의 이러한 판단은 앞서 본 규정과 법리에 따른 것으로서 정당하고"
    },
    "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f3, InterestSource]\nexact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩",
-   "note": "차용한 진로홍콩이 별개의 외국법인(자회사)이라는 사실에 s9의 법리를 적용했다. 원천 해당만 다룬다.",
+   "goal": "¬ Shielded w → ProperTaxpayer w → Taxable w",
+   "proof": "intro hs hp\nrefine ⟨?_, hs, hp⟩\nsimp only [Source, hf.f3, InterestSource]\nexact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩",
+   "note": "차용한 진로홍콩이 별개의 외국법인(자회사)이고 지급자가 내국법인이라는 사실에 s9의 법리를 적용했다.",
    "same_case_doctrine": [
     "subsidiary_not_branch"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s11·s12의 결론은 국내원천 이자소득이어서 처분이 적법하다는 것이다. 조약의 적용과 납세의무자는 주장도 판단도 없다(s8-s12가 판단의 전부다).",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

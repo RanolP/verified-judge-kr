@@ -43,9 +43,11 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
   a4 : w.ownerState = some .us ∨ w.ownerState = some .other
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  rcases ha.a4 with h | h <;> simp [h]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w ∧ ProperTaxpayer w := by
+  refine ⟨not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_), ?_⟩
+  · rcases ha.a4 with h | h <;> simp [h]
+  · simp only [ProperTaxpayer, hf.f3]
+    exact ⟨ha.a1, ha.a2, ha.a3⟩
 
 #assert_no_extra_axioms holding
 
@@ -74,7 +76,7 @@ namespace I2
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s54] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이"
 
-이 판결이 스스로 세운 법리로 증명함: substance
+이 판결이 스스로 세운 법리로 증명함: substance, transparent_resident
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/

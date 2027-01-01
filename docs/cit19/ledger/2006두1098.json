@@ -486,31 +486,41 @@
      "src": "s36",
      "quote": "1995 사업연도 당시에",
      "prop": "w.oldLaw = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
+     "src": "s34",
+     "quote": "1995. 1.경 채무자인 연방여행사 주식회사(이하 ‘연방여행사’라 한다)는 부도가 나고",
+     "prop": "w.debtorClosedYear = some 1995",
+     "note": "그때 대표이사도 잠적해 사실상 폐업했고 자산이 없었다(s35)"
+    },
+    {
+     "name": "f7",
      "src": "s36",
-     "quote": "1995 사업연도 당시에 이미 연방여행사의 사업폐지로 인하여 그 회수가 객관적으로 불가능하였다고",
-     "prop": "w.fixedThisYear",
-     "note": "피고가 다툰 귀속시기의 판단(s37에서 수긍)"
+     "quote": "대손금으로 계상하여 손금처리한 1995 사업연도",
+     "prop": "w.claimYear = some 1995"
     }
    ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s36",
     "quote": "따라서 원고의 이 사건 채권은 1995 사업연도의 대손금에 해당한다고 할 것이다"
    },
    "doctrines_used": [
-    "closed_debtor"
+    "closed_debtor",
+    "loss_recorded"
    ],
    "goal": "Deductible w",
-   "proof": "exact .closedDebtor (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f3 hf.f4 ha.a1\n",
-   "model": "writeOff := true\ndebtorClosed := true\ndebtorNoAssets := true\nnoRecoveryFromSeizure := true\nfixedThisYear := True\noldLaw := true",
+   "proof": "exact .closedDebtor (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f4 ⟨hf.f3, 1995, hf.f6, hf.f7⟩\n",
+   "model": "writeOff := true\ndebtorClosed := true\ndebtorNoAssets := true\nnoRecoveryFromSeizure := true\noldLaw := true\ndebtorClosedYear := some 1995\nclaimYear := some 1995",
    "same_case_doctrine": [
     "closed_debtor"
-   ]
+   ],
+   "note": "피고가 다툰 귀속시기는 폐업·무자산의 때(1995. 1.경, s34~s36)와 손금처리한 사업연도에서 끌어낸다. 사업연도를 역년으로 보았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

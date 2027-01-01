@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 가중처벌 조항에 해당한다
 [s50] 원문: "① 2003. 9.경 차명주식 증여에 따른 증여세의 포탈로 인한 구 특가법 위반(조세)죄"
+
+이 판결이 스스로 세운 법리로 증명함: tax_no_deduction
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
@@ -64,19 +66,12 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
   have key : yearSum 2003 w.acts = some 1380924480 := by
-    have g0 := hf.f3
-    have g1 := hf.f4
-    have g2 := hf.f5
-    have hl := hf.f6
+    obtain ⟨x, y, z, hl, g0, g1, g2⟩ := acts_gains_three _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6
     have hp := hf.f7
-    revert g0 g1 g2 hl hp
-    generalize w.acts = l
-    intro g0 g1 g2 hl hp
-    match l, hl with
-    | [x, y, z], _ =>
-      simp at g0 g1 g2 hp
-      obtain ⟨⟨d1, p1, y1⟩, ⟨d2, p2, y2⟩, ⟨d3, p3, y3⟩⟩ := hp
-      simp [yearSum, p1, p2, p3, TaxPeriod.due, y1, y2, y3, g0, g1, g2, Gain.value]
+    rw [hl] at hp ⊢
+    simp at hp
+    obtain ⟨⟨d1, p1, y1⟩, ⟨d2, p2, y2⟩, ⟨d3, p3, y3⟩⟩ := hp
+    simp [yearSum, p1, p2, p3, TaxPeriod.due, y1, y2, y3, g0, g1, g2, Gain.value]
   obtain ⟨e, hee, he⟩ := hf.f10
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1380924480, ⟨1, 500000000, 2, 5⟩, ⟨hf.f8, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
@@ -125,18 +120,22 @@ namespace I2
 
 법원의 결론: 가중처벌 조항에 해당하지 않는다
 [s52] 원문: "그 포탈세액이 5억 원 미만이어서 구 특가법 제8조 제1항으로 처벌할 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: gift_filing_term, gift_tax_rate, unfiled_completion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s52] 원문: "구 특가법 제8조 제1항" -/
   f1 : w.law = .tax
   /-- [s52] 원문: "유상증자에 따른 증여세 포탈의 공소사실" -/
   f2 : w.base = some .taxEvasion
-  /-- [s52] 원문: "그 포탈세액이 5억 원 미만이어서" -/
-  f3 : ∃ g p, w.acts = [⟨.cash g, .self, none, none, p⟩] ∧ 0 < g ∧ g < 500000000
-  /-- [s52] 원문: "포탈범행의 기수시기가 속하는 연도가 2004년으로서" -/
-  f4 : ∀ x ∈ w.acts, ∃ t, x.period = some (.on t) ∧ Date.year t = 2004
+  /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a267] 원문: "50,000,000원(= 5,000원 × 10,000주)"
+  상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
+  f3 : (w.acts[0]?).map (·.gain) = some (.giftTax 50000000)
+  /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a268] 원문: "74,000,000원(= 5,000원 × 14,800주)"
+  상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
+  f4 : (w.acts[1]?).map (·.gain) = some (.giftTax 74000000)
   /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a269] 원문: "그로부터 계산한 증여세액 합계액이"
   상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
   f5 : w.exhaustive = true
@@ -149,21 +148,30 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a199] 원문: "14의 대리인으로서"
   상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
   f9 : w.outsider = some false
+  /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a269] 원문: "58,150,000원(= 5,000원 × 11,630주)"
+  상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
+  f10 : (w.acts[2]?).map (·.gain) = some (.giftTax 58150000)
+  /-- [원심 서울고등법원 2010-08-06 선고 2010노565 · a525] 원문: "12 3인에게 물려주기로 하였는데"
+  상급심이 수긍함: [s53] "원심의 조치는 정당하고" -/
+  f11 : w.acts.length = 3
+  /-- [s52] 원문: "2003. 12. 26. 자 유상증자에 따른 증여세 포탈의 공소사실" -/
+  f12 : ∀ x ∈ w.acts, x.period = some (.giftUnfiled 2003 12 26)
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  obtain ⟨g, p, hacts, hg0, hg⟩ := hf.f3
+  have key : yearSum 2004 w.acts = some 18215000 := by
+    obtain ⟨x, y, z, hl, g0, g1, g2⟩ := acts_gains_three _ _ _ _ hf.f3 hf.f4 hf.f10 hf.f11
+    have hp := hf.f12
+    rw [hl] at hp ⊢
+    simp at hp
+    obtain ⟨p1, p2, p3⟩ := hp
+    simp only [yearSum, p1, p2, p3, g0, g1, g2, Gain.value]
+    decide
   obtain ⟨e, hee, he⟩ := hf.f7
-  have hp := hf.f4
-  rw [hacts] at hp
-  simp at hp
-  obtain ⟨t, rfl, ht⟩ := hp
-  refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inl ⟨g, ⟨hf.f5, ?_⟩, ?_⟩⟩
+  refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inl ⟨18215000, ⟨hf.f5, ?_⟩, ?_⟩⟩
   · simp only [hf.f1]
-    refine ⟨by simp [hf.f9], 2004, hf.f6, ?_, hg0⟩
-    rw [hacts]
-    simp [yearSum, TaxPeriod.due, ht, Gain.value]
+    exact ⟨by simp [hf.f9], 2004, hf.f6, key, by decide⟩
   · simp only [Applies, hf.f1, hee, hf.f8]
-    suffices big : ∀ e : Nat, e / 10000 = 2004 → e ≤ 20100806 ∧ none = lightest .tax e 20100806 g from big e he
+    suffices big : ∀ e : Nat, e / 10000 = 2004 → e ≤ 20100806 ∧ none = lightest .tax e 20100806 18215000 from big e he
     clear he hee e
     intro e he
     have l0 : (19660326 : Nat) ≤ e := by omega
@@ -174,11 +182,8 @@ theorem holding (w : World) (hf : Findings w) : Excluded w := by
     have m2 : ¬ e < (19901231 : Nat) := by omega
     have l3 : ¬ (20060330 : Nat) ≤ e := by omega
     have m3 : e < (20060330 : Nat) := by omega
-    have h9 : ¬ (500000000 : Int) ≤ g := Int.not_le.mpr hg
-    have h10 : ¬ (1000000000 : Int) ≤ g := fun h => h9 (Int.le_trans (by decide) h)
     refine ⟨by omega, ?_⟩
-    by_cases h : (200000000 : Int) ≤ g <;>
-      simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, *]
+    simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, *]
 
 #assert_no_extra_axioms holding
 
@@ -187,15 +192,15 @@ def model : World :=
   { World.base0 with
     law := .tax
     base := some .taxEvasion
-    acts := [⟨.cash 30000000, .self, none, none, some (.on 20040327)⟩]
+    acts := [⟨.giftTax 50000000, .self, none, none, some (.giftUnfiled 2003 12 26)⟩, ⟨.giftTax 74000000, .self, none, none, some (.giftUnfiled 2003 12 26)⟩, ⟨.giftTax 58150000, .self, none, none, some (.giftUnfiled 2003 12 26)⟩]
     exhaustive := true
     year := some 2004
-    endedOn := some 20040327
-    lowerOn := some 20100806
-    outsider := some false }
+    outsider := some false
+    endedOn := some 20040326
+    lowerOn := some 20100806 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0, Date.year]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0, Date.year]
 
 #assert_no_extra_axioms consistent
 
@@ -250,19 +255,12 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
   have key : yearSum 2007 w.acts = some 5626270683 := by
-    have g0 := hf.f3
-    have g1 := hf.f4
-    have g2 := hf.f5
-    have hl := hf.f6
+    obtain ⟨x, y, z, hl, g0, g1, g2⟩ := acts_gains_three _ _ _ _ hf.f3 hf.f4 hf.f5 hf.f6
     have hp := hf.f7
-    revert g0 g1 g2 hl hp
-    generalize w.acts = l
-    intro g0 g1 g2 hl hp
-    match l, hl with
-    | [x, y, z], _ =>
-      simp at g0 g1 g2 hp
-      obtain ⟨p1, p2, p3⟩ := hp
-      simp [yearSum, p1, p2, p3, TaxPeriod.due, Date.year, g0, g1, g2, Gain.value]
+    rw [hl] at hp ⊢
+    simp at hp
+    obtain ⟨p1, p2, p3⟩ := hp
+    simp [yearSum, p1, p2, p3, TaxPeriod.due, Date.year, g0, g1, g2, Gain.value]
   refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5626270683, ⟨1, 1000000000, 2, 5⟩, ⟨hf.f8, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨by simp [hf.f12], 2007, hf.f9, key, by decide⟩

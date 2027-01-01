@@ -32,13 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1987.8.18. 양도한 사실" -/
   f2 : w.transferDate = some 19870818
   /-- [s8] 원문: "위 원고가 위 부동산을 농지로 자경하였음을 인정할 만한 증거가 없으므로" -/
-  f3 : w.spells = []
+  f3 : ∀ s, s ∈ w.spells → s.tiller = .unknown ∨ s.tiller = .other
 
 theorem holding (w : World) (hf : Findings w) : ¬ Requisite w := by
   simp only [Requisite, hf.f1]
   intro h
-  obtain ⟨s, hs, _⟩ := h.2.2.2.2.2.1
-  simp [hf.f3] at hs
+  obtain ⟨s, hs, ⟨ht, _⟩, _⟩ := h.2.2.2.2.2.1
+  rcases hf.f3 s hs with h' | h' <;> rw [h'] at ht <;> exact ht
 
 #assert_no_extra_axioms holding
 

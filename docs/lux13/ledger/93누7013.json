@@ -142,36 +142,39 @@
      "src": "whole",
      "prop": "w.decreeBefore = none",
      "note": "판결문에 '개정되기 전의 것' 표기가 없다. 버전은 취득일(1990. 12. 7.)로 고른다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "종전 토지와 분필 토지는 모두 1구의 주택에 부속된 토지를 이루는 것으로",
-     "prop": "w.landCounts (.m2 6610000)",
-     "note": "값의 출처: .m2 6610000은 661㎡(1/10000㎡ 단위)이고 s7 '주택을 둘러싼 대 661㎡'다."
     },
     {
-     "name": "a2",
+     "name": "f9",
+     "src": "s7",
+     "quote": "주택을 둘러싼 대 661㎡만을 주택부지(종전토지)로 남겨두고",
+     "prop": "(Area.m2 6610000, LandUse.homeSite) ∈ w.landUses"
+    },
+    {
+     "name": "f10",
      "src": "s10",
-     "quote": "종전 토지와 분필 토지는 모두 1구의 주택에 부속된 토지를 이루는 것으로",
-     "prop": "w.landCounts (.m2 11020000)",
-     "note": "값의 출처: .m2 11020000은 1,102㎡이고 s7 '나머지 대 1,102㎡'(분필토지)다."
+     "quote": "분필토지는 위 주택의 정원을 이루던 부분으로서, 분할 후에도 종전 토지와 한 필지의 외관을 가지고 위 소외 1의 관리하에 사실상 종전 토지의 일부로 사용되고",
+     "prop": "(Area.m2 11020000, LandUse.garden) ∈ w.landUses",
+     "note": "\"원심이 인정한 바와 같이\"라며 받아들인 사실이다. 분필토지의 면적 1,102㎡는 s7에 있다."
     }
    ],
+   "assessments": [],
    "goal": "Heavy w",
    "doctrines_used": [
     "site_area",
     "split_acquisition"
    ],
    "status": "proved",
-   "proof": "simp only [Heavy, hf.f3, LuxuryHouse]\nrefine ⟨hf.f2, hf.f4, std85, .v85 ?_, Or.inr (Or.inl ⟨?_, ?_, ?_⟩)⟩\n· simp [DecreeV, inForce, hf.f8, hf.f1]\n· refine Or.inr ⟨[.m2 6610000, .m2 11020000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl\n  · exact ⟨hf.f5, ha.a1⟩\n  · exact ⟨hf.f6, ha.a2⟩\n· simpa [ValueOver, std85, std80, std75] using hf.f7\n· simp [ValueOver, std85, std80, std75]",
-   "model": "date := some 19901207\nground := .house\ndwelling := true\nlandParts := [.m2 6610000, .m2 11020000]\nbldgValue := some 15000001\nlandCounts := fun _ => True",
+   "proof": "simp only [Heavy, hf.f3, LuxuryHouse]\nrefine ⟨hf.f2, hf.f4, std85, .v85 ?_, Or.inr (Or.inl ⟨?_, ?_, ?_⟩)⟩\n· simp [DecreeV, inForce, hf.f8, hf.f1]\n· refine Or.inr ⟨[.m2 6610000, .m2 11020000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl\n  · exact ⟨hf.f5, Or.inr (Or.inl hf.f9)⟩\n  · exact ⟨hf.f6, Or.inr (Or.inr (Or.inl hf.f10))⟩\n· simpa [ValueOver, std85, std80, std75] using hf.f7\n· simp [ValueOver, std85, std80, std75]",
+   "model": "date := some 19901207\nground := .house\ndwelling := true\nlandParts := [.m2 6610000, .m2 11020000]\nbldgValue := some 15000001\nlandUses := [(.m2 6610000, .homeSite), (.m2 11020000, .garden)]",
    "same_case_doctrine": [
     "site_area",
     "split_acquisition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10은 원고들의 취득이 취득세 중과대상이 된다고 했다. 취득세를 중과하지 않는 사유(주거 이외의 용도에 쓸 목적의 승계취득 등)는 주장도 판단도 없다(s7~s10)."
+   },
+   "note": "두 토지가 1구의 주택에 부속된 토지라는 판단을 전제에서 빼고, 정원으로 쓰이던 땅이라는 사실에서 끌어냈다. 주택을 취득하지 않고 대지의 일부만 취득해도 중과한다는 것은 법 제112조 제2항 후단이다."
   }
  ]
 }

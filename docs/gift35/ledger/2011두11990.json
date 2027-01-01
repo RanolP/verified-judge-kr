@@ -117,7 +117,7 @@
     "src": "s15",
     "quote": "이와 다른 전제에서 한 피고의 이 사건 증여세 부과처분은 위법하다고 할 것이다"
    },
-   "note": "법원은 피고가 든 근거(원고가 상대방이 지배하는 법인의 임원)가 서지 않는다는 것만 판단했으므로 약한 목표 GroundsFail로 옮겼다. 양수일은 '2000. 12. 6.경'이라 dealDate로 옮기지 않았다(버전은 시행령 개정 표기로 정해진다).",
+   "note": "법원은 피고가 든 근거(원고가 상대방이 지배하는 법인의 임원)가 서지 않는다는 것만 판단했으므로 그 근거로 한 처분이 위법하다(Unlawful)는 것까지 목표로 했다. 양수일은 '2000. 12. 6.경'이라 dealDate로 옮기지 않았다(버전은 시행령 개정 표기로 정해진다).",
    "findings": [
     {
      "name": "f1",
@@ -153,17 +153,29 @@
     }
    ],
    "assessments": [],
-   "goal": "GroundsFail w",
+   "goal": "Unlawful w",
    "doctrines_used": [
-    "taxpayer_basis"
+    "taxpayer_basis",
+    "burden_on_tax_office"
    ],
    "status": "proved",
-   "proof": "obtain ⟨o, t, h⟩ := hf.f5\nrefine ⟨by simp [h], ?_⟩\nintro g hg\nsimp [h] at hg\nsubst hg\nsimp [GroundRefuted, NewAct, hf.f1, Art19, hf.f3]",
+   "proof": "refine ⟨Or.inr ⟨hf.f1, by simp [Pre2004, hf.f2]⟩, ?_⟩\nobtain ⟨o, t, h⟩ := hf.f5\nrefine ⟨by simp [h], ?_⟩\nintro g hg\nsimp [h] at hg\nsubst hg\nsimp [GroundRefuted, NewAct, hf.f1, Art19, hf.f3]",
    "model": "lawBefore := some 7010\ndecreeBefore := some 17039\nprice := 1000000000\ngrounds := [.reverse (.officerOfInvestee none none)]",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨rfl, rfl⟩, ⟨none, none, rfl⟩⟩",
    "same_case_doctrine": [
     "taxpayer_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 상속세 및 증여세법",
+      "article": "제35조 제1항",
+      "quote": "특수관계에 있는 자로부터 시가보다 낮은 가액으로 재산을 양수하는 경우에는 그 재산의 양수자",
+      "via": "2011두11990 s8"
+     }
+    ]
+   }
   }
  ]
 }

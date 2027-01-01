@@ -310,7 +310,7 @@
    "court_conclusion": "plan_lawful",
    "conclusion": {
     "src": "s31",
-    "quote": "이 사건 처분이 위법하다고 할 수 없다"
+    "quote": "이 사건 처분 이전에 환경영향평가가 이루어지지 않았다고 하더라도 이 사건 처분이 위법하다고 할 수 없다"
    },
    "findings": [
     {
@@ -345,17 +345,31 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "eia_by_plan_scale"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "model": "law := some .land\nplanOn := some 20051125\nplanRoads := some [833, 207]\nplanApproved := some true\nplanNoticed := some true",
-   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. \"위법하지 않다\"는 결론에는 허용 목표가 없다. 도로 신설을 이유로 한 환경영향평가 대상이 아니라는 것만 증명했다(1,040m < 4㎞). 사전환경성검토 협의에 관한 판단(s46, s47)은 규칙에 없다.",
-   "same_case_doctrine": [
-    "eia_by_plan_scale"
-   ],
+   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. 두 사업을 합쳐도 1,040m로 4㎞에 못 미친다는 사실과 별표의 문언에서 끌었다. 사전환경성검토 협의에 관한 판단(s46, s47)은 다른 상고이유이고 여기서 말하지 않는다.",
+   "same_case_doctrine": [],
    "goal": "RoadEiaNotDue w",
-   "proof": "exact ⟨hf.f1, ⟨20051125, hf.f2, by decide⟩, [833, 207], hf.f3, by decide⟩"
+   "proof": "exact ⟨hf.f1, ⟨20051125, hf.f2, by decide⟩, [833, 207], hf.f3, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s31의 결론은 \"환경영향평가가 이루어지지 않았다고 하더라도\" 위법하지 않다는 것이고, 그 이유는 4㎞ 이상의 도로 신설에 해당하지 않는다는 것(s30)뿐이다. 사전환경성검토(s34~s47)는 다른 상고이유다.",
+    "basis_law": [
+     {
+      "law": "환경·교통·재해 등에 관한 영향평가법 시행령",
+      "article": "제2조 제3항 별표 1",
+      "quote": "환경영향평가 대상사업으로 국토계획법에 의하여 4㎞ 이상의 도로를 신설하는 사업 중 일정한 경우를 규정하면서",
+      "via": "2007두19317 s22"
+     },
+     {
+      "law": "환경·교통·재해 등에 관한 영향평가법 시행령",
+      "article": "제2조 제3항 별표 1 비고 제1호",
+      "quote": "‘인가·허가·승인 등을 받고자 하는 사업의 규모’를 말한다고 규정하고 있다.",
+      "via": "2007두19317 s23"
+     }
+    ]
+   }
   }
  ]
 }

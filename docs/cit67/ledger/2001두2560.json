@@ -118,23 +118,30 @@
      "src": "s14",
      "quote": "소외인이 1987. 3. 이래 원고 회사의 대표이사로 근무하여 온",
      "prop": "w.position = some .registeredRep"
-    },
-    {
-     "name": "f2",
-     "src": "s14",
-     "quote": "대표이사인 소외인이 이를 모두 자신의 개인용도에 사용하였다고 진술하고",
-     "prop": "w.gain = some .personalUse"
     }
    ],
-   "assessments": [],
-   "goal": "ActualChargeable w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "위 매출누락금은 모두 사외유출된 것으로서 대표이사인 소외인에게 현실적으로 귀속되었다고 인정",
+     "prop": "w.gain = some .personalUse",
+     "disputed": true
+    }
+   ],
+   "goal": "¬ ActualExempt w → ActualChargeable w",
    "doctrines_used": [
     "actual_attribution"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩",
+   "proof": "exact fun h => ⟨Or.inl hf.f1, Or.inl ha.a1, h⟩",
    "model": "position := some .registeredRep\ngain := some .personalUse",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "개인용도에 썼다는 것은 대표이사의 진술이고(s14), 법원이 인정한 것은 현실귀속이다. 상고이유가 다툰 바로 그 점이라 사실에서 판단 전제로 옮겼다. 규칙이 하는 일은 그 귀속이 근로소득이라는 것뿐이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14·s15의 결론은 누락금이 대표이사에게 현실귀속되었다고 본 근로소득세 부과가 맞다는 것이고 목표도 근로소득으로 과세된다는 것이다. 목표 앞의 가정은 법리의 유보이고, 사업에 썼다는 사정이나 그 밖의 특별한 사정은 이 쟁점에서 주장도 판단도 없다(s14)."
+   }
   }
  ]
 }

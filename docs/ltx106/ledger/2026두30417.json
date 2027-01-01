@@ -246,7 +246,11 @@
    "model": "buyerAcqDate := some 20210510\ntaxDate := 20210601",
    "same_case_doctrine": [
     "supply_by_sale"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s25·s26이 판단한 것은 매수자의 취득일로 기간이 끝나 이 토지가 제102조 제7항 제5호의 분리과세대상이 아니라는 것뿐이다.",
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2026두30417-2",
@@ -275,10 +279,22 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
-   "goal": "¬ PermittedConstruction w",
-   "proof": "intro ⟨⟨p, hp, hle⟩, _⟩\nrw [hf.f1] at hp; injection hp with hp; subst hp\nrw [hf.f2] at hle; exact absurd hle (by decide)",
+   "goal": "¬ w.completed → ¬ BuildingExists w",
+   "proof": "intro hc h\nrcases h with h | ⟨⟨p, hp, hle⟩, _⟩\n· exact hc h\n· rw [hf.f1] at hp; injection hp with hp; subst hp\n  rw [hf.f2] at hle; exact absurd hle (by decide)",
    "model": "permitDate := some 20221102\ntaxDate := 20220601",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "goal_matches": "s35의 결론은 과세기준일에 건축허가가 없어 공장용 건축물의 부속토지가 아니라는 것이다. 그때 완공된 건축물이 있었다는 주장도 판단도 없다(s27-s36). 정당한 사유가 있어도 달리 보지 않는다는 판단(s35)은 규칙에 예외가 없는 것으로 들어 있다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제103조 제1항 제3호",
+      "quote": "건축법에 따른 건축허가를 받거나 건축신고를 한 건축물로서 같은 법에 따른 공사계획을 신고하고 공사에 착수한 건축물",
+      "via": "2026두30417 s30"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

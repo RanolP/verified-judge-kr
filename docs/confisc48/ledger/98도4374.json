@@ -137,15 +137,18 @@
    "assessments": [],
    "goal": "¬ AmountRight w",
    "doctrines_used": [
-    "share_only"
+    "share_attorney"
    ],
    "status": "proved",
    "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "basis := .attorney116\nsplit := some (.known 4236000)\nordered := some 10590000\ntotal := some 10590000",
    "note": "원심이 유지한 추징액을 `ordered`로 두었다. 이 법원은 파기하고 직접 4,236,000원을 추징했다.",
    "same_case_doctrine": [
-    "share_only"
-   ]
+    "share_attorney"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -517,7 +517,19 @@
    "same_case_doctrine": [],
    "same_litigation_doctrine": [
     "ideal_concurrence"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "15716"
+     }
+    ]
+   }
   },
   {
    "id": "2019누53565-2",
@@ -590,7 +602,19 @@
    "note": "이 판결은 제1심의 이유(기속행위라 일탈·남용 주장은 이유 없다, b42·b43)를 그대로 인용했다(s36). 같은 사건의 상고심(2020두32364)이 세운 법리로 증명했으므로 독립한 검증이 아니다.",
    "same_litigation_doctrine": [
     "ideal_concurrence"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "15716"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

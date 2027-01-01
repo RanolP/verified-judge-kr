@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Optional w ∧ (w.claim .objection).made = false ∧ ∃ b, Known w b ∧ SuitDateU w 19990316 ∧ ¬ HsaWithin w b 19990316 := by
   obtain ⟨d, hd, hle⟩ := hf.f5
-  refine ⟨⟨hf.f1, 19990316, hf.f4, by decide, by decide⟩, hf.f2, d, Or.inr (noticed_self w hd), .filed _ hf.f4, ?_⟩
+  refine ⟨⟨hf.f1, 19990316, hf.f4, by decide, by decide⟩, hf.f2, d, Or.inr hd, .filed _ hf.f4, ?_⟩
   apply not_hsaWithin_of_gap
   have h : toDays 19981031 + 96 < toDays 19990316 := by decide
   omega

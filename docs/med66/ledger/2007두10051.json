@@ -236,7 +236,11 @@
     "penal_only"
    ],
    "goal": "¬ DoublePunished w",
-   "proof": "rintro ⟨_, h⟩\nrw [hf.f3] at h\ncases h"
+   "proof": "rintro ⟨_, h⟩\nrw [hf.f3] at h\ncases h",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "거듭 처벌이라는 결론에는 두 제재가 모두 형벌이어야 하고, 다투는 제재는 면허취소처분이다(f3). 그래서 앞의 형사처벌(f2)은 증명에 쓰이지 않는다."
   }
  ]
 }

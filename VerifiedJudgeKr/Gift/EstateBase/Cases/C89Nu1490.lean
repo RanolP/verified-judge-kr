@@ -49,6 +49,8 @@ namespace I2
 
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s20] 원문: "소외 망 이대형의 소외 김영에 대한 15,000,000원 채무중 상속개시 당시 8,000,000원이 남아 있었던 사실이 적법하게 인정되고 그 증거취사과정에 소론과 같은 위법이 없으므로 위 논지는 이유없다"
+
+**미증명** (circular): 법원이 판단한 것은 채무 8,000,000원이 남아 있었다는 사실인정이 적법하다는 것뿐이고(s20), 그 문장을 전제로 받으면 목표(채무 항목 요건)가 그대로 나온다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -57,12 +59,6 @@ structure Findings (w : World) : Prop where
   f1 : w.item = .debt
   /-- [s20] 원문: "소외 김영에 대한 15,000,000원 채무중 상속개시 당시 8,000,000원이 남아 있었던 사실이 적법하게 인정되고" -/
   f2 : w.owed = true
-
-theorem holding (w : World) (hf : Findings w) : ResidentDeduction w := by
-  simp only [ResidentDeduction, hf.f1]
-  exact hf.f2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

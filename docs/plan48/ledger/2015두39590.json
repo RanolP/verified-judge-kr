@@ -247,7 +247,11 @@
     "deemed_status_not_inherited"
    ],
    "goal": "¬ StatusByBasis w",
-   "proof": "rintro ⟨h, _⟩\nrw [hf.f1] at h\ncases h"
+   "proof": "rintro ⟨h, _⟩\nrw [hf.f1] at h\ncases h",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21·s22가 판단한 것은 지구계획 승인에 따른 의제가 부지를 분양받은 자에게 미치거나 승계되는지뿐이다. 건축허가에 따른 의제(s24~s34)는 다른 상고이유다."
+   }
   },
   {
    "id": "2015두39590-2",

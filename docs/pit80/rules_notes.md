@@ -69,3 +69,20 @@ WIP 초안의 `Rules.lean`·`rules.json`은 근거로 쓰지 않고 새로 만�
   되풀이했다. 근거로 든 81누286, 83누163, 83누368도 각 사건의 증거에 대한 판단이다.
 - `ConfirmationAudit`(98두1581-1): 96누14227·92누1438은 구체적인 거래 내용이 든 확인서를 증빙에 갈음하는 자료로 볼 뿐이다. 비율로
   산출한 월별 금액을 확인한 것으로 족하다는 말은 98두1581의 적용(s9)에만 있다.
+
+## 2027-01 강도 점검
+
+바꾼 규칙
+- `ProcedureSkipped`: 예외(94누15202)를 `futilityNotShown`이라는 판단으로 받던 것을 없애고 `¬ futilityClear`로 바꿨다. 목표는 그 가정을 드러낸
+  `¬ w.futilityClear → ProcedureSkipped w`다. 여섯 사건 모두 예외를 주장·판단한 문장이 없다.
+- `Mixed`: "같은 과세목적물"이라는 말을 세목·연도·사업장(`TaxObject`)으로 낮췄다.
+- `EstimateAllowed`를 더했다(장부가 없고 달리 실액을 밝힐 방법도 없다, 97누20304). `NoBooks`만으로 끝나던 두 증명의 목표를 바꿨다.
+- `DocumentsSuffice`(90누4655), `PeerWhenDocumented`(80누29): 증빙이 있다는 것만으로 계산할 수 있다고 정하던 것을 없애고 법원의 판단(`computable`)으로 받는다.
+  `PeerWhenDocumented`에는 조문의 예외(표준율 미결정, 불가항력 멸실)를 넣었다.
+- `CorpFollowsVat`(78누222)의 "미비 또는 허위"와 `PeerUnverified`(83누71)의 증명 부존재는 인정사실에서 판단으로 옮겼다.
+
+사람이 볼 점
+- 절차 사건 여섯 건의 튼튼함은 "예외는 주장도 판단도 없다"는 확인에 기댄다. 예외 법리(1996년)는 이 판결들(1980~1988년)보다 뒤에 나왔다.
+- `UnauthorizedAddition`(2006두11576)은 조문의 계산식만으로 섰다. 법원은 이중 반영, 형평성도 함께 들었다.
+- 누락수입 대응 경비 사건들의 `extraExpenseUnproven`은 증명이 없다는 원심의 사실인정이다.
+- `RateBeyondText`, `IncidentalCostOmitted`, `ResidentialMisclassified`는 다른 근거가 없다(2025두34945는 같은 날 같은 이유의 판결이라 세지 않았다).

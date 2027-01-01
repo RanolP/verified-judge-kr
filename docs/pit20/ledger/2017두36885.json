@@ -225,13 +225,15 @@
      "name": "a1",
      "src": "s15",
      "quote": "그 영리목적성을 부인하기 어렵다",
-     "prop": "w.profitPurpose"
+     "prop": "w.profitPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s13",
      "quote": "계속성과 반복성이 충분히 인정된다",
-     "prop": "w.continuity"
+     "prop": "w.continuity",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -244,7 +246,10 @@
    "note": "판단 전제 두 개는 대법원이 옮기고 정당하다고 한 원심의 판단(s13, s15)이다.",
    "same_case_doctrine": [
     "business_test"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

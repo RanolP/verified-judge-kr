@@ -150,16 +150,22 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "scope_unfixed"
+    "scope_unfixed",
+    "scope_unfixed_reg"
    ],
    "status": "proved",
    "model": "kind := .sale\nreg := some 19871106\nscopeLater := true\nscopeFixed := some false\nbalancePaid := some false",
    "note": "상고이유 1점(감사원 심사청구와 기각간주)은 이 영역 밖이다. 계약일은 '1987.10.경을 전후하여'라고만 적혀 있어 날짜로 옮기지 않았다.",
    "same_case_doctrine": [
-    "scope_unfixed"
+    "scope_unfixed",
+    "scope_unfixed_reg"
    ],
    "goal": "NotArrived w",
-   "proof": "exact ⟨hf.f3, hf.f6, hf.f7, hf.f8, 19871106, hf.f5, newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)⟩"
+   "proof": "exact ⟨hf.f3, hf.f6, hf.f7, hf.f8, 19871106, hf.f5, newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s12는 양도시기가 도래하지 않아 자산의 양도가 있었던 것으로 볼 수 없다는 것이고 목표가 바로 그 명제다."
+   }
   }
  ]
 }

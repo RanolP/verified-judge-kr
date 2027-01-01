@@ -144,7 +144,8 @@
    "old_note": "금전 이외의 대가를 받은 경우이므로 과세표준은 용역의 시가, 즉 공사비 총액이고 그에 포함된 부가가치세도 시가에 포함된다. 다른 회사와 국가 사이의 화해만으로 공사비가 과다책정되었다고 단정할 수 없다고 하여, 공사비 총액을 기초로 한 과세표준 산정을 정당하다고 본 원심을 지지하였다.",
    "court_conclusion": "methodOk",
    "doctrines_used": [
-    "constructionValue"
+    "constructionValue",
+    "reclamationIsSupply"
    ],
    "conclusion": {
     "src": "s21",
@@ -153,9 +154,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "매립지 일부의 소유권을 취득한 것",
-     "prop": "w.setting = .nonMoneyConsideration"
+     "src": "s9",
+     "quote": "3회사가 사업면허를 받아 공동으로 매립공사를 시행한 것으로, 그 공사 준공 후 정리 회사 등 3회사는 각자 자신이 부담하고 정산한 공사비의 비율에 상응하여 이 사건 매립지 일부의 소유권을 각 취득한 사실",
+     "prop": "w.setting = .reclaimedLand",
+     "note": "원심 인정이고 대법원이 s10에서 수긍했다. 매립지 취득이 공사 용역의 대가인지는 상고이유 제3점으로 다투어 전제로 받지 않고 규칙에서 끌어낸다."
     },
     {
      "name": "f2",
@@ -166,10 +168,25 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [MethodAllowed, NonMoneyMethod, hf.f1, hf.f2]",
    "goal": "MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .constructionCostOfSupplied",
-   "same_case_doctrine": []
+   "model": "setting := .reclaimedLand\nbasis := .constructionCostOfSupplied",
+   "same_case_doctrine": [
+    "reclamationIsSupply"
+   ],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제13조 제1항 제2호",
+      "quote": "금전 이외의 대가를 받는 경우에는 자기가 공급한 재화 또는 용역의 시가",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5032"
+     }
+    ],
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s21)은 공사비 총액이 과다책정되었다고 단정하기 어렵다는 판단까지 담는다. 증명은 공사비 총액을 기초로 삼는 방법이 허용된다는 데까지다."
   }
  ]
 }

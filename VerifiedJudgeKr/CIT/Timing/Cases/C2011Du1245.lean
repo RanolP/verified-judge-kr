@@ -23,15 +23,17 @@ namespace I2
 [s20] 원문: "원심의 판단에 상고이유의 주장과 같이 매매대금의 익금 귀속"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "용도변경이 성사될 경우에는 당초 약정한 1,460억 6,500만 원을 기준으로 매매대금 액수를 사후정산하여 확정하기" -/
   f1 : w.item = .asset
   /-- [s18] 원문: "2004. 12. 28. 이 사건 부지에 대한 용도변경이 사실상 불가능한 상황으로 일단락된 이상" -/
   f2 : w.conditionMet = some false
+  /-- [s18] 원문: "용도변경이 성사될 경우에 지급받을 수 있는 나머지 매매대금" -/
+  f3 : w.contingent = true
 
 theorem holding (w : World) (hf : Findings w) : Outside w := by
-  exact Or.inr (.conditionPending (.inl hf.f1) hf.f2)
+  exact Or.inr (.conditionPending (.inl hf.f1) hf.f3 hf.f2)
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : Outside w := by
 def model : World :=
   { World.base with
     item := .asset
-    conditionMet := some false }
+    conditionMet := some false
+    contingent := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

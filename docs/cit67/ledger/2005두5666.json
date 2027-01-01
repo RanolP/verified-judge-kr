@@ -206,25 +206,40 @@
     },
     {
      "name": "f2",
-     "src": "s26",
-     "quote": "근로의 제공이나 다른 대가 없이 사실상 취득하였다",
-     "prop": "w.gain = some .freeAsset"
-    },
-    {
-     "name": "f3",
      "src": "s17",
      "quote": "상여로 소득처분",
      "prop": "w.disposed = some .bonus"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s26",
+     "quote": "근로의 제공이나 다른 대가 없이 사실상 취득하였다고 판단한 것은 정당하고",
+     "prop": "w.gain = some .freeAsset",
+     "disputed": true
+    }
+   ],
    "goal": "Chargeable w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, Insider, hf.f1, hf.f2]\n· simp [Insider, hf.f1]\n· simp [Received, hf.f2]",
+   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f2, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, Insider, hf.f1, ha.a1]\n· simp [Insider, hf.f1]\n· simp [Received, ha.a1]",
    "model": "position := some .officer\ngain := some .freeAsset\ndisposed := some .bonus",
-   "note": "f2는 법원이 '판단'으로 쓴 취득 사실이다. 피고 상고이유가 아니라 원고 상고이유에 대한 판단.",
-   "same_case_doctrine": []
+   "note": "대가 없는 취득은 원고의 상고이유가 다툰 바로 그 점이라 사실에서 판단 전제로 옮겼다. 규칙이 하는 일은 임원이 대가 없이 가져간 것을 상여로 본다는 조문 적용뿐이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s26이 판단한 것은 원고가 임야를 대가 없이 사실상 취득했다는 것뿐이고, 목표는 그 취득에 터 잡은 상여처분의 요건까지 말한다. 처분을 막는 다른 사유는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제94조의2 제1항 제1호 (나)목",
+      "quote": "귀속자가 사용인(임원을 포함한다)인 경우에는 그 귀속자에 대한 상여로 한다.",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "13195"
+     }
+    ]
+   }
   }
  ]
 }

@@ -204,29 +204,29 @@
      "quote": "감정평가 차액 2,645,851,000원은 원고가 우성학원에 무상으로 출연(증여)한다",
      "prop": "w.costKind = some .other",
      "note": "비용의 이름은 교환 계약에서 무상출연(증여)하기로 한 감정평가 차액이다. Cost에 해당하는 이름이 없어 '그 밖'으로 옮겼다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s23",
-     "quote": "이 사건 감정평가 차액 2,645,851,000원 상당액은 원고가 우성학원에 증여한 것으로 이 사건 각 부동산을 취득하는 데 들었다고 할 수 없으므로",
-     "prop": "¬ w.ownPrice ∧ ¬ w.paidAsPrice"
     },
     {
-     "name": "a2",
-     "src": "s24",
-     "quote": "‘이에 준하는 비용(제7호)’에 해당한다고 볼 수도 없다",
-     "prop": "¬ w.equivIn"
+     "name": "f6",
+     "src": "s21",
+     "quote": "감정평가 차액 2,645,851,000원은 원고가 우성학원에 무상으로 출연(증여)한다’는 내용의 이 사건 계약을 체결하였다",
+     "prop": "w.giftToSeller = some true"
     }
    ],
-   "goal": "CostBarredOn w .direct",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "CostUnlawful w",
+   "doctrines_used": [
+    "gift_not_cost"
+   ],
    "status": "proved",
-   "proof": "refine ⟨hf.f4, ?_⟩\nsimp [CostGroundMet, hf.f5, ha.a1.1]",
-   "model": "decreeBefore := some 28211\ncause := some .exchange\nbasisAmount := some 5743407000\ncostInBase := some true\ncostKind := some .other",
-   "note": "경정거부처분 사건이다. 다투어지는 것은 원고가 감정평가 차액을 넣어 신고한 과세표준이고, 대법원은 그 차액이 취득하는 데 든 것이 아니라고 스스로 판단한 뒤 원심을 파기환송했다(결론을 낸 쟁점이다). 약한 목표(직접비용 근거로는 들어가지 않는다)만 증명했다. CostUnlawful 전체는 모든 포함 근거가 없다는 것까지 요구하는데, 법원은 직접비용·제5호·제7호만 판단했고 취득절차비용·준비행위 비용 등에 관한 구절은 없다. 제5호(조건 부담액)에 해당하지 않는다는 판단(s24)은 비용 이름을 '그 밖'으로 옮겼기 때문에 따로 전제로 두지 않았다.",
-   "same_case_doctrine": []
+   "proof": "exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl hf.f2, hf.f6⟩))))))",
+   "model": "decreeBefore := some 28211\ncause := some .exchange\nbasisAmount := some 5743407000\ncostInBase := some true\ncostKind := some .other\ngiftToSeller := some true",
+   "note": "경정거부처분 사건이다. 다투어지는 것은 원고가 감정평가 차액을 넣어 신고한 과세표준이고, 대법원은 그 차액이 취득하는 데 든 것이 아니라고 스스로 판단한 뒤 원심을 파기환송했다(결론을 낸 쟁점이다). (2027-01 강도 점검) \"취득하는 데 들었다고 할 수 없다\"는 다툰 판단을 전제로 받던 것을, 계약이 그 차액을 무상출연(증여)으로 정했다는 사실과 법리 gift_not_cost로 바꾸고 목표를 CostUnlawful 전체로 올렸다. 그 법리를 말하는 것은 이 판결뿐이다.",
+   "same_case_doctrine": [
+    "gift_not_cost"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

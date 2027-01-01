@@ -136,7 +136,10 @@
    "model": "suit := some .recogObjection\nrecognizedByJudgment := some true",
    "same_case_doctrine": [
     "judgment_recognition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

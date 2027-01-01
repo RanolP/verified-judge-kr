@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: separateRecord
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "갑 제6호증의 1 내지 41(분양계약서)에 토지평수 및 공급가액이 특별히 따로 표시되어 있어" -/
   f1 : w.recordedSeparately = some true
@@ -33,14 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.basis = .apportionByStandardValue
   /-- [s9] 원문: "이 사건 상가분양에 따른 원고 신고의 부가가치세과세표준인 건물공급가액은 대지공급가액" -/
   f3 : w.setting = .landWithBuilding
+  /-- [s12] 원문: "관계증거들을 검토하여 보면 그 기재의 각 가액은 실지거래가액으로 인정된다" -/
+  f4 : w.recordedPriceIsActual = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "그 기재의 각 가액은 실지거래가액으로 인정된다" -/
-  a1 : ¬ w.recordShownFalse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega
+theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
+  simp [MethodAllowed, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +46,11 @@ def model : World :=
   { World.base with
     recordedSeparately := some true
     basis := .apportionByStandardValue
-    setting := .landWithBuilding }
+    setting := .landWithBuilding
+    recordedPriceIsActual := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

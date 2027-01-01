@@ -168,14 +168,18 @@
     "quote": "원심이 같은 취지에서 이 사건 주가지수선물매각대금이 구 법인세법 시행령 제40조 소정의 유가증권매각대금에 포함되지 아니한다고 판단한 것은 정당한 것으로 수긍이 가고"
    },
    "doctrines_used": [
-    "revenue_base"
+    "index_futures"
    ],
    "goal": "OutsideRevenueBase w",
    "proof": "exact hf.f1\n",
    "model": "indexFutures := true",
    "same_case_doctrine": [
-    "revenue_base"
-   ]
+    "index_futures"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 법원이 판단한 것은 주가지수선물매각대금이 한도 기준인 유가증권매각대금에 드는지뿐이고 결론(s12)도 그것뿐이다. 접대비가 한도를 넘는지는 말하지 않았다."
+   }
   },
   {
    "id": "2005두8924-3",
@@ -198,14 +202,18 @@
     "quote": "원심이 같은 취지에서 동원증권이 채권을 매입한 당일에 동일한 가격으로 매각한 거래는 자기매매에 의한 거래로 보아 이와 같은 채권매각대금이 구 법인세법 시행령 제40조 제1항에서 정한 유가증권매각대금에 해당한다고 판단한 것은 정당한 것으로 수긍이 가고"
    },
    "doctrines_used": [
-    "revenue_base"
+    "securities_sale"
    ],
    "goal": "InRevenueBase w",
    "proof": "exact hf.f1\n",
    "model": "securitiesSale := true",
    "same_case_doctrine": [
-    "revenue_base"
-   ]
+    "securities_sale"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 법원이 판단한 것은 이 채권매각대금이 유가증권매각대금에 드는지뿐이고 결론(s20)도 그것뿐이다."
+   }
   },
   {
    "id": "2005두8924-4",

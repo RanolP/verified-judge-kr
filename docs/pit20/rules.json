@@ -7,36 +7,476 @@
  "world": "World",
  "base": "World.base",
  "goals": {
-  "lawful": ["BusinessIncome w", "EmploymentIncome w", "DividendIncome w", "CapitalGain w", "GamblingGain w", "ContractDamages w"],
-  "unlawful": ["¬ EmploymentIncome w", "¬ PaidForLabor w", "BusinessIncome w ∧ ¬ InterestIncome w", "InterestIncome w ∧ ¬ ContractDamages w", "¬ ContractDamages w", "¬ RelatedPartyBenefit w"],
+  "lawful": [
+   "BusinessIncome w",
+   "EmploymentIncome w",
+   "¬ w.specialCircumstance → DividendIncome w",
+   "CapitalGain w",
+   "GamblingGain w",
+   "ContractDamages w",
+   "DividendIncome w"
+  ],
+  "unlawful": [
+   "¬ EmploymentIncome w",
+   "¬ PaidForLabor w",
+   "BusinessIncome w ∧ ¬ InterestIncome w",
+   "InterestIncome w ∧ ¬ ContractDamages w",
+   "¬ ContractDamages w",
+   "¬ RelatedPartyBenefit w"
+  ],
   "undetermined": []
  },
- "weak_goals": ["GamblingGain w", "ContractDamages w", "¬ ContractDamages w", "¬ RelatedPartyBenefit w", "¬ PaidForLabor w"],
+ "weak_goals": [
+  "GamblingGain w",
+  "ContractDamages w",
+  "¬ ContractDamages w",
+  "¬ RelatedPartyBenefit w",
+  "¬ PaidForLabor w",
+  "¬ w.specialCircumstance → DividendIncome w"
+ ],
  "conclusion_ko": {
   "lawful": "과세(원천징수)의 소득 구분이 적법하다",
   "unlawful": "과세(원천징수)의 소득 구분이 위법하다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [],
- "evaluative": ["laborConsideration", "closelyTied", "profitPurpose", "continuity", "silvicultureBusiness", "separateTradeObject", "fixedAssetTransfer", "providedByCounterparty", "beyondPerformanceLoss", "rootedInPropertyContract", "clearlyForBusiness", "specialCircumstance"],
- "rule_predicates": ["PaidForLabor", "BonusDisposed", "UnaccountedExpense", "DivertedByInsider", "InServiceOption", "EmploymentIncome", "Trade", "BusinessActivity", "FinanceInterest", "ClosureIncome", "CounterpartyIncentive", "BusinessIncome", "InterestIncome", "DividendIncome", "CapitalGain", "PropertyContract", "OfficialExpense", "ExpenseTitled", "IndirectIncentive", "ReturnedWithinPaid", "BeyondPerformance", "ContractDamages", "StockOptionOther", "GamblingGain", "RelatedPartyBenefit"],
+ "evaluative": [
+  "laborConsideration",
+  "closelyTied",
+  "profitPurpose",
+  "continuity",
+  "silvicultureBusiness",
+  "separateTradeObject",
+  "fixedAssetTransfer",
+  "providedByCounterparty",
+  "beyondPerformanceLoss",
+  "rootedInPropertyContract",
+  "clearlyForBusiness",
+  "specialCircumstance"
+ ],
+ "rule_predicates": [
+  "PaidForLabor",
+  "BonusDisposed",
+  "UnaccountedExpense",
+  "DivertedByInsider",
+  "InServiceOption",
+  "EmploymentIncome",
+  "Trade",
+  "BusinessActivity",
+  "FinanceInterest",
+  "ClosureIncome",
+  "CounterpartyIncentive",
+  "BusinessIncome",
+  "InterestIncome",
+  "DividendIncome",
+  "CapitalGain",
+  "PropertyContract",
+  "OfficialExpense",
+  "ExpenseTitled",
+  "IndirectIncentive",
+  "ReturnedWithinPaid",
+  "BeyondPerformance",
+  "ContractDamages",
+  "StockOptionOther",
+  "GamblingGain",
+  "RelatedPartyBenefit",
+  "WithinActualLoss"
+ ],
  "doctrines": {
-  "labor_scope": {"text": "근로소득은 근로와 대가관계 있는 경제적 이익과 근로를 전제로 밀접히 관련된 급여를 포함한다", "sources": ["2024두34122", "2023두59391", "2024두37459", "2024두37879", "2024두44631", "2007두1415", "2007두1941", "2007두5172", "2014두7992", "2016두39726", "2017두56575", "2003두4089", "2006두4967"]},
-  "diverted_salary": {"text": "대표이사·실질적 경영자가 사외유출해 귀속시킨 금원 중 법인 사업 사용이 분명하지 않은 것은 근로소득이다", "sources": ["99두3324", "97누19151"]},
-  "business_test": {"text": "사업소득인지는 영리 목적과 계속성·반복성을 사회통념에 따라 판단한다", "sources": ["2000두5203", "2003두14505", "2008두21768", "2010두29192", "2010두8430", "2017두36885", "90누6682", "94누4523", "94누14025", "99두5412", "97누17674", "2012두7370", "88누8753", "94누11170"]},
-  "buyer_position": {"text": "대금 청산 전 매수인 지위의 양도도 부동산공급업에 포함된다", "sources": ["2010두29192"]},
-  "finance_interest": {"text": "금융업을 영위하는 법인이 받는 채권·예금 이자는 사업소득이다", "sources": ["90누9773", "91누384"]},
-  "closure_compensation": {"text": "사업장 수용·폐업의 손실보상금은 그 사업의 사업소득이다", "sources": ["2006두9535", "2012두29172"]},
-  "indirect_incentive": {"text": "제3자를 통해 간접으로 받는 장려금도 사업 관련이면 총수입금액이다", "sources": ["2014두205"]},
-  "agreed_interest": {"text": "이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 이자다", "sources": ["99두11936"]},
-  "outflow_dividend": {"text": "출자자가 사외유출 소득을 확정적으로 귀속시켰으면 배당소득으로 추인할 수 있다", "sources": ["2003두1059"]},
-  "timber_with_land": {"text": "사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다", "sources": ["2011두6493", "2012두23853"]},
-  "money_delay": {"text": "금전채무의 지연손해금은 본래 계약의 내용이 되는 지급 자체에 대한 손해가 아니다", "sources": ["2004두3984"]},
-  "property_claim": {"text": "제한의 취지는 비재산적 이익 배상을 빼려는 것이고, 과세대상 금전채권의 지연손해금은 재산권에 관한 계약의 위약에 든다", "sources": ["2004두3984"]},
-  "litigation_settlement": {"text": "소송상 화해는 재산권에 관한 계약을 원인으로 한 특별한 사정이 없으면 '계약'이 아니다", "sources": ["2012두3446"]},
-  "slot_machine": {"text": "슬롯머신 이용은 외국·카지노라도 사행행위법이 규정하는 행위다", "sources": ["99두5368"]},
-  "expense_title": {"text": "임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는 돈을 판공비 또는 업무추진비라 한다(시행령 제38조 제1항 제1호의 기밀비는 판공비를 포함한다)", "sources": ["2007도5899", "2011도524", "2014도3112"]},
-  "indirect_incentive_scope": {"text": "거래상대방이 제3자를 통해 간접으로 준 매입 장려금도 그 사업과 관련된 것이면 시행령 제51조 제3항 제2호의 장려금이다", "sources": ["2014두205"]}
+  "labor_scope": {
+   "text": "근로소득은 근로와 대가관계 있는 경제적 이익과 근로를 전제로 밀접히 관련된 급여를 포함한다",
+   "sources": [
+    "2024두34122",
+    "2023두59391",
+    "2024두37459",
+    "2024두37879",
+    "2024두44631",
+    "2007두1415",
+    "2007두1941",
+    "2007두5172",
+    "2014두7992",
+    "2016두39726",
+    "2017두56575",
+    "2003두4089",
+    "2006두4967"
+   ],
+   "grounds": [
+    {
+     "case": "2007두1941",
+     "quote": "성질상 근로의 제공과 대가관계에 있는 일체의 경제적 이익을 포함할 뿐만 아니라, 직접적인 근로의 대가 외에도 근로를 전제로 그와 밀접히 관련되어 근로조건의 내용을 이루고 있는 급여도 포함된다",
+     "scope": "full"
+    },
+    {
+     "case": "2006두4967",
+     "quote": "성질상 근로의 제공과 대가관계에 있는 일체의 경제적 이익을 포함할 뿐만 아니라, 직접적인 근로의 대가 외에도 근로를 전제로 그와 밀접히 관련되어 근로조건의 내용을 이루고 있는 급여도 포함된다",
+     "scope": "full"
+    }
+   ]
+  },
+  "diverted_salary": {
+   "text": "대표이사·실질적 경영자가 사외유출해 귀속시킨 금원 중 법인 사업 사용이 분명하지 않은 것은 근로소득이다",
+   "sources": [
+    "99두3324",
+    "97누19151"
+   ]
+  },
+  "business_test": {
+   "text": "사업소득인지는 영리 목적과 계속성·반복성을 사회통념에 따라 판단한다",
+   "sources": [
+    "2000두5203",
+    "2003두14505",
+    "2008두21768",
+    "2010두29192",
+    "2010두8430",
+    "2017두36885",
+    "90누6682",
+    "94누4523",
+    "94누14025",
+    "99두5412",
+    "97누17674",
+    "2012두7370",
+    "88누8753",
+    "94누11170"
+   ],
+   "grounds": [
+    {
+     "case": "2017두36885",
+     "quote": "수익을 목적으로 하고 있는지, 계속성·반복성이 있는지 등을 사회통념에 따라 판단하여야 한다",
+     "scope": "full"
+    },
+    {
+     "case": "2008두21768",
+     "quote": "수익을 목적으로 하고 있는지 여부와 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야",
+     "scope": "full"
+    },
+    {
+     "case": "97누17674",
+     "quote": "수익을 목적으로 하고 있는지 여부와 사업활동으로 볼 수 있을 정도의 계속성과 반복성이 있는지 등을 고려하여 사회통념에 따라 판단하여야",
+     "scope": "full"
+    },
+    {
+     "case": "94누4523",
+     "quote": "수익을 목적으로 하고 그 매매의 규모, 횟수, 태양 등에 비추어 사업활동으로 볼 수 있을 정도의 계속성, 반복성이 있는지 여부 등을 고려하여 사회통념에 따라 판단하여야",
+     "scope": "full"
+    }
+   ]
+  },
+  "buyer_position": {
+   "text": "대금 청산 전 매수인 지위의 양도도 부동산공급업에 포함된다",
+   "sources": [
+    "2010두29192"
+   ],
+   "grounds": [
+    {
+     "case": "2010두29192",
+     "quote": "매매계약상의 매수인 지위를 양도하는 경우’도 한국표준산업분류상의 부동산공급업에 포함된다고 보는 것이",
+     "scope": "full"
+    }
+   ]
+  },
+  "finance_interest": {
+   "text": "금융업을 영위하는 법인이 받는 채권·예금 이자는 사업소득이다",
+   "sources": [
+    "90누9773",
+    "91누384"
+   ],
+   "grounds": [
+    {
+     "case": "90누9773",
+     "quote": "금융업을 영위하는 내국법인의 소득에 해당할 때에는 소득세법상의 이자소득이 아니고 사업소득에 해당하므로",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1991-06-14_90누9773.md",
+     "note": "원고는 다른 은행이다(피고 인천세무서장)"
+    },
+    {
+     "case": "91누407",
+     "quote": "금융업을 영위하는 내국법인의 소득에 해당할 때에는 소득세법상으로는 이자소득이 아니고 사업소득에 해당되는 것으로 보는 것이 옳을 것이다",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1991-05-24_91누407.md",
+     "note": "원고는 다른 은행이다(피고 중부세무서장)"
+    },
+    {
+     "case": "91누384",
+     "quote": "금융업을 영위하는 내국법인의 금융업에서 발생하는 소득에 해당할 경우에는 소득세법 소정의 “이자소득”이 아닌 “사업소득”에 해당되는 것이라고 보아야",
+     "scope": "full"
+    }
+   ]
+  },
+  "closure_compensation": {
+   "text": "사업장 수용·폐업의 손실보상금은 그 사업의 사업소득이다",
+   "sources": [
+    "2006두9535",
+    "2012두29172"
+   ],
+   "grounds": [
+    {
+     "case": "2012두29172",
+     "quote": "사업시행자로부터 지급받는 휴·폐업보상금은 당해 사업과 관련하여 감소되는 소득이나 발생하는 손실 등을 보상하기 위하여 지급되는 손실보상금으로서 그 사업의 태양에 따른 사업소득으로 봄이 상당하므로",
+     "scope": "full"
+    }
+   ]
+  },
+  "indirect_incentive": {
+   "text": "제3자를 통해 간접으로 받는 장려금도 사업 관련이면 총수입금액이다",
+   "sources": [
+    "2014두205"
+   ]
+  },
+  "agreed_interest": {
+   "text": "이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 이자다",
+   "sources": [
+    "99두11936"
+   ],
+   "grounds": [
+    {
+     "case": "99두11936",
+     "quote": "그 소비대차의 변제기 이내에 지급받는 약정이율에 의한 돈은 이자라 할 것이므로 이에 따른 소득은 이자소득에 해당하는 것이다",
+     "scope": "full"
+    },
+    {
+     "case": "95누7406",
+     "quote": "그 소비대차의 변제기가 지난 다음에는 묵시적으로라도 변제기를 연장하였다는 등의 특별한 사정이 인정되지 않는 한, 그 이후 지급받는 약정이율에 의한 돈은 이자가 아니라 지연손해금",
+     "scope": "partial",
+     "file": "세무/대법원/대법원_1997-03-28_95누7406.md",
+     "not_for": [
+      "99두11936"
+     ],
+     "note": "변제기 뒤의 돈만 말한다. 원고가 99두11936의 원고 2와 같은 매매의 같은 사람으로 보인다"
+    },
+    {
+     "case": "2013다26562",
+     "quote": "이자부 소비대차의 변제기가 지난 다음에는 묵시적으로라도 변제기를 연장하였다는 등의 특별한 사정이 인정되지 않는 한, 그 이후 지급받는 약정이율에 의한 돈은 이자가 아니라 지연손해금",
+     "scope": "partial",
+     "file": "민사/대법원/대법원_2014-07-24_2013다26562.md",
+     "note": "변제기 뒤의 돈이 이자가 아니라는 절반만 말한다. 변제기까지의 돈이 이자소득이라는 것은 원심 설시로만 나온다"
+    }
+   ]
+  },
+  "outflow_dividend": {
+   "text": "출자자가 사외유출 소득을 확정적으로 귀속시켰으면 배당소득으로 추인할 수 있다",
+   "sources": [
+    "2003두1059"
+   ],
+   "grounds": [
+    {
+     "case": "2018두128",
+     "quote": "법인의 출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰다면 특별한 사정이 없는 한",
+     "scope": "full",
+     "file": "세무/대법원/대법원_2018-12-13_2018두128.md",
+     "note": "이어서 \"출자자에 대한 배당소득에 해당하는 것으로 추인할 수 있다\"고 하고 외국법인 1인 주주에게 적용했다"
+    },
+    {
+     "case": "2003두1059",
+     "quote": "출자자에 대한 배당소득에 해당하는 것으로 추인할 수 있을 것이다",
+     "scope": "full"
+    }
+   ]
+  },
+  "timber_with_land": {
+   "text": "사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다",
+   "sources": [
+    "2011두6493",
+    "2012두23853"
+   ],
+   "grounds": [
+    {
+     "case": "2011두6493",
+     "quote": "임목이 임지와는 별도의 거래 대상이 되었다고 볼 만한 특별한 사정이 없는 한 그 양도로 발생하는 소득 전부가 양도소득세의 과세 대상이 되고",
+     "scope": "full",
+     "not_for": [
+      "2012두23853"
+     ],
+     "note": "같은 날 같은 이유의 판결"
+    },
+    {
+     "case": "2012두23853",
+     "quote": "임목이 임지와는 별도의 거래 대상이 되었다고 볼 만한 특별한 사정이 없는 한 그 양도로 발생하는 소득 전부가 양도소득세의 과세 대상이 되고",
+     "scope": "full",
+     "not_for": [
+      "2011두6493"
+     ],
+     "note": "같은 날 같은 이유의 판결"
+    },
+    {
+     "law": "소득세법 시행령",
+     "article": "제51조 제8항",
+     "quote": "임목을 임지와 함께 양도한 경우에 그 임지의 양도로 발생하는 소득은 총수입금액 계산 시 산입하지 아니한다",
+     "scope": "partial",
+     "via": "2011두6493 s10",
+     "note": "임목 부분이 사업소득이 아닐 때 전부 양도소득이 된다는 말은 없다"
+    }
+   ]
+  },
+  "money_delay": {
+   "text": "금전채무의 지연손해금은 본래 계약의 내용이 되는 지급 자체에 대한 손해가 아니다",
+   "sources": [
+    "2004두3984"
+   ],
+   "grounds": [
+    {
+     "case": "94다3070",
+     "quote": "채무의 이행지체로 인한 지연배상금이 본래의 계약의 내용이 되는 지급자체에 대한 손해라고 할 수는 없는 것이고",
+     "scope": "full",
+     "file": "민사/대법원/대법원_1994-05-24_94다3070.md"
+    },
+    {
+     "case": "95누7406",
+     "quote": "채무의 이행지체로 인한 지연배상금은 본래의 계약의 내용이 되는 지급 자체에 대한 손해가 아니고, 또 그 채무가 금전채무라고 하여 달리 볼 것도 아니므로",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1997-03-28_95누7406.md"
+    }
+   ]
+  },
+  "property_claim": {
+   "text": "제한의 취지는 비재산적 이익 배상을 빼려는 것이고, 과세대상 금전채권의 지연손해금은 재산권에 관한 계약의 위약에 든다",
+   "sources": [
+    "2004두3984"
+   ],
+   "grounds": [
+    {
+     "case": "2026다202200",
+     "quote": "재산적 가치를 지닌 임금청구권 발생의 기초가 된다는 점에서 이 사건 조항의 ‘재산권에 관한 계약’에 해당하고",
+     "scope": "full",
+     "file": "민사/대법원/대법원_2026-10-27_2026다202200.md",
+     "note": "근로계약은 재산권에 관한 계약이 아니라는 원심을 깼다. 제한의 취지(비재산적 이익의 배상만 뺀다)도 같은 글로 말한다"
+    },
+    {
+     "case": "2006다31672",
+     "quote": "금전채권 자체가 소득세의 과세대상이 되지 않는 경우에는 이에 대한 지연손해금도 과세대상으로 삼지 아니하려는 데 있다고 봄이 상당하다",
+     "scope": "partial",
+     "file": "민사/대법원/대법원_2008-06-26_2006다31672.md",
+     "note": "제한의 취지와 빠지는 쪽(상해보험금)만 적용했다"
+    },
+    {
+     "case": "2004두3984",
+     "quote": "이에 대한 지연손해금도 과세대상으로 삼지 아니하려는 데 있다고 봄이 상당하",
+     "scope": "full"
+    }
+   ]
+  },
+  "litigation_settlement": {
+   "text": "소송상 화해는 재산권에 관한 계약을 원인으로 한 특별한 사정이 없으면 '계약'이 아니다",
+   "sources": [
+    "2012두3446"
+   ],
+   "grounds": [
+    {
+     "case": "2012두3446",
+     "quote": "소송상 화해는 재산권에 관한 계약을 원인으로 하여 성립되었다는 등의 특별한 사정이 없는 한 거기에 포함된다고 할 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "91누8180",
+     "quote": "‘계약’ 내지 ‘재산권에 관한 계약’이라 함은 엄격한 의미의 계약만을 가르킨다 할 것이고",
+     "scope": "partial",
+     "file": "세무/대법원/대법원_1993-06-22_91누8180.md",
+     "note": "계약을 엄격히 본다는 것뿐이고 소송상 화해는 말하지 않는다"
+    },
+    {
+     "case": "90다11813",
+     "quote": "이를 위 법조 소정의 계약의 위약 또는 해약으로 인하여 받는 위약금과 배상금이라고 보기 어렵고",
+     "scope": "partial",
+     "file": "민사/대법원/대법원_1991-06-14_90다11813.md",
+     "note": "해고무효소송의 소송상 화해금 자체에 관한 것이고, 화해로 생긴 의무를 어긴 배상금은 말하지 않는다"
+    }
+   ]
+  },
+  "slot_machine": {
+   "text": "슬롯머신 이용은 외국·카지노라도 사행행위법이 규정하는 행위다",
+   "sources": [
+    "99두5368"
+   ],
+   "grounds": [
+    {
+     "case": "99두5368",
+     "quote": "슬롯 머신을 이용한 사행행위도 사행행위법이 규정하는 행위에 포함된다고 할 것이며",
+     "scope": "full"
+    },
+    {
+     "case": "92누12650",
+     "quote": "슬롯 머신 40대를 설치하여 허가기간을 1989.2.9.부터 1992.2.8.까지 3년으로 하는 기타 사행행위(투전기) 영업허가를 받아",
+     "scope": "partial",
+     "file": "일반행정/대법원/대법원_1993-04-13_92누12650.md",
+     "note": "슬롯머신이 투전기로 허가된 것만 보인다. 외국·카지노에서 한 것도 드는지는 말하지 않는다"
+    }
+   ]
+  },
+  "expense_title": {
+   "text": "임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는 돈을 판공비 또는 업무추진비라 한다(시행령 제38조 제1항 제1호의 기밀비는 판공비를 포함한다)",
+   "sources": [
+    "2007도5899",
+    "2011도524",
+    "2014도3112"
+   ],
+   "grounds": [
+    {
+     "case": "2007도5899",
+     "quote": "업무를 수행하는 데에 드는 비용 명목으로 정관 기타의 규정에 의해 지급되는 이른바 판공비 또는 업무추진비",
+     "scope": "full",
+     "file": "형사/대법원/대법원_2010-06-24_2007도5899.md"
+    },
+    {
+     "case": "2011도524",
+     "quote": "업무를 수행하는 데에 드는 비용 명목으로 정관 기타의 규정에 의하여 지급되는 이른바 판공비 또는 업무추진비",
+     "scope": "full",
+     "file": "형사/대법원/대법원_2013-06-13_2011도524.md"
+    },
+    {
+     "case": "2014도3112",
+     "quote": "업무를 수행하는 데에 드는 비용 명목으로 정관 기타의 규정에 의해 지급되는 이른바 판공비 또는 업무추진비",
+     "scope": "full",
+     "file": "형사/대법원/대법원_2016-01-14_2014도3112.md"
+    }
+   ]
+  },
+  "indirect_incentive_scope": {
+   "text": "거래상대방이 제3자를 통해 간접으로 준 매입 장려금도 그 사업과 관련된 것이면 시행령 제51조 제3항 제2호의 장려금이다",
+   "sources": [
+    "2014두205"
+   ],
+   "grounds": [
+    {
+     "case": "2014두205",
+     "quote": "제3자를 통하여 간접적으로 받는 수입금액도 그 사업과 관련된 것인 이상",
+     "scope": "full"
+    },
+    {
+     "law": "소득세법 시행령",
+     "article": "제51조 제3항 제5호",
+     "quote": "사업과 관련된 수입금액으로서 당해 사업자에게 귀속되었거나 귀속될 금액은 총수입금액에 산입한다",
+     "scope": "partial",
+     "via": "2014두205 s15",
+     "note": "사업 관련 수입은 산입한다는 것뿐이고, 제3자를 거친 장려금이 거기에 든다는 말은 없다"
+    }
+   ]
+  },
+  "actual_loss": {
+   "text": "계약의 위약·해약으로 받은 돈이 현실적인 손해를 메우는 범위 안이면 지급 자체에 대한 손해를 넘는 배상이 아니다",
+   "sources": [
+    "2017두48482",
+    "2002두3942",
+    "2006두12692"
+   ],
+   "grounds": [
+    {
+     "case": "2017두48482",
+     "quote": "계약과 관련하여 순자산의 감소를 일으키는 현실적인 손해에 대한 전보 범위 내라면",
+     "scope": "full",
+     "file": "세무/대법원/대법원_2019-04-23_2017두48482.md",
+     "note": "법인세법 시행령의 같은 문언(지급 자체에 대한 손해를 넘어 배상받는 금전)에 관한 판결이고, 그런 돈은 여기에 해당하지 않는다고 했다"
+    },
+    {
+     "case": "2006두12692",
+     "quote": "이 사건 손해배상금은 원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 것으로 봄이 상당하므로",
+     "scope": "full"
+    },
+    {
+     "case": "2002두3942",
+     "quote": "원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 손해배상금으로 보는 것이 상당하다",
+     "scope": "full"
+    }
+   ]
+  }
  },
  "statutes": [
   "data/statutes/소득세법/법률/제4조/index.tsv",

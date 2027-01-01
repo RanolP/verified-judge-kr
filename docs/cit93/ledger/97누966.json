@@ -147,11 +147,15 @@
     "quote": "국내원천소득으로 볼 수 없다고 본 결론은 정당하고"
    },
    "status": "proved",
-   "goal": "¬ Taxable .territorial w",
+   "goal": "¬ Taxable w",
    "proof": "apply not_taxable_of_source\nsimp [Source, hf.f1, AssetDamagesSource, hf.f2]",
    "same_case_doctrine": [
     "damages_claim_not_asset"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "다툰 것은 손해배상청구권이 국내 자산인지다(s11). 그 밖에 관련될 국내 자산이나 국내에서 하는 사업이 없다는 것은 판결이 따로 적지 않았다."
   }
  ]
 }

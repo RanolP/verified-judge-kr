@@ -22,10 +22,10 @@ namespace I2
 법원의 결론: 손금에 산입한다
 [s12] 원문: "원심의 위 인정과 판단은 이를 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: any_ground
+이 판결이 스스로 세운 법리로 증명함: any_ground, expiry_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "위 확정판결에 기한 강제집행을 시도하였으나" -/
   f1 : w.executionFailed = true
@@ -37,14 +37,19 @@ structure Findings (w : World) : Prop where
   f4 : w.billLimitationExpired = true
   /-- [s11] 원문: "1985.사업년도의 과세표준신고시" -/
   f5 : w.oldLaw = true
+  /-- [s11] 원문: "1985.사업년도의 과세표준신고시 대손금으로 계상하였다가" -/
+  f6 : w.writeOff = true
+  /-- [s11] 원문: "1985.사업년도의 과세표준신고시 대손금으로 계상하였다가" -/
+  f7 : w.claimYear = some 1985
+  /-- [s11] 원문: "1985.사업년도의 말까지 수차 위 확정판결에 기한 강제집행을 시도하였으나" -/
+  f8 : w.executionFailedYear = some 1985
+  /-- [s11] 원문: "1985.3.11. 및 1985.10.8. 각 그 시효기간이 경과되어" -/
+  f9 : w.billExpiredYear = some 1985
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 각 외상매출금과 약속어음은 1985.사업년도에 그 회수불능사실이 확정되었으므로" -/
-  a1 : w.fixedThisYear
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .executionLoss (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f3 ha.a1
+theorem holding (w : World) (hf : Findings w) : ExecutionLoss w ∧ BillLimitationLoss w ∧ Deductible w := by
+  have hx : ¬ ExcludedAdvance w := fun h => h.2.2.2 (Or.inl hf.f5)
+  have he : ExecutionLoss w := ⟨hx, hf.f6, hf.f1, hf.f2, hf.f3, 1985, hf.f8, hf.f7⟩
+  exact ⟨he, ⟨hx, hf.f4, 1985, hf.f9, hf.f7⟩, .executionLoss he⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,11 +60,14 @@ def model : World :=
     debtorClosed := true
     debtorNoAssets := true
     billLimitationExpired := true
-    fixedThisYear := True
-    oldLaw := true }
+    oldLaw := true
+    writeOff := true
+    claimYear := some 1985
+    executionFailedYear := some 1985
+    billExpiredYear := some 1985 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

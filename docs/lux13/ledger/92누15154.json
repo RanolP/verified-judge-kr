@@ -196,7 +196,7 @@
    "unproved_reason": "취득일이 판결문에 없고 '개정되기 전의 것' 표기도 없어 복합목욕탕의 호(구 시행규칙 제46조의2 제1항 제3호)가 적용되는 시기인지(OldRule) 정할 수 없다. 영업의 종류(venue)도 허가·신고 업종이나 실제 영업을 사실로 적은 구절이 없고 '복합목욕탕의 실체를 갖추고 있음'이라는 평가만 있어 옮기지 않았다. 처분의 근거(ground)를 직접 말하는 문장도 없다. 그 용도에 사용된다는 것(Used w)과 건축물이라 부속토지 요건이 문제되지 않는다는 것(Attached w)만 부분 증명했다.",
    "partial": {
     "goal": "Used w ∧ Attached w",
-    "proof": "exact ⟨Or.inr ha.a1, Or.inl (by simp [hf.f2])⟩"
+    "proof": "exact ⟨Or.inr (Or.inr ha.a1), Or.inl (by simp [hf.f2])⟩"
    },
    "model": "inSubstance := True",
    "same_case_doctrine": [

@@ -267,12 +267,16 @@
     "period_is_accrual"
    ],
    "status": "proved",
-   "proof": "intro hp hr h\nrcases h with ⟨h1, _⟩ | ⟨_, h2⟩ | ⟨_, _, h3, _⟩\n· rw [hp] at h1\n  cases h1\n· have hd := hf.f2\n  have he : presumedEnd w = 20120714 := by\n    simp [presumedEnd, presumedYears, yearsEnd, leap, Date.year, hr, hf.f1]\n  rw [he] at h2\n  exact absurd (Nat.lt_of_lt_of_le h2 hd) (by decide)\n· rw [hr] at h3\n  cases h3",
+   "proof": "intro hp hr hs h\nrcases h with ⟨h1, _⟩ | ⟨_, h2⟩ | ⟨_, h4, _⟩ | ⟨_, _, h3, _⟩\n· rw [hp] at h1\n  cases h1\n· have hd := hf.f2\n  have he : presumedEnd w = 20120714 := by\n    simp [presumedEnd, presumedYears, yearsEnd, leap, Date.year, hr, hf.f1]\n  rw [he] at h2\n  exact absurd (Nat.lt_of_lt_of_le h2 hd) (by decide)\n· exact hs h4\n· rw [hr] at h3\n  cases h3",
    "model": "madeOn := 20090714\ndebtArose := 20090714",
-   "note": "이 판결이 세운 법리(보증기간은 주채무의 발생기간이다)로 증명했다. 주채무인 차용금은 각서를 쓴 2009. 7. 14.에 이미 액수가 정해져 있었으므로 그날까지 발생한 것으로 옮겼다. 보증기간의 약정이 없다는 것은 피고의 주장(s14, a17)에만 있어 전제로 두지 않았고, 그래서 약한 목표 PresumedPeriodNoBar w(약정이 없더라도 기간 안의 채무다)로 했다. 원심은 근보증이 아니면 제7조 제1항이 적용되지 않는다는 취지로 보았으나(a20) 그 이유는 쓰지 않았다.",
+   "note": "이 판결이 세운 법리(보증기간은 주채무의 발생기간이다)로 증명했다. 주채무인 차용금은 각서를 쓴 2009. 7. 14.에 이미 액수가 정해져 있었으므로 그날까지 발생한 것으로 옮겼다. 기간 약정이 없다는 것은 피고의 주장(s14, a17)에만 있어 전제로 두지 않고 목표의 가정으로 두었다. 원심은 근보증이 아니면 제7조 제1항이 적용되지 않는다는 취지로 보았으나(a20) 그 이유는 쓰지 않았다.",
    "same_case_doctrine": [
     "period_is_accrual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15~s17이 판단한 것은 제7조 제1항의 3년이 지났다는 이유로 보증책임이 소멸하지 않는다는 것뿐이다. 목표 앞의 기간 약정 없음은 그 주장(s14)이 선 전제이고, 갱신과 법리(s10)가 유보한 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

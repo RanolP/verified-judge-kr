@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: golf_deemed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "동 시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제73조 제8항" -/
   f1 : w.decreeBefore = some 12783
@@ -39,10 +39,17 @@ structure Findings (w : World) : Prop where
   f5 : w.inGolfCourse = true
   /-- [s18] 원문: "원래 지목이 전, 답, 임야 등이었던 이 사건 골프장용 토지" -/
   f6 : w.object = .land
+  /-- [s19] 원문: "골프장조성비와 잔디파종 및 식재비용 등을 들여 1985.10.26. 이 사건 골프장공사를 준공한 사실" -/
+  f7 : CourseCost.construction ∈ w.costsBeforeCompletion ∧ CourseCost.turf ∈ w.costsBeforeCompletion
 
-theorem holding (w : World) (hf : Findings w) : Heavy w := by
-  simp only [Heavy, hf.f3]
-  exact .acqOpen hf.f2 ⟨by simp [DecreeV, inForce, hf.f1], hf.f5, by simp [hf.f6]⟩
+theorem holding (w : World) (hf : Findings w) : (Heavy w ∧ ∀ c ∈ [CourseCost.construction, .turf], CostHeavy w c) := by
+  have hg : Golf w := .acqOpen hf.f2 ⟨by simp [DecreeV, inForce, hf.f1], hf.f5, by simp [hf.f6]⟩
+  refine ⟨by simpa only [Heavy, hf.f3] using hg, ?_⟩
+  intro c hc
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl
+  · exact ⟨hg, hf.f2, hf.f6, hf.f7.1⟩
+  · exact ⟨hg, hf.f2, hf.f6, hf.f7.2⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +60,11 @@ def model : World :=
     ground := .golf
     date := some 19851026
     inGolfCourse := true
-    object := .land }
+    object := .land
+    costsBeforeCompletion := [.construction, .turf] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

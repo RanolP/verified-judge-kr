@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s23] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due, loss_by_law
+이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due, loss_by_bankruptcy
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/

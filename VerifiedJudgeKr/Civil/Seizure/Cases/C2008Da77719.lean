@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.kind = some .subsidy
   /-- [s11] 원문: "법 제52조의 용도 외 사용금지" -/
   f2 : w.useRestricted = some true
-  /-- [s11] 원문: "여객자동차 운수사업의 진흥을 꾀하고자 하는 공공목적을 달성하기 위하여 지급되는 것" -/
+  /-- [s10] 원문: "유류세액 인상액 보조 등의 명목으로 지방자치단체가 관내 여객자동차 운수사업자에게 지급하는 이 사건 유류보조금" -/
   f3 : w.publicAid = some true
   /-- [s11] 원문: "부정수급에 따르는 국세 또는 지방세 체납처분의 예에 의한 환수조치에 관한 규정" -/
   f4 : w.misuseSanction = some true

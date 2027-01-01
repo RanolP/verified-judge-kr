@@ -98,7 +98,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : CostGroundMet w .asPrice ∧ ¬ w.otherObject := by
-  exact ⟨ha.a1, ha.a2⟩
+  exact ⟨Or.inl ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms partial_holding
 

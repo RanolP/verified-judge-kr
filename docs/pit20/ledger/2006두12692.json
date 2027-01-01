@@ -103,22 +103,38 @@
      "src": "s11",
      "quote": "이 사건 매매계약이 아남건설의 귀책사유로 인하여 해제됨에 따라 연대보증인인 아남반도체로부터",
      "prop": "w.payment = some .terminationSettlement"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s11",
-     "quote": "이 사건 손해배상금은 원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 것",
-     "prop": "¬ w.beyondPerformanceLoss"
+     "quote": "이 사건 손해배상금은 위 가치하락액과 일치",
+     "prop": "w.creditedLoss = some (118000 * (130000 - 34418))",
+     "note": "가치하락액은 계약 당시 주가와 해제 당시 주가의 차액에 매도 주식수를 곱한 것이다(같은 문장)."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "매매계약 당시의 1주당 주가 130,000원과 해제 당시의 이 사건 주식의 1주당 주가인 34,418원과의 차액에다가 매도 주식수를 곱한 금액에 상당하는 이 사건 손해배상금을 교부받은 사실",
+     "prop": "w.received = some (118000 * (130000 - 34418))",
+     "note": "매도 주식수 118,000주는 같은 문장에 있다."
     }
    ],
-   "doctrines_used": [],
-   "model": "payment := some .terminationSettlement",
+   "assessments": [],
+   "doctrines_used": [
+    "actual_loss"
+   ],
+   "model": "payment := some .terminationSettlement\ncreditedLoss := some (118000 * (130000 - 34418))\nreceived := some (118000 * (130000 - 34418))",
    "status": "proved",
    "goal": "¬ ContractDamages w",
-   "proof": "intro h\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact ha.a1 h1.2.1",
-   "same_case_doctrine": []
+   "proof": "intro h\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact h1.2.2.2 ⟨_, _, hf.f2, hf.f3, by decide⟩",
+   "same_case_doctrine": [
+    "actual_loss"
+   ],
+   "strength": {
+    "goal_matches": "판단한 것은 시행령 제41조 제3항의 위약금·배상금으로서 기타소득인지뿐이다(s11).",
+    "reviewed": "2027-01"
+   },
+   "note": "결론과 같은 말이던 \"현실적 손해 전보\" 전제를 빼고, 받은 금액이 가치하락액과 같다는 사실에서 끌어냈다."
   }
  ]
 }

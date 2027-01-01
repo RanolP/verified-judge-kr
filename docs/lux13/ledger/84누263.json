@@ -116,38 +116,41 @@
     {
      "name": "f4",
      "src": "s9",
-     "quote": "지적도상의 면적은 1041평방미터이나",
-     "prop": "Area.m2 10410000 ∈ w.landParts",
-     "note": "공부상 대지 전체(1041㎡, 315평)가 대지면적에 드는지가 다투어진 부분이다."
+     "quote": "위 건물의 대지로서 실제 사용되고 있는 면적 부분은 984평방미터(약 298평)인 사실",
+     "prop": "Area.m2 9840000 ∈ w.landParts ∧ (Area.m2 9840000, LandUse.homeSite) ∈ w.landUses"
     },
     {
      "name": "f5",
      "src": "s9",
      "quote": "건물에 대한 과세시가표준액은 위 지하실부분을 제외하더라도 금 18,998,000원이 된다",
      "prop": "∃ v, w.bldgValue = some v ∧ 18998000 ≤ v",
-     "note": "지하실 부분을 뺀 값이 18,998,000원이라고 했으므로 건물 가액은 그 이상이다. 아래 증명에는 쓰이지 않는다."
-    }
-   ],
-   "assessments": [
+     "note": "지하실 부분을 뺀 값이 18,998,000원이므로 건물 가액은 그 이상이다."
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s11",
-     "quote": "위 공부상의 대지면적 전체가 위 건물에 부속된 대지라 할 것이니",
-     "prop": "w.landCounts (.m2 10410000)",
-     "note": "값의 출처: .m2 10410000은 1,041㎡(1/10000㎡ 단위)이고 s9 '대 1041평방미터(315평…)'다. s11의 '대지 315평'과 같은 땅이다."
+     "quote": "그 사용하지 아니하는 부분이 법령상의 제한 때문이 아니라 원고의 권리행사의 태만이나 타인의 침범 내지 잠식을 묵인 방임함에 의한 것임이 분명한",
+     "prop": "Area.m2 570000 ∈ w.landParts ∧ (Area.m2 570000, LandUse.neglected) ∈ w.landUses",
+     "note": "면적은 공부상 1,041㎡에서 실제 쓰는 984㎡(모두 s9)를 뺀 57㎡다."
     }
    ],
-   "goal": "HouseAreaMet w",
+   "assessments": [],
+   "goal": "HouseListed w",
    "doctrines_used": [
-    "site_area"
+    "site_area",
+    "site_neglected"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f1, std80, .v80 ?_, Or.inr (Or.inl ?_)⟩\n· simp [DecreeV, inForce, hf.f3, hf.f2]\n· refine Or.inr ⟨[.m2 10410000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  subst hm\n  exact ⟨hf.f4, ha.a1⟩",
-   "model": "date := some 19820610\ndwelling := true\nlandParts := [.m2 10410000]\nbldgValue := some 18998000\nlandCounts := fun _ => True",
-   "note": "대법원이 상고이유에 대해 스스로 판단한 것은 대지면적(공부상 315평 전체가 부속 대지인지)뿐이라 면적 요건(HouseAreaMet w)을 목표로 삼았다. 판결문에는 과세관청의 처분(세목, 중과의 근거)을 말하는 문장이 없어 tax와 ground를 옮기지 않았고, 그래서 Heavy w는 증명하지 않았다(사건명 '취득세부과처분취소'와 참조조문은 근거로 쓰지 않았다). 1041㎡ × 121 = 125,961 > 300평 × 400 = 120,000(공통 단위, 만 단위 생략).",
+   "proof": "refine ⟨hf.f1, std80, .v80 ?_, Or.inr (Or.inl ⟨?_, ?_, ?_⟩)⟩\n· simp [DecreeV, inForce, hf.f3, hf.f2]\n· refine Or.inr ⟨[.m2 9840000, .m2 570000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl\n  · exact ⟨hf.f4.1, Or.inr (Or.inl hf.f4.2)⟩\n  · exact ⟨hf.f6.1, Or.inr (Or.inr (Or.inr hf.f6.2))⟩\n· obtain ⟨v, hv, hle⟩ := hf.f5\n  exact ⟨v, hv, by show (15000000 : Int) < v; omega⟩\n· simp [ValueOver, std80, std75]",
+   "model": "date := some 19820610\ndwelling := true\nbldgValue := some 18998000\nlandParts := [.m2 9840000, .m2 570000]\nlandUses := [(.m2 9840000, .homeSite), (.m2 570000, .neglected)]",
+   "note": "공부상 대지 전체가 부속 대지라는 판단(s11의 결론 그 자체)을 전제에서 빼고, 쓰지 않는 57㎡가 침범·잠식을 내버려 둔 부분이라는 사실에서 끌어냈다. 실제 쓰는 984㎡만으로는 300평(약 991.7㎡)을 넘지 않는다. 판결문에 처분의 세목을 말하는 문장이 없어 고급주택에 해당한다는 것까지만 증명했다.",
    "same_case_doctrine": [
-    "site_area"
-   ]
+    "site_neglected"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심의 판단(s9)은 이 건물이 고급주택에 해당한다는 것이고 s10~s11은 그것만 수긍한다. 과세처분이 적법하다는 말은 없다."
+   }
   }
  ]
 }

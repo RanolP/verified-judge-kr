@@ -109,7 +109,8 @@
    "assessments": [],
    "doctrines_used": [
     "void_contract",
-    "clan_resolution"
+    "clan_resolution",
+    "clan_void_kept"
    ],
    "model": "voidCause := some .clanNoResolution",
    "conclusion": {
@@ -120,6 +121,7 @@
    "goal": "¬ Transfer w",
    "proof": "exact fun h => h.2.2.1 (Or.inl hf.f1)",
    "same_case_doctrine": [
+    "clan_void_kept",
     "void_contract"
    ],
    "strength": {

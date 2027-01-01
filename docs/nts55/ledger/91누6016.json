@@ -147,39 +147,59 @@
      "name": "f1",
      "src": "s13",
      "quote": "원고가 국세기본법에 규정된 심사청구 및 심판청구 등의 전심절차를 거치지 아니하였음을 자인하고 있을 뿐만 아니라 위와 같은 전심절차를 거쳤음을 인정할 증거도 없으며",
-     "prop": "(w.claim .review).made = false",
-     "note": "원심 인정이고 대법원이 같은 문장에서 수긍했다(\"원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고\"). 재무부장관에게 낸 진정서가 심사청구서로 볼 여지가 있다는 상고이유(s11)에 대하여 대법원은 국세청장 등에게 송부되지 않는 한 심사청구가 된 것으로 볼 수 없다고 했다(s12, s14)."
+     "prop": "(w.claim .tribunal).made = false"
     },
     {
      "name": "f2",
      "src": "s13",
-     "quote": "원고가 국세기본법에 규정된 심사청구 및 심판청구 등의 전심절차를 거치지 아니하였음을 자인하고 있을 뿐만 아니라 위와 같은 전심절차를 거쳤음을 인정할 증거도 없으며",
-     "prop": "(w.claim .tribunal).made = false"
-    },
-    {
-     "name": "f3",
-     "src": "s13",
      "quote": "원고가 늦어도 1990.11.5.에는 이 사건 처분이 있은 것을 알았다고 볼 것이고",
      "prop": "∃ d, w.dispKnown = some d ∧ toDays d ≤ toDays 19901105",
      "note": "'늦어도'이므로 상한으로 적는다. 증명에는 쓰지 않았다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "같은법 제55조에 규정하는 처분인, 세법(조세범처벌절차법)에 의한 처분에 해당하는 이 사건 처분",
-     "prop": "w.tax = .national",
-     "note": "다투는 처분은 세금 부과가 아니라 탈세제보 보상금 부지급 처분이다. 국세기본법 제55조의 처분에 해당한다는 것은 법원의 법적 판단이므로 판단 전제로 받는다(Tax.national은 '국세기본법 제55조의 처분')."
+     "name": "f3",
+     "src": "s8",
+     "quote": "조세범처벌절차법 제16조에 의한 보상금의 교부를 진정한 데 대하여, 피고가 원고에게 위 보상금을 교부하지 아니하기로 하는 이 사건 처분",
+     "prop": "w.byOffenceAct = true"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "원심의 변론종결일인 1991.5.16.",
+     "prop": "∃ d, w.suitFiled = some d ∧ d ≤ 19910516",
+     "note": "소 제기일은 적혀 있지 않다. 변론종결일 전에 제기된 것만 옮겼다."
     }
    ],
+   "assessments": [],
    "goal": "Unlawful w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "two_stage"
+   ],
    "status": "proved",
-   "proof": "exact unlawful_of_notExhausted w (notExhausted_of_none w ha.a1 hf.f1 hf.f2)",
-   "model": "dispKnown := some 19901105",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19901105, rfl, Nat.le_refl _⟩⟩, ⟨rfl⟩⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f4\nexact unlawful_of_notExhausted w (Or.inl ⟨Or.inr (Or.inr hf.f3),\n  Or.inr (Or.inr ⟨hf.f3, Or.inr ⟨Or.inr ⟨d, hd, Nat.lt_of_le_of_lt hle (by decide)⟩, Or.inr hf.f1⟩⟩)⟩)",
+   "model": "dispKnown := some 19901105\nbyOffenceAct := true\nsuitFiled := some 19910101",
+   "consistent_proof": "exact ⟨rfl, ⟨19901105, rfl, Nat.le_refl _⟩, rfl, ⟨19910101, rfl, by decide⟩⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제2조 제2호",
+      "quote": "\"세법\"이라 함은 국세의 종목과 세율을 정하고 있는 법률과 국세징수법ㆍ조세감면규제법ㆍ조세범처벌법 및 조세범처벌절차법을 말한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4177"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제55조 제1항",
+      "quote": "이 법 또는 세법에 의한 처분으로서 위법 또는 부당한 처분을 받거나",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4177"
+     }
+    ]
+   },
+   "note": "재무부장관에게 낸 진정서가 심사청구서로 볼 여지가 있다는 점(s11~s14)은 다툰 판단이라 사실로 받지 않았다. 그것을 심사청구로 보더라도 심판청구가 없었으므로(s13의 자인) 두 단계 전치의 흠이 있다. 세법에 의한 처분인지는 국세기본법 제2조 제2호의 정의로 끌어냈다."
   }
  ]
 }

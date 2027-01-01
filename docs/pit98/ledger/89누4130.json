@@ -183,7 +183,8 @@
      "src": "s16",
      "quote": "이 사건 토지부분의 양도는 그 대금을 청산한 날이 분명하지 아니한 경우라고 하여",
      "prop": "w.payUnclear",
-     "note": "원심의 판단이고 대법원이 '수긍이 가고'(s17)라고 받아들였다."
+     "note": "원심의 판단이고 대법원이 '수긍이 가고'(s17)라고 받아들였다.",
+     "disputed": true
     }
    ],
    "goal": "Lawful w",
@@ -192,7 +193,19 @@
    "proof": "have hn : NewAct w 19850614 := newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)\nhave hl : Lacks1989 w 19850614 := Or.inr ⟨Or.inl ⟨hf.f3, by decide⟩, by simp [hf.f4]⟩\nexact (Timing.regCauseLate 19730501 19850614 hn hl (Or.inl ha.a1) hf.f5 hf.f6 (by decide)).lawful hf.f7 (by simp [Premise.Fits])",
    "model": "contract := some 19730501\nregCause := some 19730501\nreg := some 19850614\npremise := some (.on 19850614)\npayUnclear := True",
    "note": "구 영 제53조 제1항 제1호(영 제11156호) 단서: 등기원인일(1973. 5. 1.)부터 등기접수일(1985. 6. 14.)까지 1월을 넘으므로 등기접수일. 사실은 원심 인정(s9-s12)이고 대법원이 원심의 판단을 수긍했다(s16-s17). 판결문의 '소득세법시행령(1983.7.1. 대통령령 제11156호)'은 '개정되기 전의 것' 꼴이 아니어서 decreeBefore는 none이다. 대금청산일 불분명(a1)은 판단 전제다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제53조 제1항 제1호",
+      "quote": "등기원인일로 부터 등기접수일까지의 기간이 1월을 초과하는 경우에는 등기부 등록부 또는 명부 등에 기재된 등기접수일로 한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "11156"
+     }
+    ]
+   }
   }
  ]
 }

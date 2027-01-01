@@ -29,18 +29,26 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2010년분 재산세" -/
   f1 : 20100101 ≤ w.taxDate ∧ w.taxDate ≤ 20101231
-  /-- [s11] 원문: "계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약" -/
+  /-- [s11] 원문: "원고가 2009. 4. 7. 서울특별시로부터 이 사건 토지를 대금 3,600억 원에 매수하되, 계약금 360억 원은 계약체결일에 지급하고 나머지 3,240억 원은 계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약을 체결" -/
   f2 : w.holding = some .installmentBuyer
-  /-- [s11] 원문: "건축 인·허가 업무 진행을 위한 토지사용승인" -/
+  /-- [s11] 원문: "원고는 2010. 3. 12. 서울특별시로부터 건축 인·허가 업무 진행을 위한 토지사용승인을 받은" -/
   f3 : w.useGrant = some .limitedPurpose
 
-theorem holding (w : World) (hf : Findings w) : ¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w := by
-  refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩
-  rcases h.2.2 with g | g
-  · have h := Nat.lt_of_le_of_lt hf.f1.1 g
-    exact absurd h (by decide)
-  · have g := g.1
-    rw [hf.f3] at g; simp at g
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
+  have hH := hf.f2
+  have h10 := hf.f1.1
+  intro h
+  rcases h with h | h | h | h | h | h | h | h
+  · exact not_owner_of_installmentBuyer w hH h.2
+  · exact absurd (Nat.lt_of_le_of_lt h10 h.1) (by decide)
+  · exact absurd (hH.symm.trans h.1) (by simp)
+  · exact absurd (hH.symm.trans h.1) (by simp)
+  · rcases h.2.2 with g | g
+    · exact absurd (Nat.lt_of_le_of_lt h10 g) (by decide)
+    · exact absurd (hf.f3.symm.trans g.1) (by simp)
+  · exact absurd (hH.symm.trans h.1) (by simp)
+  · exact h.2.2.2.2.2.1 hH
+  · exact absurd (hH.symm.trans h.1) (by simp)
 
 #assert_no_extra_axioms holding
 

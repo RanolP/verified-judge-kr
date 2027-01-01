@@ -168,7 +168,7 @@
    "note": "등록세 사건이나 법원이 구 지방세법 제111조 제5항 제3호의 사실상의 취득가격을 적용했다. 참조조문 m4는 대통령령 제13536호를 '법률 제13536호'로 적었으나 시행령의 개정 표기라 decreeBefore로 옮겼다. 분양은 Cause.sale로 옮겼다. 원심 판단(s12)을 대법원이 s14에서 수긍했다.",
    "partial": {
     "goal": "Para5 w ∧ CostGroundMet w .asPrice",
-    "proof": "refine ⟨⟨?_, .corpBooks, ?_, hf.f3, ha.a1⟩, ha.a2⟩\n· simp [OldRegime, lawOff, hf.f1]\n· simp [lawOn, hf.f1]"
+    "proof": "refine ⟨⟨?_, .corpBooks, ?_, hf.f3, ha.a1⟩, Or.inl ha.a2⟩\n· simp [OldRegime, lawOff, hf.f1]\n· simp [lawOn, hf.f1]"
    },
    "model": "lawBefore := some 4028\ndecreeBefore := some 13536\ncorpBooks := some true\ncause := some .sale\nbooksProve := True\npaidAsPrice := True",
    "same_case_doctrine": []

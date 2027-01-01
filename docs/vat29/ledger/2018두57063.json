@@ -187,10 +187,15 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp [Included, PassThrough, hf.f1, hf.f2, hf.f3]",
    "goal": "¬ Included w",
    "model": "item := .utilityCharge\nbilledApartFromPrice := some true\ncollectedIsActualCharge := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "passThrough"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

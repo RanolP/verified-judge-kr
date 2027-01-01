@@ -259,14 +259,17 @@
     "outsider_per_taxpayer"
    ],
    "status": "proved",
-   "note": "다툰 점: 원천징수의무자가 조세포탈의 주체인가 공범인가, 그에 따라 납세의무자별로 세액을 나누는가(검사 상고). 부분 증명은 피고인이 신분 없는 공범이라는 다툰 점을 전제가 아니라 조건으로 두었다. 1991·1993·1994년도 영화 부분은 조세범처벌법위반이고 가중처벌을 다투지 않아 쟁점으로 두지 않았다.",
+   "note": "다툰 점: 원천징수의무자가 조세포탈의 주체인가 공범인가, 그에 따라 납세의무자별로 세액을 나누는가(검사 상고). 부분 증명은 피고인이 신분 없는 공범이라는 다툰 점을 전제가 아니라 조건으로 두었다. 1991·1993·1994년도 영화 부분은 조세범처벌법위반이고 가중처벌을 다투지 않아 쟁점으로 두지 않았다. (2027-01 강도 점검) 독자적 주체가 아니라는 법리는 2004도5818이 그대로 말하지만, 납세의무자별로 나누어 본다는 법리는 이 판결에서만 찾았다.",
    "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 108307584, .self, none, none, none⟩, ⟨.cash 110707119, .self, none, none, none⟩]\neachBelow := some 200000000\nmulti := some true\nendedNotBefore := some 19920101\nlowerOn := some 19970909\ntaxRole := some .withholder",
    "same_case_doctrine": [
     "outsider_per_taxpayer",
     "withholder_not_principal"
    ],
    "goal": "WithholderExcluded w",
-   "proof": "refine ⟨hf.f1, hf.f9, 200000000, hf.f4, ?_⟩\nsimp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\nexact ⟨by decide, by decide, by decide⟩"
+   "proof": "refine ⟨hf.f1, hf.f9, 200000000, hf.f4, ?_⟩\nsimp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\nexact ⟨by decide, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

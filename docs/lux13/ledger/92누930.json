@@ -134,6 +134,12 @@
      "quote": "위 건물 2층에 있었던 고급오락장시설인 판시 룸싸롱의 영업시설이 1990.5.3. 이전에 모두 철거된 상태",
      "prop": "w.operating = false",
      "note": "원심 인정사실이고 s10에서 대법원이 '원심의 위 인정과 판단은 옳고'라고 수긍했다. s13도 '그 시설이 모두 철거되고 그 곳에서 영업을 재개할 상황이 아닌 경우'라고 한다."
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "위 건물 2층에 있었던 고급오락장시설인 판시 룸싸롱의 영업시설이 1990.5.3. 이전에 모두 철거된 상태",
+     "prop": "w.facilitiesKept = false"
     }
    ],
    "assessments": [
@@ -153,7 +159,7 @@
    "unproved_reason": "과세관청이 무엇을 근거로 어떤 처분을 했는지(처분의 근거 ground, 세목)를 직접 말하는 문장이 판결문에 없다. Heavy w는 ground에 따라 정해지므로 ¬ Heavy w를 끌어낼 수 없다(시범 97누9154와 같은 기준). 취득 당시 그 용도에 사용되지 않았다는 것(¬ Used w)만 부분 증명했다. ground = .entertainment가 주어지면 not_heavy_of_not_used로 결론이 나온다.",
    "partial": {
     "goal": "¬ Used w",
-    "proof": "intro h\nrcases h with h | h\n· simp [hf.f1] at h\n· exact ha.a1 h"
+    "proof": "intro h\nrcases h with h | h | h\n· simp [hf.f1] at h\n· simp [hf.f2] at h\n· exact ha.a1 h"
    },
    "model": "",
    "note": "1990.5.3.은 명도·소유권이전등기일로 적혀 있고 취득일(납세의무 성립일)이라고 적은 구절은 없어 date로 옮기지 않았다. 영업허가가 취득 당시 존속했다는 사실은 어휘가 없어 옮기지 않았다(규칙상 허가 여부는 요건이 아니다).",

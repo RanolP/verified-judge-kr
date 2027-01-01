@@ -370,7 +370,8 @@ structure World where
   partUse : Option UnitUse
   /-- 양도한 건물이 다가구주택이다. -/
   multiHousehold : Bool
-  /-- 과세관청이 이 양도의 양도소득금액을 처음 결정(부과처분)한 날. -/
+  /-- 과세관청이 이 양도의 양도소득금액을 처음 결정(부과처분)한 날.
+  [법리 reduction_not_new] 뒤의 감액경정은 새로 결정한 것이 아니다(97누11171 s16, 94누5052). -/
   taxDecided : Option Date
   /-- [평가] 주택인지가 다투어진 건물이 본래 주거용으로서 주거용에 적합한 구조·기능·시설을 갖추고 유지되어 언제든지 주택으로
   쓸 수 있는 상태에 있다. -/
@@ -453,7 +454,8 @@ def TurnedRight (w : World) (o : Holding) : Prop :=
   쓸 수 있는 상태의 건물(`livable`, 2004두14960·2005두4304)이다.
   [법리 rebuild_pending] 재건축으로 철거를 앞두고 비운 아파트도 관리처분계획 인가 전에 주거용으로서의 잠재적 기능을 보유하면
   주택이다(2008두11310).
-* 사업계획승인으로 권리가 된 건물(`TurnedRight`)은 주택으로 세지 않는다. -/
+* 사업계획승인으로 권리가 된 건물(`TurnedRight`)은 주택으로 세지 않는다. [법리 standing_rebuild_not_counted] 아직 철거되지 않고 주거에
+  쓰이는 건물을 가진 채 다른 주택을 양도할 때도 같다(2004구단5150뿐이다). -/
 def BuildingHouse (w : World) (o : Holding) : Prop :=
   ¬ TurnedRight w o ∧
   ((LawOn w 14389 20170101 ∧

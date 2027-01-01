@@ -134,19 +134,29 @@
      "src": "s16",
      "quote": "이를 소외인의 개인 예금계좌에 입금한 사실이 인정될 뿐 아니라",
      "prop": "w.gain = some .personalUse"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "이들 금원이 원고의 사업을 위하여 사용되었다는 점에 대한 아무런 주장ㆍ입증이 없으며",
+     "prop": "w.fundUse = some .unproven"
     }
    ],
    "assessments": [],
-   "goal": "ActualChargeable w",
+   "goal": "w.specialShown ≠ some true → ActualChargeable w",
    "doctrines_used": [
     "actual_attribution"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩",
-   "model": "position := some .registeredRep\ngain := some .personalUse",
+   "proof": "exact fun h => ⟨Or.inl hf.f1, Or.inl hf.f2, by simp [ActualExempt, CompanyUse, hf.f3, h]⟩",
+   "model": "position := some .registeredRep\ngain := some .personalUse\nfundUse := some .unproven",
    "same_case_doctrine": [
     "actual_attribution"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16의 결론 문장도 \"특별한 사정이 없는 한\" 근로소득으로 추인할 수 있다는 것까지다. 사업에 썼다는 예외는 목표에서 없앴다."
+   }
   }
  ]
 }

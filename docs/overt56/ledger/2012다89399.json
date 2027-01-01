@@ -2048,20 +2048,16 @@
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "prorata_fixed",
-    "fixity_2013",
-    "varies_actual",
-    "over_sched_days",
-    "pure_performance",
-    "extra_qualification",
-    "statutory_allowance"
+    "prorata_fixed"
    ],
    "status": "proved",
    "same_case_doctrine": [
-    "fixity_2013",
     "prorata_fixed",
     "regular_any_interval"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

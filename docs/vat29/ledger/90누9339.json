@@ -114,11 +114,18 @@
    "assessments": [],
    "status": "proved",
    "model": "item := .monthlyOffsetOfLumpSum\nrefundedAtEnd := some false",
-   "doctrines_used": [],
-   "same_case_doctrine": [],
+   "doctrines_used": [
+    "amortizedLump"
+   ],
+   "same_case_doctrine": [
+    "amortizedLump"
+   ],
    "goal": "Included w",
    "note": "영 제49조의2 제1항 후문(판결문은 \"제47조의2 제1항\"으로 적었다. 참조조문은 제49조의2 제1항이다)의 건설비 상당액은 전세금·임대보증금을 받는 때의 것이다. 돌려주지 않는 돈은 보증금이 아니라 임대용역의 대가다.",
-   "proof": "simp only [Included, hf.f1]\nexact Or.inl hf.f2"
+   "proof": "simp only [Included, hf.f1]\nexact Or.inl hf.f2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

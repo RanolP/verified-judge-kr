@@ -69,7 +69,7 @@ structure Findings (w : World) : Prop where
   f3 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : EstimatedBonusToCEO w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f3, fun _ => .estimated hf.f1 hf.f2⟩
 
 #assert_no_extra_axioms holding
 

@@ -147,11 +147,14 @@
    "assessments": [],
    "goal": "¬ Excepted w → Liable w",
    "doctrines_used": [
-    "substance"
+    "substance",
+    "named_buyer"
    ],
    "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩\n· simp [NonTaxed, hf.f2]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "named_buyer"
+   ],
    "strength": {
     "reviewed": "2027-01"
    },

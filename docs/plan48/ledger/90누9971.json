@@ -158,7 +158,10 @@
     "expiry"
    ],
    "goal": "PlanExpired w",
-   "proof": "exact Or.inr ⟨19871220, 19880506, hf.f2, hf.f3, by decide⟩"
+   "proof": "exact Or.inr ⟨19871220, 19880506, hf.f2, hf.f3, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90누9971-2",

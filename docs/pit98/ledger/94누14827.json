@@ -133,9 +133,9 @@
     {
      "name": "f8",
      "src": "s8",
-     "quote": "분배결의가 성립된 시점은 분배결의서 등에 기재된 1980.12.30.이 아니라 1인 주주인 원고가 잔여재산분배를 받기로 하고 관련서류를 작성한 후 공증한 때인 1990.12.22.로 봄이 타당하고",
-     "prop": "w.distributionResolved = some 19901222",
-     "note": "원심의 사실인정이다. 대법원은 s9에서 '사실인정과 판단은 옳고', s10에서 이를 다투는 논지를 사실의 인정을 탓하는 것이라고 했다."
+     "quote": "청산인 겸 1인 주주인 원고가 1990.12.22. 이 사건 토지를 원고에게 귀속시킨 후 처분하기로 하고 잔여재산분배처분결의서 및 청산승인결의서를 작성·공증하면서",
+     "prop": "w.distributionDoc = some 19901222",
+     "note": "결의서에는 1980. 12. 30.에 결의한 것으로 적었다(같은 문장)."
     }
    ],
    "assessments": [],
@@ -143,13 +143,16 @@
     "liquidation_distribution"
    ],
    "status": "proved",
-   "model": "lawBefore := some 4803\nacquisition := true\nkind := .other\nreg := some 19901228\nregCause := some 19801230\ndistributionResolved := some 19901222\npremise := some (.on 19801230)",
-   "note": "s8은 원심의 인정·판단을 소개한 문장이고 s9에서 대법원이 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다. 분배결의 성립일 1990. 12. 22.은 distributionResolved로 옮겼다(f8). 양도(1991. 1. 22. 매도, 1991. 2. 28. 이전등기)는 대금청산일이 적혀 있지 않아 transferDate로 옮기지 않았다.",
+   "model": "lawBefore := some 4803\nacquisition := true\nkind := .other\nreg := some 19901228\nregCause := some 19801230\ndistributionDoc := some 19901222\npremise := some (.on 19801230)",
+   "note": "s8은 원심의 인정·판단을 소개한 문장이고 s9에서 대법원이 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다. 종전에는 '분배결의가 성립된 시점은 … 1990.12.22.로 봄이 타당'이라는 판단을 사실로 옮겼으나, 그 날 결의서를 실제로 작성·공증했다는 사실(f8)로 바꾸고 그 날을 분배결의일로 보는 것은 법리에 두었다.",
    "same_case_doctrine": [
     "liquidation_distribution"
    ],
    "goal": "Unlawful w",
-   "proof": "exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f8) hf.f7 (by simp [Premise.Fits])"
+   "proof": "exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f8)) hf.f7 (by simp [Premise.Fits])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

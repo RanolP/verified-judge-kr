@@ -105,7 +105,10 @@
    "goal": "¬ Collectible w",
    "proof": "apply not_collectible_of_state\nsimp [CannotConfiscate, hf.f1, hf.f2]",
    "note": "이 몫은 공소외인에게서 몰수된 필로폰이다. 사건은 파기환송되었으나 몰수된 부분의 결론은 s8에서 냈다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

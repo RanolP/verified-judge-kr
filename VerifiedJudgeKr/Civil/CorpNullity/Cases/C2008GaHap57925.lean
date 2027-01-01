@@ -83,7 +83,6 @@ structure Findings (w : World) : Prop where
   f5 : w.registered = some true
 
 theorem holding (w : World) (hf : Findings w) : ReorgImproperForm w := by
-  have _ := hf.f2
   exact ⟨Or.inr hf.f1, hf.f4, hf.f3, hf.f5⟩
 
 #assert_no_extra_axioms holding

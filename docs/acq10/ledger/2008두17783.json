@@ -139,7 +139,11 @@
    "model": "lawBefore := some 8835\nreportFiled := some true\ndealReportPrice := some 30000000\nbasis := some .actual\nbasisAmount := some 630000000\ncause := some .sale",
    "same_case_doctrine": [
     "report_price"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11의 결론은 제5호를 근거로 위 실제 거래가격을 과세표준으로 삼을 수 없다는 것 그대로이고, 나머지 상고이유는 판단하지 않고 파기환송했다(s14)."
+   }
   }
  ]
 }

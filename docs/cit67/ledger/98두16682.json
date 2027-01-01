@@ -171,7 +171,18 @@
    "status": "proved",
    "proof": "simp [BenefitIncome, hf.f1]",
    "model": "benefit := some .moneyItself",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 소득세법 시행령",
+      "article": "제49조 제4항",
+      "quote": "법인의 자산 또는 개인의 사업용으로 제공되어 소득발생의 원천이 되는 자산을 무상 또는 저가로 이용함으로 인하여 개인이 받은 이익",
+      "via": "98두16682 s16"
+     }
+    ]
+   }
   }
  ]
 }

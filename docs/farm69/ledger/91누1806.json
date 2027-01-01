@@ -146,14 +146,21 @@
      "name": "f8",
      "src": "s11",
      "quote": "원고가 1986.8.1. 경기 광주군 (주소 1 생략) 답 1,643평방미터(이 사건 토지)를 취득하여 자경하여 오던 중 경작농지의 확장 등 경작상의 필요에 의하여 1988.5.17. 경기 화성군 (주소 2 생략) 답 3,065 평방미터를 취득한 다음 이를 자경하면서 그 취득일로부터 1년 이내인 같은 해 6.30. 이 사건 토지를 양도한 사실",
-     "prop": "{ tiller := .owner, start := 19860801, stop := 19880630 } ∈ w.spells",
-     "note": "f7과 같은 읽기로 경작의 끝을 양도일(1988.6.30.)로 적었다. 검토자 확인: '자경하여 오던 중 … 양도한'의 읽기에 따른 것이고 날짜는 구절에 적힌 그대로다."
+     "prop": "∃ s, s ∈ w.spells ∧ (s.tiller = .owner ∨ s.tiller = .hired) ∧ s.start = 19860801 ∧ s.stop = 19880630",
+     "note": "f7과 같은 읽기로 경작의 끝을 양도일(1988.6.30.)로 적었다. 검토자 확인: '자경하여 오던 중 … 양도한'의 읽기에 따른 것이고 날짜는 구절에 적힌 그대로다. 판결문의 \"자경\"은 자기의 계산과 책임으로 농사를 짓는 것이고 손수 짓는 것만을 뜻하지 않는다고 했으므로(s9) 손수 지은 경우와 고용한 경우를 모두 열어 두었다."
     },
     {
      "name": "f9",
      "src": "s11",
      "quote": "답 3,065 평방미터를 취득한 다음 이를 자경하면서",
      "prop": "w.newTilled = some true"
+    },
+    {
+     "name": "f10",
+     "src": "s11",
+     "quote": "취득하여 자경하여 오던 중 경작농지의 확장 등 경작상의 필요에 의하여",
+     "prop": "w.boughtToResell ≠ some true",
+     "note": "종전 토지는 사서 농사를 지어 오던 땅이고 농지를 넓히려고 바꾸었다는 인정이다. 되팔아 차익을 얻으려고 산 땅이 아니라는 데에만 쓴다."
     }
    ],
    "assessments": [
@@ -162,29 +169,44 @@
      "src": "s11",
      "quote": "경작농지의 확장 등 경작상의 필요에 의하여",
      "prop": "w.farmingNeed",
-     "note": "원심 인정이고 대법원이 '이는 정당하고'라고 했다."
+     "note": "원심 인정이고 대법원이 '이는 정당하고'라고 했다. 이 법원이 상고이유에 답한 것은 자경의 뜻(s9)과 거주 요건(s10)이다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s11",
      "quote": "경작농지의 확장 등 경작상의 필요에 의하여 1988.5.17. 경기 화성군 (주소 2 생략) 답 3,065 평방미터를 취득한 다음 이를 자경하면서",
      "prop": "w.intendsToTill",
-     "note": "'자경할 목적'이라는 말은 없다. 경작농지를 넓히려고 취득했고 취득한 뒤 실제로 자경했다는 인정을 자경 목적의 취득으로 받았다."
+     "note": "'자경할 목적'이라는 말은 없다. 경작농지를 넓히려고 취득했고 취득한 뒤 실제로 자경했다는 인정을 자경 목적의 취득으로 받았다.",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s11",
+     "quote": "취득하여 자경하여 오던 중",
+     "prop": "w.ownAccount",
+     "disputed": true,
+     "note": "고용 경작이었다면 원고의 책임과 계산 아래였다는 데에만 쓴다. 판결문의 \"자경\"은 그런 뜻이다(s9)."
     }
    ],
    "goal": "Exempt w",
    "doctrines_used": [
     "swap_tilling",
-    "swap_no_residence"
+    "swap_no_residence",
+    "hired_labor"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, not_excluded_of_basis w (Or.inl hf.f1)⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨?_, ha.a1, ⟨19880630, 19880517, hf.f3, hf.f4, Or.inr ⟨by decide, by decide⟩⟩, Or.inl ⟨1643, 3065, hf.f5, hf.f6, by decide⟩, Or.inl hf.f7, ⟨_, hf.f8, ⟨trivial, ?_⟩, 19880630, hf.f3, by decide, by decide⟩, hf.f9, ha.a2⟩\n· simp [SwapVersion, VersionOff, hf.f2]\n· simp [HomeOk, hf.f1]",
-   "model": "basis := .pit5swap\ndecreeBefore := some 12564\ntransferDate := some 19880630\nnewAcquired := some 19880517\noldArea := some 1643\nnewArea := some 3065\ntilledAtTransfer := some true\nnewTilled := some true\nspells := [{ tiller := .owner, start := 19860801, stop := 19880630 }]\nfarmingNeed := True\nintendsToTill := True",
+   "proof": "obtain ⟨s, hm, ht, h1, h2⟩ := hf.f8\nrefine ⟨?_, not_excluded_of_basis w (Or.inl hf.f1)⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨?_, ⟨ha.a1, hf.f10⟩, ⟨19880630, 19880517, hf.f3, hf.f4, Or.inr ⟨by decide, by decide⟩⟩, Or.inl ⟨1643, 3065, hf.f5, hf.f6, by decide⟩, Or.inl hf.f7, ⟨s, hm, ⟨?_, ?_⟩, 19880630, hf.f3, by rw [h1]; decide, by rw [h2]; decide⟩, hf.f9, ha.a2⟩\n· simp [SwapVersion, VersionOff, hf.f2]\n· rcases ht with ht | ht <;> rw [ht]\n  · trivial\n  · exact ⟨Or.inr hf.f1, ha.a3⟩\n· simp [HomeOk, hf.f1]",
+   "model": "basis := .pit5swap\ndecreeBefore := some 12564\ntransferDate := some 19880630\nnewAcquired := some 19880517\noldArea := some 1643\nnewArea := some 3065\ntilledAtTransfer := some true\nnewTilled := some true\nspells := [{ tiller := .owner, start := 19860801, stop := 19880630 }]\nfarmingNeed := True\nintendsToTill := True\nownAccount := True",
    "note": "새 토지 취득(1988.5.17.) 뒤 1년 안에 종전 토지를 양도했고(제7항 (가) 단서), 새 토지 면적(3,065㎡)이 종전 토지 면적(1,643㎡) 이상이다(제7항 (나)). 대토에는 소재지 거주 요건이 없다(법리 swap_no_residence). (차)목에는 규칙이 옮긴 제외 사유가 없다.",
    "same_case_doctrine": [
+    "hired_labor",
     "swap_no_residence",
     "swap_tilling"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -311,7 +311,11 @@
     "delegated_to_governor"
    ],
    "goal": "ApproverCompetent w",
-   "proof": "exact ⟨hf.f1, ⟨4541, hf.f4, by decide, by decide⟩, hf.f2, Or.inr hf.f3⟩"
+   "proof": "exact ⟨hf.f1, ⟨4541, hf.f4, by decide, by decide⟩, hf.f2, Or.inr hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22가 배척하고 s23이 수긍한 주장은 서울특별시장이 \"권한의 위임 없이\" 변경허가·변경인가를 했다는 것뿐이다. 실효(s14), 필요성(s17) 등은 다른 상고이유다."
+   }
   }
  ]
 }

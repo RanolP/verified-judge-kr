@@ -16,7 +16,8 @@
 
 ## 결과
 
-판결 64건, 쟁점 103개. 판단 전제(`Assessments`)는 하나도 받지 않았다.
+판결 64건, 쟁점 103개. 판단 전제(`Assessments`)는 2001두274-1 하나만 받는다(2027-01 점검에서 신뢰보호의 비교·형량을 드러냈다).
+아래 수와 표는 규칙을 처음 만들 때의 것이다. 지금의 강도는 `scripts/ledger/strength.py --list med66`과 `rules_notes.md`의 2027-01 절을 본다.
 
 | 세트 | 쟁점 | 증명 | 부분 증명 | 미증명 |
 |---|---:|---:|---:|---:|
@@ -50,7 +51,7 @@
 | 2021누47136-1 | 검증 | `MustRevoke w` | 같은 사건 상고심 법리: occurred_once |
 | 2021두58202-1 | 보정 | `ClinicBarred w` | 자기 판결 법리: co_opener |
 | 2021두62171-1 | 보정 | `MustRevoke w` | 자기 판결 법리: occurred_once |
-| 75누123-1 | 보정 | `MayRevoke w` | 자기 판결 법리: fraudulent_license |
+| 75누123-1 | 보정 | `FraudRevocation w` | 2027-01에 목표를 올림 |
 | 92누2141-1 | 보정 | `SuspGroundMet w` | 자기 판결 법리: chart_duty |
 
 처분시효(제66조 제6항)를 다툰 판결은 원문 저장소에서 찾지 못했다. 규칙과 경계 시험만 있다.

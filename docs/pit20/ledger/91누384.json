@@ -479,8 +479,8 @@
    "old_note": "[법원 구분 business] 원고 은행이 1987·1988 사업연도에 금융기관들에 지급한 양도성정기예금증서 이자에 대해 피고는 원천징수불이행가산세(이자소득세)와 지급조서미제출가산세 부과. 전원합의체는 법인세법이 소득세법을 인용해 소득을 구분할 때 개념은 소득세법에 따르고, 금융업 영위 내국법인의 금융업 소득은 이자소득이 아닌 사업소득이므로 원천징수·지급조",
    "court_conclusion": "unlawful",
    "conclusion": {
-    "src": "s48",
-    "quote": "과세처분은 위법한 것이라고 판단한 것은 정당한 것으로 수긍이 된다"
+    "src": "s46",
+    "quote": "“이자소득금액”에 해당되지 아니하기 때문에"
    },
    "findings": [
     {
@@ -506,7 +506,11 @@
    "proof": "refine ⟨Or.inr (Or.inl ⟨hf.f1, hf.f2⟩), fun h => ?_⟩\nrcases h with h1 | h1\n· exact h1.2 hf.f1\n· exact absurd (hf.f2.symm.trans h1.1) (by decide)",
    "same_case_doctrine": [
     "finance_interest"
-   ]
+   ],
+   "note": "이 쟁점은 이자가 이자소득인지다. 과세처분이 위법하다는 말(s48)은 시행령 단서가 무효라는 판단(s61)까지 있어야 서므로 결론 문장을 s46으로 좁혔다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

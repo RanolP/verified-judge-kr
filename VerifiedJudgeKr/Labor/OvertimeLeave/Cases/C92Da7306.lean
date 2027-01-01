@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))
 
 #assert_no_extra_axioms holding
 

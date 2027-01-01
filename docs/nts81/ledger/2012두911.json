@@ -196,6 +196,12 @@
      "src": "s22",
      "quote": "조사적출보고서를 작성한 후 이를 피고들에게 과세자료로 통보하자",
      "prop": "w.basedOnAudit = true"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "부가가치세를 증액하여 경정·고지하고, 피고 강남세무서장은 2007. 8. 17. 원고에게 2002년부터 2005년 귀속분 종합소득세를 증액하여 경정·고지",
+     "prop": "w.dispTax = .vat ∨ w.dispTax = .income"
     }
    ],
    "assessments": [
@@ -204,28 +210,24 @@
      "src": "s23",
      "quote": "원고가 세법이 정하는 신고 등 각종 납세협력의무를 이행하지 아니하였다고 인정할 아무런 증거가 없고",
      "prop": "¬ w.selHeld .cooperationBreach",
-     "note": "원심 판단. 수긍: s24, s20"
+     "note": "원심 판단. 수긍: s24, s20",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s23",
      "quote": "원고의 신고내용 자체에 탈루나 오류의 혐의를 인정할 만한 명백한 자료를 갖고 있지 아니하였으며",
      "prop": "¬ w.selHeld .clearMaterial",
-     "note": "원심 판단. 수긍: s24, s20"
+     "note": "원심 판단. 수긍: s24, s20",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s23",
      "quote": "원고의 신고내용에 대한 성실도 분석결과 불성실혐의가 있다고 볼 수도 없고",
      "prop": "¬ w.selHeld .diligenceAnalysis",
-     "note": "원심 판단. 수긍: s24, s20"
-    },
-    {
-     "name": "a4",
-     "src": "s23",
-     "quote": "과세관청의 조사결정에 의하여 과세표준과 세액이 확정되는 세목이 아니라는 등의 이유로",
-     "prop": "¬ w.selHeld .decidedTax",
-     "note": "원심 판단. 수긍: s24, s20"
+     "note": "원심 판단. 수긍: s24, s20",
+     "disputed": true
     }
    ],
    "goal": "SelectionDefect w",
@@ -233,11 +235,15 @@
     "selection"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, hf.f2, ⟨_, hf.f3, fun g hg => ?_⟩, hf.f4⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· simp at hg\n  rcases hg with rfl | rfl | rfl | rfl\n  · exact ha.a1\n  · exact ha.a2\n  · exact ha.a3\n  · exact ha.a4",
-   "model": "auditStart := some 20060906\nlaterFormalAudit := true\nbasedOnAudit := true\nselectionRaised := some [.cooperationBreach, .clearMaterial, .diligenceAnalysis, .decidedTax]",
+   "proof": "refine ⟨?_, hf.f2, ⟨_, hf.f3, fun g hg => ?_⟩, hf.f4⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· simp at hg\n  rcases hg with rfl | rfl | rfl | rfl\n  · exact ha.a1\n  · exact ha.a2\n  · exact ha.a3\n  · intro h\n    rcases hf.f5 with h5 | h5 <;> simp [SelectionEstablished, h5] at h",
+   "model": "auditStart := some 20060906\nlaterFormalAudit := true\nbasedOnAudit := true\nselectionRaised := some [.cooperationBreach, .clearMaterial, .diligenceAnalysis, .decidedTax]\ndispTax := .vat",
    "same_case_doctrine": [
     "selection"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "(2027-01 강도 점검) 조사결정으로 확정되는 세목이 아니라는 전제(a4)는 세목(f5)과 국세기본법 시행령 제10조의2에서 끌어냈다."
   }
  ]
 }

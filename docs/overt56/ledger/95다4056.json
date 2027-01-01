@@ -228,12 +228,26 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "goal": "¬ WatchExempt w",
+   "goal": "¬ (w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ SupervisorExempt w ∨ w.confidentialWork) → ¬ Exempt63 w",
    "status": "proved",
-   "proof": "exact fun h => hf.f1 h.2",
+   "proof": "intro ho he\nrcases he with h | h | h | h | h\n· exact ho (Or.inl h)\n· exact ho (Or.inr (Or.inl h))\n· exact hf.f1 h.2\n· exact ho (Or.inr (Or.inr (Or.inl h)))\n· exact ho (Or.inr (Or.inr (Or.inr h)))",
    "model": "",
-   "note": "약한 목표. 판결은 감시·단속적 근로의 적용 제외만 다투었고 다른 제외 사유는 말하지 않아 ¬ Exempt63 w는 끌어낼 수 없다. 업무가 감시적 근로에 해당한다는 대법원의 판단(s23, 원심과 반대)은 다툰 평가여서 전제로 받지 않았고 증명에도 필요 없다. 포괄임금 부분(s27~s30)은 범위 밖이다.",
-   "same_case_doctrine": []
+   "note": "판결은 감시·단속적 근로의 적용 제외만 다투었다. 다른 제외 사유가 없다는 것은 전제로 받지 않고 목표의 가정으로 드러냈다. 업무가 감시적 근로에 해당한다는 대법원의 판단(s23, 원심과 반대)은 다툰 평가여서 전제로 받지 않았고 증명에도 필요 없다. 포괄임금 부분(s27~s30)은 범위 밖이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점과 결론(s24·s25)은 감시·단속적 근로의 적용 제외를 다투어 규정이 적용된다고 한 것이다. 목표 앞의 가정에 든 농림·축산·수산 사업, 관리·감독 업무, 기밀 취급 업무는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제49조 제3호",
+      "quote": "감시 또는 단속적으로 근로에 종사하는 자로서 사용자가 노동부장관의 인가를 받은 자",
+      "file": "kr/근로기준법/법률.md",
+      "promulgation": "3965",
+      "note": "1989. 3. 29. 법률 제4099호부터는 노동위원회의 승인이다(s22)."
+     }
+    ]
+   }
   }
  ]
 }

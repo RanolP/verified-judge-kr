@@ -123,23 +123,39 @@
      "quote": "이 사건 토지가 속한 성남시 수정구",
      "prop": "w.locale = some .city",
      "note": "시에 있는 토지다. 읍·면 지역이라는 인정은 없다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s10",
-     "quote": "개발사업의 시행으로 인하여 주거지역에 편입된 농지에 해당하지 아니하므로",
-     "prop": "¬ w.zonedByProject",
-     "note": "원심 판단이고 대법원이 s11에서 정당하다고 했다. 제1호 단서 (가)목·(나)목은 모두 \"개발사업의 시행으로 인하여 편입된 농지\"를 요건으로 하므로 이 판단으로 단서 해당이 부정된다. (다)목은 2013. 2. 15. 이후 양도분부터다."
+     "quote": "건설교통부장관은 2006. 7. 21. 사업시행자를 한국토지공사로 하여 이 사건 토지가 속한 성남시 수정구 (주소 생략) 일대를 택지개발예정지구로 지정·고시한 사실",
+     "prop": "w.projectDesignated = some 20060721",
+     "note": "원심 인정사실이고 이 법원이 s11에서 받아들였다."
     }
    ],
+   "assessments": [],
    "goal": "Excluded w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "zoned_before_project"
+   ],
    "status": "proved",
-   "proof": "refine Or.inl ⟨⟨20050627, 20090306, hf.f3, hf.f4, ?_⟩, not_relieved_of_not_by_project w ha.a1 ⟨_, hf.f4, by decide⟩⟩\nsimp [hf.f1, hf.f5]",
-   "model": "basis := .stta69\ndecreeBefore := some 21565\nzonedOn := some 20050627\ntransferDate := some 20090306\nlocale := some .city",
-   "same_case_doctrine": []
+   "proof": "have hp : ¬ ByProject w := fun h => h.2 ⟨20050627, 20060721, hf.f3, hf.f6, by decide⟩\nrefine Or.inl ⟨⟨20050627, 20090306, hf.f3, hf.f4, ?_⟩, not_relieved_of_not_by_project w hp ⟨_, hf.f4, by decide⟩⟩\nsimp [hf.f1, hf.f5]",
+   "model": "basis := .stta69\ndecreeBefore := some 21565\nzonedOn := some 20050627\ntransferDate := some 20090306\nlocale := some .city\nprojectDesignated := some 20060721",
+   "same_case_doctrine": [
+    "zoned_before_project"
+   ],
+   "note": "개발사업의 시행으로 인하여 편입된 농지가 아니라는 다툰 판단을 전제로 받던 것을, 편입일(2005. 6. 27.)이 택지개발예정지구 지정·고시일(2006. 7. 21.)보다 앞선다는 사실에서 끌어낸다. 그 규칙은 이 판결이 받아들인 원심의 이유에서 온 것이다. 나목의 나머지 요건과 (다)목(2013. 2. 15. 이후 양도분)은 묻지 않아도 된다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "조세특례제한법 시행령",
+      "article": "제66조 제4항 제1호",
+      "quote": "이들 지역에 편입된 날부터 3년이 지난 농지",
+      "file": "kr/조세특례제한법/시행령.md",
+      "promulgation": "21307"
+     }
+    ]
+   }
   }
  ]
 }

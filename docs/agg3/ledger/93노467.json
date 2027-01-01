@@ -477,7 +477,8 @@
      "name": "a1",
      "src": "s25",
      "quote": "위 피고인들을 공모공동정범으로 인정하여 처벌한 조치는 정당하다",
-     "prop": "w.baseCrime"
+     "prop": "w.baseCrime",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -490,7 +491,10 @@
    "goal": "Aggravated w 1",
    "proof": "obtain ⟨t, r, h3⟩ := hf.f3\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 10650000000, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by intro _ h; rw [hf.f8] at h; cases h⟩, Or.inr (Or.inl hf.f5),\n    by simp [countedActs, hf.f1, h3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
    "same_case_doctrine": [],
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨_, _, rfl⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨_, _, rfl⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "93노467-2",

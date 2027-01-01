@@ -93,11 +93,31 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
-   "goal": "NoBooks w",
-   "proof": "exact Or.inl hf.f1",
-   "note": "멸실에 납세자 책임이 없어도 \"장부가 없는 때\"라는 점을 규칙이 귀책을 묻지 않는 것으로 옮겼다. s8의 \"실지조사결정 등을 할 수 없는 이상\"이라는 조건은 전제로 두지 않았다. 파기환송이라 처분의 최종 결론은 없다.",
+   "goal": "(w.noOtherEvidence = true → EstimateAllowed w)",
+   "proof": "intro h\nexact ⟨Or.inl hf.f1, h⟩",
+   "note": "멸실에 납세자 책임이 없어도 \"장부가 없는 때\"라는 점은 조문이 불가항력의 멸실도 추계사유로 두는 것(제169조 제2항 제2호)에서 온다. s8의 \"실지조사결정 등을 할 수 없는 이상\"은 목표의 가정으로 드러냈다. 파기환송이라 처분의 최종 결론은 없다.",
    "model": "booksDestroyed := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제169조",
+      "quote": "과세표준을 계산함에 있어서 필요한 장부와 증빙서류가 없거나 중요한 부분이 미비 또는 허위인 때",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "13540"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제169조",
+      "quote": "천재ㆍ지변 기타 불가항력으로 장부 기타 증빙서류가 멸실된 경우에는 기장이 가장 정확하다고 인정되는 동일업종의 다른 사업자와 균형을 맞추어 계산한 소득금액에서",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "13540"
+     }
+    ],
+    "goal_matches": "s8이 '실지조사결정 등을 할 수 없는 이상'이라는 같은 조건을 달아 추계사유인 '장부와 증빙서류가 없는 때'에 해당한다고 했고, s9는 멸실에 납세자의 책임이 없다는 이유로 달리 본 원심을 파기했을 뿐 그 조건이 갖추어졌는지는 판단하지 않았다."
+   }
   }
  ]
 }

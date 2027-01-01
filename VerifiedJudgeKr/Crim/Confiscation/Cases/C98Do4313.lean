@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: never_received
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "변호사법 제94조의 몰수와 추징에 대한 법리를 오해하여" -/
   f1 : w.basis = .attorney116
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.flow = some .neverReceived
   /-- [s11] 원문: "공소외 1이 ○○○○교회 또는 피고인에게 제1심이 인정한 금 203,000,000원을 교부한 것은 피고인이 공보처 고위직 공무원들이 취급하는 공소외 1의 사건에 대하여 청탁한다는 명목으로 이루어진 것이라고 인정할 수 있다" -/
   f3 : w.side = some .taker
+  /-- [s16] 원문: "사후에 피고인이 ○○○○교회로부터 금 150,000,000원을 건네 받아 보유하게 되었다고 볼 근거가 없다" -/
+  f4 : w.laterHeld ≠ some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
-  simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]
+  simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +49,7 @@ def model : World :=
     flow := some .neverReceived }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

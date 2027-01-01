@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 전심 요건의 흠 또는 기간 도과로 부적법하다
 [s9] 원문: "그 기산일로부터 60일이 경과한 1997. 7. 22.에 제기된 이 사건 소는 부적법하다고 할 수밖에 없다"
+
+이 판결이 스스로 세운 법리로 증명함: raised_own_period
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -40,9 +42,14 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "제소를 위한 불변기간인 60일이 지난 뒤에야 비로소 취소대상처분을 제2차 증액경정처분으로 변경한 점" -/
   f7 : ∃ a, w.suitAmended = some a
 
-theorem holding (w : World) (hf : Findings w) : Unlawful w := by
-  refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19961126 19970722 (Or.inl hf.f1)
-    (.filed _ hf.f6) (Or.inl ⟨rfl, hf.f3⟩) hf.f5 (noticed_self w hf.f4) ?_)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "원고들이 책임질 수 없는 사유로 인하여 불변기간인 제소기간을 준수할 수 없었던 경우에 해당한다고 볼 수도 없다" -/
+  a1 : ¬ w.blamelessDelay
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ w.blamelessDelay := by
+  refine ⟨unlawful_of_suitLate w (suitLate_decision w .tribunal 19961126 19970722 (Or.inl hf.f1)
+    (.filed _ hf.f6) (Or.inl ⟨rfl, hf.f3⟩) hf.f5 (noticed_self w hf.f4) ?_), ha.a1⟩
   apply not_suitWithin_of_gap
   decide
 
@@ -58,8 +65,8 @@ def model : World :=
     suitFiled := some 19970722
     suitAmended := some 19970901 }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩, ⟨fun h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 

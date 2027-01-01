@@ -654,7 +654,27 @@
    "same_case_doctrine": [],
    "assessments": [],
    "goal": "OldAdoptionCancelLapsed w",
-   "proof": "exact ⟨hf.f5, _, _, hf.f4, by decide, hf.f3.1, by decide⟩"
+   "proof": "exact ⟨hf.f5, _, _, hf.f4, by decide, hf.f3.1, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론은 입양취소청구권이 취소기간의 경과로 소멸했다는 것뿐이다(s90·s91). 법률상 양친자관계가 확정되었다는 말(s92)은 여기에 입양의 효력 전환을 더한 다음 결론이다.",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "부칙 제18조 제1항",
+      "quote": "이 경우에 취소기간이 있는 때에는 그 기간은 본법 시행일로부터 기산한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     },
+     {
+      "law": "민법",
+      "article": "제894조",
+      "quote": "그 사유있음을 안 날로부터 6월, 그 사유있는 날로부터 1년을 경과하면 그 취소를 청구하지 못한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     }
+    ]
+   }
   }
  ]
 }

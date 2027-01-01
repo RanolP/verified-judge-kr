@@ -163,6 +163,12 @@
      "src": "s18",
      "quote": "자연상태 그대로인 이 사건 잔여면적 중의 토지 283,396㎡",
      "prop": "w.object = .land"
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "quote": "자연상태 그대로인 이 사건 잔여면적 중의 토지 283,396㎡",
+     "prop": "w.naturalLandscape = true"
     }
    ],
    "assessments": [
@@ -170,21 +176,29 @@
      "name": "a1",
      "src": "s18",
      "quote": "이는 골프장의 운영 및 유지·관리에 활용되고 있지 아니하므로",
-     "prop": "¬ w.registerTarget",
-     "note": "자연상태의 조경지는 골프장의 운영 및 유지·관리에 활용되고 있어야 등록대상이라는 이 판결의 법리(s17)에 따라, 활용되고 있지 않다는 원심 판단(대법원이 수긍)을 등록대상이 아니라는 판단으로 받았다(Rules.lean의 GolfScope 주석: 이 판단은 registerTarget에 들어 있다)."
+     "prop": "¬ w.landscapeInUse",
+     "disputed": true,
+     "note": "원심의 판단이고 이 법원이 수긍했다. 등록대상이 아니라는 말이 아니라 활용되고 있지 않다는 말만 받았다."
     }
    ],
    "goal": "¬ Heavy w",
-   "doctrines_used": [
-    "golf_landscape"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "intro hh\nsimp only [Heavy, hf.f4] at hh\nhave h1 := hf.f1\nhave h2 := hf.f2\nhave h3 := hf.f3\nhave h4 := ha.a1\ncases hh <;> simp_all [GolfOpenDef, GolfMemberDef, GolfScope, DecreeV, LawV, inForce]",
-   "model": "lawBefore := some 4794\ndecreeBefore := some 14481\nground := .golf\nobject := .land",
-   "note": "문제된 토지의 면적 283,396㎡는 골프장 토지의 면적을 담는 필드가 없어 옮기지 않았다(landArea는 고급주택의 대지면적이다). 회원제 골프장인지(memberCourse)를 말하는 인정사실 구절은 없으나 부정 결론의 증명에는 필요 없다.",
-   "same_case_doctrine": [
-    "golf_landscape"
-   ]
+   "proof": "intro hh\nsimp only [Heavy, hf.f4] at hh\nhave h1 := hf.f1\nhave h2 := hf.f2\nhave h3 := hf.f3\nhave h4 := ha.a1\nhave h5 := hf.f6\ncases hh <;> simp_all [GolfOpenDef, GolfMemberDef, GolfScope, DecreeV, LawV, inForce]",
+   "model": "lawBefore := some 4794\ndecreeBefore := some 14481\nground := .golf\nobject := .land\nnaturalLandscape := true",
+   "note": "문제된 토지의 면적 283,396㎡는 골프장 토지의 면적을 담는 필드가 없어 옮기지 않았다(landArea는 고급주택의 대지면적이다). 회원제 골프장인지(memberCourse)를 말하는 인정사실 구절은 없으나 부정 결론의 증명에는 필요 없다. 2027-01: \"등록대상이 아니다\"로 받던 판단을 판결문이 말한 대로 \"활용되고 있지 않다\"로 낮추고, 등록대상이 아니라는 것은 체육시설법 시행령의 문언에서 끌어냈다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "체육시설의 설치·이용에 관한 법률 시행령",
+      "article": "제20조",
+      "quote": "골프장의 운영 및 유지·관리에 활용되고 있는 조경지(자연상태를 포함한다)",
+      "via": "99두9919 s17"
+     }
+    ]
+   }
   }
  ]
 }

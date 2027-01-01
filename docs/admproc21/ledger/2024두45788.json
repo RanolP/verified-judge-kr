@@ -370,12 +370,14 @@
    "goal": "¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w",
    "status": "proved",
    "doctrines_used": [
-    "general_notice"
+    "general_notice",
+    "benefit_notice"
    ],
    "proof": "have h : ¬ Adverse w := by simp [Adverse, hf.f1]\nexact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩",
    "note": "요양급여적용기준 고시를 고쳤다는 사실(s15)에서 불특정 다수인을 상대로 한 고시라는 이유(s31)로 결론 전체를 끌어냈다. 법원이 덧붙인 둘째 이유(의견을 낼 기회를 실제로 보장했다, s32~s39)는 평가가 섞여 있고 결론에 필요하지 않아 쓰지 않았다(2027-01).",
    "model": "act := .benefitStandardNotice\ndispDate := 20200826",
    "same_case_doctrine": [
+    "benefit_notice",
     "general_notice"
    ],
    "strength": {

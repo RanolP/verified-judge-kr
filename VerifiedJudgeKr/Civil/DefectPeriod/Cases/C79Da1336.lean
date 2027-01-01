@@ -34,8 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 학교 교사건물은 철근콘크리트조등 건물로서" -/
   f3 : w.material = some .concrete
 
-theorem holding (w : World) (hf : Findings w) : AtLeast w 120 := by
-  exact atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.concrete, hf.f3, by simp⟩)
+theorem holding (w : World) (hf : Findings w) : AtLeast w 120 ∧ AtMost w 120 := by
+  exact ⟨atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.concrete, hf.f3, by simp⟩), Or.inr (Or.inr ⟨hf.f1, Or.inr ⟨hf.f2, Or.inl (Nat.le_refl _)⟩⟩)⟩
 
 #assert_no_extra_axioms holding
 

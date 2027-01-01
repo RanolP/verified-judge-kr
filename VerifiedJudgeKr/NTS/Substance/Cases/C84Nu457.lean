@@ -27,9 +27,9 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "양도차익 금 48,553,772원" -/
+  /-- [s14] 원문: "기준시가에 의하여 평가한 양도차익 금 48,553,772원" -/
   f1 : w.assessedGain = some 48553772
-  /-- [s13] 원문: "35,373,000원이라고 확정" -/
+  /-- [s13] 원문: "이 사건 부동산의 실제 양도가액을 금 35,373,000원이라고 확정" -/
   f2 : w.actualTransferPrice = some 35373000
 
 theorem holding (w : World) (hf : Findings w) : GainExceedsActualPrice w := by

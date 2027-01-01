@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s12] 원문: "소득세법상 과세의 대상이 되는 토지의 양도는 원고가 위 문후식 등과 이 사건 토지에 관한 매매계약을 체결하고 계약금 이외의 대가 즉 위 잔대금 금 30,000,000원이 수수된 1981.7.11에 이루어졌다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: no_middle_paid
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -40,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.decreeBefore = none
 
-theorem holding (w : World) (hf : Findings w) : At w .firstPart := by
-  exact (Timing.oldFirstPart 19810711 (Or.inr (Or.inr (Or.inl ⟨hf.f1, by decide⟩))) hf.f4).toAt
+theorem holding (w : World) (hf : Findings w) : Timing w .firstPart 19810711 := by
+  exact .oldFirstPart 19810711 (Or.inr (Or.inr (Or.inl ⟨hf.f1, by decide⟩))) hf.f4
 
 #assert_no_extra_axioms holding
 

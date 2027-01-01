@@ -112,14 +112,9 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "위 대지와 건물을 소외 이 철수에게 대금 2,500만원에 매도",
-     "prop": ".behind ∈ w.disposed"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "대금 2,500만원에 매도",
-     "prop": ".behind ∈ w.received"
+     "quote": "그후 1980.4.13경 위 유상현은 위 대지와 건물을 소외 이 철수에게 대금 2,500만원에 매도",
+     "prop": ".behind ∈ w.soldOwn",
+     "note": "유상현은 이 대지를 사 두고 원고와 한 매매계약을 합의해제한 뒤 자기가 매도인이 되어 이철수에게 팔았다(s9)."
     },
     {
      "name": "f4",
@@ -135,15 +130,18 @@
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19800413,\ntaxed := some .holder",
+   "model": "titled := [.holder],\ndate := some 19800413,\ntaxed := some .holder,\nsoldOwn := [.behind]",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
+   "proof": "exact ⟨hf.f1, .ownSale hf.f2, hf.f5⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],
    "note": "앞 판결(80누545) 법리. 원심 수긍은 s10이다. f5: 과세 상대를 따로 적은 문장은 없다. 처분이 원고의 취득·양도를 전제로 했음이 드러나는 s9 구절로 바꿨다(수긍 s10).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

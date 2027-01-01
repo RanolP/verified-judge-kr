@@ -188,9 +188,13 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "inherit_unregistered"
+   ],
    "model": "subject := .property\ncause := .inheritance\ndate := 20130328\nfarmland := some false\nasset := some .house",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "inherit_unregistered"
+   ],
    "goal": "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
    "proof": "exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, by simp [BaseRateSpecial, hf.f1, hf.f5]⟩",
    "note": "다툰 세율(등기를 마치지 않은 상속에도 1천분의 28인가, 중과기준세율 특례가 적용되는가)만 증명했다. 1가구 1주택 특례(제15조 제1항 제2호)는 다투어지지 않았고 말하지 않는다.",

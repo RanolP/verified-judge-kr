@@ -224,13 +224,17 @@
    "assessments": [],
    "goal": "Timely w",
    "doctrines_used": [
-    "structure_special"
+    "structure_special",
+    "extrajudicial_work"
    ],
    "status": "proved",
    "proof": "refine ⟨fun _ => Or.inr hf.f6, 19811104, 19850115, 120, ?_, by decide, Or.inr hf.f5, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f4]\n· exact atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.brick, hf.f3, by simp⟩)",
    "model": "basis := some .work\nworkKind := some .structure_\nmaterial := some .brick\ndelivered := ⟨some 19811104, none⟩\nsued := ⟨none, some 19850115⟩",
    "note": "인도일은 \"1981. 11. 4. 준공검사를 마친 뒤\"라고만 적혀 있어 notBefore만 적었다. 1984. 11. 9.은 상계의 의사표시를 담은 항소장의 작성일자이고 송달일은 적혀 있지 않다. 송달이 이 판결 선고일(1985. 1. 15.)까지 늦었더라도 10년(5년으로 보아도) 안이라 결론은 같다. 권리자는 도급인인 피고(반소원고)다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

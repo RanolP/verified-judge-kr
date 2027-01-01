@@ -115,15 +115,39 @@
      "src": "s10",
      "quote": "원고에 대한 상여(근로소득)로 처분",
      "prop": "w.disposed = some .bonus"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "이 사건 사외유출된 돈의 실질적 귀속자가 원고이고",
+     "prop": "w.attributee = some .officer",
+     "note": "원심이 적법하게 확정한 사실이라고 했다(s12)."
     }
    ],
    "assessments": [],
-   "goal": "Chargeable w",
-   "doctrines_used": [],
+   "goal": "w.fundUse ≠ some .companyDebt → Chargeable w ∧ ¬ DeemingBarred w",
+   "doctrines_used": [
+    "recovery_irrelevant"
+   ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, Insider, hf.f1, hf.f2]\n· simp [Insider, hf.f1]\n· simp [Received, hf.f2]",
-   "model": "position := some .officer\ngain := some .personalUse\ndisposed := some .bonus",
-   "same_case_doctrine": []
+   "proof": "refine fun hd => ⟨Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩, ?_⟩\n· simp [Outflowed, Insider, hf.f1, hf.f2]\n· simp [Insider, hf.f1]\n· simp [Received, hf.f2]\n· simp [DeemingBarred, hf.f4, hd]",
+   "model": "position := some .officer\ngain := some .personalUse\ndisposed := some .bonus\nattributee := some .officer",
+   "same_case_doctrine": [
+    "recovery_irrelevant"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 실질 귀속자가 원고인지와 뒤의 대위변제(구상금 상계)가 영향을 주는지다(s10·s12). 앞의 것은 사실과 목표의 뒷부분이, 뒤의 것은 규칙이 답한다. 받은 돈이 법인의 채무 변제에 쓰였다는 등 처분을 막는 다른 사유는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제94조의2 제1항 제1호 (나)목",
+      "quote": "귀속자가 사용인(임원을 포함한다)인 경우에는 그 귀속자에 대한 상여로 한다.",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "11579"
+     }
+    ]
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s12] 원문: "원심의 사실인정과 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: nominal_officer
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임원으로서의 직무수행을 하지 못한 사실" -/
   f1 : w.performed = some false
 
-theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
+  exact fun h => h.2 (Or.inl (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
 

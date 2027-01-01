@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "남대문세무서장은 2007. 10. 1. 이 사건 쟁점주식의 이전으로 인하여" -/
+  /-- [s9] 원문: "제93조 제10호 (가)목이 규정한 주식의 양도로 인한 국내원천소득이 발생하였다고 보아" -/
   f1 : w.asserted = .securities
   /-- [s9] 원문: "내국법인인 토파스여행정보 주식회사가 발행한 주식의 32%" -/
   f2 : w.krShares = true
@@ -36,9 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 합병으로 인하여 이 사건 쟁점주식의 소유권이 구 아마데우스에서 원고에게 이전된 사실" -/
   f4 : w.transfer = .merger
 
-theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
+theorem holding (w : World) (hf : Findings w) : Source w := by
   simp only [Source, hf.f1, SecuritiesSource]
-  exact ⟨Or.inl hf.f2, by simp [hf.f4], Or.inr (Or.inr ⟨32, hf.f3, by decide⟩)⟩
+  exact ⟨Or.inl hf.f2, by simp [hf.f4], Or.inr (Or.inr (Or.inr ⟨32, hf.f3, by decide⟩))⟩
 
 #assert_no_extra_axioms holding
 

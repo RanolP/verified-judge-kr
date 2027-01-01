@@ -123,13 +123,14 @@
      "name": "f1",
      "src": "s9",
      "quote": "주식회사 대진유업상사가 실물거래 없이 단순히 가공의 세금계산서만을 발행하는 이른바 자료상으로 판명되자",
-     "prop": "w.shamInvoice = true"
+     "prop": "w.reportedFalse = true"
     },
     {
      "name": "f2",
      "src": "s9",
      "quote": "원고가 위 기간 동안 불특정 다수의 주유소로부터 경유를 구입하고도 세금계산서만 주식회사 대진유업상사로부터 교부받았다는 원고의 주장사실",
-     "prop": "w.claimsExtraCost = true"
+     "prop": "w.claimsExtraCost = true",
+     "note": "원고 스스로 신고한 거래처와의 거래가 아니었다고 하면서 다른 지출을 주장한다"
     },
     {
      "name": "f3",
@@ -145,14 +146,17 @@
     "quote": "이러한 법리와 관련 증거들을 기록에 비추어 살펴보면, 원심의 위와 같은 인정과 판단은 정당하고, 거기에 상고이유의 주장과 같은 채증법칙 위반으로 인한 사실오인, 심리미진, 입증책임에 관한 법리오해 등의 위법이 있다고 할 수 없다"
    },
    "doctrines_used": [
-    "extra_cost_burden"
+    "false_cost_burden"
    ],
    "goal": "NotDeductible w",
    "proof": "exact .shamCost hf.f1 hf.f2 hf.f3\n",
-   "model": "shamInvoice := true\nclaimsExtraCost := true\nnoEvidence := true",
+   "model": "reportedFalse := true\nclaimsExtraCost := true\nnoEvidence := true",
    "same_case_doctrine": [
-    "extra_cost_burden"
-   ]
+    "false_cost_burden"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

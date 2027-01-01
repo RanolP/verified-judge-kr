@@ -269,7 +269,10 @@
    "model": "dispTax := .corp\nauditStart := some 20051207\npriorCollected := some true\npriorFormalAudit := true\nlaterFormalAudit := true\nbasedOnAudit := true\npriorScope := [(.corp, 2000)]\nlaterScope := [(.corp, 2000)]",
    "same_case_doctrine": [
     "same_items"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

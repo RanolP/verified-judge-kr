@@ -119,7 +119,15 @@
    "proof": "exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f3 hf.f4)",
    "model": "claim := fun s => match s with\n  | .objection => { made := true }\n  | _ => {}",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "two_stage"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "doctrines_used": [
+    "two_stage"
+   ]
   }
  ]
 }

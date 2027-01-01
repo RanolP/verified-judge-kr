@@ -383,14 +383,18 @@
    "model": "registeredCEO := [.holder],\nestimatedAssessment := true,\ntaxed := some .holder",
    "status": "proved",
    "goal": "EstimatedBonusToCEO w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact ⟨hf.f3, fun _ => .estimated hf.f1 hf.f2⟩",
    "doctrines_used": [
     "estimate_bonus"
    ],
    "note": "원고가 대표자인지는 쟁점 1에서 따로 다투었다(미증명). 그래서 처분 전체가 아니라 실제 귀속 주장만 가르는 약한 목표다.",
    "same_case_doctrine": [
     "estimate_bonus"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 2에서 법원이 판단한 것(s29~s32)은 추계결정의 대표자 상여에서는 금액이 실제로 누구에게 귀속되었는지가 상관없다는 것뿐이고, 목표도 실제 귀속자를 어떻게 바꾸어도 대표이사에게 귀속된다는 것이다. 원고가 대표자인지는 상고이유 1(s9~s21)과 3(s34~s46)에서 따로 판단했다."
+   }
   }
  ]
 }

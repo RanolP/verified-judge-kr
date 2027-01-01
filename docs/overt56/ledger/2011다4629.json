@@ -475,10 +475,15 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s14",
-     "quote": "파업기간과 남녀고용평등법에 의한 육아휴직기간을",
+     "src": "a36",
+     "quote": "2008. 1. 23.부터 2008. 9. 12.까지 정당한 파업(이하 ‘이 사건 파업’이라 한다)을 하였고, 이에 따라 원고들은 위 기간 중 일부 기간에 피고에 근로를 제공하지 않았다",
      "prop": "w.absence = some .strike",
-     "note": "이 쟁점은 파업기간 부분이다. 원심의 인정을 대법원이 받아들였다(s15)."
+     "note": "다툼 없는 사실로 인정되었다(a39). 이 쟁점은 파업기간 부분이다. \"정당한\"은 a1로 따로 옮겼다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s15",
+      "quote": "원심의 위와 같은 판단은 정당하고"
+     }
     }
    ],
    "assessments": [
@@ -487,7 +492,8 @@
      "src": "s14",
      "quote": "정당한 파업기간",
      "prop": "w.strikeLawful",
-     "note": "파업이 정당한지는 다투어지지 않았다. 다툼은 정당한 파업기간을 뺀 산정방식이 근로기준법에 어긋나는지다."
+     "note": "파업이 정당한지는 다투어지지 않았다. 다툼은 정당한 파업기간을 뺀 산정방식이 근로기준법에 어긋나는지다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -500,7 +506,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "strike"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011다4629-2",
@@ -543,7 +552,10 @@
    "goal": "Counted w .excluded",
    "proof": "obtain ⟨d, hd, hle⟩ := hf.f2\nexact .childcareOld hf.f1 ⟨d, Or.inr hd, Nat.lt_of_le_of_lt hle (by decide)⟩",
    "consistent_proof": "exact ⟨rfl, 20081201, rfl, by decide⟩",
-   "note": "원심 a37의 산정기간이 휴직이 2018. 5. 29. 전에 시작했음을 채웠다. 선고일로 짐작하지 않았다. 이 판결이 스스로 세운 법리로 증명한다."
+   "note": "원심 a37의 산정기간이 휴직이 2018. 5. 29. 전에 시작했음을 채웠다. 선고일로 짐작하지 않았다. 이 판결이 스스로 세운 법리로 증명한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011다4629-3",

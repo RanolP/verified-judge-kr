@@ -30,9 +30,11 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1995. 12. 31. 이전부터" -/
   f2 : ∃ d, w.acqDate = some d ∧ d ≤ 19951231
 
-theorem holding (w : World) (hf : Findings w) : ¬ SepSchoolOwned w := by
-  intro ⟨h, _⟩
-  rw [hf.f1] at h; simp at h
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherNonprofit → ¬ SepSchoolOwned w := by
+  intro ho h
+  rcases h.1 with h | h
+  · rw [hf.f1] at h; simp at h
+  · exact ho h
 
 #assert_no_extra_axioms holding
 

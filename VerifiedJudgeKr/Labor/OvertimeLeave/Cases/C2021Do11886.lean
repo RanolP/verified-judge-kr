@@ -46,7 +46,6 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.changeAbusive
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoGrant w := by
-  have _ := hf.f1
   exact Or.inr (Or.inr ⟨Or.inr ⟨hf.f3, hf.f4, hf.f5, ha.a1, ha.a2⟩, hf.f2⟩)
 
 #assert_no_extra_axioms holding

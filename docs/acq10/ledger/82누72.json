@@ -155,18 +155,29 @@
      "src": "s14",
      "quote": "위 162,656평에 상응한 금액을 그 취득가액으로 볼 수는 없다 할 것이고 달리 위 162,656평의 사실상 취득가액을 인정할 수 있는 원고 법인의 장부 등도 발견할 수 없으므로",
      "prop": "¬ w.booksProve",
-     "note": "원심 판단이고 s15에서 대법원이 정당하다고 했다."
+     "note": "원심 판단이고 s15에서 대법원이 정당하다고 했다.",
+     "disputed": true
     }
    ],
    "goal": "ActualBarredOn w .corpBooks",
-   "doctrines_used": [
-    "proven_actual"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "refine ⟨?_, hf.f3, Or.inl ?_⟩\n· simp [OldRegime, lawOff, hf.f1, hf.f2]\n· intro h\n  exact ha.a1 h.2.2",
    "note": "옛 추출은 비용 범위(scope) 쟁점으로 보았으나, 판결문이 판단한 것은 제5항 제3호(법인장부)에 의한 과세표준 결정이 위법하다는 것이어서 요건 하나짜리 목표 ActualBarredOn w .corpBooks로 옮겼다. 법원은 법인장부 사유만 판단했다. 호안제방이 국유로 귀속되었고 취득한 토지가 매립되지 않은 유지 상태라는 사실은 World 어휘로 옮기지 못했다.",
    "model": "acqDate := 19770716\nbasis := some .actual\nacquirerCorp := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제111조 제5항 제3호",
+      "quote": "법인의 장부ㆍ판결문 및 공정증서에 의하여 취득가격이 입증되는 취득",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "2945"
+     }
+    ]
+   }
   }
  ]
 }

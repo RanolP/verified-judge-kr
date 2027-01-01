@@ -45,8 +45,8 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "이 사건 체납관리비가 구 지방세법 시행령 제18조 제1항 제5호의 비용에 준하는 비용으로서 같은 항 제7호에서 정한 간접비용에 해당한다고 보기도 어렵다" -/
   a1 : ¬ w.equivIn
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostBarredOn w .named := by
-  refine ⟨hf.f4, ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostBarredOn w .named ∧ CostBarredOn w .equivalent := by
+  refine ⟨⟨hf.f4, ?_⟩, hf.f4, fun h => ha.a1 h.2⟩
   simp [CostGroundMet, NamedIn, hf.f5, hf.f6]
 
 #assert_no_extra_axioms holding

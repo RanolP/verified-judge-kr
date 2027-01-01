@@ -42,8 +42,8 @@ theorem partial_holding (w : World) (hf : Findings w) : (w.forSale ∨ w.equivOu
   have hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]
   refine costUnlawful_of_out w hf.f3 ?_
   cases h with
-  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))
-  | inr h => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hd, h⟩)))
+  | inl h => exact Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))
+  | inr h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hd, h⟩))))
 
 #assert_no_extra_axioms partial_holding
 
@@ -85,7 +85,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.forSale → CostUnlawful w := by
   intro h
-  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl h))))
+  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))
 
 #assert_no_extra_axioms partial_holding
 

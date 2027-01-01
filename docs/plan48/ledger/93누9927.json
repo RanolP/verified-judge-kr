@@ -175,7 +175,10 @@
     "road_kind_first"
    ],
    "goal": "PlanUnlawful w",
-   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f1, ⟨4427, hf.f2, by decide⟩, hf.f3, hf.f4⟩)))"
+   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f1, ⟨4427, hf.f2, by decide⟩, hf.f3, hf.f4⟩)))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

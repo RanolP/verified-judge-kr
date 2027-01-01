@@ -119,8 +119,9 @@
     {
      "name": "f4",
      "src": "s11",
-     "quote": "원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false"
+     "quote": "소외 박창소와 김정태가 공동출자하여 설립한 회사로서 그 설립당시 상법상의 요건을 갖추기 위하여 동 소외인들 외에 원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
+     "note": "출자한 사람은 박창소와 김정태이고 원고 이용하는 주주인 양 적혔을 뿐이라는 인정이다."
     },
     {
      "name": "f5",

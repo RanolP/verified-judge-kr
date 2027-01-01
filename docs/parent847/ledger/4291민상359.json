@@ -77,7 +77,11 @@
    ],
    "assessments": [],
    "goal": "DenialPeriodOff w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 적출자 부인의 소의 제소기간이 이 소에도 걸리는지뿐이고, 결론도 그 소에 관한 제소기간의 제한을 받지 않는다는 것이다(s4). 다른 기간은 주장도 판단도 없다."
+   }
   }
  ]
 }

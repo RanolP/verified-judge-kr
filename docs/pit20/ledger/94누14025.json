@@ -165,13 +165,15 @@
      "name": "a1",
      "src": "s12",
      "quote": "전매이익을 얻을 목적으로 취득",
-     "prop": "w.profitPurpose"
+     "prop": "w.profitPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "대규모의 부동산거래를 수년에 걸쳐 계속하여 반복적으로 하여 온",
-     "prop": "w.continuity"
+     "prop": "w.continuity",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -183,7 +185,10 @@
    "proof": "exact Or.inl ⟨Or.inr (Or.inl hf.f1), ha.a1, ha.a2⟩",
    "same_case_doctrine": [
     "business_test"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

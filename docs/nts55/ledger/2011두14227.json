@@ -313,7 +313,10 @@
    "same_case_doctrine": [
     "no_second_claim",
     "reinvestigation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

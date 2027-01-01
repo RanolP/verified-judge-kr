@@ -21,17 +21,24 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s32] 원문: "공급가액에 포함된다고 본 원심의 결론은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: shortcutPayment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위 보조금 또는 할인금 범위 내에서 일정 금액의 위약금 또는 할인반환금을 원고가 직접 받기로" -/
   f1 : w.item = .discountClawback
-  /-- [s14] 원문: "대리점이 이용자로부터 받는 대금 액수만을 원고에게 지급하거나 단말기 할부금 채권을 원고에게 양도하면 원고에 대한 단말기 대금은 모두 결제된 것으로 처리하였다" -/
+  /-- [s14] 원문: "원고가 제조사로부터 단말기를 공급받아 대리점에 출고가격으로 판매하되" -/
   f2 : w.claimantSuppliedDiscounted = some true
+  /-- [s14] 원문: "대리점은 보조금 지원 요건을 갖춘 이용자에게 출고가격에서 원고가 공시한 이 사건 보조금 상당액을 공제·차감한 가격으로 단말기를 일시불 또는 할부 방식으로 판매하였고" -/
+  f3 : w.paidByBuyersCustomer = some true
+  /-- [s14] 원문: "대리점이 이용자로부터 받는 대금 액수만을 원고에게 지급하거나 단말기 할부금 채권을 원고에게 양도하면 원고에 대한 단말기 대금은 모두 결제된 것으로 처리하였다" -/
+  f4 : w.resellerPassedDiscount = some true
 
 theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1, ClawbackInBase]
+  exact ⟨hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +46,12 @@ theorem holding (w : World) (hf : Findings w) : Included w := by
 def model : World :=
   { World.base with
     item := .discountClawback
-    claimantSuppliedDiscounted := some true }
+    claimantSuppliedDiscounted := some true
+    paidByBuyersCustomer := some true
+    resellerPassedDiscount := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

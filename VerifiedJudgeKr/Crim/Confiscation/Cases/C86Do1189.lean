@@ -29,8 +29,8 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .bribe134
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.crimeDate = none
-  /-- [s11] 원문: "금 120만원을 받아" -/
-  f3 : w.asset = some .tangible
+  /-- [s11] 원문: "군납시 잘 보아 달라는 명목으로 네 차례에 걸쳐 금 120만원을 받아" -/
+  f3 : ∃ a, w.asset = some a ∧ a ≠ .loanPrincipal
   /-- [s11] 원문: "직무에 관하여 뇌물을 수수하였다는 범죄사실을 넉넉히 인정할 수 있고" -/
   f4 : w.link = some .bribeTaken
   /-- [s11] 원문: "뇌물을 수수하였다는 범죄사실을 넉넉히 인정할 수 있고" -/
@@ -46,7 +46,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Collectible w := by
   refine ⟨by simp [InForce, hf.f2], ?_, Or.inl hf.f5, Or.inl hf.f6, ?_, hf.f9, ?_, ?_, ?_⟩
-  · simp [ObjectOk, NotPrincipal, hf.f1, hf.f3, hf.f4]
+  · simp [ObjectOk, NotPrincipal, hf.f1, hf.f4]; exact hf.f3
   · rcases hf.f8 with h | h | h <;> simp [Attributed, TakerKeeps, hf.f1, hf.f7, h]
   · simp [hf.f1]
   · simp [VictimBar, hf.f1]

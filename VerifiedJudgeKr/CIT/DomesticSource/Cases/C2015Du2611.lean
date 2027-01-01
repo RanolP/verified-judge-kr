@@ -46,9 +46,11 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "미국 델라웨어주 법률에 의하여 설립된 유한파트너쉽으로서" -/
   a4 : w.ownerState = some .us ∨ w.ownerState = some .other
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  rcases ha.a4 with h | h <;> simp [h]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w ∧ ProperTaxpayer w := by
+  refine ⟨not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_), ?_⟩
+  · rcases ha.a4 with h | h <;> simp [h]
+  · simp only [ProperTaxpayer, hf.f3]
+    exact ⟨ha.a1, ha.a2, ha.a3⟩
 
 #assert_no_extra_axioms holding
 

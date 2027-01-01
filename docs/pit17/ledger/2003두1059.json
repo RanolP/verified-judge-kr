@@ -481,7 +481,8 @@
      "name": "a1",
      "src": "s50",
      "quote": "원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는",
-     "prop": "w.attributed"
+     "prop": "w.attributed",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -492,9 +493,13 @@
     "attribution"
    ],
    "model": "holder := true\npayer := some .domesticCorp\nattributed := True",
-   "goal": "Dividend w",
-   "proof": "exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩",
-   "note": "귀속은 사실인정 상고이유에서 가린 별도 판단이고, 배당소득 구분은 거기에 일반 법리(s49)를 적용한 것이다."
+   "goal": "w.attributionSpecial ≠ some true → Dividend w",
+   "proof": "intro h\nexact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1, h⟩⟩",
+   "note": "귀속은 사실인정 상고이유에서 가린 별도 판단이고, 배당소득 구분은 거기에 일반 법리(s49)를 적용한 것이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "배당소득 해당 여부에 관한 결론(s50·s51)은 귀속된 소득이 배당소득에 해당한다는 것이고 목표가 그것이다. 목표 앞의 가정은 법리(s49)의 유보를 드러낸 것이고, 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

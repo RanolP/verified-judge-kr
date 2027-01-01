@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LawV w 4128 99999 19900101 99991231 ∧ LawV w 5615 99999 19990101 99991231 ∧ GolfScope w := by
-  refine ⟨by simp [LawV, inForce, hf.f1], by simp [LawV, inForce, hf.f1], Or.inr ⟨hf.f2, ha.a1, ha.a2⟩⟩
+  refine ⟨by simp [LawV, inForce, hf.f1], by simp [LawV, inForce, hf.f1], Or.inr ⟨hf.f2, Or.inl ⟨ha.a1, ha.a2⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

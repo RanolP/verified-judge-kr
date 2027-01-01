@@ -34,9 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s33] 원문: "원고는 육아휴직 급여 신청서 각 항목에 대하여 사실대로 작성하여 피고에게 제출하였을 뿐이고, 적극적으로 허위사실을 기재하거나 기재사항을 누락한 사실은 없다" -/
   f3 : w.act = some .truthful
 
-theorem holding (w : World) (hf : Findings w) : NoGround w := by
-  simp only [NoGround, hf.f2]
-  exact Or.inl (Or.inr (Or.inl (Or.inl hf.f3)))
+theorem holding (w : World) (hf : Findings w) : NoGround w ∧ NoGround { w with measure := .withhold } ∧ NoGround { w with measure := .levy } := by
+  have h : NoFraud w := Or.inr (Or.inl (Or.inl hf.f3))
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [NoGround, hf.f2]; exact Or.inl h
+  · exact Or.inl h
+  · exact Or.inl h
 
 #assert_no_extra_axioms holding
 

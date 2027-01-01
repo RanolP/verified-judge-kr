@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2000두3924-1 — 보정용
 
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
-[s8] 원문: "원화를 기준으로 의제배당소득금액을 산정한다 하여 실질과세의 원칙에 반하거나 투자 원본을 침해한다고 볼 수 없다"
+[s8] 원문: "모두 원화를 기준으로 하여야 하고"
 
 이 판결이 스스로 세운 법리로 증명함: krw
 -/
@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1995 사업연도 의제배당소득에 관한 이 사건" -/
   f3 : w.incomeYear = some 1995
 
-theorem holding (w : World) (hf : Findings w) : KrwBasis w := by
-  exact ⟨hf.f1, hf.f2, Or.inr ⟨_, hf.f3, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : w.specialCurrencyRule ≠ some true → KrwBasis w := by
+  intro h
+  exact ⟨hf.f1, hf.f2, Or.inr ⟨_, hf.f3, by decide⟩, h⟩
 
 #assert_no_extra_axioms holding
 

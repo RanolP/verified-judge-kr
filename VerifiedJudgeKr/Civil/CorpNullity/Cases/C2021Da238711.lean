@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주다
 [s32] 원문: "피고가 원고에게 명의개서절차를 이행할 의무가 있다고 판단한 원심의 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: attachment_no_bar
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -34,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 2017. 5. 4. 소외 1과 사이에서" -/
   f4 : w.transferOn = some 20170504
 
-theorem holding (w : World) (hf : Findings w) : HoldsShares w := by
-  exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 주식 양도양수계약이 통정허위표시에 해당하여 무효라고 인정하기에는 부족하다고 판단하였다" -/
+  a1 : ¬ w.sham
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RegistrationDue w := by
+  exact ⟨hf.f2, ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +54,8 @@ def model : World :=
     baseOn := some 19861227
     transferOn := some 20170504 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -27,12 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "피고인에 대하여 면소를 선고하면서" -/
+  /-- [s10] 원문: "이 사건 공소사실이 확정판결이 있는 경우에 해당한다는 이유로 피고인에 대해 벌금 300만 원 및 몰수형을 선고한 제1심판결을 파기하여 피고인에 대하여 면소를 선고하면서" -/
   f1 : w.crimeFact = some .menso
 
-theorem holding (w : World) (hf : Findings w) : ¬ Confiscable w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.mensoSpecial → ¬ Confiscable w := by
+  intro hs
   apply not_confiscable_of_nexus
-  simp [NexusOk, hf.f1]
+  simp [NexusOk, hf.f1, hs]
 
 #assert_no_extra_axioms holding
 

@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rebate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s28] 원문: "태영약품이 약국 등 소매상에게 지급한 제1비용" -/
+  f1 : w.paidPharmacy = true
   /-- [s15] 원문: "제1비용은 의약품 판매촉진을 위하여 사전 약정에 따라 지급된 장려금이고" -/
-  f1 : w.pharmacyRebate = true
+  f2 : w.drugPromotion = true
 
 theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .pharmacyRebate hf.f1
+  exact .pharmacyRebate hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pharmacyRebate := true }
+    paidPharmacy := true
+    drugPromotion := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

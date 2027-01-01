@@ -41,11 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.regCause = some 19801230
   /-- [s8] 원문: "1980.12.30.을 취득일자로 보고 한 이 사건 부과처분" -/
   f7 : w.premise = some (.on 19801230)
-  /-- [s8] 원문: "분배결의가 성립된 시점은 분배결의서 등에 기재된 1980.12.30.이 아니라 1인 주주인 원고가 잔여재산분배를 받기로 하고 관련서류를 작성한 후 공증한 때인 1990.12.22.로 봄이 타당하고" -/
-  f8 : w.distributionResolved = some 19901222
+  /-- [s8] 원문: "청산인 겸 1인 주주인 원고가 1990.12.22. 이 사건 토지를 원고에게 귀속시킨 후 처분하기로 하고 잔여재산분배처분결의서 및 청산승인결의서를 작성·공증하면서" -/
+  f8 : w.distributionDoc = some 19901222
 
 theorem holding (w : World) (hf : Findings w) : Unlawful w := by
-  exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f8) hf.f7 (by simp [Premise.Fits])
+  exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f8)) hf.f7 (by simp [Premise.Fits])
 
 #assert_no_extra_axioms holding
 
@@ -57,7 +57,7 @@ def model : World :=
     kind := .other
     reg := some 19901228
     regCause := some 19801230
-    distributionResolved := some 19901222
+    distributionDoc := some 19901222
     premise := some (.on 19801230) }
 
 theorem consistent : Findings model := by

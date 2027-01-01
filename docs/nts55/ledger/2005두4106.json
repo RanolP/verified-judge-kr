@@ -119,32 +119,47 @@
      "quote": "수원세무서장의 1997년 및 1998년 각 법인세 부과처분 및 인정상여처분이 정당하다는 이유로 기각결정을 하였고",
      "prop": "w.priorMerits = true",
      "note": "다투는 처분이 아닌 다른 처분(법인세 부과처분·인정상여처분)에 대한 심사청구의 본안 결정(기각). 증명에는 쓰이지 않는다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "원고는 동방전자부품의 대표이사 자격으로 위 각 법인세 부과처분 및 인정상여처분에 대하여 심사청구를 한 것으로 보이고",
-     "prop": "(w.claim .review).made = false",
-     "note": "2001. 9. 7.자 심사청구서가 다투는 처분(원고 개인에 대한 종합소득세 부과처분)에 대한 원고의 청구인지는 법원이 청구서의 기재를 해석하여 정한 판단이다(원심은 반대로 보았다). 그래서 인정사실이 아니라 판단 전제로 받았다. 결론(부적법)은 이 판단과 f1·f3에서 규칙으로 끌어낸다."
     },
     {
-     "name": "a2",
+     "name": "f6",
+     "src": "s8",
+     "quote": "불복사유서 중 ‘청구취지’란에는 ‘1997년 및 1998년 각 법인세 부과처분 및 인정상여처분에 대한 취소결정을 구한다.’는 취지로",
+     "prop": "(w.claim .review).made = false",
+     "note": "Claim은 다투는 처분(종합소득세 부과처분)에 대한 청구다. 2001. 9. 7.자 심사청구는 다른 처분의 취소를 구한 것이고 그 밖의 전심절차는 없었다(f3). 원심도 이 처분에 대하여 \"별도로 심사청구를 하지 않았다\"고 보았다(s10). 그 심사청구가 이 처분의 전심이 되는지가 다툰 점이고 그것은 규칙(IndependentPair)이 정한다."
+    },
+    {
+     "name": "f7",
      "src": "s9",
-     "quote": "중복하여 전심절차를 거칠 필요가 없는 경우에도 해당하지 않는다 할 것이다",
-     "prop": "¬ Excused w",
-     "note": "전심 생략의 정당한 사유(예외)를 부정한 판단. Unlawful은 본문 흠만 말하므로 증명에는 쓰이지 않는다."
+     "quote": "동방전자부품에 대한 법인세 부과처분과 원고에 대한 이 사건 각 종합소득세 부과처분은 모두 손금에 산입한 금액 일부가 가공의 거래라는 이유로 손금불산입함으로써 발생한 동일 법인소득에 근거를 둔 것",
+     "prop": "w.priorPair = some .corporateAndOwner",
+     "note": "원고는 대표이사이고 종합소득세는 그에게 귀속된 인정상여에 대한 것이다(s8)."
     }
    ],
+   "assessments": [],
    "goal": "Unlawful w ∧ ¬ Excused w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "excuse",
+    "corporate_owner_pair"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 ha.a1 hf.f3)\n· exact ha.a2",
-   "model": "dispDate := some 20010702\nsuitFiled := some 20020206\npriorMerits := true",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl, ?_⟩⟩\nintro h\ncases h with\n| general _ ho _ => exact ho\n| superseding hs _ _ => exact absurd hs (by decide)",
-   "same_case_doctrine": [],
-   "note": " (2026-12-25: 다툰 정당한 사유의 부정을 목표에 넣었다. 앞의 \"전제/목표에 넣지 않았다\"는 설명은 이 변경 전의 것이다.)"
+   "proof": "have hi : IndependentPair w := Or.inr (Or.inl hf.f7)\nrefine ⟨unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f6 hf.f3), ?_⟩\nintro h\ncases h with\n| general _ _ _ hn => exact hn hi\n| superseding _ _ _ hn _ => exact hn hi",
+   "model": "dispDate := some 20010702\nsuitFiled := some 20020206\npriorMerits := true\npriorPair := some .corporateAndOwner",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "corporate_owner_pair"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제56조 제2항",
+      "quote": "심사청구 또는 심판청구와 그에 대한 결정을 거치지 아니하면 이를 제기할 수 없다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "6303"
+     }
+    ]
+   }
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 적법하다
 [s13] 원문: "이 사건 부과처분은 적법하다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: book_at_deemed
+이 판결이 스스로 세운 법리로 증명함: book_at_deemed, book_gross
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,10 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 차량의 과세표준액을 그 취득의제 당시 감가상각비가 반영되지 아니한 주식회사 세정여행사의 재무제표상 취득가액으로 하여 산정한 이 사건 부과처분" -/
   f4 : w.basis = some .bookTotal
   /-- [s13] 원문: "그 취득의제 당시 감가상각비가 반영되지 아니한 주식회사 세정여행사의 재무제표상 취득가액으로 하여 산정한" -/
-  f5 : w.bookAsOfDeemed = some true
+  f5 : w.bookGrossAtDeemed = some true
 
 theorem holding (w : World) (hf : Findings w) : ShareholderOk w := by
-  exact ⟨hf.f3, hf.f4, hf.f5⟩
+  exact ⟨hf.f3, hf.f4, Or.inr hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,7 +49,7 @@ def model : World :=
     lawBefore := some 7332
     cause := some .majorShareholder
     basis := some .bookTotal
-    bookAsOfDeemed := some true }
+    bookGrossAtDeemed := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

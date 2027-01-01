@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "직무대행자로서의 권한을 행사하지 못하였고" -/
   f1 : w.performed = some false
 
-theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
+  exact fun h => h.2 (Or.inl (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
 

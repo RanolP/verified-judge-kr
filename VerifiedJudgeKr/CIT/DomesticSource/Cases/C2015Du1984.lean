@@ -25,20 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: merger_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원고에게 이 사건 주식의 이전이 내국법인이 발행한 유가증권의 양도에 해당한다는 이유로" -/
   f1 : w.asserted = .securities
   /-- [s20] 원문: "주식회사 한국약품의 상장주식" -/
   f2 : w.krShares = true
-  /-- [s20] 원문: "피합병법인이 보유하던 주식회사 한국약품의 상장주식 5,800,000주" -/
+  /-- [s19] 원문: "피합병법인을 흡수합병하였다" -/
   f3 : w.transfer = .merger
-  /-- [s20] 원문: "원고에게 이전되었고" -/
-  f4 : w.marketTrade = some false
 
-theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
+theorem holding (w : World) (hf : Findings w) : Source w := by
   simp only [Source, hf.f1, SecuritiesSource]
-  exact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inl hf.f4⟩
+  exact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inr (Or.inl hf.f3)⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +45,10 @@ def model : World :=
   { World.base with
     asserted := .securities
     krShares := true
-    transfer := .merger
-    marketTrade := some false }
+    transfer := .merger }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

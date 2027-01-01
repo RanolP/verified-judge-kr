@@ -25,20 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: paid_means_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1991.5.1. 현재" -/
   f1 : w.taxDate = 19910501
-  /-- [s8] 원문: "530세대를 건설하여 1989.11. 1차분 470세대를, 1990.5. 2차분 60세대를 전부 분양한" -/
+  /-- [s8] 원문: "아파트 5개동 530세대를 건설하여 1989.11. 1차분 470세대를, 1990.5. 2차분 60세대를 전부 분양한" -/
   f2 : w.holding = some .seller
+  /-- [s8] 원문: "분양시 잔금은 입주예정일에 지급받되 주택구입자금 융자금을 잔금의 일부로 대체하기로 약정한" -/
+  f3 : w.loanPartOfPrice = some true
+  /-- [s8] 원문: "입주자들의 하자보수요구가 이행된 이후인 같은 해 5.29.부터 442세대가 원고에게 은행융자신청서류를 교부하여 주택건설자금 대출금이 주택구입자금 대출금으로 대환조치된" -/
+  f4 : w.loanPartPaidFrom = some 19910529
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "분양금 잔액이 완납되었다고 볼 수 없으므로" -/
-  a1 : ¬ w.buyerPaidInFull
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.unpaidSeller hf.f2 ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : Liable w := by
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.unpaidSeller hf.f2 hf.f3 19910529 hf.f4 (by rw [hf.f1]; decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +45,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Liable w :=
 def model : World :=
   { World.base with
     taxDate := 19910501
-    holding := some .seller }
+    holding := some .seller
+    loanPartOfPrice := some true
+    loanPartPaidFrom := some 19910529 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

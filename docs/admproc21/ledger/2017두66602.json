@@ -399,11 +399,15 @@
    ],
    "status": "proved",
    "model": "dispDate := 20150626\ngrounds := [.factsProven]\nprovenUntil := some 20150403\npremiseAt := some 20150626",
-   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다. 법원은 예외 사유에 해당한다는 원심이 잘못이라고 했고(s46), 예외가 아니면 위법이라는 법리를 말했다(s32). 청구가 무효확인이라 상고는 기각했다. 원심이 든 사유가 이것 하나라는 것은 법원이 이 하나만 살핀 데서(s38-s46) 읽었다. (2027-01) 법원이 든 두 이유(확정 뒤 처분 당시까지의 시간 간격 s41·s42, 재량행위 s43) 가운데 앞의 것으로 증명했다. 재판이 확정된 뒤의 사실을 증명하지 못한다는 것은 문언을 그대로 적용한 것이다.",
-   "same_case_doctrine": [],
+   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다. 법원은 예외 사유에 해당한다는 원심이 잘못이라고 했고(s46), 예외가 아니면 위법이라는 법리를 말했다(s32). 청구가 무효확인이라 상고는 기각했다. 원심이 든 사유가 이것 하나라는 것은 법원이 이 하나만 살핀 데서(s38-s46) 읽었다. (2027-01) 법원이 든 두 이유(확정 뒤 처분 당시까지의 시간 간격 s41·s42, 재량행위 s43) 가운데 앞의 것으로 증명했다. 재판이 확정된 뒤의 사실을 증명하지 못한다는 것은 문언이 말하지 않는 해석이고 근거는 이 판결뿐이다(법리 facts_proven_time).",
+   "same_case_doctrine": [
+    "facts_proven_time"
+   ],
    "goal": "NoticeUnlawful w ∧ OpinionUnlawful w",
    "proof": "have ha : Adverse w := by simp [Adverse, hf.f1]\nhave hp : Party w := Or.inl hf.f2\nhave hc : Covered w := ⟨by simp [Disposition, hf.f1], ⟨by simp [hf.f4], by simp [hf.f8]⟩, by simp [ExcludedSubject, hf.f3], by simp [hf.f8]⟩\nhave hn : ¬ NoticeExcused w := by\n  rintro ⟨g, hg, h⟩\n  simp [hf.f8] at hg\n  subst hg\n  obtain ⟨⟨_, h⟩, _⟩ := h\n  exact absurd (h _ _ hf.f9 hf.f10) (by decide)\nrefine ⟨⟨hc, ⟨ha, hp, by simp [NoticeDone, hf.f5]⟩, hn⟩, ⟨hc, ⟨ha, hp, hf.f6, hf.f7⟩, ?_⟩⟩\nrintro (h | ⟨hg, _⟩)\n· exact hn h\n· simp [hf.f8] at hg",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "facts_proven_time"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

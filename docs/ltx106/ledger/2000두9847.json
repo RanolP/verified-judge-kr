@@ -110,12 +110,16 @@
     "farm_actual"
    ],
    "status": "proved",
-   "goal": "¬ SepFarm w",
-   "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
+   "goal": "¬ w.otherClass → GeneralAgg [.farm] w",
+   "proof": "refine generalAgg_one ?_\nintro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
    "model": "cultivated := some false",
    "same_case_doctrine": [
     "farm_actual"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s9의 결론은 경작하지 않는 이 토지를 분리과세가 아니라 종합합산과세대상으로 삼은 처분이 적법하다는 것이다. 다른 별도합산·분리과세 사유는 주장도 판단도 없고, 신의칙 주장(s11)은 따로 판단했다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -58,7 +58,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "2021년 재산세(주택1기분) 과세기준일인 2021. 6. 1." -/
   f1 : w.taxDate = 20210601
-  /-- [s16] 원문: "신탁등기 말소 및 신탁재산 귀속을 원인으로 한 위 원고들 명의의 각 소유권이전등기" -/
+  /-- [s16] 원문: "2021. 5. 31. 신탁등기 말소 및 신탁재산 귀속을 원인으로 한 위 원고들 명의의 각 소유권이전등기가 이루어졌다" -/
   f2 : w.holding = some .reRegisteredAfterTrust
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by

@@ -146,8 +146,8 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "퇴직금을 지급할 대상",
-     "prop": "w.item = .debt"
+     "quote": "본건 상속개시 당시는 위 망인의 업체에의 근속기간이 1년 미만으로 퇴직금을 지급할 대상이 아님",
+     "prop": "w.item = .severance false"
     },
     {
      "name": "f3",
@@ -156,23 +156,28 @@
      "prop": "w.death = some 19800922"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s18",
-     "quote": "본건 상속개시 당시는 위 망인의 업체에의 근속기간이 1년 미만으로 퇴직금을 지급할 대상이 아님이 분명하므로",
-     "prop": "w.owed = false"
-    }
-   ],
+   "assessments": [],
    "goal": "¬ Deductible w",
    "doctrines_used": [
     "certain_debt"
    ],
    "status": "proved",
-   "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1, ha.a1]",
-   "model": "item := .debt\nowed := false\ndeath := some 19800922",
-   "note": "상속개시 당시 퇴직금 지급 대상이 아니었다는 인정을 owed = false(상속개시 당시 피상속인이 그 채무를 부담하고 있었다고 인정하지 않음)로 옮겼다. 이 판결의 법리 문장은 '상속개시 당시 현존하거나 확정될 수 있는 것'이고, 규칙의 certain_debt 법리(출처 2003두9886, 97누5367)와 같은 방향이다. 거주자 여부와 관계없이 성립하는 정리(not_deductible_of_not_resident_rule)를 썼다. 구 상속세법 원문은 대조하지 못했다. a1(s18)은 지급 대상이 아니라는 법 적용 판단이라 findings에서 옮겼다.",
-   "same_case_doctrine": []
+   "proof": "apply not_deductible_of_not_resident_rule\nsimp [ResidentDeduction, hf.f1]",
+   "model": "item := .severance false\ndeath := some 19800922",
+   "note": "상속개시 당시 퇴직금 지급 대상이 아니었다는 인정을 owed = false(상속개시 당시 피상속인이 그 채무를 부담하고 있었다고 인정하지 않음)로 옮겼다. 이 판결의 법리 문장은 '상속개시 당시 현존하거나 확정될 수 있는 것'이고, 규칙의 certain_debt 법리(출처 2003두9886, 97누5367)와 같은 방향이다. 거주자 여부와 관계없이 성립하는 정리(not_deductible_of_not_resident_rule)를 썼다. 구 상속세법 원문은 대조하지 못했다. a1(s18)은 지급 대상이 아니라는 법 적용 판단이라 findings에서 옮겼다. (2027-01 강도 점검) 근속기간 1년 미만이라는 사실과 구 근로기준법 제28조 단서에서 채무가 없다는 것을 끌어내 판단 전제를 없앴다. 판결문은 근로기준법을 들지 않으므로 법정 퇴직금으로 읽은 것이 맞는지 사람이 볼 점이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제28조",
+      "quote": "다만 근로년수가 1년미만인 경우에는 예외로 한다",
+      "file": "kr/근로기준법/법률.md",
+      "promulgation": "2708"
+     }
+    ]
+   }
   }
  ]
 }

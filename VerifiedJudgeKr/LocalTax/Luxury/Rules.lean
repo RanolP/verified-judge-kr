@@ -98,6 +98,43 @@ inductive Venue
   | other
   deriving Repr, DecidableEq
 
+/-- 연면적에 넣을지가 문제된 건물 부분이 무엇인지(판결문이 적은 말). 1구의 건물에 드는지는 `FloorCounts`가 정한다. -/
+inductive FloorUse
+  /-- 공동주택의 전유부분(전용면적). -/
+  | exclusive
+  /-- 공동주택의 공용부분 가운데 그 호실에 배분된 면적(공용면적·공유면적). -/
+  | common
+  /-- 같은 단지의 부속 주차장 면적 가운데 그 호실에 분양·배분된 면적. -/
+  | complexParking
+  /-- `complexParking`인데, 수분양자들이 `agreed`(달까지만 적혀 있으면 그 달 1일)에 그 면적을 줄이기로 약정했다.
+  면적은 약정 전의 것이다. -/
+  | parkingCut (agreed : Date)
+  /-- 공동주택이 아닌 주택 건물 한 채의 한 층(지하실 포함). -/
+  | storey
+  /-- 위와 같은 건물의 지하실로서 그 안에 물탱크·기름탱크·배관핏트 등의 구조물이 설치된 것. -/
+  | basementWithTanks
+  deriving Repr, DecidableEq
+
+/-- 대지면적에 넣을지가 문제된 토지 부분이 무엇인지. 부속 대지인지는 `LandCounts`가 정한다. -/
+inductive LandUse
+  /-- 주택이 서 있고 그 대지로 실제 쓰이는 땅. -/
+  | homeSite
+  /-- 그 주택의 정원 등으로 주택 대지와 한 필지(한 울타리)의 외관으로 쓰이는 땅. -/
+  | garden
+  /-- 주택의 공부상 대지 가운데, 법령상 제한이 아니라 소유자가 이웃의 침범이나 담장 잠식을 내버려 두어 쓰지 않는 부분. -/
+  | neglected
+  deriving Repr, DecidableEq
+
+/-- 골프장 조성에 들인 비용의 종류. -/
+inductive CourseCost
+  /-- 골프장 조성비(토목공사 등). -/
+  | construction
+  /-- 잔디의 파종·식재비. -/
+  | turf
+  /-- 수목의 구입·이식·식재비, 조경비. -/
+  | trees
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   -- 조문 버전을 정하는 사실
@@ -200,6 +237,43 @@ structure World where
   -- 고급선박
   /-- 선박의 (과세)시가표준액. -/
   shipValue : Option Int
+  -- 2027-01 강도 점검에서 더한 사실
+  /-- `floorParts`의 각 부분이 무엇인지. -/
+  floorUses : List (Area × FloorUse) := []
+  /-- `landParts`의 각 부분이 무엇인지. -/
+  landUses : List (Area × LandUse) := []
+  /-- 골프코스의 잔디를 관리하려고 골프코스(지하 등)에 설치한 살수시설이다. -/
+  courseSprinkler : Bool := false
+  /-- 골프장 조성공사 준공 전에 들인 비용의 종류. -/
+  costsBeforeCompletion : List CourseCost := []
+  /-- 골프장 안의 자연상태 그대로인 조경지다. -/
+  naturalLandscape : Bool := false
+  /-- 그 토지가 문제된 건축물이 서 있는 대지다. -/
+  siteOfBuilding : Bool := false
+  /-- 휴업 중이지만 영업허가를 유지하려고 무도장 등 기본시설을 그대로 두었다. -/
+  facilitiesKept : Bool := false
+  /-- 휴업신고를 계속해 왔다(폐업하거나 허가가 취소되지 않았다). -/
+  closureReported : Bool := false
+  /-- 건축물이 서 있는 대지의 면적(안분 전). -/
+  siteArea : Option Area := none
+  /-- 그 건축물의 연면적. -/
+  buildingTotal : Option Area := none
+  /-- 그 가운데 고급오락장으로 쓰는 부분의 면적. -/
+  venueBuilding : Option Area := none
+  /-- 중과한 부속토지의 면적. -/
+  taxedSite : Option Area := none
+  /-- 취득 때부터 이 날까지 제3자가 점유하며 인도를 거부해 취득자가 부동산을 넘겨받지 못했다. -/
+  occupiedUntil : Option Date := none
+  /-- 토지만 사고 그 위의 시설(건축물)은 매매 목적물에서 뺐다. -/
+  buildingExcluded : Bool := false
+  /-- 매도인이 그 시설을 철거해 주기로 약정했다. -/
+  demolitionAgreed : Bool := false
+  /-- 시설을 설치한 제3자가 철거를 거부하고 토지를 점유해 영업을 계속한다. -/
+  occupantRefuses : Bool := false
+  /-- [평가] 자연상태의 조경지가 골프장의 운영 및 유지·관리에 활용되고 있다. -/
+  landscapeInUse : Prop := False
+  /-- [평가] 줄이기로 한 공용부분이 구조상·이용상 다른 부분과 독립되어 있지 않다(전유부분으로 바꿀 수 없다). -/
+  notSeparable : Prop := False
   -- 평가적 원시 술어
   /-- [평가][법리] 그 건물 부분이 본건물과 전체로서 경제적 용법에 따라 하나의 주거(생활)용으로 제공되어
   1구의 건물을 이룬다(83누32, 96누3258, 96누8789). -/
@@ -281,11 +355,45 @@ def Over (single : Option Area) (parts : List Area) (counts : Area → Prop) (t 
   (∃ a, single = some a ∧ t < a.units) ∨
   (∃ ps : List Area, ps.Nodup ∧ (∀ a, a ∈ ps → a ∈ parts ∧ counts a) ∧ t < sumUnits ps)
 
+/-- 줄이기로 한 주차장 면적도 그대로 센다.
+* [법리 at_acquisition] 고급주택인지는 취득한 때의 현황으로 정하므로 취득 뒤의 약정은 영향이 없다(구 시행령 제77조, 96누8789 s16).
+  건축물을 새로 지은 경우 취득일은 준공검사일이나 그 전의 가사용 승인일이다(구 시행령 제73조 제4항).
+* [법리 common_inseparable] 공용부분은 전유부분과 나누어 처분할 수 없고, 전유부분으로 바꾸려면 구조상·이용상 독립되어 있어야
+  한다. 그렇지 않은 공용부분을 떼어 내기로 한 약정은 효력이 없다(94다4691, 96누8789 s17). -/
+def CutIgnored (w : World) (agreed : Date) : Prop :=
+  (∃ d, w.date = some d ∧ d ≤ agreed) ∨ w.notSeparable
+
+/-- 그 건물 부분이 1구의 건물의 연면적에 든다.
+* [법리 one_unit] 공동주택의 1구에는 전유부분뿐 아니라 그 호실에 배분된 공용부분도 들고, 같은 단지의 부속 주차장 면적도
+  독점적·배타적으로 쓸 부분이 특정되어 있는지와 관계없이 공유면적으로 든다(89누2363, 96누3258, 96누8789). 조문이
+  "공유면적을 포함한다"고 하던 시기(구 시행령 제84조의3 제1항 제2호 (4)목, 대통령령 제9702호~제14481호 전)에만 쓴다.
+* [법리 basement_tanks] 주택 건물 한 채의 연면적은 각 층 면적의 합이고, 지하실 안에 설치된 물탱크·기름탱크·배관핏트는 거기서
+  빼지 않는다(85누732).
+* 그 밖의 부분은 법원의 판단(`floorCounts`)으로 받는다. -/
+def FloorCounts (w : World) (a : Area) : Prop :=
+  w.floorCounts a ∨
+  (w.collective = true ∧ DecreeV w 9702 14481 19800101 19950101 ∧
+    ((a, .exclusive) ∈ w.floorUses ∨ (a, .common) ∈ w.floorUses ∨ (a, .complexParking) ∈ w.floorUses ∨
+     ∃ g, (a, .parkingCut g) ∈ w.floorUses ∧ CutIgnored w g)) ∨
+  (a, .storey) ∈ w.floorUses ∨ (a, .basementWithTanks) ∈ w.floorUses
+
+/-- 그 토지 부분이 1구의 건물의 대지면적에 든다.
+* [법리 site_area] 건물 사용을 위해 사실상 공여된 부속토지면 필지 수나 소유관계를 묻지 않는다. 주택의 정원으로 쓰이는 이웃
+  필지도 든다(87누678, 92누12667, 93누7013). 취득하지 못한 부분을 빼야 하는 특별한 사정(87누678의 경락 지분)은 여기서
+  정하지 않는다.
+* [법리 site_neglected] 공부상 대지 가운데 쓰지 않는 부분이 있어도, 법령상 제한이 아니라 소유자가 침범·잠식을 내버려 둔 것이면
+  전체가 부속 대지다(84누263).
+  뒤의 판결들은 공부상 면적이 아니라 현황과 이용실태(93누7013), 실제 담장의 경계(91누10985, 다른 조항의 같은 말)로 정한다고
+  하므로 이 규칙과 어긋날 수 있다.
+* 그 밖의 부분은 법원의 판단(`landCounts`)으로 받는다. -/
+def LandCounts (w : World) (a : Area) : Prop :=
+  w.landCounts a ∨ (a, .homeSite) ∈ w.landUses ∨ (a, .garden) ∈ w.landUses ∨ (a, .neglected) ∈ w.landUses
+
 /-- 1구의 건물의 연면적이 `t`를 넘는다. -/
-def FloorOver (w : World) (t : Nat) : Prop := Over w.floorArea w.floorParts w.floorCounts t
+def FloorOver (w : World) (t : Nat) : Prop := Over w.floorArea w.floorParts (FloorCounts w) t
 
 /-- 1구의 건물의 대지면적이 `t`를 넘는다. -/
-def LandOver (w : World) (t : Nat) : Prop := Over w.landArea w.landParts w.landCounts t
+def LandOver (w : World) (t : Nat) : Prop := Over w.landArea w.landParts (LandCounts w) t
 
 /-- 가액이 문턱을 넘는다(문턱이 없는 버전이면 요구하지 않는다). -/
 def ValueOver (v : Option Int) (t : Option Int) : Prop :=
@@ -414,17 +522,20 @@ def HouseByAmenity (w : World) (s : HouseStd) : Prop :=
 def HouseByApt (w : World) (s : HouseStd) : Prop :=
   w.collective = true ∧ AptOver w s.apt ∧ ValueOver w.houseValue s.houseValue
 
-/-- 고급주택이다.
+/-- 고급주택에 해당한다(구 시행령 제84조의3 제1항 제2호, 시행령 제28조 제4항. 세목은 따지지 않는다).
 * [법리] 1구의 건물인지는 등기·외형이 아니라 전체로서 하나의 주거용으로 제공되는지로 가린다(83누32).
   공동주택의 1구에는 공용부분도 들고, 독점적·배타적 사용 여부를 묻지 않는다(96누3258, 96누8789).
 * [법리] 1구의 건물의 대지면적은 건물 사용을 위해 사실상 공여한 부속토지의 면적이고, 필지 수·소유관계를 묻지
   않는다(87누678, 92누12667, 93누7013). 취득하지 못한 지분면적은 특별한 사정이 없으면 넣지 않는다(87누678).
 * [법리] 실제 주거용으로 쓰이지 않는 부분은 빼고 판단한다(90누9513).
-* [법리] 건물과 대지를 구분해 하나만 취득하거나 대지 일부만 취득해도 구분취득으로 중과한다(93누7013).
+* [법리 split_acquisition] 건물과 대지를 구분해 하나만 취득하거나 대지 일부만 취득해도 구분취득으로 중과한다(92누12667, 93누7013).
   그래서 취득한 물건이 주택 전부일 것을 요구하지 않는다(법 제112조 제2항 후단, 제13조 제5항 괄호). -/
-def LuxuryHouse (w : World) : Prop :=
-  w.tax = .acquisition ∧ w.dwelling = true ∧
+abbrev HouseListed (w : World) : Prop :=
+  w.dwelling = true ∧
   ∃ s, HouseVer w s ∧ (HouseByFloor w s ∨ HouseByLand w s ∨ HouseByAmenity w s ∨ HouseByApt w s)
+
+/-- 고급주택으로 취득세를 중과한다. 재산세는 고급주택을 중과하지 않는다. -/
+def LuxuryHouse (w : World) : Prop := w.tax = .acquisition ∧ HouseListed w
 
 /-- 고급주택의 면적 요건만 갖췄다(법원이 면적만 판단한 쟁점에 쓴다). -/
 def HouseAreaMet (w : World) : Prop :=
@@ -435,8 +546,14 @@ def HouseAreaMet (w : World) : Prop :=
 
 /-- 토지라면 문제된 건축물의 부속토지여야 한다.
 [법리] 건축물을 함께 취득하지 않았거나 건축물과 토지의 소유자가 달라도 부속토지는 중과 대상이다
-(86누271, 2003두2847). 그래서 소유자가 같을 것을 요구하지 않는다. -/
-def Attached (w : World) : Prop := w.object ≠ .land ∨ w.attachedLand
+(86누271, 2003두2847). 그래서 소유자가 같을 것을 요구하지 않는다. 그 건축물이 서 있는 대지면 부속토지다. -/
+def Attached (w : World) : Prop := w.object ≠ .land ∨ w.siteOfBuilding = true ∨ w.attachedLand
+
+/-- 고급오락장이 건축물의 일부에 있으면 그 부속토지는, 건축물에 부속된 토지 가운데 건축물 연면적에 대한 고급오락장 면적의
+비율에 해당하는 토지다(구 시행규칙 제78조의4 제2항·제46조의2 제2항, 86누271). 0.01㎡ 아래는 버린다. -/
+def SiteShare (w : World) : Prop :=
+  ∃ s t v x, w.siteArea = some s ∧ w.buildingTotal = some t ∧ w.venueBuilding = some v ∧ w.taxedSite = some x ∧
+    x.units * t.units ≤ s.units * v.units ∧ s.units * v.units < (x.units + 12100) * t.units
 
 /-- 재산세에서 토지가 구 제188조·제111조의 대상인 시기다. 법률 제2743호(1975. 1. 1.)~제4128호 전(1989년까지)과
 제7332호(2005. 1. 5.) 이후. 1990~2004년의 토지는 종합토지세 대상이라 이 영역 밖이다. -/
@@ -476,10 +593,17 @@ def Villa (w : World) : Prop :=
 [법리] 급·배수시설 등 건축물로 과세되는 시설물은 골프장의 용도에 직접 사용되면 실제 구분등록 여부와 관계없이
 재산세 중과세율이 적용되는 골프장용 건축물이다(2011두25142, 2012두9192). 두 판결 모두 재산세(구 제188조 제1항
 제2호 (가)목)에 관한 것이라 재산세에만 쓴다.
-[법리] 자연상태의 조경지는 골프장의 운영 및 유지·관리에 활용되고 있어야 등록 대상이다(99두9919). 이 판단은
-`registerTarget`에 들어 있다. -/
+[법리 golf_facility] 골프코스의 잔디를 관리하려고 골프코스에 설치한 살수시설은 그런 급·배수시설로서 골프장의 용도에 직접
+사용되는 것이다(2011두25142, 2012두9192).
+[법리] 조경지는 자연상태의 것을 포함해 골프장의 운영 및 유지·관리에 활용되고 있어야 등록 대상이다(구 체육시설의
+설치·이용에 관한 법률 시행령 제20조 제4항 제4호, 99두9919). -/
 def GolfScope (w : World) : Prop :=
-  w.registerTarget ∨ (w.tax = .property ∧ w.facility = true ∧ w.golfDirectUse)
+  (w.registerTarget ∧ (w.naturalLandscape = true → w.landscapeInUse)) ∨
+  (w.tax = .property ∧ ((w.facility = true ∧ w.golfDirectUse) ∨ w.courseSprinkler = true))
+
+/-- 재산세의 건축물이다. 급·배수시설은 건축물에 든다(구 지방세법 제180조 제2호, 제104조 제4호). -/
+def TaxedAsBuilding (w : World) : Prop :=
+  w.object = .building ∨ w.facility = true ∨ w.courseSprinkler = true
 
 /-- 1990. 5. 31.까지의 정의: 골프연습장(베이비골프장)을 뺀 모든 골프장 안의 토지와 건축물.
 [법리] 등기된 입목은 토지와 별개의 물건이라 골프장용 토지가 아니다(97누2245). -/
@@ -518,12 +642,17 @@ inductive Golf (w : World) : Prop
   | propOpen : w.tax = .property → LawV w 2743 4128 19750101 19900101 → GolfOpenDef w → Golf w
   /-- 재산세, 법률 제4128호(1990. 1. 1.~): 골프장용 건축물. 1999년부터 등록 여부를 묻지 않는다(구 제188조
   제1항 제2호가 제112조 제2항 후단을 적용하지 않는다). -/
-  | propBuilding : w.tax = .property → w.object = .building → LawV w 4128 99999 19900101 99991231 →
+  | propBuilding : w.tax = .property → TaxedAsBuilding w → LawV w 4128 99999 19900101 99991231 →
       (GolfOpenDef w ∨ GolfMemberDef w) → Golf w
   /-- 재산세, 법률 제7332호(2005. 1. 5.~): 골프장용 토지(분리과세).
   [법리] 회원제로 등록했어도 실제 회원제 골프장으로 사용되어야 한다(2012두11904). -/
   | propLand : w.tax = .property → w.object = .land → LawV w 7332 99999 20050105 99991231 →
       GolfMemberDef w → w.usedAsMember = true → Golf w
+
+/-- [법리 golf_deemed] 골프장 조성공사가 준공될 때까지 들인 비용은 잔디 파종·식재비와 수목 식재비까지 모두 지목변경
+간주취득의 과세표준에 들고 골프장용 토지의 취득을 위한 것으로서 중과세율이 적용된다(89누5638, 96누12634, 99두9919). -/
+def CostHeavy (w : World) (c : CourseCost) : Prop :=
+  Golf w ∧ w.tax = .acquisition ∧ w.object = .land ∧ c ∈ w.costsBeforeCompletion
 
 /-! ## 고급오락장: 구 시행령 제142조 제1항 제2호 (4)목·제84조의3 제1항 제1호의3과 구 시행규칙 제78조의4·제46조의2
 (1975~1998), 구법 제112조 제2항 제4호와 구 시행령 제84조의3 제3항(뒤에 제4항, 1999~2010), 제13조 제5항 제4호와
@@ -625,13 +754,16 @@ def VenueListed (w : World) : Prop := RoomVenue w ∨ DanceVenue w ∨ OtherVenu
 /-- 그 용도에 사용된다. 실제 영업 중이거나,
 [법리] 휴업 중이어도 현황이 객관적으로 영업장으로서의 실체를 갖추고 있으면 된다. 영업 인·허가를 받았는지,
 건물주가 직접 영업하는지, 취득자의 취득 목적이 무엇인지는 묻지 않는다
-(85누263, 89누3922, 91누11889, 92누15154, 97누9154, 2007두10303, 2009두23938). -/
-def Used (w : World) : Prop := w.operating = true ∨ w.inSubstance
+(85누263, 89누3922, 91누11889, 92누15154, 97누9154, 2007두10303, 2009두23938).
+[법리 closed_kept] 휴업 중이어도 영업허가를 유지하려고 무도장 등 기본시설을 그대로 두고 휴업신고를 계속하면 그 실체를 갖춘
+것이다(89누3922). 시설을 모두 철거했으면 그렇지 않다(87누113). -/
+def Used (w : World) : Prop :=
+  w.operating = true ∨ (w.facilitiesKept = true ∧ w.closureReported = true) ∨ w.inSubstance
 
 /-- 고급오락장이다.
-[법리] 영업장소가 고급오락장이면 무도장 부분만이 아니라 영업장소용 건축물 전부와 그 부속토지가 대상이다(93누74).
+[법리 venue_land] 영업장소가 고급오락장이면 무도장 부분만이 아니라 영업장소용 건축물 전부와 그 부속토지가 대상이다(93누74).
 건축물의 일부에 시설된 경우 부속토지는 연면적 비율로 안분한다(구 시행규칙 제78조의4 제2항, 시행령 제28조 제5항
-후단). 안분 면적의 계산은 이 파일에 옮기지 않았다. -/
+후단). 안분 계산은 `SiteShare`에 있다. -/
 def Entertainment (w : World) : Prop := VenueListed w ∧ Used w ∧ Attached w ∧ PropLandOk w
 
 /-! ## 고급선박: 구 시행령 제84조의3(1999년부터 제5항), 시행령 제28조 제6항 -/
@@ -710,7 +842,13 @@ inductive Excepted (w : World) : Prop
   판결이 "이와 같이 취득세 중과세율을 적용할 수 없는 장애"라고 했으므로 취득세 쪽 세 요건도 함께 요구한다. -/
   | venueObstacleProperty : w.ground = .entertainment → w.tax = .property →
       LawV w 8835 99999 20080101 99991231 → w.promptOtherUse → w.blockedByObstacle → w.startOnRemoval →
-      w.obstacleAtBaseDate → w.wouldHaveConverted → Excepted w
+      (w.obstacleAtBaseDate ∨ ∃ d e, w.date = some d ∧ w.occupiedUntil = some e ∧ d ≤ e) →
+      w.wouldHaveConverted → Excepted w
+  /-- [법리 bare_land] 고급오락장 시설이 있는 토지라도, 시설은 매매 목적물에서 빼고 매도인이 철거해 주기로 약정해 토지만 샀는데
+  시설을 설치한 제3자가 철거를 거부하고 점유해 영업을 계속하는 것이면, 부속토지가 아니라 나대지를 취득한 것이다(85누68).
+  건축물을 함께 취득하지 않아도 중과한다는 86누271은 건축물이 정당하게 서 있는 경우다. -/
+  | bareLand : w.ground = .entertainment → w.tax = .acquisition → w.object = .land →
+      w.buildingExcluded = true → w.demolitionAgreed = true → w.occupantRefuses = true → Excepted w
   /-- 구 시행령 제84조의3(제13536호, 1992. 1. 1.~), 시행령 제28조 제6항 단서: 실험·실습용으로 취득한 선박. -/
   | shipTraining : w.ground = .ship → DecreeV w 13536 99999 19920101 99991231 →
       w.trainingShip → Excepted w
@@ -726,20 +864,22 @@ theorem not_heavy_of_not_listed (w : World) (hg : w.ground = .entertainment) (h 
 
 /-- 고급오락장이 근거인 처분에서 그 용도에 사용되지 않으면(영업하지 않고 실체도 없으면) 중과하지 않는다. -/
 theorem not_heavy_of_not_used (w : World) (hg : w.ground = .entertainment) (ho : w.operating = false)
-    (hs : ¬ w.inSubstance) : ¬ Heavy w := by
+    (hk : w.facilitiesKept = false) (hs : ¬ w.inSubstance) : ¬ Heavy w := by
   intro hh
   simp only [Heavy, hg] at hh
-  rcases hh.2.1 with h | h
+  rcases hh.2.1 with h | h | h
   · simp [ho] at h
+  · simp [hk] at h
   · exact hs h
 
 /-- 토지가 부속토지가 아니면 고급오락장으로 중과하지 않는다. -/
 theorem not_heavy_of_not_attached (w : World) (hg : w.ground = .entertainment) (ho : w.object = .land)
-    (ha : ¬ w.attachedLand) : ¬ Heavy w := by
+    (hb : w.siteOfBuilding = false) (ha : ¬ w.attachedLand) : ¬ Heavy w := by
   intro hh
   simp only [Heavy, hg] at hh
-  rcases hh.2.2.1 with h | h
+  rcases hh.2.2.1 with h | h | h
   · exact h ho
+  · simp [hb] at h
   · exact ha h
 
 /-- 고급오락장의 요건을 모두 갖추면 중과한다. -/

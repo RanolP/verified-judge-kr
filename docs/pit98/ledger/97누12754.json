@@ -115,7 +115,7 @@
     {
      "name": "f5",
      "src": "s10",
-     "quote": "같은 해 8. 29. 잔금 20,000,000원을 각 수령하였다고 하여 이 사건 각 토지의 양도시기는 대금청산일인 1990. 8. 29.",
+     "quote": "같은 해 8. 29. 잔금 20,000,000원을 각 수령하였다",
      "prop": "w.paid = some 19900829"
     },
     {
@@ -126,13 +126,21 @@
     }
    ],
    "assessments": [],
-   "goal": "At w .payment",
-   "doctrines_used": [],
+   "goal": "¬ PaymentExcepted w → Timing w .payment 19900829",
+   "doctrines_used": [
+    "permit_retroactive"
+   ],
    "status": "proved",
-   "proof": "exact (Timing.payment 19900829 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f5).toAt",
+   "proof": "exact fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19900829 hf.f5)",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ncontract := some 19900729\npaid := some 19900829",
    "note": "약한 목표만 증명했다. 처분이 어느 날을 양도시기로 보았는지(토지거래허가일·등기일 등)를 말하는 구절이 없어 Unlawful w는 세울 수 없다. 결론(unlawful)은 원고가 피상고인이고 피고의 상고가 기각되었으며 원심이 양도시기를 대금청산일로 본 것을 수긍했다는 데서 정했다. 처분이 위법하다고 직접 말한 문장은 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "permit_retroactive"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s10은 양도시기가 대금청산일 1990. 8. 29.이라는 원심의 판단을 수긍한 것이고 판결이 판단한 것은 그것뿐이다(s8~s10). 각 호나 미완성·미확정 자산에 해당한다는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

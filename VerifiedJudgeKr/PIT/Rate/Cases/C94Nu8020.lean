@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s13] 원문: "피고가 원고에 대하여 한 이 사건 과세처분이 적법하다고 판단한 것은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: expropriation_is_transfer, relative_bar, unavoidable
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 토지는 소득세법 제70조 제3항 제4호 소정의 미등기양도자산에 해당하고, 원고가 그 양도자에 해당한다는 이유로 피고가 원고에 대하여 한 이 사건 과세처분" -/
   f1 : w.applied = .unregistered
@@ -31,21 +33,17 @@ structure Findings (w : World) : Prop where
   f2 : w.transferDate = some 19901130
   /-- [s12] 원문: "이 사건 토지를 비롯한 4필지의 토지를 매수하여" -/
   f3 : w.asset = .realEstate
-  /-- [s12] 원문: "원고 등이 이 사건 토지의 양도당시 그 취득에 관한 등기를 하지 못한데에" -/
+  /-- [s12] 원문: "이 사건 토지에 관하여는 농지인 관계로 위 소유권이전등기를 마치지 못하고 소유권이전청구권보전의 가등기만을 마쳐 두었고" -/
   f4 : w.reg = .absent
   /-- [s12] 원문: "4필지의 토지를 매수하여 그 대금을 완불한 다음" -/
   f5 : w.pricePaid = true
+  /-- [s12] 원문: "그 취득에 관한 등기가 불가능함을 처음부터 알고 전매이득을 취득할 목적으로 이를 취득한" -/
+  f6 : w.resalePurpose = some true
+  /-- [s12] 원문: "이 사건 토지에 관하여는 농지인 관계로 위 소유권이전등기를 마치지 못하고" -/
+  f7 : w.farmlandBar = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "이 사건 토지가 같은법 시행령 제121조의2 제2호 소정의 “법률의 규정에 의하여 양도당시 그 자산의 취득에 관한 등기가 불가능한 자산”에 해당하지 아니함은 물론" -/
-  a1 : ¬ w.excludedBy .legalBar
-  /-- [s12] 원문: "전매이득을 취득할 목적으로 이를 취득한 이상 그 취득에 있어서 투기목적이 없다고 인정되지 아니하고" -/
-  a2 : ¬ w.noEvasionPurpose
-  /-- [s12] 원문: "원고 등이 이 사건 토지의 양도당시 그 취득에 관한 등기를 하지 못한데에 부득이한 사정이 있는 경우에 해당한다고 볼 수 없다" -/
-  a3 : ¬ (w.noEvasionPurpose ∧ w.harshToBlame)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by
+theorem holding (w : World) (hf : Findings w) : Applies w ∧ ¬ LegalBarExcepted w ∧ ¬ UnavoidableExcepted w := by
+  refine ⟨?_, fun h => h.2.2 hf.f7, fun h => h.2.2.1 hf.f6⟩
   rw [applies_unregistered hf.f1]
   refine ⟨?_, Or.inl hf.f3, ?_, ?_⟩
   · simp [Since, hf.f2]
@@ -61,10 +59,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w :
 def model : World :=
   { World.base with
     transferDate := some 19901130
-    asset := .realEstate }
+    asset := .realEstate
+    resalePurpose := some true
+    farmlandBar := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

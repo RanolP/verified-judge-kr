@@ -145,7 +145,11 @@
    "model": "materialFromPriorAudit := true",
    "same_case_doctrine": [
     "tax_data"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14가 이 쟁점에서 판단한 것은 감사 과정의 재조사가 ‘각종 과세자료의 처리를 위한 재조사’에 해당하지 않는다는 것뿐이다."
+   }
   }
  ]
 }

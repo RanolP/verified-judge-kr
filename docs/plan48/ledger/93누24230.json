@@ -257,7 +257,10 @@
    "doctrines_used": [
     "expiry"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

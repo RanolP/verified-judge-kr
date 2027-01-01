@@ -25,15 +25,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: actual_attribution
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고는 대표이사 소외인에 대한 가공가수금의 변제로서" -/
   f1 : w.position = some .registeredRep
   /-- [s16] 원문: "이를 소외인의 개인 예금계좌에 입금한 사실이 인정될 뿐 아니라" -/
   f2 : w.gain = some .personalUse
+  /-- [s16] 원문: "이들 금원이 원고의 사업을 위하여 사용되었다는 점에 대한 아무런 주장ㆍ입증이 없으며" -/
+  f3 : w.fundUse = some .unproven
 
-theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : w.specialShown ≠ some true → ActualChargeable w := by
+  exact fun h => ⟨Or.inl hf.f1, Or.inl hf.f2, by simp [ActualExempt, CompanyUse, hf.f3, h]⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
 def model : World :=
   { World.base with
     position := some .registeredRep
-    gain := some .personalUse }
+    gain := some .personalUse
+    fundUse := some .unproven }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: amended_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것" -/
   f1 : w.tax = .national
@@ -39,14 +39,11 @@ structure Findings (w : World) : Prop where
   f5 : w.suitFiled = some 19760622
   /-- [s9] 원문: "같은해 8.26 그 청구를 변경하여 이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것" -/
   f6 : w.suitAmended = some 19760826
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f7 : w.holidays = none
 
 theorem holding (w : World) (hf : Findings w) : Unlawful w := by
   refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19760601 19760826 (Or.inl hf.f1)
     (.amended _ hf.f6) (Or.inl ⟨rfl, hf.f2⟩) hf.f3 (noticed_self w hf.f4) ?_)
-  simp only [SuitWithin, World.hol, hf.f7]
-  decide
+  exact onTime_false_of_gap _ _ _ _ _ _ (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -60,7 +57,7 @@ def model : World :=
     suitAmended := some 19760826 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

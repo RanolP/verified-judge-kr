@@ -288,19 +288,30 @@
      "src": "s18",
      "quote": "원래 지목이 전, 답, 임야 등이었던 이 사건 골프장용 토지",
      "prop": "w.object = .land"
+    },
+    {
+     "name": "f7",
+     "src": "s19",
+     "quote": "골프장조성비와 잔디파종 및 식재비용 등을 들여 1985.10.26. 이 사건 골프장공사를 준공한 사실",
+     "prop": "CourseCost.construction ∈ w.costsBeforeCompletion ∧ CourseCost.turf ∈ w.costsBeforeCompletion"
     }
    ],
    "assessments": [],
-   "goal": "Heavy w",
+   "goal": "(Heavy w ∧ ∀ c ∈ [CourseCost.construction, .turf], CostHeavy w c)",
    "doctrines_used": [
     "golf_deemed"
    ],
    "status": "proved",
-   "proof": "simp only [Heavy, hf.f3]\nexact .acqOpen hf.f2 ⟨by simp [DecreeV, inForce, hf.f1], hf.f5, by simp [hf.f6]⟩",
-   "model": "decreeBefore := some 12783\nground := .golf\ndate := some 19851026\ninGolfCourse := true\nobject := .land",
+   "proof": "have hg : Golf w := .acqOpen hf.f2 ⟨by simp [DecreeV, inForce, hf.f1], hf.f5, by simp [hf.f6]⟩\nrefine ⟨by simpa only [Heavy, hf.f3] using hg, ?_⟩\nintro c hc\nsimp only [List.mem_cons, List.not_mem_nil, or_false] at hc\nrcases hc with rfl | rfl\n· exact ⟨hg, hf.f2, hf.f6, hf.f7.1⟩\n· exact ⟨hg, hf.f2, hf.f6, hf.f7.2⟩",
+   "model": "decreeBefore := some 12783\nground := .golf\ndate := some 19851026\ninGolfCourse := true\nobject := .land\ncostsBeforeCompletion := [.construction, .turf]",
    "same_case_doctrine": [
     "golf_deemed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19~s21은 이 비용들이 골프장용 토지의 취득을 위한 것이어서 중과세율 적용이 정당하다고 했다. 골프장 중과에는 그 밖의 제외 사유가 없다."
+   },
+   "note": "다툰 점은 잔디 파종·식재비까지 간주취득의 과세표준에 들고 중과되는지다. 골프장용 토지라는 것만 증명하던 목표를 그 비용의 중과까지로 올렸다."
   }
  ]
 }

@@ -103,7 +103,7 @@
   {
    "id": "s18",
    "text": "그런데 원심에서, 피고는 위 금 13,216,873,590원 상당의 금원을 무상이용함에 따른 경제적 이익이 원고에게 기타소득으로 귀속된 것이라는 주장과는 별도로, 원고가 장부에 기장하지 아니하고 사외로 유출시켜 부동산 취득자금 등으로 유용한 부외예탁금은 원고에 대하여 상여로서 귀속된 것이고 사후에 그 소득금액을 법인에 환원하더라도 이미 발생한 납세의무는 영향을 받지 아니하므로 그 점에서도 이 사건 처분이 유지되어야 한다는 주장을 하고 있음이 분명하고, 기록에 의하면, 원고가 1987년도에는 1987. 9. 23. 구속되기 이전까지 도합 금 6,955,000,000원의 부외예탁금을 유용하여 이 사건 부동산의 일부를 매입함으로써 같은 금원이 원고의 1987년 귀속분 소득으로서 귀속되었음을 알 수 있으며, 이는 원고에 대한 상여 내지 임시적 급여로서 근로소득에 해당한다고 할 것이므로, 위 금액에 미달하는 금 385,031,075원을 과세표준으로 하여 세액을 산정한 1987년 귀속분 종합소득세 및 그에 따른 방위세의 부과처분은 유지될 수밖에 없다.",
-   "class": "claim"
+   "class": "judgment"
   },
   {
    "id": "s19",
@@ -233,24 +233,40 @@
     {
      "name": "f3",
      "src": "s17",
-     "quote": "원고가 이 사건 부동산 매입 등 개인적 용도에 유용한 금원",
+     "quote": "부외예탁금 중 도합 금 16,415,000,000원을 이 사건 부동산의 매입 등 개인적 용도에 사용하였다는 것이고",
      "prop": "w.gain = some .personalUse"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "원고가 1987년도에는 1987. 9. 23. 구속되기 이전까지 도합 금 6,955,000,000원의 부외예탁금을 유용하여 이 사건 부동산의 일부를 매입함으로써",
+     "prop": "w.takenIn = some (1987, 6955000000)"
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "금 385,031,075원을 과세표준으로 하여 세액을 산정한 1987년 귀속분 종합소득세",
+     "prop": "w.taxedIn = some (1987, 385031075)"
     }
    ],
    "assessments": [],
-   "goal": "ActualChargeable w",
+   "goal": "¬ ActualExempt w → ActualChargeable w ∧ TaxedWithin w",
    "doctrines_used": [
     "actual_attribution",
     "manager_misappropriation",
     "recovery_irrelevant"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inl hf.f3⟩",
-   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .personalUse",
+   "proof": "exact fun h => ⟨⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inl hf.f3, h⟩, 1987, 6955000000, 385031075, hf.f4, hf.f5, by decide⟩",
+   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .personalUse\ntakenIn := some (1987, 6955000000)\ntaxedIn := some (1987, 385031075)",
    "same_case_doctrine": [
     "actual_attribution",
     "recovery_irrelevant"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18·s19가 1987년분을 유지한 까닭은 그 해에 유용한 돈이 근로소득이고 과세표준이 그 금액에 미달한다는 것이며 목표가 둘 다 말한다. 가지급금이라거나 환수되었다는 다툼(s17)은 규칙으로 답한다. 개인적 용도에 쓴 돈을 사업에 썼다거나 다른 특별한 사정이 있다는 주장도 판단도 없다."
+   }
   },
   {
    "id": "98두7350-2",

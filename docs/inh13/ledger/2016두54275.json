@@ -292,6 +292,7 @@
    "assessments": [],
    "goal": "GiftAdded w",
    "doctrines_used": [
+    "heir_at_death",
     "sub_heir"
    ],
    "status": "proved",
@@ -299,8 +300,12 @@
    "model": "lawBefore := some 11690\ndeath := some 20130222\ngiftMade := true\ngiftTiming := .on 20070810\ndonee := some .subHeir",
    "note": "날짜가 적힌 2007. 8. 10. 원고 2·원고 3에 대한 현금 증여를 옮겼다. 원고 1에 대한 증여와 '2009년 무렵까지'의 그 밖의 증여는 날짜·가액 문장이 없어 옮기지 않았다. 수증자가 둘이고 가액이 각각(5억 원, 3억 원)이어서 giftValue는 적지 않았다. 세액공제 범위(상고이유 제2점, 파기 사유)는 이 영역의 쟁점이 아니다.",
    "same_case_doctrine": [
+    "heir_at_death",
     "sub_heir"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

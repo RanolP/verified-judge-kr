@@ -110,15 +110,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "evasion_object"
+    "evasion_object",
+    "evasion_receiving"
    ],
    "status": "proved",
-   "note": "s11이 정당하다고 한 원심 판단(s10)의 핵심, 곧 휴업급여를 받을 권리가 강제집행면탈죄의 객체가 아니라는 것까지 증명한다. 압류금지는 산업재해보상보험법 제88조 제2항의 문언, 객체의 요건은 2006도8721·2010도4129의 법리다. 범죄의 다른 요건은 말하지 않는다. 2027-01 점검: 목표를 \"객체가 아니다\"에서 \"죄가 성립하지 않는다\"로 올렸다. 객체가 성립 요건이라는 것은 s8의 법리다. 결론 구절은 원심 판단(s10)이고 s11이 정당하다고 했다.",
+   "note": "s11이 정당하다고 한 원심 판단(s10)의 핵심, 곧 휴업급여를 받을 권리가 강제집행면탈죄의 객체가 아니라는 것까지 증명한다. 압류금지는 산업재해보상보험법 제88조 제2항의 문언, 객체의 요건은 2006도8721·2010도4129의 법리다. 범죄의 다른 요건은 말하지 않는다. 2027-01 점검: 목표를 \"객체가 아니다\"에서 \"죄가 성립하지 않는다\"로 올렸다. 객체가 성립 요건이라는 것은 s8의 법리다. 결론 구절은 원심 판단(s10)이고 s11이 정당하다고 했다. 2027-01 검토: 검사가 다툰 것은 계좌를 바꾸어 받은 행위가 죄가 되는가이고, 그것이 입금되기 전의 채권에 대한 행위여서 죄가 되지 않는다는 마지막 한 걸음은 이 판결의 법리(s9)뿐이라 법리 evasion_receiving으로 적었다.",
    "conclusion": {
     "src": "s10",
     "quote": "휴업급여를 수령한 행위는 죄가 되지 않는다고 판단하여"
    },
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "evasion_receiving"
+   ],
    "goal": "NoEvasionCrime w",
    "proof": "exact ⟨⟨ExemptScope.workersComp hf.f1, hf.f2⟩, hf.f3⟩",
    "model": "kind := some .workersComp\npaidOut := some false\nactOnClaim := some true",

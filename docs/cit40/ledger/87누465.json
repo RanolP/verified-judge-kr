@@ -145,12 +145,6 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s15",
-     "quote": "채권이 법적으로 소멸된 것이 아님은 명백",
-     "prop": "w.item = Item.lossClaim"
-    },
-    {
      "name": "f2",
      "src": "s15",
      "quote": "1983.7.1.부터 1984.6.30.까지의 이 사건 사업년도",
@@ -168,13 +162,22 @@
      "name": "a1",
      "src": "s15",
      "quote": "사실상 회수불능이 명백하게 된 것",
-     "prop": "w.uncollectible"
+     "prop": "w.uncollectible",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "원고법인이 이 사건 사업년도의 대손금으로 손금경리하고 있는",
-     "prop": "∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630"
+     "prop": "∃ d, w.writtenOff = some d ∧ 19830701 ≤ d ∧ d ≤ 19840630",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s15",
+     "quote": "채권이 법적으로 소멸된 것이 아님은 명백",
+     "prop": "w.item = Item.lossClaim",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -183,7 +186,7 @@
     "quote": "손금의 귀속시기를 잘못 판정하여"
    },
    "goal": "Attributed w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := ha.a2\nexact ⟨d, Ref.lossClaim d hf.f1 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := ha.a2\nexact ⟨d, Ref.lossClaim d ha.a3 hd ha.a1, _, _, hf.f2, hf.f3, h1, h2⟩",
    "doctrines_used": [
     "writeOffLoss"
    ],
@@ -191,7 +194,11 @@
    "same_case_doctrine": [
     "writeOffLoss"
    ],
-   "note": "처분의 방향(disp)은 받지 않는다. 처분 내용을 직접 말하는 문장이 없고, 전에 쓴 구절은 이 법원이 파기한 원심 판단이었다. 그래서 목표는 Struck가 아니라 법원이 말한 귀속(Attributed)이다. a2는 원고의 부동산취득비용 계상을 대손 회계처리로 본 이 법원의 성격 판단이다."
+   "note": "처분의 방향(disp)은 받지 않는다. 처분 내용을 직접 말하는 문장이 없고, 전에 쓴 구절은 이 법원이 파기한 원심 판단이었다. 그래서 목표는 Struck가 아니라 법원이 말한 귀속(Attributed)이다. a2는 원고의 부동산취득비용 계상을 대손 회계처리로 본 이 법원의 성격 판단이다. a3(채권이 법률상 소멸하지 않았다는 것)은 이 법원의 법적 판단이라 인정사실에서 판단 전제로 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15·s16의 결론은 이 채권이 \"이 사건 사업년도의 손금으로 산입되어야 한다\", 원심이 \"귀속시기를 잘못 판정\"했다는 것이고 처분의 적부를 따로 말하지 않는다."
+   }
   }
  ]
 }

@@ -123,20 +123,30 @@
      "src": "s9",
      "quote": "이 사건 대지의 양도일은",
      "prop": "w.acquisition = false"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "원고가 혼인한 날인 1996. 5. 20.",
+     "prop": "w.marriage = some 19960520"
     }
    ],
    "assessments": [],
-   "goal": "At w .payment",
+   "goal": "¬ PaymentExcepted w → Timing w .payment 19970802 ∧ MarriedOverYear w",
    "doctrines_used": [
     "uniform_date"
    ],
    "status": "proved",
-   "proof": "exact (Timing.payment 19970802 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).toAt",
-   "model": "lawBefore := some 5580\ndecreeBefore := some 16664\npaid := some 19970802\ncontract := some 19941224",
-   "note": "처분이 어느 날(또는 어느 기준일 뒤)을 양도일로 전제했는지 말하는 구절이 없어 약한 목표(At w .payment)만 증명했다. 혼인일(1996. 5. 20.)부터 1년이라는 기준일은 원심 판단을 소개한 구절에만 있고 처분의 전제로 적혀 있지 않아 premise로 옮기지 않았다. 대금청산일(f3)은 원심이 확정한 사실을 대법원이 그대로 받아 쓴 구절이다.",
+   "proof": "intro h\nhave ht : Timing w .payment 19970802 := .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19970802 hf.f3)\nexact ⟨ht, 19960520, 19970802, hf.f7, ht, by decide⟩",
+   "model": "lawBefore := some 5580\ndecreeBefore := some 16664\npaid := some 19970802\ncontract := some 19941224\nmarriage := some 19960520",
+   "note": "양도일(대금청산일 1997. 8. 2.)과 그 날이 혼인일(1996. 5. 20.)부터 1년을 넘겼다는 것까지 증명했다. 각 호에 해당하지 않는다는 문장은 없어 목표의 가정으로 드러냈다. 처분이 어느 날을 양도일로 전제했는지 말하는 구절은 없어 premise로 옮기지 않았다. 대금청산일(f3)은 원심이 확정한 사실을 대법원이 그대로 받아 쓴 구절이다.",
    "same_case_doctrine": [
     "uniform_date"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s9는 양도일이 대금청산일 1997. 8. 2.이라는 것이고, s8·s10에서 다툰 것은 그것이 혼인한 날부터 1년 이내인지뿐이다. 각 호나 미완성·미확정 자산에 해당한다는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

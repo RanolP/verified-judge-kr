@@ -114,8 +114,8 @@
      "name": "f2",
      "src": "s9",
      "quote": "인근주민들이 쓰레기를 버리기도 하고, 승낙없이 일부씩 일구어 경작을 하기도 하자 원고가 그 위에 오동나무를 심고 주위에 철망을 친 후 소외 김광렬로 하여금 이를 관리하면서 그 대가로 밭작물을 간작하게 한 것에 불과하므로",
-     "prop": "∀ s, s ∈ w.spells → s.tiller = .other",
-     "note": "원심이 인정하고 대법원이 수긍한 경작 사실은 인근 주민들의 무단 경작과, 관리 대가로 한 소외 김광렬의 간작뿐이다('불과하므로'). 둘 다 Tiller.other(관리 대가로 간작한 사람, 무단 경작자)다. 경작의 시작·끝 날짜가 판결문에 없어 Spell 값을 적지 못하고, 인정된 경작 사실의 경작자가 모두 그 밖의 사람이라는 꼴로 옮겼다(법리 burden: 그 밖의 자경은 원고가 입증하지 못했다)."
+     "prop": "∀ s, s ∈ w.spells → s.tiller = .other ∨ s.tiller = .caretaker",
+     "note": "원심이 인정하고 대법원이 수긍한 경작 사실은 인근 주민들의 무단 경작(other)과, 관리하면서 그 대가로 한 소외 김광렬의 간작(caretaker)뿐이다(\"불과하므로\"). 경작의 시작·끝 날짜가 판결문에 없어 Spell 값을 적지 못하고, 인정된 경작 사실의 경작자가 모두 이 둘이라는 꼴로 옮겼다(법리 burden: 그 밖의 자경은 원고가 입증하지 못했다)."
     },
     {
      "name": "f3",
@@ -124,26 +124,32 @@
      "prop": "w.farmTaxPaid = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 토지들을 원고의 계산과 책임아래 다른 사람을 고용하여 경작한 것이라고 볼 수 없다",
-     "prop": "¬ w.ownAccount",
-     "note": "증명에는 쓰지 않았다(간작한 사람을 hired가 아니라 other로 옮겼으므로). 법원이 한 판단이어서 옮겨 둔다."
-    }
-   ],
+   "assessments": [],
    "goal": "¬ Requisite w",
    "doctrines_used": [
-    "burden"
+    "burden",
+    "caretaker_crop"
    ],
    "status": "proved",
-   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nintro s hs ⟨ht, _⟩\nrw [hf.f2 s hs] at ht\nexact ht",
+   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nintro s hs ⟨ht, _⟩\nrcases hf.f2 s hs with h | h <;> rw [h] at ht <;> exact ht",
    "model": "basis := .pit5d\nfarmTaxPaid := true\nspells := [{ tiller := .other, start := 19671228, stop := 19790930 }]",
-   "note": "양도일은 1979.9.30, 12.20, 12.30 세 차례(필지별)여서 transferDate 하나로 옮기지 않았다. 증명에 필요하지 않다. 모델의 경작 사실 날짜는 예시 값이다.",
+   "note": "양도일은 1979.9.30, 12.20, 12.30 세 차례(필지별)여서 transferDate 하나로 옮기지 않았다. 증명에 필요하지 않다. 모델의 경작 사실 날짜는 예시 값이다. 고용 경작이 아니라는 법원의 판단(s9)은 전제로 받지 않고, 관리 대가로 간작하게 한 사실에서 규칙(caretaker)으로 끌어낸다. 그 규칙은 이 판결에만 있다.",
    "same_case_doctrine": [
-    "burden"
-   ]
+    "burden",
+    "caretaker_crop"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제14조 제3항",
+      "quote": "취득한 때로부터 양도할 때까지의 사이에 8년이상 자기가 경작한 사실이 있는 양도일 현재의 농지",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "7458"
+     }
+    ]
+   }
   }
  ]
 }

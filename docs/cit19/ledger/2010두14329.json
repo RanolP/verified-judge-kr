@@ -235,6 +235,13 @@
    "court_conclusion": "notDeductible",
    "findings": [
     {
+     "name": "f3",
+     "src": "s12",
+     "quote": "\"그 외에 추가로 지급된 노무비는 없음을 확인한다\"는 내용을 덧붙인 확인서를 제출하였을 뿐이고",
+     "prop": "w.reportedFalse = true",
+     "note": "대표이사 명의의 노임 지급현황과 이 확인으로 계상한 노무비가 그대로 지급된 것이 아님을 스스로 인정했다. 계상액 가운데 이를 넘는 부분이 다툼이다"
+    },
+    {
      "name": "f1",
      "src": "s12",
      "quote": "원고가 추가로 지급하였다고 이 사건 소송에서 주장하는 특별상여금 등",
@@ -254,12 +261,16 @@
     "quote": "앞서 본 법리에 비추어 기록을 살펴보면, 원심의 위와 같은 판단은 정당하고"
    },
    "doctrines_used": [
-    "extra_cost_burden"
+    "false_cost_burden"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .unprovedExtra hf.f1 hf.f2\n",
-   "model": "claimsExtraCost := true\nnoEvidence := true",
-   "same_case_doctrine": []
+   "proof": "exact .shamCost hf.f3 hf.f1 hf.f2\n",
+   "model": "reportedFalse := true\nclaimsExtraCost := true\nnoEvidence := true",
+   "same_case_doctrine": [],
+   "note": "누락수입의 대응비용이 아니라 계상한 노무비가 가공인지의 다툼이므로 허위 신고비용의 법리(94누5816)를 쓴다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두14329-4",

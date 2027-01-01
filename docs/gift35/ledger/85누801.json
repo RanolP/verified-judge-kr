@@ -127,13 +127,15 @@
      "name": "a1",
      "src": "s8",
      "quote": "원고와 위 소외인은 동일 직장관계로 인하여 친한 관계에 있음이 객관적으로 명백하여",
-     "prop": "w.closeFriend"
+     "prop": "w.closeFriend",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "달리 이 사건 주식의 양도당시의 시가를 산정할 아무런 자료가 없어 이를 산정하기 어려운 때에 해당한다고 보아",
-     "prop": "w.hardToValue"
+     "prop": "w.hardToValue",
+     "disputed": true
     }
    ],
    "goal": "Taxable w",
@@ -141,7 +143,37 @@
    "status": "proved",
    "proof": "refine taxable_old w hf.f1 ⟨.acquaintance, hf.f6, ⟨hf.f1, ha.a1⟩⟩ ?_\nsimp only [OldGap, hf.f3]\nrefine Or.inr ⟨?_, 2204506, .supplementary 2204506 hf.f5 ha.a2, ?_⟩\n· simp [From1977, dateFrom, hf.f2]\n· simp [hf.f4]",
    "model": "article := .ita34_2\ndealDate := some 19800915\nprice := 1500000\nsupplementary := some 2204506\nties := [.acquaintance]\ncloseFriend := True\nhardToValue := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 상속세법",
+      "article": "제34조의2",
+      "quote": "현저히 저렴한 가액의 대가로서 재산을 대통령령이 정하는 특수관계에 있는 자에게 양도하였을 경우에는",
+      "via": "86누318 s9"
+     },
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제41조",
+      "quote": "제41조에 규정된 70퍼센트 이하의 가격",
+      "via": "85누801 s8"
+     },
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제41조 제2항 제6호",
+      "quote": "양도자와 동향관계, 동창관계, 동일직장관계 등으로 인하여 친한 사실이 객관적으로 명백한 자를 말한다",
+      "via": "86누318 s11"
+     },
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제5조 제1항",
+      "quote": "시가를 산정하기 어려운 때에 한하여 보충적으로",
+      "via": "86누318 s9"
+     }
+    ]
+   },
+   "note": "친지라는 평가(a1)와 시가를 산정하기 어렵다는 평가(a2)를 전제로 받았다. 둘 다 상고이유가 채증법칙 위배·심리미진으로 다툰 점이다. 여기서 결론까지는 보충적 평가액과 대가를 견주어 70% 이하임을 계산하는 것이 규칙의 일이다. 원심은 이사회 구성원으로 4년 남짓 함께 일했다는 사실에서 친지라고 보았는데, 뒤의 86누318 등은 동일직장관계만으로는 부족하다고 한다."
   }
  ]
 }

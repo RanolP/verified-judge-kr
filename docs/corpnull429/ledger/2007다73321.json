@@ -125,7 +125,10 @@
     "contract_before_split"
    ],
    "goal": "SplitLiable w",
-   "proof": "have _ := hf.f3\nexact liable_of_not_limited w _ hf.f2 (Or.inr (Or.inl hf.f4)) (not_limited_of_absent w hf.f1)"
+   "proof": "exact liable_of_not_limited w _ hf.f2 (Or.inr (Or.inl hf.f4)) (not_limited_of_absent w hf.f1)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

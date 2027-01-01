@@ -362,7 +362,7 @@
    "unproved_reason": "순환. 다툰 점이 곧 인가 뒤에 채권을 양수한 기술보증기금에도 특칙이 적용되는지(w.fundReduction)이다. 특칙이 인가 시점의 채권자가 기금일 것을 요구한다는 규칙과 채권을 양수한 시기를 말하는 값이 없어 ¬ w.fundReduction을 사실에서 끌어내지 못한다.",
    "partial": {
     "goal": "¬ w.fundReduction → ¬ CutReaches w",
-    "proof": "intro h c\nexact c.2 (Or.inr ⟨hf.f1, fun x => h x.2.2⟩)"
+    "proof": "intro h c\nexact c.2.1 (Or.inr ⟨hf.f1, fun x => h x.2.2⟩)"
    },
    "model": "cut := .plan\nnationalFund := true\nplanOn := 20140721",
    "note": "f2는 청구 당시의 채권자를 말한다. 회생계획인가(2014. 7. 21.) 당시의 채권자는 유동화전문회사(기보그린)였다. w.nationalFund를 인가 당시의 채권자로 읽으면 거짓이 되어 ¬ CutReaches w가 나오지만, 그 읽기가 바로 다툰 점이어서 쓰지 않았다.",

@@ -158,20 +158,30 @@
      "src": "s15",
      "quote": "사위의 방법으로 허위내용의 이력서, 학력증명서를 피고에게 제출하여 그 응시자격인정의 결정을 잘못하게 한 사실",
      "prop": "w.examFraud = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "하자있는 처분임을 이유로 원고가 취득한 이사건 한지의사면허를 취소하는 처분을 하였음",
+     "prop": "w.revokedForFraud = some true",
+     "note": "처분이 있었다는 것과 처분청이 든 이유만 옮겼다. 적법하다는 말은 옮기지 않았다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "fraudulent_license"
    ],
-   "goal": "MayRevoke w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr hf.f1)))",
-   "model": "examFraud := some true",
-   "note": "처분일은 판결문에 없다. 부정한 행위는 원심이 인정한 사실이고 대법원이 수긍했다(s11·s12). 대법원은 구 의료법 제10조 제2항(부정한 방법의 응시로 합격 무효)도 덧붙여 들었다(s24).",
+   "goal": "FraudRevocation w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "model": "examFraud := some true\nrevokedForFraud := some true",
+   "note": "부정한 행위는 원심이 인정한 사실이고 대법원이 수긍했다(s11·s12). 대법원은 구 의료법 제10조 제2항(부정한 방법의 응시로 합격 무효)도 덧붙여 들었다(s24). 2027-01 점검에서 목표를 \"취소할 수 있다\"에서 \"취소처분이 적법하다\"로 올렸다.",
    "status": "proved",
    "same_case_doctrine": [
     "fraudulent_license"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -249,7 +249,10 @@
    "proof": "exact ⟨Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩, by simp [hf.f4]⟩",
    "note": "대법원은 소외 6 부분 말고 그 밖의 원심의 판단에 잘못이 없다고 했다(s21). 근로기간 1년 3개월은 다른 근로자(소외 6)의 것이므로 이 쟁점의 outlasted 표기가 아니다.",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2022다245419-3",

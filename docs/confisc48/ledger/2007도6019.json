@@ -148,13 +148,18 @@
    "assessments": [],
    "goal": "¬ Collectible w",
    "doctrines_used": [
-    "share_only"
+    "share_poca"
    ],
    "status": "proved",
    "proof": "intro c\nhave h := c.2.2.2.2.1\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s => cases s <;> simp [Attributed, TakerKeeps, hf.f1, hf.f2, hs] at h",
    "model": "basis := .poca\nflow := some .toAccomplice",
    "note": "World의 몫은 공범에게 분배되어 피고인에게 귀속되지 않은 몫이다. 가맹점에 분배된 환전수수료(f2)와 개발자인 공소외 2에게 분배된 본사 수익(f3)이 모두 여기에 든다. 이 법원의 판단은 피고인에게 귀속되지 않은 몫까지 넣은 원심의 산정 기준이 잘못되었다는 것 하나라서(s17, 파기환송) 두 쟁점(-1, -2)을 이 쟁점으로 합쳤다. 개발자의 몫은 비용이 아니라 공범의 분배 몫으로 보아 뺐다. 분배 비율의 정확성은 환송 후 심리하라고 했으므로 비율과 금액은 옮기지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "share_poca"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

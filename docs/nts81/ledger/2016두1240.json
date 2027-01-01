@@ -335,7 +335,8 @@
     "proof": "rintro ⟨l, hl, g, hg, he⟩\nrw [hf.f1] at hl\ncases hl\nsimp at hg\nsubst hg\nhave h := he.2\nrw [hf.f2] at h\nexact absurd h (by decide)"
    },
    "same_case_doctrine": [
-    "gift_same_facts"
+    "gift_same_facts",
+    "tax_data"
    ]
   }
  ]

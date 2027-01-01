@@ -127,27 +127,30 @@
      "quote": "1992. 11. 6. 위 각 예정과세처분의 취소를 구하는 이 사건 소송을 제기한 사실, 그 후 피고가 이 사건 소송 계속중인 1995. 12. 5. 정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로",
      "prop": "w.duringInterimSuit = true",
      "note": "예정과세처분은 같은 두 토지에 대한 것이다(s6 앞부분, s8 '이 사건 각 토지')."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f8",
      "src": "s8",
      "quote": "그 후 청구를 변경하여 이 사건 정기과세처분의 취소를 구하면서도 종전의 주장을 그대로 유지하고 있으므로",
-     "prop": "w.commonGround"
+     "prop": "w.pleaCarried = true"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "interim_regular"
    ],
    "status": "proved",
-   "model": "dispDate := some 19951205\npriorMerits := true\nsuitFiled := some 19921106\nsuitAmended := some 19960122\ncommonGround := True\nregularLandGain := true\nduringInterimSuit := true",
+   "model": "dispDate := some 19951205\npriorMerits := true\nsuitFiled := some 19921106\nsuitAmended := some 19960122\npleaCarried := true\nregularLandGain := true\nduringInterimSuit := true",
    "same_case_doctrine": [
     "interim_regular"
    ],
-   "note": "다투는 처분은 주위적 청구의 정기과세처분이다. f3·a1은 s8의 인정과 판단이다.",
+   "note": "다투는 처분은 주위적 청구의 정기과세처분이다. f3은 s8의 인정이다.",
    "goal": "InterimExcused w",
-   "proof": "exact ⟨hf.f1, hf.f6, hf.f7, hf.f3, ha.a1⟩"
+   "proof": "exact ⟨hf.f1, hf.f6, hf.f7, hf.f3, Or.inr hf.f8⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s8)이 바로 정기과세처분에 별도의 전심절차 없이 그 취소를 구할 수 있다는 것이다"
+   }
   }
  ]
 }

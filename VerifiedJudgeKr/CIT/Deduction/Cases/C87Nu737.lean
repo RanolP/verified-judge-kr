@@ -25,16 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: guarantee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 위 보증계약에 따라 1984.9.30 대한보험주식회사에 동 금액 중 금 5,000,000원을 변제하여 주었는 바" -/
   f1 : w.guaranteePaid = true
-  /-- [s9] 원문: "그들에 대한 구상채권을 행사할 수 없는 상태" -/
+  /-- [s9] 원문: "그 보증채무이행 당시 주채무자인 위 신화제작소나 연대보증인인 남양신화기전주식회사는 이미 도산하였고" -/
   f2 : w.principalNoRecourse = true
-  /-- [s9] 원문: "위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어" -/
+  /-- [s9] 원문: "연대보증인인 이춘섭, 백용기 등은 행방물명이었으며 위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어" -/
   f3 : w.noCosuretyClaim = true
   /-- [s9] 원문: "1984.9.30 대한보험주식회사에" -/
   f4 : w.oldLaw = true
+  /-- [s12] 원문: "피고가 원고의 위 변제금액에 대하여 손금 부인하고" -/
+  f5 : w.writeOff = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -42,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.unrelatedGuarantee
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .guaranteeLoss (Or.inl hf.f4) hf.f1 hf.f2 hf.f3 ha.a1
+  exact .guaranteeLoss (Or.inl hf.f4) hf.f5 hf.f1 hf.f2 hf.f3 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +55,11 @@ def model : World :=
     principalNoRecourse := true
     noCosuretyClaim := true
     unrelatedGuarantee := False
-    oldLaw := true }
+    oldLaw := true
+    writeOff := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

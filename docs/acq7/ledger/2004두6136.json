@@ -172,7 +172,8 @@
    "assessments": [],
    "goal": "Acquired w",
    "doctrines_used": [
-    "substance"
+    "substance",
+    "named_buyer"
    ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",

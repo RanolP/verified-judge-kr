@@ -32,12 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "양도시인 1989.6.9.까지 소유한 사실" -/
   f2 : w.transferDate = some 19890609
   /-- [s8] 원문: "1986년부터 양도시까지 약 4년 간 그 토지를 농지로 경작한 사실은 인정되지만, 원고가 이 사건 토지를 양도할 때까지 8년 이상 자경하였음을 인정할 증거가 없다" -/
-  f3 : w.spells = [{ tiller := .unknown, start := 19860000, stop := 19890609 }]
+  f3 : ∃ t, w.spells = [{ tiller := t, start := 19860000, stop := 19890609 }]
 
 theorem holding (w : World) (hf : Findings w) : ¬ Requisite w := by
+  obtain ⟨t, h⟩ := hf.f3
   refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_total_lt w ?_)
-  rw [hf.f3]
-  decide
+  rw [h]
+  cases t <;> decide
 
 #assert_no_extra_axioms holding
 

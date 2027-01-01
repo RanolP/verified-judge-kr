@@ -242,7 +242,11 @@
    "note": "법정기간 쟁점. 법원은 1년의 제670조가 아니라 5년 또는 10년의 제671조가 적용된다고만 판단했고 재료·권리행사일을 말하지 않아 약한 목표(5년 이상)를 쓴다. 인도일은 s12에 1983.3.25, s15에 1983.2.25로 서로 다르게 적혀 있어 옮기지 않았다. 파기 사유는 지체보상금과 손해액이고 이 쟁점은 원심이 정당하다고 했다.",
    "same_case_doctrine": [
     "structure_special"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s20, s21)은 1년의 제670조가 아니라 5년 또는 10년의 제671조가 적용된다는 것뿐이다. 기간 안에 행사했는지는 판단하지 않았다"
+   }
   },
   {
    "id": "87다카2083-2",
@@ -274,12 +278,16 @@
     "clause_occurrence"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_clauseLapsed_of_clause w _ hf.f2 (fun _ h => by cases h)",
+   "proof": "exact not_clauseLapsed_of_clause w _ hf.f2 (fun _ h => by cases h)",
    "model": "basis := some .work\nclause := some (.occurrence 12)",
    "note": "약정기간 쟁점(법정기간과 기간이 달라 나누었다). f2는 법원이 기록에서 확인한 약정의 문언(\"1년내에 발생한 하자\")만 옮겼다. 그 문언이 권리행사기간을 줄이지 않는다는 해석은 법리(clause_occurrence)가 맡는다.",
    "same_case_doctrine": [
     "clause_occurrence"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s18)은 약정이 보수청구의 기간을 1년으로 줄인 것이 아니라는 것뿐이다"
+   }
   }
  ]
 }

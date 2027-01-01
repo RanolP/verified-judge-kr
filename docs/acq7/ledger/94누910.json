@@ -160,10 +160,9 @@
    "model": "cause := .paymentInKind\nregisteredOwn := True\npostEvent := some .agreedRescission\npostAfter := some true",
    "same_case_doctrine": [],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s14가 이 쟁점에서 판단한 것은 위자료조로 취득한 이상 조세채권이 생기고 뒤의 반환 약정과 말소가 영향이 없다는 것뿐이다(s15의 과세표준은 다른 다툼이다)."
+    "reviewed": "2027-01"
    },
-   "note": "말소는 원인무효를 원인으로 한 소송의 형식을 취했지만 실제로는 반환하기로 한 약정에 따른 것이다(s14). 계약이 무효가 아니라는 판단은 전제로 받지 않았다."
+   "note": "상고이유는 계약해제와 함께 원인무효도 내세웠고 법원은 둘 다 물리쳤다(s16). 증명은 반환 약정과 말소가 이미 성립한 조세채권에 영향이 없다는 데까지이고, 취득이 원인무효가 아니라는 판단은 끌어내지 못했다. 그래서 약한 목표로 둔다."
   }
  ]
 }

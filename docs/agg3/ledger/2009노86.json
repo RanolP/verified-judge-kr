@@ -314,13 +314,16 @@
    "doctrines_used": [
     "pledge"
    ],
-   "note": "다툰 점(검사 항소): 담보로 제공한 횡령의 이득액이 기계의 시가인지 피담보채권액인지. 이 판결의 법리(pledge)로 증명했다. 결론인 \"각각 5억 원에 이르지 못하고\"는 전제로 받지 않고, 재료인 피담보채권액만 옮겼다. 두 피해자 회사에 대한 죄는 상상적 경합이지만, 합쳐도 기준액에 못 미치므로 죄수에 관한 전제는 두지 않았다(AllUnder 갈래). 환산액은 원심 판단 문장(s29)에 있고 이 법원이 s38에서 원심 판단을 수긍했다. 항소심 판결이라 lowerOn에는 【원심판결】 줄의 제1심 선고일을 적었다. 이 판결 선고일까지 기준액은 바뀌지 않았다.",
+   "note": "다툰 점(검사 항소): 담보로 제공한 횡령의 이득액이 기계의 시가인지 피담보채권액인지. 이 판결의 법리(pledge)로 증명했다. 결론인 \"각각 5억 원에 이르지 못하고\"는 전제로 받지 않고, 재료인 피담보채권액만 옮겼다. 두 피해자 회사에 대한 죄는 상상적 경합이지만, 합쳐도 기준액에 못 미치므로 죄수에 관한 전제는 두지 않았다(AllUnder 갈래). 환산액은 원심 판단 문장(s29)에 있고 이 법원이 s38에서 원심 판단을 수긍했다. 항소심 판결이라 lowerOn에는 【원심판결】 줄의 제1심 선고일을 적었다. 이 판결 선고일까지 기준액은 바뀌지 않았다. (2027-01 강도 점검) 담보로 내놓은 횡령의 이득액을 피담보채무액으로 보는 법리는 뒤의 대법원 2013도2857이 스스로 말하고 적용했다.",
    "model": "law := .property\nbase := some .embezzlement\nacts := [⟨.pledge 399038000, .self, none, none, none⟩]\nexhaustive := true\nendedOn := some 20051108\nlowerOn := some 20081219",
    "goal": "Excluded w",
    "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩\n· simp only [hf.f3]; decide\n· have hs : sumActs (countedActs w) = 399038000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, hf.f3]; decide\n  rw [hs]\n  simp only [Applies, hf.f1, hf.f5, hf.f6]\n  exact ⟨by decide, by decide⟩",
    "same_case_doctrine": [
     "pledge"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

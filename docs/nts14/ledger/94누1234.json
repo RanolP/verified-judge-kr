@@ -133,14 +133,20 @@
    "model": "titled := [.holder],\nauctioned := True,\nrescissionDate := some 19880915,\nauctionPaidDate := some 19881104,\ntaxed := some .holder",
    "status": "proved",
    "goal": "RevertedBeforePaymentNotTransferor w",
-   "proof": "exact ⟨hf.f2, hf.f1, ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩",
+   "proof": "exact ⟨hf.f2, hf.f1, .reverted hf.f1 ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩",
    "doctrines_used": [
-    "reverted_auction"
+    "rescission_reverts",
+    "seizure_relative",
+    "owner_auction"
    ],
-   "note": "같은 사건 법리(s10)로 증명. 경락대금은 \"그 시경 완납\"이라 적혀 있어 완납일을 경락일로 적었다(해제일보다 뒤라는 비교에만 쓴다).",
+   "note": "합의해제로 소유권이 등기와 관계없이 상대방에게 돌아가고(80다2968), 압류 뒤의 해제도 제3자에 대한 관계에서 유효하며(2009다60336), 경락대금은 완납 때의 소유자에게 귀속된다(85누736)는 세 법리를 이어 증명했다. 이 판결 s10·s11도 같은 차례로 판단했다. 경락대금은 \"그 시경 완납\"이라 적혀 있어 완납일을 경락일로 적었다(해제일보다 뒤라는 비교에만 쓴다).",
    "same_case_doctrine": [
-    "reverted_auction"
-   ]
+    "rescission_reverts",
+    "seizure_relative"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

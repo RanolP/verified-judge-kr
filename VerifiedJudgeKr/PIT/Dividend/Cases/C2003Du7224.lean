@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "대상은 상법상 자기주식취득이 제한됨에 따라 신주발행된 주식 전부를 원고 등 일반주주들에게만 무상으로 교부하고, 대상이 보유하고 있는 자기주식에 대하여는 신주를 교부하지 아니한" -/
   f3 : w.treasuryHeld = true
   /-- [s11] 원문: "자산재평가적립금 중에서 13,370,358,000원을 자본전입" -/
-  f4 : w.source = some .revaluation
+  f4 : w.source = some .revaluationUnspecified
   /-- [s11] 원문: "원고가 보통주 6,612,211주" -/
   f5 : w.allotted = some 6612211
   /-- [s11] 원문: "원고는 보통주 3,652,926주" -/
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f7 : w.date = some 19990331
 
 theorem holding (w : World) (hf : Findings w) : DeemedDividend w := by
-  exact .treasury .revaluation hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr (Or.inl rfl)) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)
+  exact .treasury .revaluationUnspecified hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr (Or.inr (Or.inl rfl))) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +51,7 @@ def model : World :=
     holder := true
     event := some .capitalization
     treasuryHeld := true
-    source := some .revaluation
+    source := some .revaluationUnspecified
     allotted := some 6612211
     proRata := some 3652926
     date := some 19990331 }

@@ -67,7 +67,7 @@ namespace I2
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s13] 원문: "위 인출금에서 입금액을 공제한 1,077,642,405원(2,831,294,905원 - 1,753,652,500원)만을 처분가액으로 보는 한편 그 용도가 객관적으로 명백하지 아니하다는 이유로 이를 이 사건 상속세 과세가액에 산입할 금액으로 판단하였는바, 기록과 앞서 본 법리에 비추어 살펴보면, 원심의 이와 같은 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: old_law_quoted, redeposit
+이 판결이 스스로 세운 법리로 증명함: old_law_2y100m, redeposit
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -83,9 +83,9 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "인출 후 각 예금계좌에 입금한 금액은 합계 1,753,652,500원인 사실을 인정한 다음" -/
   f5 : w.redeposit2y = some 1753652500
 
-theorem holding (w : World) (hf : Findings w) : GrossWithdrawalOvercounts w := by
-  refine ⟨by simp [Old1, verIn, hf.f1], hf.f2, by simp [ActWithin, hf.f3], 2831294905, 1077642405, hf.f4, ?_, by decide⟩
-  simp [Net2, Net, hf.f2, hf.f4, hf.f5]
+theorem holding (w : World) (hf : Findings w) : GrossWithdrawalOvercounts w ∧ Net2 w 1077642405 := by
+  have hn : Net2 w 1077642405 := by simp [Net2, Net, hf.f2, hf.f4, hf.f5]
+  exact ⟨⟨by simp [Old1, verIn, hf.f1], hf.f2, by simp [ActWithin, hf.f3], 2831294905, 1077642405, hf.f4, hn, by decide⟩, hn⟩
 
 #assert_no_extra_axioms holding
 
@@ -114,16 +114,19 @@ namespace I3
 [s16] 원문: "구 상속세법 제4조 제1항에 의하여 이 사건 상속세 과세가액에서 공제하여야 한다고 판단하였는바, 기록에 비추어 살펴보면, 원심의 이와 같은 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "합계 11억 원을 차용한 사실을 인정한 다음" -/
   f1 : w.item = .debt
-  /-- [s16] 원문: "위 차용금 채무 11억 원은 이 사건 상속개시 당시 망인이 부담하고 있던 채무로서" -/
-  f2 : w.owed = true
 
-theorem holding (w : World) (hf : Findings w) : ResidentDeduction w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "위 차용금 채무 11억 원은 이 사건 상속개시 당시 망인이 부담하고 있던 채무로서" -/
+  a1 : w.owed = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ResidentDeduction w := by
   simp only [ResidentDeduction, hf.f1]
-  exact hf.f2
+  exact ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -133,8 +136,8 @@ def model : World :=
     item := .debt
     owed := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

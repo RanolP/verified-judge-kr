@@ -789,7 +789,10 @@
     "notice_required"
    ],
    "goal": "NoticeDefect w",
-   "proof": "refine ⟨Or.inl ⟨20190521, hf.f4, by decide⟩, hf.f2, ⟨hf.f6, Or.inl ⟨427136720, 20190521, hf.f5, hf.f4, by decide, by decide⟩⟩, ?_⟩\nintro g hg h\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nexact h"
+   "proof": "refine ⟨Or.inl ⟨20190521, hf.f4, by decide⟩, hf.f2, ⟨hf.f6, Or.inl ⟨427136720, 20190521, hf.f5, hf.f4, by decide, by decide⟩⟩, ?_⟩\nintro g hg h\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nexact h",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

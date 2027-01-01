@@ -112,15 +112,37 @@
     "src": "s11",
     "quote": "같은 취지에서 청산기간 중 부동산양도에 대한 특별부가세액을 잔여재산가액확정일 현재 국가에 대한 부채로서 자산총액에서 공제하여 청산소득금액을 계산하여야 한다는 원고 주장을 배척하고, 위 특별부가세액을 공제하지 않고 계산한 청산소득금액을 기초로 법인세액을 산정한 피고의 이 사건 과세처분이 적법하다고 판단한 원심의 조치는 정당하고"
    },
-   "doctrines_used": [
-    "liquidation_tax"
-   ],
+   "doctrines_used": [],
    "goal": "NotDeductible w",
    "proof": "exact .liquidationTax hf.f1\n",
    "model": "liquidationSurtax := true",
-   "same_case_doctrine": [
-    "liquidation_tax"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제43조 제7항",
+      "quote": "제9조 내지 제21조의 규정에 준용한다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     },
+     {
+      "law": "법인세법",
+      "article": "제16조 제3호",
+      "quote": "각 사업연도에 납부하였거나 납부할 법인세",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     },
+     {
+      "law": "법인세법",
+      "article": "제1조 제5항",
+      "quote": "이 법에 의한 특별부가세를 법인세로서 납부할 의무가 있다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     }
+    ]
+   }
   }
  ]
 }

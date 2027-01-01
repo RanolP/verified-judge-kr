@@ -163,15 +163,21 @@
     "quote": "원심의 판단은 정당하다"
    },
    "doctrines_used": [
-    "rescission"
+    "rescission",
+    "cancelYearScope",
+    "presaleNoPractice"
    ],
    "model": "disp := true\nitem := .progress\ncancelled := some 20081001\nyStart := some 20060101\ncancelGround := some .breach\ncancelContract := some .presale",
    "same_case_doctrine": [
     "rescission"
    ],
-   "goal": "StruckX w",
-   "proof": "obtain ⟨d, hd, _⟩ := hf.f2\nobtain ⟨s, hs, hlt⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨s, hs, Nat.lt_trans hlt (by decide)⟩, _, hf.f6, .inl rfl⟩)⟩",
-   "note": "해제 법리(s13·s14)는 이 판결이 처음 말했고 2016두60201이 다시 말한다. 분양계약이 관행 예외의 상품판매계약에 들지 않는다는 것은 2017두38119와 2016두60201 s33이다. \"등\"에 다른 해제 사정이 섞였는지는 본문에 없다."
+   "goal": "¬ w.specialReason → StruckX w",
+   "proof": "intro hx\nobtain ⟨d, hd, _⟩ := hf.f2\nobtain ⟨s, hs, hlt⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨s, hs, Nat.lt_trans hlt (by decide)⟩, _, hf.f6, .inl rfl⟩ hx)⟩",
+   "note": "해제 법리(s13·s14)는 이 판결이 처음 말했고 2016두60201이 다시 말한다. 분양계약이 관행 예외의 상품판매계약에 들지 않는다는 것은 2017두38119와 2016두60201 s33이다. \"등\"에 다른 해제 사정이 섞였는지는 본문에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 상고이유는 권리의무확정주의와 기업회계기준에 따른 회계추정의 변경이고 이는 규칙이 읽는 두 예외(따로 정한 규정, 회계관행)에 든다. 그 밖의 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

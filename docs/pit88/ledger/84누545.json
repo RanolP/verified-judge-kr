@@ -216,8 +216,7 @@
    "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩",
    "same_case_doctrine": [],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "이 쟁점은 조합 출자가 양도인지이고 해제·무효·명의신탁은 주장도 판단도 없다. 중복과세와 비과세 관행(s18~s25)은 따로 판단한 다른 쟁점이고 목표에 들어 있지 않다."
+    "reviewed": "2027-01"
    }
   }
  ]

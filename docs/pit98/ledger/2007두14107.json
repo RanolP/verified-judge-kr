@@ -194,7 +194,7 @@
      "name": "f9",
      "src": "s11",
      "quote": "잔금 2,230,200,000원은 1997. 4. 25. 각 지급받고",
-     "prop": "w.lastDue = some 19970425"
+     "prop": "w.lastDue = some (.on 19970425)"
     },
     {
      "name": "f10",
@@ -216,13 +216,39 @@
     }
    ],
    "assessments": [],
-   "goal": "Lawful w",
+   "goal": "NoRegBefore w 19941025 → Lawful w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have hi : Installment w 19941025 := by\n  refine ⟨newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide), Or.inr (Or.inl ⟨⟨by simp [decreeAllows, hf.f2], Or.inl (by decide)⟩, Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f8], Or.inl ⟨hf.f5, by simp [InstSpan, hf.f7, hf.f9]⟩⟩)⟩\nexact (Timing.instFirst 19941025 (Or.inl (by simp [decreeLacks, hf.f2])) hi hf.f7).lawful hf.f12 (by simp [Premise.Fits])",
-   "model": "decreeBefore := some 14467\nrealEstate := true\ncontract := some 19940425\nfirstPart := some 19941025\nnInst := some 6\nlastDue := some 19970425\nbalanceDue := some 19970425\npaid := some 19960905\npremise := some (.on 19941025)",
-   "note": "구 영 제53조 제1항 제3호 본문(Timing.instFirst)으로 증명했다. 장기할부조건은 1994~1995년 양도분의 구 영 제108조(3회 이상, 부동산은 첫회 부불금 지급일의 다음날부터 최종 부불금 지급기일까지 1년 이상, s10이 옮긴 문언)로 사실에서 끌어냈다: 분할 횟수 6회(f8: 중도금 5회 + 잔금 1회, 계약금 제외), 첫회 부불금 지급일 1994. 10. 25.(f7), 약정 최종 지급기일 1997. 4. 25.(f9). f7은 '계약금 및 제4회 중도금까지는 이 사건 매매계약에서 정한 대로 지급받고'(s11 ④)와 제1회 중도금 약정일 1994. 10. 25.(s11 ①)에 맞는다. 실제 잔금 지급이 1996. 9. 5.로 앞당겨졌으나(f11) 최종 지급기일은 계약에서 정한 기일이다. 이 사건은 법인세 특별부가세 사건으로 구 법인세법 시행령 제124조의2 제13항이 구 소득세법 시행령 제53조를 준용한다(s10). 준용 자체는 규칙에 없다. 검토자 주의: f11(대금청산일 1996. 9. 5.)이 있어 본문(Timing.payment)으로는 처분의 전제와 어긋나는 날도 나온다(규칙이 본문에 '각 호가 아니다'를 넣지 않은 탓). 법원은 제3호를 적용했다. 원심이 국보 외 1인의 1994. 6. 30.경부터의 사용·수익이 매매계약에 따른 것이라고 본 판단(s11)은 일자가 '경'이고 1994~1995년 부동산의 기산일은 첫회 부불금 지급일이어서 옮기지 않았다. 등기접수일은 판결문에 없다(단서 instRegFirst의 사실 없음). 사실은 모두 원심 인정사실을 소개한 문장(s11)에서 옮겼고 대법원이 수긍했다(s12).",
-   "same_case_doctrine": []
+   "proof": "intro hr\nhave hi : Installment w 19941025 := by\n  refine ⟨newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide), Or.inr (Or.inl ⟨⟨by simp [decreeAllows, hf.f2], Or.inl (by decide)⟩, Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f8], Or.inl ⟨hf.f5, by simp [InstSpan, hf.f7, hf.f9]⟩⟩)⟩\nexact (Timing.instFirst 19941025 (Or.inl (by simp [decreeLacks, hf.f2])) hi hf.f7 (fun _ => hr)).lawful hf.f12 (by simp [Premise.Fits])",
+   "model": "decreeBefore := some 14467\nrealEstate := true\ncontract := some 19940425\nfirstPart := some 19941025\nnInst := some 6\nlastDue := some (.on 19970425)\nbalanceDue := some 19970425\npaid := some 19960905\npremise := some (.on 19941025)",
+   "note": "구 영 제53조 제1항 제3호 본문(Timing.instFirst)으로 증명했다. 장기할부조건은 1994~1995년 양도분의 구 영 제108조(3회 이상, 부동산은 첫회 부불금 지급일의 다음날부터 최종 부불금 지급기일까지 1년 이상, s10이 옮긴 문언)로 사실에서 끌어냈다: 분할 횟수 6회(f8: 중도금 5회 + 잔금 1회, 계약금 제외), 첫회 부불금 지급일 1994. 10. 25.(f7), 약정 최종 지급기일 1997. 4. 25.(f9). f7은 '계약금 및 제4회 중도금까지는 이 사건 매매계약에서 정한 대로 지급받고'(s11 ④)와 제1회 중도금 약정일 1994. 10. 25.(s11 ①)에 맞는다. 실제 잔금 지급이 1996. 9. 5.로 앞당겨졌으나(f11) 최종 지급기일은 계약에서 정한 기일이다. 이 사건은 법인세 특별부가세 사건으로 구 법인세법 시행령 제124조의2 제13항이 구 소득세법 시행령 제53조를 준용한다(s10). 준용 자체는 규칙에 없다. 장기할부조건이면 본문(대금청산일 1996. 9. 5., f11)은 규칙에서 배제된다. 첫회 지급 전에 등기하지 않았다는 것은 목표의 가정으로 드러냈다. 원심이 국보 외 1인의 1994. 6. 30.경부터의 사용·수익이 매매계약에 따른 것이라고 본 판단(s11)은 일자가 '경'이고 1994~1995년 부동산의 기산일은 첫회 부불금 지급일이어서 옮기지 않았다. 등기접수일은 판결문에 없다(단서 instRegFirst의 사실 없음). 사실은 모두 원심 인정사실을 소개한 문장(s11)에서 옮겼고 대법원이 수긍했다(s12).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s12는 양도시기를 제1회 중도금 지급일로 본 처분이 적법하다는 원심을 수긍한 것이고 목표도 같다. 그 전에 소유권이전등기를 했다는 사정(제3호 단서)은 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제53조 제1항 제3호",
+      "quote": "법 제51조제6항에 규정된 장기할부조건의 경우에는 첫회 부불금의 지급일",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "14083"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제108조",
+      "quote": "당해 목적물의 인도기일(부동산의 경우에는 첫회 부불금 지급일)의 다음 날부터 최종의 부불금 지급기일까지의 기간이 1년이상인 것",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "14083"
+     },
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제124조의2 제13항",
+      "quote": "제124조의2 제13항의 규정에 의하여 준용되는 구「소득세법 시행령」",
+      "via": "2007두14107 s10"
+     }
+    ]
+   }
   }
  ]
 }

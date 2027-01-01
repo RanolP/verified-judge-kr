@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2004두14373-1 — 보정용
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
-[s24] 원문: "망인이 상속개시일 전에 비상장법인인 소외회사에게 증여한 이 사건 토지의 증여일 당시의 시가로 평가한 가액을 상속세 과세가액에 산입하고"
+[s24] 원문: "그것이 중복과세금지 또는 실질과세의 원칙에 반한다고 할 수는 없다 할 것이다"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,7 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "비상장법인인 소외 대광다이캐스트공업 주식회사(이하 ‘소외회사’라고 한다)를 경영하던 자로서 2000. 9. 28. 사망하였는데, 사망 전인 1999. 12. 29. 망인이 소유하고 있던 이 사건 토지를 소외회사에게 증여한 사실" -/
   f5 : w.donee = some .nonHeir
 
-theorem holding (w : World) (hf : Findings w) : GiftAdded w := by
+theorem holding (w : World) (hf : Findings w) : GiftAddedPart w := by
+  show GiftAdded w
   refine ⟨hf.f3, .nonHeir, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩
   · simp [Gift105, verIn, hf.f1]
   · simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]

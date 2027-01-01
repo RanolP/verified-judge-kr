@@ -471,17 +471,20 @@
     }
    ],
    "assessments": [],
-   "goal": "CompanyUse w",
+   "goal": "¬ ActualTaxable w",
    "doctrines_used": [
     "company_use"
    ],
    "status": "proved",
-   "proof": "simp [CompanyUse, hf.f1]",
+   "proof": "simp [ActualTaxable, ActualChargeable, ActualDividend, ActualExempt, CompanyUse, hf.f1]",
    "model": "fundUse := some .companyBusiness",
-   "note": "원고 박성철의 초과 지급분은 쟁점 -2.",
+   "note": "인정이자 상당액을 현실귀속 소득(근로·배당·기타소득 어느 것이든)으로 과세할 수 없다는 것까지 증명한다. 원고 박성철의 초과 지급분은 쟁점 -2.",
    "same_case_doctrine": [
     "company_use"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003두1059-2",
@@ -531,20 +534,25 @@
      "name": "a1",
      "src": "s50",
      "quote": "정상시가보다 높은 가격으로 매입함으로써",
-     "prop": "w.overpriced"
+     "prop": "w.overpriced",
+     "disputed": true
     }
    ],
-   "goal": "ActualDividend w",
+   "goal": "¬ ActualExempt w → ActualDividend w",
    "doctrines_used": [
     "actual_dividend"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f1, ?_, ?_⟩\n· simp [Received, hf.f2]\n· simp [Outflowed, hf.f2, ha.a1]",
+   "proof": "refine fun h => ⟨hf.f1, ?_, ?_, h⟩\n· simp [Received, hf.f2]\n· simp [Outflowed, hf.f2, ha.a1]",
    "model": "position := some .shareholder\ngain := some .salePrice\noverpriced := True",
    "same_case_doctrine": [
     "actual_dividend"
    ],
-   "note": "처분청의 배당소득 원천징수처분은 현실귀속을 이유로 한 과세라 소득처분(disposed)으로 읽지 않는다. 정상시가(감정평가)는 판단 전제다. 약한 목표: 처분의 절차·금액은 말하지 않는다."
+   "note": "처분청의 배당소득 원천징수처분은 현실귀속을 이유로 한 과세라 소득처분(disposed)으로 읽지 않는다. 정상시가는 상고심에서 다툰 감정 채택의 판단이라 전제로 남겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s50·s51의 결론은 고가매입 차액이 배당소득으로 추인된다는 것이고 목표가 그것이다. 목표 앞의 가정은 법리(s49)의 유보이고, 이 차액을 사업에 썼다거나 다른 특별한 사정이 있다는 주장도 판단도 없다(s43~s51)."
+   }
   }
  ]
 }

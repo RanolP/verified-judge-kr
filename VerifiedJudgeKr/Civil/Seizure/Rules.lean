@@ -694,7 +694,8 @@ def MustSuspend (w : World) : Prop :=
     w.planApproved = some false))
 
 /-- [법리 rehab_suspend] 위의 경우에 변제계획이 인가되면, 변제계획이나 인가결정이 다르게 정하지 않는 한 전부명령을 취소하고 신청을
-기각해야 한다(2007마1679, 2025마5347). -/
+기각해야 한다(2007마1679, 2025마5347).
+[법리 rehab_refiled] 앞의 개인회생절차가 폐지된 뒤 항고재판 중에 새로 신청한 절차가 개시된 경우도 같다(2025마5347 s12). -/
 def MustCancel (w : World) : Prop :=
   w.order = some .transfer ∧ w.final = some false ∧ w.ground = some .rehabOpened ∧
   w.rehabListed = some true ∧ w.inEstate = some true ∧ w.planApproved = some true ∧ w.planOtherwise ≠ some true
@@ -716,7 +717,8 @@ def AppealClosed (w : World) : Prop :=
 def NotEvasionObject (w : World) : Prop := Exempt w ∧ w.paidOut = some false
 
 /-- 아직 지급되지 않은 압류금지채권을 대상으로 한 행위에는 강제집행면탈죄(형법 제327조)가 성립하지 않는다. 객체가 그 죄의
-성립 요건이므로 객체가 아니면 다른 요건을 볼 것 없이 성립하지 않는다([법리 evasion_object] 2006도8721, 2010도4129). -/
+성립 요건이므로 객체가 아니면 다른 요건을 볼 것 없이 성립하지 않는다([법리 evasion_object] 2006도8721, 2010도4129).입금되기 전의
+압류금지채권을 압류되지 않은 다른 예금계좌로 받은 행위도 그렇다는 것은 [법리 evasion_receiving] 2017도6229 s9다. -/
 def NoEvasionCrime (w : World) : Prop := NotEvasionObject w ∧ w.actOnClaim = some true
 
 /-- 채무자의 신청이 없는데 생활 상황 등을 이유로 압류명령을 취소했다. 압류금지 범위의 변경은 신청이 있어야 한다

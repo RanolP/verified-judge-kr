@@ -156,8 +156,9 @@
     {
      "name": "f1",
      "src": "m1",
-     "quote": "제183조 제1항",
-     "prop": "20050105 ≤ w.taxDate"
+     "quote": "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것) 제183조 제1항",
+     "prop": "20050105 ≤ w.taxDate",
+     "note": "재산세가 제183조에 놓인 것은 2005. 1. 5. 제7332호부터다(s8)."
     },
     {
      "name": "f2",
@@ -179,16 +180,25 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "covenant_irrelevant"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "goal": "Liable w",
    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f4, Or.inl\n  ⟨Nat.le_trans (by decide) hf.f1, Nat.lt_of_le_of_lt hf.f2 (by decide)⟩,\n  fun g => absurd (Nat.le_trans g.2 hf.f2) (by decide)⟩))",
    "model": "taxDate := 20090601\nholding := some .truster\ntrustRegistered := some true",
-   "same_case_doctrine": [
-    "covenant_irrelevant"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제183조 제2항 제5호",
+      "quote": "신탁법에 의하여 수탁자명의로 등기ㆍ등록된 신탁재산의 경우에는 위탁자",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "7332"
+     }
+    ]
+   },
+   "note": "제183조 제2항 제5호의 문언만으로 선다. 다툼은 매매에 가까운 특약이 있으면 달라지는지였고, 이 법원은 법문이 명확하므로 달라지지 않는다고 했다(s7, s14). 규칙도 특약을 묻지 않는다."
   }
  ]
 }

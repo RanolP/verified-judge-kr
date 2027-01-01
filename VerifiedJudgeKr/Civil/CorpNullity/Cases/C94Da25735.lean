@@ -49,25 +49,36 @@ namespace I2
 
 법원의 결론: 회사에 대하여 주주권을 행사할 수 있다
 [s14] 원문: "이 사건 신주를 소외인이 적법하게 취득한 것으로 판단한 조치는 옳다고 여겨지고"
+
+이 판결이 스스로 세운 법리로 증명함: new_shares_to_registered
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "주주명부상 주주로 등재되어 있는 위 소외인" -/
   f1 : w.onRegister = some true
+  /-- [s8] 원문: "주주명부상 주주로 등재되어 있는 위 소외인에게 합계 5,670주의 신주를 배정하였고" -/
+  f2 : w.allottedToRegistered = some true
+  /-- [s8] 원문: "위 소외인이 그 신주를 인수하여" -/
+  f3 : w.subscribed = some true
+  /-- [s8] 원문: "그 대금을 납입함으로써" -/
+  f4 : w.paid = some true
 
-theorem holding (w : World) (hf : Findings w) : MayExercise w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : AcquiresNewShares w := by
+  exact ⟨hf.f2, hf.f1, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    onRegister := some true }
+    onRegister := some true
+    allottedToRegistered := some true
+    subscribed := some true
+    paid := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

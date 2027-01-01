@@ -127,24 +127,38 @@
     "src": "s8",
     "quote": "물상보증인 겸 연대보증인인 원고의 책임이나 채무가 소멸되는 것은 아니라고 본 것은 정당하고"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s7",
-     "quote": "채무가 특정되어 있는 이른바 확정채무",
-     "prop": "w.fixedDebt"
+     "quote": "금 1억 원을 1년간 대출받는 채무를 개별적으로 보증하기 위한 것",
+     "prop": "w.debtAmount = some 100000000"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "1992. 10. 10. 피고로부터 금 1억 원을 1년간 대출받는 채무",
+     "prop": "w.debtDue = some 19931010",
+     "note": "1992. 10. 10.부터 1년."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "extension_fixed_debt"
+    "extension_fixed_debt",
+    "specific_debt_fixed"
    ],
    "status": "proved",
-   "model": "fixedDebt := True\nmaturityExtended := true",
-   "same_case_doctrine": [],
+   "model": "debtAmount := some 100000000\ndebtDue := some 19931010\nmaturityExtended := true",
+   "same_case_doctrine": [
+    "specific_debt_fixed"
+   ],
    "goal": "w.extensionNeedsConsent = false → ¬ ExtensionDischarges w",
-   "proof": "intro hc h\nexact h.2.elim (fun a => by rw [hc] at a; cases a) fun a => a.1 ha.a1",
-   "note": "확정채무라는 것(a1)은 상고인도 같은 말을 해 다투지 않았다(s7 \"상고이유의 주장과 같지만\"). 이행기 연장에 동의가 필요하다는 약정은 판결문에 말이 없어 조건으로 남긴 약한 목표다. 이행기가 실제로 연장되었다는 인정은 없지만 목표는 연장이 있어도 소멸하지 않는다는 것이라 필요하지 않다. 법리는 앞선 97다2726에 있다."
+   "proof": "intro hc h\nexact h.2.elim (fun a => by rw [hc] at a; cases a) fun a => a.1 (Or.inr ⟨⟨_, hf.f1⟩, _, hf.f2⟩)",
+   "note": "확정채무라는 판단 전제를 대출액과 기간에서 끌어냈다. 이행기가 실제로 연장되었다는 인정은 없지만 목표는 연장이 있어도 소멸하지 않는다는 것이라 필요하지 않다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 결론은 변제기가 지났다는 이유로 연대보증채무가 소멸하지 않는다는 것이고, 목표는 이행기가 연장되었어도 그렇다는 것이다. 목표 앞의 가정은 동의가 있어야 보증이 존속한다는 특약이 없다는 것이고, 그런 주장도 판단도 없다(s7~s9)."
+   }
   }
  ]
 }

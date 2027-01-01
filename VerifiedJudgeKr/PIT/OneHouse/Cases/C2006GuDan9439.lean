@@ -34,9 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2003. 6. 4. 용인시 수지구 (주소 2 생략)(이하 ‘이 사건 제2주택’이라 한다)의 소유권을 취득하였으며, 2005. 2. 4. 서울 강남구 (주소 3 생략)(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다" -/
   f4 : w.others = [{ acquired := some 20030604 }, { owner := .spouse, how := .atMarriage }]
 
-theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Alone w ∧ ¬ TwoHouseExcused w := by
   obtain ⟨t0, ht, hle⟩ := hf.f3
-  apply not_oneHouse_of_not_single
+  suffices hs : ¬ Single w from ⟨fun h => hs (Or.inl h), fun h => hs (Or.inr h)⟩
   apply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }
   · simp [hf.f4]
   · simp [hf.f4]
@@ -87,9 +87,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2003. 6. 4. 용인시 수지구 (주소 2 생략)(이하 ‘이 사건 제2주택’이라 한다)의 소유권을 취득하였으며, 2005. 2. 4. 서울 강남구 (주소 3 생략)(이하 ‘이 사건 제3주택’이라 한다)를 소유한 소외 1(대법원판결의 소외인)과 혼인하고 합가하였다" -/
   f4 : w.others = [{ acquired := some 20030604 }, { owner := .spouse, how := .atMarriage }]
 
-theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Alone w ∧ ¬ TwoHouseExcused w := by
   obtain ⟨t0, ht, hle⟩ := hf.f3
-  apply not_oneHouse_of_not_single
+  suffices hs : ¬ Single w from ⟨fun h => hs (Or.inl h), fun h => hs (Or.inr h)⟩
   apply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }
   · simp [hf.f4]
   · simp [hf.f4]

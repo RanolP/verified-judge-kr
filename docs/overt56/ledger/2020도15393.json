@@ -294,7 +294,10 @@
    "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨by simp [hf.f4], hf.f5, _, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
    "same_case_doctrine": [
     "week_limit_by_week"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

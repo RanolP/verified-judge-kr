@@ -21,17 +21,21 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s9] 원문: "부가가치세의 과세표준에 포함되지 않는 이상"
+
+이 판결이 스스로 세운 법리로 증명함: lateCharge
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 연체료는 공사용역" -/
+  /-- [s8] 원문: "이 사건 공사도급계약과 관련하여 원고로부터 지급받은 이 사건 연체료" -/
   f1 : w.item = .latePaymentCharge
-  /-- [s8] 원문: "1990년 2기" -/
-  f2 : w.date = 19900701
+  /-- [m1] 원문: "구 부가가치세법(1998. 12. 28. 법률 제5585호로 개정되기 전의 것) 제13조 제1항" -/
+  f2 : w.date < 19990101
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1, LateChargeInBase]
+  intro h
+  exact absurd h.1 (Nat.not_le.mpr hf.f2)
 
 #assert_no_extra_axioms holding
 

@@ -358,18 +358,17 @@
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "no_fixity_2024",
-    "over_sched_days",
-    "pure_performance",
-    "extra_qualification",
-    "statutory_allowance"
+    "no_fixity_2024"
    ],
    "status": "proved",
    "model": "schedule := some .periodic\nparallel := some true\nrecipients := some .all\nemployedCond := some true\nbasePayShare := some true",
    "goal": "Ordinary w",
    "proof": "refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f3, Or.inl (Or.inr hf.f2)⟩\nsimp [NotForWork, OverSchedDays, PurePerformance, hf.f11, hf.f12, hf.f13, hf.f14]",
    "same_case_doctrine": [],
-   "note": "이름은 수당이지만 본봉의 일정 비율로 정한 금액을 해마다 두 번 나누어 주는 임금이다. 법원도 그 점을 이유로 들었다(s18)."
+   "note": "이름은 수당이지만 본봉의 일정 비율로 정한 금액을 해마다 두 번 나누어 주는 임금이다. 법원도 그 점을 이유로 들었다(s18).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018다296472-2",
@@ -451,8 +450,11 @@
    "model": "schedule := some .welfarePoints",
    "note": "s35의 \"직종과 근무연수 및 가족관계에 따라\"는 배정 기준이 여럿이어서 byFamily로 옮기지 않았다. 옮기면 법원의 이유와 다른 길로 부정 결론이 나온다. 2016다48785 전원합의체의 법리로 증명했다. 이 판결도 그 판결을 참조로 들었다(s33).",
    "same_case_doctrine": [],
-   "goal": "NotWage w",
-   "proof": "exact hf.f1"
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hf.f1))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

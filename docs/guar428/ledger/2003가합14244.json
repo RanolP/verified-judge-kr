@@ -245,7 +245,19 @@
    "proof": "exact not_cutReaches_of_reorg w hf.f1",
    "model": "cut := .reorgPlan",
    "note": "정리계획의 면제·출자전환이 보증채무에 미치지 않는다는 회사정리법 제240조 제2항의 예외로 증명했다. 출자전환 신주의 시가 상당액 공제는 쟁점 2로 나누었다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "회사정리법",
+      "article": "제240조 제2항",
+      "quote": "정리계획은 정리채권자 또는 정리담보권자가 정리회사의 보증인 기타 정리회사와 함께 채무를 부담하는 자에 대하여 가진 권리와 정리회사 이외의 자가 정리채권자 또는 정리담보권자를 위하여 제공한 담보에 영향을 미치지 아니한다.",
+      "via": "2003가합14244 s26"
+     }
+    ]
+   }
   },
   {
    "id": "2003가합14244-2",
@@ -280,7 +292,11 @@
    "doctrines_used": [
     "equity_as_payment"
    ],
-   "proof": "unfold EquityDeducts equityPaid\nrw [hf.f1, hf.f2]\ndecide"
+   "proof": "unfold EquityDeducts equityPaid\nrw [hf.f1, hf.f2]\ndecide",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s26의 결론은 신주 307주의 시가 상당액을 보증채무에서 공제하여야 한다는 것이고, 규칙이 셈한 공제액 1,535,000원은 s29가 뺀 1,135,000원과 400,000원의 합과 같다. 공제한 뒤의 잔액은 결론 문장이 말하지 않는다."
+   }
   }
  ]
 }

@@ -171,7 +171,20 @@
    "status": "proved",
    "goal": "¬ RelatedPartyBenefit w",
    "proof": "intro h\nexact absurd (hf.f1.symm.trans h.2.2) (by decide)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "goal_matches": "판단한 것은 제25조 제1항 제12호의 기타소득에 해당하지 않는다는 것뿐이다(s17).",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제49조 제4항",
+      "quote": "을 무상 또는 저가로 이용하므로 인하여 개인이 받는 이익으로서 그 자산의 이용으로 인하여 통상 지급하여야 할 사용료 기타 이용의 대가로 하되",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12154"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

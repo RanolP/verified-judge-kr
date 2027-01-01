@@ -144,7 +144,11 @@
     "prescription_parallel"
    ],
    "goal": "Prescribed w",
-   "proof": "have _ := hf.f3\nexact ⟨Or.inl hf.f1, 19981016, by simp [hf.f2], by decide, Or.inl ⟨20090807, by simp [hf.f4, onDay], by decide⟩⟩"
+   "proof": "exact ⟨hf.f1, 19981016, by simp [hf.f2], by decide, Or.inl ⟨20090807, by simp [hf.f4, onDay], by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s11)은 소 제기 전에 소멸시효가 완성되었다는 것이고, 2006. 8.의 내용증명 말고 승인·압류 같은 중단이나 정지는 주장도 판단도 없다(s10~s14)"
+   }
   }
  ]
 }

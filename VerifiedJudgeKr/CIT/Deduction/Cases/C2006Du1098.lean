@@ -108,7 +108,7 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: closed_debtor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s36] 원문: "원고가 대손금으로 계상하여 손금처리한" -/
   f1 : w.writeOff = true
@@ -120,14 +120,13 @@ structure Findings (w : World) : Prop where
   f4 : w.noRecoveryFromSeizure = true
   /-- [s36] 원문: "1995 사업연도 당시에" -/
   f5 : w.oldLaw = true
+  /-- [s34] 원문: "1995. 1.경 채무자인 연방여행사 주식회사(이하 ‘연방여행사’라 한다)는 부도가 나고" -/
+  f6 : w.debtorClosedYear = some 1995
+  /-- [s36] 원문: "대손금으로 계상하여 손금처리한 1995 사업연도" -/
+  f7 : w.claimYear = some 1995
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s36] 원문: "1995 사업연도 당시에 이미 연방여행사의 사업폐지로 인하여 그 회수가 객관적으로 불가능하였다고" -/
-  a1 : w.fixedThisYear
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deductible w := by
-  exact .closedDebtor (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f3 hf.f4 ha.a1
+theorem holding (w : World) (hf : Findings w) : Deductible w := by
+  exact .closedDebtor (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f4 ⟨hf.f3, 1995, hf.f6, hf.f7⟩
 
 #assert_no_extra_axioms holding
 
@@ -138,11 +137,12 @@ def model : World :=
     debtorClosed := true
     debtorNoAssets := true
     noRecoveryFromSeizure := true
-    fixedThisYear := True
-    oldLaw := true }
+    oldLaw := true
+    debtorClosedYear := some 1995
+    claimYear := some 1995 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

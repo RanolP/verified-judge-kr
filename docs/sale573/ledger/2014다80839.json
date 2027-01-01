@@ -220,7 +220,7 @@
    "unproved_reason": "상법 제69조가 우선 적용된다는 것까지만 정하고, 즉시 발견할 수 없는 하자인지와 적기에 통지했는지는 심리하도록 파기환송했다. 제69조의 적용 대상이라는 것만 부분 증명한다.",
    "partial": {
     "goal": "MerchantSale w",
-    "proof": "refine ⟨ha.a1, ha.a2, ?_, 20130125, Or.inl ?_, by decide⟩\n· exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))\n· simp [hf.f2, onDay]"
+    "proof": "refine ⟨Or.inl ha.a1, Or.inl ha.a2, ?_, 20130125, Or.inl ?_, by decide⟩\n· exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))\n· simp [hf.f2, onDay]"
    },
    "model": "basis := some .kindDefect\ncontracted := onDay 20130125\ndemanded := ⟨none, some 20130531⟩\nsellerMerchant := True\nbuyerMerchant := True",
    "same_case_doctrine": []

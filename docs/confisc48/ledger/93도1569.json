@@ -241,13 +241,18 @@
    "assessments": [],
    "goal": "¬ AmountRight w",
    "doctrines_used": [
-    "share_only"
+    "share_attorney"
    ],
    "status": "proved",
    "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "basis := .attorney116\nsplit := some (.known 10000000)\nordered := some 30000000\ntotal := some 60000000",
    "note": "원심이 유지한 추징액을 `ordered`로 두었다. 이 법원은 직접 10,000,000원을 추징했다. 뇌물로 건넨 30,000,000원을 빼는 법리(s19)도 있으나 피고인이 분배받은 금액이 따로 인정되어 증명에는 쓰지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "share_attorney"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

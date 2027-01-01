@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 있다(필요적이면 해야 한다)
 [s21] 원문: "비트코인을 몰수할 수 있다고 본 원심의 판단은 앞서 본 법리에 따른 것으로서 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: intangible
+이 판결이 스스로 세운 법리로 증명함: intangible, token_value
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -35,8 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = some .virtual
   /-- [s15] 원문: "피고인의 정보통신망법 위반(음란물유포)죄와 도박개장방조죄" -/
   f4 : w.crimeFact = some .convicted
-  /-- [s15] 원문: "범죄수익은닉규제법에 정한 중대범죄에 해당한다" -/
-  f5 : w.predicate = some .listed
   /-- [s19] 원문: "비트코인을 대가로 지급받아" -/
   f6 : w.link = some .acquired
   /-- [s16] 원문: "정보통신망법 위반(음란물유포)죄와 도박개장방조죄에 의하여 취득한 비트코인" -/
@@ -45,16 +43,18 @@ structure Findings (w : World) : Prop where
   f8 : w.owner = some .defendant
   /-- [s26] 원문: "피고인으로부터 임의제출받아 압수한" -/
   f9 : w.state = some .present
+  /-- [s18] 원문: "비트코인은 경제적인 가치를 디지털로 표상하여 전자적으로 이전, 저장 및 거래가 가능하도록 한" -/
+  f10 : w.tradableToken = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "취득한 비트코인은 재산적 가치가 있는 무형의 재산이라고 보아야 한다" -/
-  a1 : w.hasValue
+  /-- [s15] 원문: "범죄수익은닉규제법에 정한 중대범죄에 해당한다" -/
+  a1 : w.predicate = some .listed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Confiscable w := by
-  have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => ha.a1⟩
+  have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => Or.inr ⟨rfl, hf.f10⟩⟩
   simp [Confiscable, InForce, ObjectOk, PocaObject, hp, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,
-    hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]
+    hf.f1, hf.f2, hf.f4, ha.a1, hf.f6, hf.f7, hf.f8, hf.f9]
 
 #assert_no_extra_axioms holding
 
@@ -69,7 +69,7 @@ def model : World :=
     sourceCrime := some .other
     owner := some .defendant
     state := some .present
-    hasValue := True }
+    tradableToken := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

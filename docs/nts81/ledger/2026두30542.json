@@ -265,7 +265,11 @@
    "model": "reviewStage := some .decided",
    "same_case_doctrine": [
     "decision_not_service"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s39~s41이 이 쟁점에서 판단한 것은 결정이 있은 뒤 송달 전에 한 처분이 유보 의무를 어긴 것이 아니라는 것뿐이다."
+   }
   }
  ]
 }

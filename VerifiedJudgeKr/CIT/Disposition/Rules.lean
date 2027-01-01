@@ -25,7 +25,7 @@ inductive Position
   | actingRep
   /-- 회사정리절차의 관리인. -/
   | receiver
-  /-- 대표이사로 등기되지 않은 채 경영을 맡은 사람(회장, 실질적 경영자 등). -/
+  /-- 판결이 대표이사라고 하지 않고 회장·실질적 경영자 등이라고 적은, 경영을 맡은 사람. 등기되지 않았다는 것까지 말하지는 않는다. -/
   | unregisteredManager
   /-- 대표이사가 아닌 임원·사용인. -/
   | officer
@@ -73,8 +73,10 @@ inductive Gain
 inductive FundUse
   /-- 법인의 사업에 썼다(사업용 자산 취득 등). -/
   | companyBusiness
-  /-- 법인의 채무 변제에 썼다. -/
+  /-- 법인의 채무 변제에 썼다(법인의 채권자에게 갔다). -/
   | companyDebt
+  /-- 법인의 사업이나 채무에 썼다는 주장·증명이 없다고 판결이 적었다. -/
+  | unproven
   deriving Repr, DecidableEq
 
 /-- 과세관청이 한 소득처분의 종류. -/
@@ -106,6 +108,14 @@ inductive Reliance
   | statement
   deriving Repr, DecidableEq
 
+/-- 등기 대표이사 대신 대표자라고 주장된 사람(사실). -/
+structure RepClaim where
+  /-- 법인등기부에 대표이사나 이사로 올라 있다. -/
+  listed : Bool
+  /-- 대표이사나 이사의 업무를 실제로 했는가. 판결이 말하지 않으면 `none`. -/
+  acted : Option Bool
+  deriving Repr, DecidableEq
+
 structure World where
   position : Option Position := none
   /-- 해당 지위의 직무(경영)를 실제로 수행했는가. -/
@@ -124,7 +134,7 @@ structure World where
   deemedByDisposition : Option Bool := none
   /-- 보전관리인에 의한 관리명령이 있었다. -/
   managementOrder : Option Bool := none
-  /-- 익금산입액이 주식의 포괄적 교환에서 완전자회사 주식을 고가로 양수해 생겼다. -/
+  /-- 익금산입액이 주식의 포괄적 교환에서 완전모회사가 되는 법인에 대한 부당행위계산 부인(완전자회사 주식의 고가양수)으로 생겼다. -/
   shareExchange : Option Bool := none
   benefit : Option Benefit := none
   /-- 사외유출액을 회수해 수정신고하면서 익금에 산입했다. -/
@@ -149,6 +159,25 @@ structure World where
   filedKind : Option Kind := none
   /-- 납세자가 신뢰의 근거로 든 것. -/
   reliance : Option Reliance := none
+  -- 2027-01 강도 점검으로 넣은 사실. 판결문이 말하지 않으면 `none`이다.
+  /-- 가수금으로 적은 돈을 빌려준 사람(가수금 거래의 상대방)의 지위. -/
+  creditFrom : Option Position := none
+  /-- 그 해에 대표자 등이 개인적 용도에 쓴 금액: (연도, 금액). -/
+  takenIn : Option (Nat × Won) := none
+  /-- 현실귀속 소득으로 과세한 과세표준: (귀속연도, 금액). -/
+  taxedIn : Option (Nat × Won) := none
+  /-- 가지급금 등 대여 명목으로 (비밀)장부에 적었다. -/
+  bookedAsLoan : Option Bool := none
+  /-- 귀속자가 뒤에 그 돈을 법인에 돌려주었다. -/
+  returnedLater : Option Bool := none
+  /-- 소득처분의 근거로 판결이 적은 법인세법의 판: "법률 제n호로 개정되기 전의 것"의 n. -/
+  lawBefore : Option Nat := none
+  /-- 유용·귀속에 관한 법리가 유보한 '특별한 사정'을 판결이 인정했는가. 예: 경영자의 의사를 법인의 의사와 동일시할 수 없어
+  유용 당시부터 회수를 전제하지 않았다고 볼 수 없는 사정(2007두23323). -/
+  specialShown : Option Bool := none
+  /-- 등기 대표이사 대신 대표자라고 주장된 사람들. 판결이 두 갈래로 나누어 판단한 것을 차례로 적는다. -/
+  repClaim1 : Option RepClaim := none
+  repClaim2 : Option RepClaim := none
   -- 평가적 원시 술어. 판례 파일에서는 Assessments에만 쓴다.
   /-- 귀속이 분명하지 않다. -/
   unattributed : Prop := False
@@ -164,8 +193,9 @@ structure World where
   waived : Prop := False
   /-- 대표자 간주 요건(지분 30% 이상 주주인 임원의 사실상 지배)을 갖추었다. -/
   stakeQualified : Prop := False
-  /-- 괄호 요건을 갖춘 다른 임원이 있어 등기 대표이사 대신 그가 대표자가 된다. -/
-  otherDeemedRep : Prop := False
+  /-- `repClaim1`·`repClaim2`의 사람이 지분 요건(특수관계자 포함 30% 이상)을 갖추고 경영을 사실상 지배한다. -/
+  claim1Controls : Prop := False
+  claim2Controls : Prop := False
   /-- 관리인이 공익적 수탁자의 지위에서 벗어났다. -/
   leftTrusteeRole : Prop := False
   /-- 현물출자에서 출자자에게 교환차익이 생겼다. -/
@@ -201,10 +231,12 @@ def EmployeeRetention (w : World) : Prop :=
   w.gain = some .misappropriated ∧ w.employeeInSubstance ∧ ¬ w.waived ∧ ¬ RealManager w
 
 /-- 장부 처리에서 사외유출을 끌어내는 갈래. [법리] "특별한 사정이 없는 한" 사외유출이고, 그 사정은 법인이
-주장·증명한다(2000두3726). 그래서 `Outflowed`는 이 갈래에 `¬ w.retained`를 함께 요구한다. 사정의 유무를
+주장·증명한다(2000두3726). [법리 omitted_borrowing] 장부에 기장하지 않은 차입 현금도 같다(89누152, 91누5303).
+[법리 insider_credit] 대표이사에게 반제할 가수금으로 적은 누락액도, 명목만의 가공채무라는 등의 사정이 없으면 같다(2000두3726 s8). 그래서 `Outflowed`는 이 갈래에 `¬ w.retained`를 함께 요구한다. 사정의 유무를
 판결이 말하지 않으면 유출도 유보도 정해지지 않는다. -/
 def BookingOutflow (w : World) : Prop :=
-  -- [법리] 장부에 기재하지 않은 매출·수익, 가공비용 (omitted_sales, omitted_borrowing, fake_expense, fake_input_vat)
+  -- [법리 omitted_sales], [법리 omitted_borrowing](91누5303, 89누152), [법리 fake_expense], [법리 fake_input_vat]:
+  -- 장부에 기재하지 않은 매출·수익·차입 현금, 가공비용
   w.booking = some .omittedSales ∨ w.booking = some .omittedBorrowing ∨
   w.booking = some .fakeExpense ∨ w.booking = some .fakeInputVat ∨
   -- [법리] 반제할 가수금으로 계상한 매출누락액. 명목만의 가공채무면 다르다 (insider_credit)
@@ -217,15 +249,22 @@ def BookingOutflow (w : World) : Prop :=
   (w.booking = some .fakeExpenseWithDebt ∧ w.otherOutflowShown)
 
 /-- 시행령 제106조 제1항 제1호(구 시행령 제94조의2 제1항 제1호)의 '사외에 유출된 것이 분명한 경우'.
-장부 처리 갈래는 `retained`, 횡령 갈래는 `EmployeeRetention`이 막는다. `RecoveryPremised`, `CompanyUse`는
-본문에 걸지 않았다(`docs/cit67/rules_notes.md`). -/
+장부 처리 갈래는 `retained`, 횡령 갈래는 `EmployeeRetention`과 `specialShown`이 막는다.
+[법리 manager_misappropriation] 대표이사나 실질적 경영자의 유용은 특별한 사정이 없는 한 애당초 회수를 전제한 것이 아니어서 지출 자체로
+사외유출이다(98두7350, 99두3324, 2007두23323). `RecoveryPremised`, `CompanyUse`는 본문에 걸지 않았다(`docs/cit67/rules_notes.md`). -/
 def Outflowed (w : World) : Prop :=
   (BookingOutflow w ∧ ¬ w.retained) ∨
   -- [법리] 대표이사·실질 경영자의 유용은 지출 자체로 사외유출 (manager_misappropriation)
-  (w.gain = some .misappropriated ∧ Insider w ∧ ¬ EmployeeRetention w) ∨
-  -- [법리] 법인 안 사람이 개인적으로 쓰거나 대가 없이 취득한 것, 고가매입 대금을 받은 것
+  (w.gain = some .misappropriated ∧ Insider w ∧ ¬ EmployeeRetention w ∧ w.specialShown ≠ some true) ∨
+  -- 법인 안 사람이 개인적으로 쓰거나 대가 없이 취득한 것(귀속자가 밝혀진 사외유출, 제94조의2 제1항 제1호), 고가매입 대금을 받은 것
   (w.gain = some .personalUse ∧ Insider w) ∨ (w.gain = some .freeAsset ∧ Insider w) ∨
   (w.gain = some .salePrice ∧ w.overpriced)
+
+/-- 가수금으로 적은 매출누락액이 그 가수금 거래의 상대방인 대표이사에게 귀속되었다.
+[법리 insider_credit] 대표이사에게 반제할 채무로 적은 누락액은 명목만의 가공채무라는 등의 특별한 사정이 없는 한 사외로 유출되어
+상대방인 대표이사에게 귀속된 것이다(2000두3726 s8). 뒤에 법인의 사업에 썼거나 상계해 정리한 것은 묻지 않는다(같은 판결 s9). -/
+def CreditAttributed (w : World) : Prop :=
+  w.booking = some .insiderCredit ∧ ¬ w.nominalDebt ∧ ¬ w.retained ∧ w.creditFrom = some .registeredRep
 
 /-- [법리] 가수금 채무가 명목만의 가공채무면 가수금 계상만으로 사외유출로 보지 않는다. -/
 def NominalDebtRetention (w : World) : Prop :=
@@ -253,24 +292,35 @@ def InKindRetention (w : World) : Prop :=
 def Representative (w : World) : Prop :=
   w.position = some .registeredRep ∨ (w.position = some .unregisteredManager ∧ w.stakeQualified)
 
-/-- 제106조 제1항 제1호 단서 괄호(구 제94조의2 제1항 제1호): 지분 요건을 갖춘 임원이 경영을 사실상 지배하면 그를 대표자로 한다.
-등기 대표이사가 이 때문에 대표자에서 빠진다는 항변이다. `Representative`에는 넣지 않고, 이를 다툰 쟁점은 `¬ ReplacedRep`을 목표에 담는다. -/
-def ReplacedRep (w : World) : Prop :=
-  w.position = some .registeredRep ∧ w.otherDeemedRep
+/-- 임원이다: 등기된 이사이거나, 등기되지 않았어도 이사의 업무를 실제로 했다(2005두8030 s41). -/
+def RepClaim.officer (c : RepClaim) : Prop := c.listed = true ∨ c.acted = some true
 
-/-- [법리] 직무를 실제 수행하지 못했거나 직무집행이 정지된 사람은 대표자·임원으로 보지 않는다
-(nominal_representative). -/
+/-- 제106조 제1항 제1호 단서 괄호(구 제94조의2 제1항 제1호): 지분 요건을 갖춘 임원이 경영을 사실상 지배하면 그를 대표자로 한다.
+등기 대표이사가 이 때문에 대표자에서 빠진다는 항변이다. 대표자라고 주장된 사람들만 본다. 주장되지 않은 다른 임원이 있는지는 말하지 않는다.
+`Representative`에는 넣지 않고, 이를 다툰 쟁점은 `¬ ReplacedRep`을 목표에 담는다. -/
+def ReplacedRep (w : World) : Prop :=
+  w.position = some .registeredRep ∧
+  ((∃ c, w.repClaim1 = some c ∧ c.officer ∧ w.claim1Controls) ∨ (∃ c, w.repClaim2 = some c ∧ c.officer ∧ w.claim2Controls))
+
+/-- 직무를 실제 수행하지 못했거나 직무집행이 정지된 사람은 대표자·임원으로 보지 않는다.
+[법리 nominal_representative] 제94조의2의 대표자는 실질적으로 회사를 운영하는 대표자여야 하고, 등기되어 있었어도 실질적으로 운영한
+사실이 없으면 인정소득을 귀속시킬 수 없다(87누1238, 88누3802, 2008두10461).
+[법리 suspended_representative] 가처분으로 직무집행이 정지된 대표자도 그 기간에는 명목상의 대표자다(79누322).
+[법리 nominal_officer] 등기된 임원이 직무를 수행하지 못했으면 제1호 (나)목의 임원으로 보지 않는다(90누7289). -/
 def Excluded (w : World) : Prop :=
   w.performed = some false ∨ w.suspended = some true
 
-/-- 명목상 대표자인지를 다툰 쟁점: 대표자이면서 실제로 직무를 수행했다. -/
+/-- 명목상 대표자인지를 다툰 쟁점: 대표자이면서 실제로 직무를 수행했다([법리 nominal_representative]). -/
 def ActiveRep (w : World) : Prop :=
   Representative w ∧ w.performed = some true
 
-/-- [법리] 관리인은 대표자가 아니나, 공익적 수탁자의 지위를 벗어났으면 대표자와 달리 볼 이유가 없다
-(receiver_exception). -/
+/-- [법리 receiver_exception] 관리인은 특별한 사정이 없는 한 대표자가 아니나, 공익적 수탁자의 지위를 벗어났으면 대표자와 달리 볼
+이유가 없다(92누3120, 94누149). -/
 def ReceiverRep (w : World) : Prop :=
   w.position = some .receiver ∧ w.leftTrusteeRole
+
+/-- 인정상여의 대상인 대표자로 본다: 조문의 대표자이거나 [법리 receiver_exception]의 예외에 드는 관리인이다. -/
+def DeemedRep (w : World) : Prop := Representative w ∨ ReceiverRep w
 
 /-! ## 처분과 과세의 적법 -/
 
@@ -280,7 +330,8 @@ def Received (w : World) : Prop := w.gain ≠ none
 /-- 소득처분(과 그에 따른 과세)의 본문 요건.
 제106조 제2항(구 제94조의2 제2항): 추계 차액은 귀속을 묻지 않고 대표자 상여.
 제106조 제1항 제1호: 사외유출된 것은 귀속자에 따라 상여(임원·사용인)·배당(주주)·기타소득(그 밖),
-귀속 불분명이면 대표자 상여. 예외 `CompanyUse`는 아래. -/
+귀속 불분명이면 대표자 상여. 처분을 막는 사유(`Blocked`)는 보지 않는다.
+[법리 recovery_irrelevant] 귀속자가 뒤에 그 돈을 돌려주거나 상계했어도 이미 발생한 납세의무에는 영향이 없다(89누2233, 98두7350, 99두3324). -/
 def Chargeable (w : World) : Prop :=
   ((w.estimated = some true ∧ Representative w ∧ w.disposed = some .bonus) ∨
    (Outflowed w ∧
@@ -289,31 +340,41 @@ def Chargeable (w : World) : Prop :=
       (w.disposed = some .otherIncome ∧ w.position = some .outsider ∧ Received w))))
 
 /-- 제106조 제1항 제1호 단서(구 제94조의2 제1항 제1호 단서)는 귀속이 불분명할 때만 대표자 귀속으로 본다.
-[법리] 귀속자가 법인 밖의 제3자로 밝혀지면 상여로 처분할 수 없다 (third_party_attribution).
+[법리 third_party_attribution] 소득이 채권자 등의 제3자에게 귀속되었음이 밝혀지면 그 귀속자에 따라 처분해야 하고 대표자 상여로 할 수
+없다(91누4133 s8). 법인의 채무 변제에 쓴 금액은 채권자에게 간 것이다(92누6747).
 귀속자의 지위는 처분 대상자의 `position`이 아니라 `attributee`다. -/
 def DeemingBarred (w : World) : Prop :=
-  w.disposed = some .bonus ∧ w.attributee = some .outsider
+  w.disposed = some .bonus ∧ (w.attributee = some .outsider ∨ w.fundUse = some .companyDebt)
 
-/-- [법리] 법인의 사업·채무에 쓴 금액은 귀속자에게 과세하지 않는다 (company_use). `Chargeable`의 예외다. -/
-def CompanyUse (w : World) : Prop := w.fundUse ≠ none
+/-- [법리 company_use] 법인의 사업·채무에 쓴 금액은 출자자·대표자 등에게 현실귀속된 소득으로 과세하지 않는다(2003두1059 s31·s34). -/
+def CompanyUse (w : World) : Prop := w.fundUse = some .companyBusiness ∨ w.fundUse = some .companyDebt
 
+/-- 현실귀속 소득으로 과세하는 법리가 유보한 예외: 법인의 사업을 위하여 쓴 것이 분명하거나([법리 company_use]),
+"특별한 사정이 없는 한"의 특별한 사정을 판결이 인정했다. -/
+def ActualExempt (w : World) : Prop := CompanyUse w ∨ w.specialShown = some true
 
-/-- [법리] 현실귀속 과세: 법인 안 사람이 법인 수익을 자기 개인 용도로 쓰거나 빼돌려 가진 것은 근로소득이다
-(actual_attribution). 소득처분과 별개의 과세 근거다. 횡령은 `EmployeeRetention`이면 빠진다.
-`CompanyUse`는 본문에 걸지 않았다. -/
+/-- [법리 actual_attribution] 현실귀속 과세: 법인 안 사람이 그 지위를 이용해 법인 수익을 자기 개인 용도로 쓰거나 빼돌려 가졌으면, 법인의 사업을
+위하여 쓴 것이 분명하지 않고 특별한 사정이 없는 한 근로소득이다(97누4456, 97누9666, 97누19151, 98두7350, 99두3324). 소득처분과 별개의
+과세 근거다. 횡령은 `EmployeeRetention`이면 빠진다.
+[법리 manager_misappropriation] 경영자의 유용은 애당초 회수를 전제한 것이 아니므로(98두7350, 99두3324) 가지급금으로 적어 두었다는 것(`bookedAsLoan`)은
+예외가 아니고, [법리 recovery_irrelevant] 뒤에 돌려주었다는 것(`returnedLater`)도 이미 성립한 납세의무에 영향이 없다(89누2233, 95누9365). -/
 def ActualChargeable (w : World) : Prop :=
-  Insider w ∧ (w.gain = some .personalUse ∨ (w.gain = some .misappropriated ∧ ¬ EmployeeRetention w))
+  Insider w ∧ (w.gain = some .personalUse ∨ (w.gain = some .misappropriated ∧ ¬ EmployeeRetention w)) ∧ ¬ ActualExempt w
 
-/-- [법리] 현실귀속 과세(배당): 출자자가 사외유출된 법인의 소득을 자신에게 귀속시켰으면 배당소득이다
-(actual_dividend). 소득처분이 아니므로 `disposed`를 묻지 않는다. -/
+/-- 과세표준이 그 해에 개인적으로 쓴 금액을 넘지 않는다. -/
+def TaxedWithin (w : World) : Prop :=
+  ∃ y a t, w.takenIn = some (y, a) ∧ w.taxedIn = some (y, t) ∧ t ≤ a
+
+/-- [법리 actual_dividend] 현실귀속 과세(배당): 출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰으면 특별한 사정이 없는 한
+배당소득이다(2003두1059 s49, 2018두128). 소득처분이 아니므로 `disposed`를 묻지 않는다. -/
 def ActualDividend (w : World) : Prop :=
-  w.position = some .shareholder ∧ Received w ∧ Outflowed w
+  w.position = some .shareholder ∧ Received w ∧ Outflowed w ∧ ¬ ActualExempt w
 
-/-- 헌법재판소 1995. 11. 30. 93헌바32 결정: 구 법 제32조 제5항(1994. 12. 22. 개정 전)에 근거한
-의제소득 과세는 효력이 없다. [법리] (unconstitutional). 1995. 1. 1. 전에 개시한 사업연도
-(법률 제4804호 부칙 제2조). -/
+/-- 구 법 제32조 제5항(법률 제4804호로 개정되기 전의 것)에 근거한 의제소득 과세는 할 수 없다.
+[법리 unconstitutional] 헌법재판소 1995. 11. 30. 93헌바32 등 결정으로 그 조항과 위임을 받은 시행령 제94조의2가 효력을 잃었다
+(97누4456, 96누14227). 처분의 근거가 된 법의 판은 판결의 표기(`lawBefore`)로 정한다. -/
 def Voided (w : World) : Prop :=
-  w.deemedByDisposition = some true ∧ ∃ y, w.fiscalYear = some y ∧ y < 1995
+  w.deemedByDisposition = some true ∧ ∃ n, w.lawBefore = some n ∧ n ≤ 4804
 
 /-- 제106조 제4항 단서(대통령령 제17033호로 신설, 제18174호로 삭제, 제18706호로 다시 신설): 회수해
 수정신고해도 경정을 미리 알았으면 사내유보가 아니다. 제18706호부터는 세무조사 통지·착수 인지를 예로 든다. -/
@@ -322,16 +383,16 @@ def AmendmentRetentionBarred (w : World) : Prop :=
 
 /-- 구 시행령 제93조 제2항 제1호, 제94조의2 제2항·제3항: 추계 소득처분 대상금액은
 (수입금액 × 소득표준율 − 대표자 급료)인 과세표준에서 당기순이익(결손은 0)을 뺀 금액이다.
-[법리] 특별손익은 가감하지 않는다 (estimate_amount). 급료가 소득금액을 넘는 경우는 다루지 않는다. -/
+[법리 estimate_amount] 고정자산 처분손익 같은 특별손익은 가감하지 않는다(89누8231). 급료가 소득금액을 넘는 경우는 다루지 않는다. -/
 def EstimateAmountProper (w : World) : Prop :=
   w.estimated = some true ∧ ∃ r s n a, w.rateIncome = some r ∧ w.repSalary = some s ∧
     w.netIncome = some n ∧ w.disposedAmount = some a ∧ a + s + n = r
 
-/-- [법리] 관리명령이 있은 뒤에는 주주에 대한 인정배당을 할 수 없다 (no_dividend_under_management). -/
+/-- [법리 no_dividend_under_management] 관리명령이 있은 뒤에는 주주에 대한 인정배당을 할 수 없다(92누4987. 구 회사정리법 제52조 제1항, 제39조 제2항). -/
 def DividendAllowed (w : World) : Prop := w.managementOrder ≠ some true
 
-/-- [법리] 주식의 포괄적 교환 고가양수분은 기타사외유출이어서 귀속자별 상여·배당·기타소득 처분을 할 수 없다
-(share_exchange). -/
+/-- [법리 share_exchange] 주식의 포괄적 교환 고가양수분은 시행령 제106조 제1항 제3호 (자)목에 준하는 기타사외유출이어서 귀속자별
+상여·배당·기타소득 처분을 할 수 없다(2012두25248). -/
 def PersonalDisposalAllowed (w : World) : Prop := w.shareExchange ≠ some true
 
 /-- 구 소득세법 제25조 제1항 제12호(시행령 제49조 제4항, 제111조): 특수관계로 받는 경제적 이익.
@@ -339,22 +400,36 @@ def PersonalDisposalAllowed (w : World) : Prop := w.shareExchange ≠ some true
 def BenefitIncome (w : World) : Prop :=
   w.benefit = some .useOfAsset ∧ w.related
 
+/-- 소득처분과 별도로, 현실귀속 소득(근로소득·배당소득·기타소득)으로 과세할 수 있다. -/
+def ActualTaxable (w : World) : Prop :=
+  ActualChargeable w ∨ ActualDividend w ∨ (BenefitIncome w ∧ ¬ ActualExempt w)
+
+/-- 본문 요건을 갖추었어도 처분을 할 수 없게 하는 사유. 사유마다 근거는 그 정의에 있다.
+[법리 in_kind] 현물출자 고평가로 생긴 익금산입액은 교환차익 등이 증명되지 않으면 사외유출이 아니다(2024두37008 s20). -/
+def Blocked (w : World) : Prop :=
+  Excluded w ∨ DeemingBarred w ∨ Voided w ∨ InKindRetention w ∨
+  (w.disposed = some .dividend ∧ ¬ DividendAllowed w) ∨ ¬ PersonalDisposalAllowed w
+
+/-- 상여·배당·기타소득 처분(과 그에 따른 과세)이 유지될 수 있다: 본문 요건을 갖추고 `Blocked`의 사유가 없다.
+위법하다는 결론(`¬ Upheld`)에만 쓴다. 적법하다는 쪽은 다투지 않은 사유까지 전제로 요구하게 되므로 `Chargeable`을 쓴다. -/
+def Upheld (w : World) : Prop := Chargeable w ∧ ¬ Blocked w
+
 /-! ## 2027-01 규칙 추가 -/
 
 /-- [법리] 매출누락액은 특별한 사정이 없으면 대응원가를 포함한 전액이 사외유출된 것으로 본다. 대응경비가 밝혀졌어도 같다
-(82누471 상고이유 제1점, 83누381; gross_amount). 그래서 원가를 빼지 않고 전액을 처분한 것은 범위를 잘못 잡은 것이 아니다.
+([법리 gross_amount] 82누471 상고이유 제1점, 83누381, 97누19151). 그래서 원가를 빼지 않고 전액을 처분한 것은 범위를 잘못 잡은 것이 아니다.
 "특별한 사정"(`retained`)의 유무는 여기서 말하지 않는다. -/
 def GrossAmountProper (w : World) : Prop :=
   w.booking = some .omittedSales ∧ w.amountBasis = some .gross
 
-/-- 법인의 수익(익금)인 부외 차입 현금. [법리] 법인 명의로 빌려 들어온 현금은 부채를 수반해도 법인의 수익이고, 장부에
-기장하지 않았으면 사외유출의 대상이 된다(89누152 2.(1); omitted_borrowing). -/
+/-- 법인의 수익(익금)인 부외 차입 현금. [법리 omitted_borrowing] 법인 명의로 빌려 들어온 현금은 부채를 수반해도 법인의 수익이고, 장부에
+기장하지 않았으면 사외유출의 대상이 된다(89누152 s11). -/
 def BorrowedRevenue (w : World) : Prop :=
   w.borrowedInName = some true ∧ w.booking = some .omittedBorrowing
 
 /-- 차입이 법령의 한도·절차를 어겼어도 그 현금은 법인의 수익이다.
-[법리] 과세소득은 경제적으로 이득을 지배·관리·향수하면 족하고, 원인관계에 대한 법률적 평가가 적법·유효해야 하는 것은
-아니다(81누136, 83누123; 사법상 무효인 계약의 수입에 관한 79누188; invalid_cause_income). -/
+[법리 invalid_cause_income] 과세소득은 경제적으로 이득을 지배·관리·향수하면 족하고, 원인관계에 대한 법률적 평가가 적법·유효해야 하는 것은
+아니다(81누136, 83누123; 사법상 무효인 계약의 수입에 관한 79누188). -/
 def RevenueDespiteBreach (w : World) : Prop :=
   BorrowedRevenue w ∧ w.causeBreached = some true
 
@@ -363,13 +438,13 @@ def FiledAsOutflow (w : World) : Prop := ∃ k, w.filedKind = some k ∧ k ≠ .
 
 /-- 구 법 제22조의2(유보소득에 대한 법인세), 구 시행령 제70조 제1항 제4호: 유보소득에서 빼는 것은 구 시행령 제94조의2에 따라
 배당·상여·기타소득·기타 사외유출로 처분된 금액이다. 같은 조 제1항 제1호는 사외유출이 분명한 때만, 제2호는 유출되지 않은 금액을
-사내유보로 정한다. [법리] 신고서 작성요령은 행정규칙이어서, 그에 따라 기타 사외유출로 적었어도 유출되지 않은 금액은 뺄 수 없다
-(2001두403 s10; form_instruction). 그 판결은 유출이 분명하지 않은 때에도 뺄 수 없다고 했으므로 이 술어는 필요조건만 말한다. 서지 않으면 뺄 수 없지만,
+사내유보로 정한다. [법리 form_instruction] 신고서 작성요령은 행정규칙이어서, 그에 따라 기타 사외유출로 적었어도 유출되지 않은 금액은 뺄 수 없다
+(2001두403 s10). 그 판결은 유출이 분명하지 않은 때에도 뺄 수 없다고 했으므로 이 술어는 필요조건만 말한다. 서지 않으면 뺄 수 없지만,
 섰다고 해서 뺄 수 있다는 뜻은 아니다. 제1항 제3호가 유출 여부와 상관없이 기타 사외유출로 정한 각 목의 금액은 다루지 않는다. -/
 def RetainedIncomeDeductible (w : World) : Prop := FiledAsOutflow w ∧ ¬ w.keptInside
 
 /-- 신뢰의 근거가 과세관청의 개별 표시여서 공적 견해 표명인지를 따질 수 있다.
-[법리] 법령의 규정 내용(88누8937)과 행정규칙 자체(2001두403 s13)는 공적 견해 표명이 아니다(rule_not_statement).
+[법리 rule_not_statement] 법령의 규정 내용(88누8937)과 행정규칙 자체(2001두403 s13)는 공적 견해 표명이 아니다.
 신의칙의 나머지 요건은 두지 않았으므로 이것이 서도 신의칙 위반이라는 뜻은 아니다. -/
 def OfficialViewPossible (w : World) : Prop := w.reliance = some .statement
 
@@ -389,5 +464,17 @@ example : ¬ BorrowedRevenue { booking := some .omittedBorrowing } ∧ ¬ Borrow
 example : ¬ RetainedIncomeDeductible { filedKind := some .otherOutflow, keptInside := True } ∧
     ¬ RetainedIncomeDeductible { filedKind := some .retained } := by
   simp [RetainedIncomeDeductible, FiledAsOutflow]
+
+/-- 가지급금으로 적어 두었거나 뒤에 돌려주었다는 것은 현실귀속 과세를 바꾸지 않는다. 사업에 쓴 것이면 과세하지 않는다. -/
+example : (∀ (w : World) (a b : Option Bool),
+      ActualChargeable { w with bookedAsLoan := a, returnedLater := b } ↔ ActualChargeable w) ∧
+    ¬ ActualTaxable { position := some .registeredRep, gain := some .personalUse, fundUse := some .companyBusiness } ∧
+    ActualChargeable { position := some .registeredRep, gain := some .personalUse, fundUse := some .unproven } := by
+  refine ⟨fun w a b => Iff.rfl, ?_, ?_⟩ <;> simp [ActualTaxable, ActualChargeable, ActualDividend, ActualExempt, CompanyUse, Insider]
+
+/-- 법률 제4804호 뒤의 법에 근거한 처분은 위헌결정의 범위 밖이고, 주주가 아닌 사람에 대한 상여는 관리명령만으로 막히지 않는다. -/
+example : ¬ Voided { deemedByDisposition := some true, lawBefore := some 5581 } ∧
+    Upheld { position := some .officer, gain := some .freeAsset, disposed := some .bonus, managementOrder := some true } := by
+  simp [Voided, Upheld, Blocked, Excluded, DeemingBarred, InKindRetention, PersonalDisposalAllowed, Chargeable, Outflowed, Insider, Received]
 
 end VJK.CIT.Disposition

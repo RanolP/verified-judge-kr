@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고들이 면제한 것은 변제기 이내의 약정이율에 의한 돈" -/
+  /-- [s9] 원문: "그 변제기에 이르러 변제기까지의 이자를 받지 않기로 다시 약정하였다" -/
   f1 : w.payment = some .agreedInterestWithinMaturity
   /-- [s14] 원문: "가장행위라는 피고의 주장에 대하여 이를 인정할 아무런 증거가 없다" -/
   f2 : w.shamNotProven = true

@@ -324,7 +324,27 @@
    "model": "plaintiff := some .lineal\nrecognized := some true\neventOn := some 20151129\nparentAlive := some false\ngeneticallyUnrelated := true\nsuit := some .recogVoid\nrecogReportedOn := some 20141224\nchildMinor := some true\ncourtPermit := some false",
    "same_case_doctrine": [],
    "goal": "AdoptiveClockOff w",
-   "proof": "exact ⟨hf.f5, hf.f7, hf.f8, _, hf.f6, by decide⟩"
+   "proof": "exact ⟨hf.f5, hf.f7, hf.f8, _, hf.f6, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 기간 항변은 양친자관계부존재확인의 소의 제척기간이 지났다는 것뿐이고(s23) 법원이 배척한 것도 그 항변이다(s37). 인지무효확인의 소 자체의 기간은 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제867조 제1항",
+      "quote": "미성년자를 입양하려는 사람은 가정법원의 허가를 받아야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     },
+     {
+      "law": "민법",
+      "article": "제883조 제2호",
+      "quote": "다음 각 호의 어느 하나에 해당하는 입양은 무효이다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     }
+    ]
+   }
   }
  ]
 }

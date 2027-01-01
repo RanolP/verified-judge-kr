@@ -132,25 +132,22 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "총수입금액을 쉽게 산출할 수 있다",
-     "prop": "w.futilityNotShown",
-     "note": "원심 판단, s9·s13이 수긍. 94누15202 예외의 배제."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
-   "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
+   "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inl hf.f3, h⟩",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
    "same_case_doctrine": [
     "procedure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8~s13에 조사해도 결정할 수 없음이 명백하다는 예외 사정은 주장도 판단도 없다. s8은 오히려 총수입금액을 쉽게 산출할 수 있다고 인정했다."
+   },
+   "note": "결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다."
   }
  ]
 }

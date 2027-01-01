@@ -189,7 +189,7 @@
    "unproved_reason": "판결문에 취득일이 없고 시행령에 '개정되기 전의 것' 표기도 없어 시행령 버전을 고를 수 없다. 또 구 시행령 제84조의3 제4항 제5호 (나)목의 요건인 유흥접객원, 객실 수·객실 면적, 영업장 면적 100㎡ 초과에 관한 인정사실 구절이 없다. 법원이 판단한 '영업장으로서의 실체'(사용 요건)만 부분 증명했다.",
    "partial": {
     "goal": "Used w ∧ PropLandOk w",
-    "proof": "exact ⟨Or.inr ha.a1, Or.inl hf.f2⟩"
+    "proof": "exact ⟨Or.inr (Or.inr ha.a1), Or.inl hf.f2⟩"
    },
    "model": "lawBefore := some 7843\nvenue := .bar\ninSubstance := True",
    "same_case_doctrine": [

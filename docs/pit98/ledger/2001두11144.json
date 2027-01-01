@@ -129,7 +129,7 @@
      "name": "f8",
      "src": "s7",
      "quote": "3회에 걸쳐 1993. 6. 13.과 1993. 12. 13.과 1994. 6. 13.에 분할 지급되기로 약정",
-     "prop": "w.lastDue = some 19940613"
+     "prop": "w.lastDue = some (.on 19940613)"
     },
     {
      "name": "f9",
@@ -155,7 +155,7 @@
     "goal": "∀ d, Has w 14083 19940101 d",
     "proof": "intro d\nexact ⟨by simp [decreeAllows, hf.f2], Or.inr ⟨hf.f3, by simp [hf.f4]⟩⟩"
    },
-   "model": "lawBefore := some 4803\ndecreeBefore := some 14447\nacquisition := true\ntransferDate := some 19950420\nrealEstate := true\ncontract := some 19921214\nnInst := some 3\nlastDue := some 19940613\nfirstPartDue := some 19930613\npaid := some 19940830",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14447\nacquisition := true\ntransferDate := some 19950420\nrealEstate := true\ncontract := some 19921214\nnInst := some 3\nlastDue := some (.on 19940613)\nfirstPartDue := some 19930613\npaid := some 19940830",
    "note": "old_expect는 unlawful이었으나 판결문은 취득시기와 처분의 당부를 정하지 않고 법리오해만으로 파기환송했으므로 undetermined로 적었다.",
    "same_case_doctrine": [
     "acq_version"

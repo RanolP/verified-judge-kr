@@ -191,7 +191,10 @@
    "model": "taxDate := 19960601\nholding := some .hyanggyoFoundation",
    "same_case_doctrine": [
     "hyanggyo_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

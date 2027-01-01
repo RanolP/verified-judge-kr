@@ -186,7 +186,7 @@
    "unproved_reason": "취득일이 판결문에 없고 '개정되기 전의 것' 표기도 없어 적용할 시행령 버전(HouseVer)을 고를 수 없다(s8의 662㎡·1,500만 원은 법령 문장이라 사실의 출처로 쓰지 않는다). 처분의 근거(ground)를 직접 말하는 문장도 없다. 제11571호 기준(std85)이 적용된다면 대지면적형 요건(대지 600㎡ + 468㎡ > 662㎡, 과세시가표준액 1,500만 원 초과)이 충족된다는 것만 부분 증명했다.",
    "partial": {
     "goal": "w.tax = .acquisition ∧ w.dwelling = true ∧ HouseByLand w std85",
-    "proof": "refine ⟨hf.f5, hf.f1, ?_, ?_, ?_⟩\n· refine Or.inr ⟨[.m2 6000000, .m2 4680000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl\n  · exact ⟨hf.f2, ha.a1⟩\n  · exact ⟨hf.f3, ha.a2⟩\n· simpa [ValueOver, std85, std80, std75] using hf.f4\n· simp [ValueOver, std85, std80, std75]"
+    "proof": "refine ⟨hf.f5, hf.f1, ?_, ?_, ?_⟩\n· refine Or.inr ⟨[.m2 6000000, .m2 4680000], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl\n  · exact ⟨hf.f2, Or.inl ha.a1⟩\n  · exact ⟨hf.f3, Or.inl ha.a2⟩\n· simpa [ValueOver, std85, std80, std75] using hf.f4\n· simp [ValueOver, std85, std80, std75]"
    },
    "model": "dwelling := true\nlandParts := [.m2 6000000, .m2 4680000]\nbldgValue := some 15000001\nlandCounts := fun _ => True",
    "note": "주택 면적 288.56㎡와 지하차고 37.26㎡는 연면적으로 적힌 값인지, 포함 여부가 다투어진 부분인지 구절이 말하지 않아 옮기지 않았다.",

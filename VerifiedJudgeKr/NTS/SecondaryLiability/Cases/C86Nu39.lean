@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s15] 원문: "원고들이 위 회사의 과점주주였음을 전제로 한 이 사건 처분은 위법하다고 판시하였는 바, 기록에 의하여 살펴보면 원심의 위 사실인정과 판단은 정당하고"
+
+**미증명** (circular): 다툰 점(원고가 그 회사의 주주인가)에 대한 판단 "실제로는 그 회사의 주주가 아니라고 인정"를 그대로 전제로 받아야만 제2차 납세의무가 없다는 결론이 나온다. 그 말이 이미 과점주주가 아니라는 말이라 규칙이 하는 일이 없다. 누가 출자했는지, 원고가 알았는지 같은 등재 경위를 말하는 사실이 판결문에 없고 원심 판결문은 원문 저장소에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,12 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "원고들은 위 회사의 주주명부에 형식상 주주로 등재되어 있었을 뿐 실제로는 그 회사의 주주가 아니라고 인정" -/
   a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
-  apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

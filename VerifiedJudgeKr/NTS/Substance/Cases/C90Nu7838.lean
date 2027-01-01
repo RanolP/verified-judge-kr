@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: paid_sale_estate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "사망하기 3일 전에 그를 대리한 원고 4에게 지급" -/
+  /-- [s9] 원문: "중도금은 약정대로 지급하였으나 잔금은 아파트건축을 거의 완공할 무렵 인근 주민의 민원으로 준공검사필증을 교부받지 못하는 등 그 판시와 같은 사유로 제때에 지급하지 못하고 있다가 피상속인이 사망하기 3일 전에 그를 대리한 원고 4에게 지급" -/
   f1 : w.paidInFullBeforeDeath
   /-- [s9] 원문: "1983.3.5." -/
   f2 : w.date = some 19830305
+  /-- [s9] 원문: "피상속인이 사망하기 1년 9개월여 전인 1983.3.5. 이 사건 부동산을 소외인에게 대금 117,660,000원으로 정하여 매도하기로 약정" -/
+  f3 : w.contractMonthsBeforeDeath = some 21
 
 theorem holding (w : World) (hf : Findings w) : PaidSaleNotInEstate w := by
-  exact hf.f1
+  exact ⟨⟨21, hf.f3, by decide⟩, hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : PaidSaleNotInEstate w := by
 def model : World :=
   { World.base with
     paidInFullBeforeDeath := True,
-    date := some 19830305 }
+    date := some 19830305,
+    contractMonthsBeforeDeath := some 21 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

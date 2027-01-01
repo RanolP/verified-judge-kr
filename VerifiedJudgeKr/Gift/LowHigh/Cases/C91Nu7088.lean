@@ -38,15 +38,15 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "그와 같은 요건사실을 인정할 증거가 없다고 한 원심의 판단도 수긍할 수 있다" -/
-  a1 : ¬ w.closeFriend
+  /-- [s12] 원문: "원고와 위 소외 1은 서로 동일직장관계에 있었음을 인정할 수 있을 뿐" -/
+  a1 : w.friendShown = some [.workplace]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : GroundsFail w := by
-  refine ⟨by simp [hf.f3], ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
+  refine ⟨Or.inl hf.f1, by simp [hf.f3], ?_⟩
   intro g hg
   simp [hf.f3] at hg
   subst hg
-  exact ⟨Or.inr rfl, fun h => ha.a1 h.2⟩
+  exact Or.inr ⟨hf.f1, _, ha.a1, by simp⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +58,8 @@ def model : World :=
     price := 5000
     qty := 12000
     grounds := [.direct .acquaintance]
-    ties := [.acquaintance] }
+    ties := [.acquaintance]
+    friendShown := some [.workplace] }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

@@ -223,21 +223,24 @@
      "quote": "○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다",
      "prop": "w.decedentNominee = some true",
      "note": "원심이 정한 사실이고 상고이유는 명의수탁자의 납세의무라는 법리만 다투었다(s20)"
-    },
-    {
-     "name": "f5",
-     "src": "s19",
-     "quote": "부동산 실권리자명의 등기에 관한 법률에 따라",
-     "prop": "w.registryActApplies = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "부동산 실권리자명의 등기에 관한 법률에 따라",
+     "prop": "w.registryActApplies = some true",
+     "note": "그 보존등기에 법을 적용한 원심의 판단이다. 등기한 날이 판결문에 없어 끌어내지 못한다. 상고이유는 명의수탁자의 납세의무라는 법리만 다투었다(s20)",
+     "disputed": false
+    }
+   ],
    "doctrines_used": [],
    "model": "subject := .property\ncause := .inheritance\ndecedentNominee := some true\nregistryActApplies := some true",
    "same_case_doctrine": [],
    "goal": "¬ Liable w",
-   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nhave ha := h.2.1\nsimp only [Acquired, hf.f2] at ha\nrcases ha with ha | ha\n· exact hf.f3 ha.1\n· exact ha.2 ⟨hf.f4, hf.f5⟩",
-   "note": "보존등기가 부동산실명법 제4조로 무효여서 피상속인이 소유자가 아니고, 상속인은 상속받는 물건만 취득한 것으로 본다는 두 조문으로 증명했다.",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nhave hq := h.2.1\nsimp only [Acquired, hf.f2] at hq\nrcases hq with hq | hq\n· exact hf.f3 hq.1\n· exact hq.2 ⟨hf.f4, ha.a1⟩",
+   "note": "피상속인이 소유자가 아니라는 것은 부동산실명법 제4조에서, 상속인은 상속받는 물건만 취득한 것으로 본다는 것은 지방세법 제7조 제7항에서 온다. 그 보존등기에 부동산실명법이 적용된다는 것은 원심의 판단이라 판단 전제(a1)로 받는다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

@@ -108,16 +108,28 @@
      "src": "s11",
      "quote": "원고가 대금업을 하면서 작성하였을 장부 등이 사실심 변론종결시까지도 제출되지 않고 있으며",
      "prop": "w.nothingSubmitted = true"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "달리 필요경비를 확인할 수 있는 증빙의 제출도 없으므로",
+     "prop": "w.noOtherEvidence = true",
+     "note": "장부 말고 다른 증빙도 없다는 원심 인정이다. 총수입금액은 이자 약정에서 정해졌고 다툰 것은 필요경비다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_other_means"
+   ],
    "status": "proved",
-   "goal": "NoBooks w",
-   "proof": "exact Or.inr hf.f1",
-   "note": "장부 미제출이라는 사실로 제1호 사유만 증명했다. 대손금과 추계 뒤 경비 공제 부분은 다루지 않는다.",
-   "model": "nothingSubmitted := true",
-   "same_case_doctrine": []
+   "goal": "EstimateAllowed w",
+   "proof": "exact ⟨Or.inr hf.f1, hf.f2⟩",
+   "note": "장부 미제출과 다른 증빙의 부재로 추계결정할 수 있다는 것까지 증명했다. s12는 대손금의 필요경비 산입과 추계한 뒤 경비를 다시 공제하지 않는다는 판단까지 함께 수긍하므로 목표는 결론보다 약하다.",
+   "model": "nothingSubmitted := true\nnoOtherEvidence := true",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

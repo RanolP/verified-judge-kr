@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: later_correction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "소외 주식회사의 이 사건 제1, 2 대출금채무를 연대보증한 사실" -/
   f1 : w.item = .guaranty
@@ -37,6 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.death = some 19970913
   /-- [m1] 원문: "구 상속세 및 증여세법(2005. 7. 13. 법률 제7580호로 개정되기 전의 것) 제14조 제1항 제3호" -/
   f5 : w.lawBefore = some 7580
+  /-- [s15] 원문: "원고들은 1998. 3. 12. 상속세 과세표준 및 세액을 신고하면서 망인의 위 연대보증채무를 상속재산의 가액에서 공제하지 아니하였고, 피고도 1999. 8. 5. 이를 토대로 원고들에게 당초 상속세 부과처분을 한 사실" -/
+  f6 : w.deductedAtFirst = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -44,7 +46,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.laterNoRecourse
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LaterCorrection w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩
+  exact ⟨hf.f1, hf.f2, hf.f6, hf.f3, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +58,11 @@ def model : World :=
     creditorJudgmentFinal := true
     death := some 19970913
     lawBefore := some 7580
-    laterNoRecourse := True }
+    laterNoRecourse := True
+    deductedAtFirst := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

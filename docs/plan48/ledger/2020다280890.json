@@ -294,19 +294,39 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "void_judgment",
-    "void_not_implementer"
-   ],
+   "doctrines_used": [],
    "model": "law := some .land\ndesignated := some true\nselfExecuting := some false\ndesigVoidJudgment := some true\nplanApproved := some true\nplanNoticed := some true",
    "note": "환매 사건의 전제 쟁점: 무효인 지정을 받은 피고가 협의취득 당시 시행자였는지. 시행자의 지위에 있지 않았다. 환매권 자체는 범위 밖이다. 이 사건 인가처분은 시행자 지정과 실시계획 인가를 합한 것이다(s10). 무효라는 평가가 아니라 무효확인판결이 확정되었다는 사실(s16, s37)에서 끌어냈다. f3은 서귀포시장이 제86조에 따라 피고를 지정한 사실이고, 피고가 행정청으로서 스스로 시행하는 자가 아니라 지정을 받은 자라는 뜻이다.",
    "status": "proved",
-   "same_case_doctrine": [
-    "void_judgment",
-    "void_not_implementer"
-   ],
+   "same_case_doctrine": [],
    "goal": "¬ Implementer w",
-   "proof": "rintro (h | ⟨_, h⟩)\n· rw [hf.f3] at h; cases h\n· exact h (Or.inr (Or.inr hf.f4))"
+   "proof": "rintro (h | ⟨_, h⟩)\n· rw [hf.f3] at h; cases h\n· exact h (Or.inr (Or.inr hf.f4))",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "행정소송법",
+      "article": "제29조",
+      "quote": "처분등을 취소하는 확정판결은 제3자에 대하여도 효력이 있다.",
+      "file": "kr/행정소송법/법률.md",
+      "promulgation": "14839"
+     },
+     {
+      "law": "행정소송법",
+      "article": "제38조",
+      "quote": "제29조 내지 제31조 및 제33조의 규정은 무효등 확인소송의 경우에 준용한다.",
+      "file": "kr/행정소송법/법률.md",
+      "promulgation": "14839"
+     },
+     {
+      "law": "국토의 계획 및 이용에 관한 법률",
+      "article": "제86조",
+      "quote": "시행자로 지정을 받아 도시계획시설사업을 시행할 수 있다.",
+      "file": "kr/국토의계획및이용에관한법률/법률.md",
+      "promulgation": "7707"
+     }
+    ]
+   }
   }
  ]
 }

@@ -162,7 +162,10 @@
    "model": "taxDate := 19960601\nholding := some .reclaimer\nusePermitDate := some 19960516",
    "same_case_doctrine": [
     "acquisition_time"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

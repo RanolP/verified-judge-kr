@@ -160,7 +160,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "deemed_dismissal"
+    "deemed_tribunal"
    ],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
@@ -172,7 +172,7 @@
    "model": "claim := fun s => match s with\n  | .tribunal => { made := true, filed := some 19850308, notice := some 19850610 }\n  | _ => {}\nsuitFiled := some 19850807\nholidays := some [19850606]",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
-    "deemed_dismissal"
+    "deemed_tribunal"
    ]
   }
  ]

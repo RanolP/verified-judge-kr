@@ -113,8 +113,8 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "위 삼풍건설주식회사에게 353,040,000원에 처분한 것",
-     "prop": ".behind ∈ w.received"
+     "quote": "담보방법으로 경유할 소유권 이전등기를 원고등 3인 명의로 신탁하여 경유했다가",
+     "prop": "w.nameAgreement = true"
     },
     {
      "name": "f4",
@@ -124,14 +124,14 @@
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ntaxed := some .holder",
+   "model": "titled := [.holder],\ndisposed := [.behind],\ntaxed := some .holder,\nnameAgreement := true",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "exact ⟨hf.f1, .truster hf.f3 hf.f2, hf.f4⟩",
    "doctrines_used": [
-    "nominal_transfer"
+    "truster_own_sale"
    ],
-   "note": "앞 판결(80누545) 법리. 수령 사실은 \"353,040,000원에 처분\"과 원고가 대가를 받은 바 없다는 s10에 기댔다. f3: 조기현이 대금을 받았다고 따로 말한 문장은 없다. 대금을 정해 판 사람이 조기현이라는 s9를 대가의 귀속으로 읽었고, 명의자 원고는 대가를 받은 바 없다(s10).",
+   "note": "원고 등의 이름을 빌려 담보로 등기받은 조기현이 스스로 처분했다는 사실(s9)에 신탁자 자신의 양도 법리를 적용했다. 조기현이 대금을 받았다고 따로 말한 문장이 없어 대금 수령은 전제로 쓰지 않는다. 원심의 사실인정과 판단을 이 법원이 수긍했다(s10).",
    "same_case_doctrine": [],
    "date_evidence": {
     "date": "1980-07-01",
@@ -140,6 +140,9 @@
     "source": "민사/대법원/대법원_1984-09-11_84다카568.md",
     "sha256": "57e227ab0a63f65a13d663d1e95c9f97143794ec157e1da36f18d1dc9535b4e3",
     "quote": "원고들은 1980.7.1 위 제소전 화해조서에 의하여 이 사건 토지에 관한 소유권이전등기를 한 다음 다시 피고 앞으로 소유권이전등기절차를 경료"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   }
  ]

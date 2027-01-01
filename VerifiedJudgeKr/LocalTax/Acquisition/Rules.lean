@@ -193,7 +193,8 @@ structure World where
   almostAllPaid : Prop
   /-- 매수인인 원고가 다툼이 된 행위(등기 등) 전에 그 물건의 매매대금을 모두 지급했다 -/
   paidEarlier : Prop
-  /-- 원고가 다툼이 된 시점 전에 이미 같은 물건을 사서 자기 명의로 소유권이전등기를 마쳤다 -/
+  /-- 원고가 다툼이 된 시점 전에 이미 같은 물건을 사서 자기 명의로 소유권이전등기를 마쳤다. 그 뒤 남에게 넘어갔다가 되찾은 경우
+  (양도담보의 환원, 경락인에게서 다시 산 것)는 들지 않는다. 그것은 새 취득이다(87누581, 90누5016) -/
   registeredEarlier : Prop
   /-- 원고에게 판(넘긴) 사람이 그 물건의 소유자가 아니면서 소유자인 것처럼 꾸며 등기를 넘겼다 -/
   sellerNoTitle : Prop
@@ -232,7 +233,8 @@ structure World where
   /-- 과점주주 집단 지분율(0.01% 단위). 취득 전과 후 -/
   ratioBefore : Nat
   ratioAfter : Nat
-  /-- 이전 일정 기간의 집단 최고 지분율(0.01% 단위). 명의신탁한 주식도 실질 주주의 것으로 센다([법리 real_shares]) -/
+  /-- 취득 당시 시행령 제78조가 비교 기준으로 정한 집단의 이전 지분율(0.01% 단위). 1999년까지의 문언은 과점주주가 된 당시의
+  비율, 그 뒤의 문언은 이전 5년 안(2016년부터는 기간 제한 없음)의 최고 비율이다. 명의신탁한 주식도 실질 주주의 것으로 센다([법리 real_shares]) -/
   priorMax : Nat
   /-- 간주취득 대상인 법인 부동산등이 있다(수탁자 명의 신탁재산은 따로) -/
   corpHasProperty : Prop
@@ -360,7 +362,7 @@ structure World where
 
 /-! ## 물건의 취득 -/
 
-/-- 취득의 효력을 없애는 사유. [법리 void_title] 소유자가 아닌 사람에게서 받은 원인 없는 무효의 등기는 취득이 아니다(64누84, 2014두43110).
+/-- 취득의 효력을 없애는 사유. [법리 void_title] 소유자가 아닌 사람에게서 받은 원인 없는 무효의 등기는 취득이 아니다(64누84).
     계약이 무효이거나 취소된 경우에도 처음부터 취득이 없다(2013두2778). [법리 lease_name] 시설대여에서 편의상 이용자 명의로 한 등기·등록은
     이용자의 취득이 아니다(94누12241, 95누1385). -/
 def Void (w : World) : Prop := w.sellerNoTitle ∨ w.contractVoid ∨ w.leaseConvenienceName
@@ -641,7 +643,7 @@ def CorpHeldAtShareDay (w : World) : Prop :=
     (w.corpPermit = some .notNeeded ∨ w.corpPermit = some .laterCured)
 
 /-- 상속으로 취득한 부동산의 표준세율(천분율)이 `r`이다(지방세법 제11조 제1항 제1호, 2011. 1. 1.~: 농지 23, 농지 외 28).
-조문은 등기를 마쳤는지를 요건으로 두지 않는다. 1가구 1주택 등의 특례(제15조 제1항 제2호)는 다루지 않는다. -/
+[법리 inherit_unregistered] 등기를 마치지 않은 상속에도 같다(2017두74672). 1가구 1주택 등의 특례(제15조 제1항 제2호)는 다루지 않는다. -/
 def InheritanceRate (w : World) (r : Nat) : Prop :=
   w.subject = .property ∧ w.cause = .inheritance ∧ 20110101 ≤ w.date ∧
     ((w.farmland = some false ∧ r = 28) ∨ (w.farmland = some true ∧ r = 23))

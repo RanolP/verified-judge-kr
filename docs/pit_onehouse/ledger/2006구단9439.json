@@ -230,15 +230,15 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ OneHouse w",
+   "goal": "¬ Alone w ∧ ¬ TwoHouseExcused w",
    "doctrines_used": [
     "temp_one_house_text",
     "marriage_one_house_text"
    ],
    "status": "proved",
-   "proof": "obtain ⟨t0, ht, hle⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }\n· simp [hf.f4]\n· simp [hf.f4]\n· refine ⟨Or.inl rfl, by simp [IsHouse], ?_⟩\n  intro t h\n  rw [ht] at h\n  cases h\n  simp [Holding.heldAt]\n  exact Nat.le_trans (by decide) hle\n· refine ⟨Or.inr (Or.inl rfl), by simp [IsHouse], ?_⟩\n  intro t h\n  simp [Holding.heldAt]\n· simp",
+   "proof": "obtain ⟨t0, ht, hle⟩ := hf.f3\nsuffices hs : ¬ Single w from ⟨fun h => hs (Or.inl h), fun h => hs (Or.inr h)⟩\napply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }\n· simp [hf.f4]\n· simp [hf.f4]\n· refine ⟨Or.inl rfl, by simp [IsHouse], ?_⟩\n  intro t h\n  rw [ht] at h\n  cases h\n  simp [Holding.heldAt]\n  exact Nat.le_trans (by decide) hle\n· refine ⟨Or.inr (Or.inl rfl), by simp [IsHouse], ?_⟩\n  intro t h\n  simp [Holding.heldAt]\n· simp",
    "model": "marriage := some 20050204\ntransfer := some 20051213\nothers := [{ acquired := some 20030604 }, { owner := .spouse, how := .atMarriage }]",
-   "note": "실제 다툼은 1세대 3주택 중과세율(60%) 적용에 대한 감액경정거부이고, 원고는 일시적 2주택 특례(시행령 제155조 제1항, 구 시행규칙 제72조 제1항)가 가처분의 경우를 빼놓은 것이 위헌이라고 주장했다. 법원은 그 주장을 배척하고 처분을 유지했다(특례 불적용). 증명은 양도일 현재 세대의 다른 주택이 둘(제2주택, 배우자의 제3주택)이어서 어느 특례로도 1주택이 아니라는 데서 나온다. 법원이 든 이유(가처분은 경매신청과 다르다, 1년 기간)는 증명에 쓰지 않았다. 제1주택은 '2001. 8. 4. 매수'라고만 되어 있어 취득일로 옮기지 않았다. 상고심 2009두10840은 이 양도에 1세대 3주택 중과세율을 적용한 처분이 위법하다고 파기했다. 비과세 요건은 판단하지 않았으므로(중과세율이 배제되어도 비과세되는 것은 아니라고 했다) 여기서 증명한 ¬ OneHouse는 뒤집히지 않았다. 원고가 다툰 위헌 여부는 증명이 말하지 않는다.",
+   "note": "실제 다툼은 1세대 3주택 중과세율(60%) 적용에 대한 감액경정거부이고, 원고는 일시적 2주택 특례(시행령 제155조 제1항, 구 시행규칙 제72조 제1항)가 가처분의 경우를 빼놓은 것이 위헌이라고 주장했다. 법원은 그 주장을 배척하고 처분을 유지했다(특례 불적용). 증명은 양도일 현재 세대의 다른 주택이 둘(제2주택, 배우자의 제3주택)이어서 어느 특례로도 1주택이 아니라는 데서 나온다. 법원이 든 이유(가처분은 경매신청과 다르다, 1년 기간)는 증명에 쓰지 않았다. 제1주택은 '2001. 8. 4. 매수'라고만 되어 있어 취득일로 옮기지 않았다. 상고심 2009두10840은 이 양도에 1세대 3주택 중과세율을 적용한 처분이 위법하다고 파기했다. 비과세 요건은 판단하지 않았으므로(중과세율이 배제되어도 비과세되는 것은 아니라고 했다) 여기서 증명한 ¬ OneHouse는 뒤집히지 않았다. 원고가 다툰 위헌 여부는 증명이 말하지 않는다. [검토] 결론 문장(s27)은 가처분의 경우를 특례에서 뺀 규정이 위헌이 아니라는 것이고, 특례의 문언에 들지 않는다는 점은 다투지 않았다. 증명은 특례가 성립하지 않는다는 데까지라 목표를 약한 목표(¬ Alone w ∧ ¬ TwoHouseExcused w)로 낮췄다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",
@@ -291,15 +291,15 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ OneHouse w",
+   "goal": "¬ Alone w ∧ ¬ TwoHouseExcused w",
    "doctrines_used": [
     "temp_one_house_text",
     "marriage_one_house_text"
    ],
    "status": "proved",
-   "proof": "obtain ⟨t0, ht, hle⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }\n· simp [hf.f4]\n· simp [hf.f4]\n· refine ⟨Or.inl rfl, by simp [IsHouse], ?_⟩\n  intro t h\n  rw [ht] at h\n  cases h\n  simp [Holding.heldAt]\n  exact Nat.le_trans (by decide) hle\n· refine ⟨Or.inr (Or.inl rfl), by simp [IsHouse], ?_⟩\n  intro t h\n  simp [Holding.heldAt]\n· simp",
+   "proof": "obtain ⟨t0, ht, hle⟩ := hf.f3\nsuffices hs : ¬ Single w from ⟨fun h => hs (Or.inl h), fun h => hs (Or.inr h)⟩\napply not_single_of_two w { acquired := some 20030604 } { owner := .spouse, how := .atMarriage }\n· simp [hf.f4]\n· simp [hf.f4]\n· refine ⟨Or.inl rfl, by simp [IsHouse], ?_⟩\n  intro t h\n  rw [ht] at h\n  cases h\n  simp [Holding.heldAt]\n  exact Nat.le_trans (by decide) hle\n· refine ⟨Or.inr (Or.inl rfl), by simp [IsHouse], ?_⟩\n  intro t h\n  simp [Holding.heldAt]\n· simp",
    "model": "marriage := some 20050204\ntransfer := some 20051213\nothers := [{ acquired := some 20030604 }, { owner := .spouse, how := .atMarriage }]",
-   "note": "혼인 합가 특례(시행령 제155조 제5항)는 1주택 보유자끼리 혼인한 경우에만 적용되고 2주택 보유자의 혼인에는 규정이 없다는 것이 법원의 판단이다(s29, 위헌 주장 배척). 양도일 현재 세대의 다른 주택이 둘이므로 특례가 성립하지 않는다. 상고심 2009두10840은 이 양도에 1세대 3주택 중과세율을 적용한 처분이 위법하다고 파기했다. 비과세 요건은 판단하지 않았으므로(중과세율이 배제되어도 비과세되는 것은 아니라고 했다) 여기서 증명한 ¬ OneHouse는 뒤집히지 않았다. 원고가 다툰 위헌 여부는 증명이 말하지 않는다.",
+   "note": "혼인 합가 특례(시행령 제155조 제5항)는 1주택 보유자끼리 혼인한 경우에만 적용되고 2주택 보유자의 혼인에는 규정이 없다는 것이 법원의 판단이다(s29, 위헌 주장 배척). 양도일 현재 세대의 다른 주택이 둘이므로 특례가 성립하지 않는다. 상고심 2009두10840은 이 양도에 1세대 3주택 중과세율을 적용한 처분이 위법하다고 파기했다. 비과세 요건은 판단하지 않았으므로(중과세율이 배제되어도 비과세되는 것은 아니라고 했다) 여기서 증명한 ¬ OneHouse는 뒤집히지 않았다. 원고가 다툰 위헌 여부는 증명이 말하지 않는다. [검토] 결론 문장(s30)은 2주택 보유자의 혼인에 특례를 두지 않은 규정이 위헌이 아니라는 것이고, 특례의 문언에 들지 않는다는 점은 다투지 않았다. 증명은 특례가 성립하지 않는다는 데까지라 목표를 약한 목표(¬ Alone w ∧ ¬ TwoHouseExcused w)로 낮췄다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",

@@ -324,7 +324,7 @@
    "unproved_reason": "순환: 연체료가 실질적으로 취득을 위하여 지급한 금액이어서 사실상의 취득가격에 드는지가 피고의 상고이유이자 유일한 다툼이다(s17~s23). 대법원의 그 판단(s21)을 paidAsPrice로 받으면 결론을 받는 것이 된다. 매매대금 지급의 지체로 가산해 지급한 돈이라는 사실에서 이를 끌어내는 규칙은 없다. 제5항 제1호 사유가 충족된다는 것과, 실질적으로 취득을 위하여 지급한 금액이라면 과세표준에 넣은 것이 적법하다는 조건문까지만 부분 증명했다.",
    "partial": {
     "goal": "GroundMet w .state ∧ (w.paidAsPrice → CostLawful w)",
-    "proof": "refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 h ?_⟩\n· simp [lawOn, hf.f1, hf.f3]\n· simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]"
+    "proof": "refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 (Or.inl h) ?_⟩\n· simp [lawOn, hf.f1, hf.f3]\n· simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]"
    }
   }
  ],

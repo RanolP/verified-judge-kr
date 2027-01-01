@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s11] 원문: "실질과세의 원칙에 위반되어 위법"
 
-이 판결이 스스로 세운 법리로 증명함: reverted_auction
+이 판결이 스스로 세운 법리로 증명함: rescission_reverts, seizure_relative
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : RevertedBeforePaymentNotTransferor w := by
-  exact ⟨hf.f2, hf.f1, ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩
+  exact ⟨hf.f2, hf.f1, .reverted hf.f1 ⟨19880915, 19881104, hf.f3, hf.f4, by decide⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 

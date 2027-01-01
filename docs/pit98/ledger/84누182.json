@@ -108,13 +108,25 @@
     }
    ],
    "assessments": [],
-   "goal": "At w .firstPartDue",
+   "goal": "Timing w .firstPartDue 19800410 ∧ (w.otherHouseUntil = some 19800504 → OtherHouseStillHeld w)",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact (Timing.oldFirstPartDue 19800410 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f4).toAt",
+   "proof": "have ht : Timing w .firstPartDue 19800410 := .oldFirstPartDue 19800410 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f4\nexact ⟨ht, fun h => ⟨_, _, _, ht, h, by decide⟩⟩",
    "model": "firstPartDue := some 19800410\ncontract := some 19800327",
-   "note": "처분이 전제한 시기(다른 주택을 함께 보유한 때의 양도라는 전제의 기준일)를 말하는 구절이 없어 약한 목표(시기가 계약금 외 대가를 영수할 날로 정해진다)만 증명했다. 참조조문의 법률 표기는 '개정되기 전의 것' 꼴이 아니어서 lawBefore는 none이고, 구법 체계는 후보일(1980. 4. 10.)이 1983. 1. 1. 전이라는 것으로 정했다.",
-   "same_case_doctrine": []
+   "note": "양도시기가 약정한 중도금 지급일 1980. 4. 10.이라는 것과, 원고의 주장대로 서산군 주택을 1980. 5. 4. 돌려주었다 해도 그때는 아직 그 주택을 소유하고 있었다는 것까지 증명했다('주장사실을 인정하더라도', s8). 그 날은 법원이 인정한 사실이 아니라 가정이어서 전제로 적지 않고 목표의 가정으로 두었다. 결론 문장은 처분의 적법성까지 말하므로 목표는 그보다 약하다. 참조조문의 법률 표기는 '개정되기 전의 것' 꼴이 아니어서 lawBefore는 none이고, 구법 체계는 후보일이 1983. 1. 1. 전이라는 것으로 정했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제27조 제1항",
+      "quote": "그 계약금 이외의 대가의 일부를 영수할 날 또는 영수한 날로 한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     }
+    ]
+   }
   }
  ]
 }

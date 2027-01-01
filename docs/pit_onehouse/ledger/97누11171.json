@@ -182,7 +182,7 @@
      "src": "s19",
      "quote": "이 사건 부과처분이 1995. 12. 30. 개정된 위 시행령의 시행을 2주일 앞둔 시점에서 이루어진 것은 원고의 주장과 같지만",
      "prop": "∃ d, w.taxDecided = some d ∧ d < 19960101",
-     "note": "처분일의 날짜는 적지 않았다. 1996. 1. 1. 시행 전이라는 것만 옮겼다."
+     "note": "처분일의 날짜는 적지 않았다. 1996. 1. 1. 시행 전이라는 것만 옮겼다. 1996. 2. 29.의 감액경정이 새 결정이 아니라는 것(다툰 점, s16)은 법리 reduction_not_new에 기댄다."
     },
     {
      "name": "f10",
@@ -195,7 +195,8 @@
    "assessments": [],
    "goal": "MixedByUnits w",
    "doctrines_used": [
-    "other_purpose_rent"
+    "other_purpose_rent",
+    "reduction_not_new"
    ],
    "status": "proved",
    "proof": "obtain ⟨u, hu⟩ := hf.f5\nhave hn := hf.f10\nsimp [hu] at hn\nrefine ⟨by simp [Off, hf.f2, hf.f6], fun _ => hf.f9, Or.inl hf.f7, by simp [hu], ?_⟩\ncases u <;> simp [hu] at hn ⊢",
@@ -206,7 +207,8 @@
    },
    "consistent_proof": "refine ⟨?_, ?_, ⟨.common, ?_⟩, ?_, ?_, ?_, ⟨19951215, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
    "same_case_doctrine": [
-    "other_purpose_rent"
+    "other_purpose_rent",
+    "reduction_not_new"
    ]
   }
  ]

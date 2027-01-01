@@ -145,6 +145,12 @@ structure World where
   outflowAttributed : Option Bool := none
   origin : Option Origin := none
   claim : Option Claim := none
+  -- 지급 법인과의 관계가 주주일 뿐이라고 적혀 있는가(판결문 표현 "주주에 불과한")
+  onlyShareholder : Option Bool := none
+  -- 계약이 깨져 잃은 것의 액수: 법원이 믿은 자료에 적힌 손해액, 또는 사실로 인정된 가치하락액
+  creditedLoss : Option Won := none
+  -- 그 계약이 깨져 손해배상으로 받은 금액
+  received : Option Won := none
   returned : Option Won := none
   paidInTotal : Option Won := none
   specialRelation : Option Bool := none
@@ -169,14 +175,16 @@ variable (w : World)
 /-! ## 근로소득 (구 제21조 제1항, 제20조 제1항) -/
 
 /-- 일반 경로. 법 제20조 제1항(구 제21조 제1항 제1호 (가)목) "근로의 제공으로 인하여 받는" 급여.
-[법리] 근로와 대가관계 있는 경제적 이익, 또는 근로를 전제로 밀접히 관련된 급여. -/
-def PaidForLabor : Prop := w.laborProvided = some true ∧ (w.laborConsideration ∨ w.closelyTied)
+[법리 labor_scope] 근로와 대가관계 있는 경제적 이익, 또는 근로를 전제로 밀접히 관련된 급여(2007두1941).
+두 갈래 모두 근로가 전제다. 지급 법인의 주주일 뿐인 사람이 받은 것은 근로의 제공으로 인하여 받는 것이 아니다. -/
+def PaidForLabor : Prop :=
+  w.laborProvided = some true ∧ w.onlyShareholder ≠ some true ∧ (w.laborConsideration ∨ w.closelyTied)
 
 /-- 「법인세법」에 따라 상여로 처분된 금액. 구 법 제21조 제1항 제1호 (다)목(1975~), 법 제20조 제1항. -/
 def BonusDisposed : Prop := w.disposition = some .bonus
 
 /-- 시행령 제38조 제1항 제1호의 "기밀비(판공비를 포함한다)·교제비 기타 이와 유사한 명목"에 드는 이름.
-업무추진비는 판공비의 다른 이름이다: 임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는
+[법리 expense_title] 업무추진비는 판공비의 다른 이름이다: 임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는
 "이른바 판공비 또는 업무추진비"(2007도5899, 2011도524, 2014도3112). -/
 def OfficialExpense : ExpenseName → Prop
   | .confidential | .businessPromotion | .entertainment => True
@@ -208,19 +216,19 @@ def EmploymentIncome : Prop :=
 
 /-- 업종이 정해질 수 있는 활동: 영위 업종이 있거나, 부동산을 판매했다.
 부동산매매업은 구 시행령 제36조 제3호(~1995), 시행령 제34조(한국표준산업분류).
-[법리] 대금 청산 전의 매수인 지위 양도도 부동산공급업에 든다. -/
+[법리 buyer_position] 대금 청산 전의 매수인 지위 양도도 부동산공급업에 든다(2010두29192). -/
 def Trade : Prop :=
   w.industry.isSome = true ∨ w.transferred = some .landBuilding ∨ w.transferred = some .buyerPosition
 
-/-- [법리] 영리 목적과 사업활동으로 볼 수 있는 계속성·반복성(2009. 12. 31. 개정 전 판례,
+/-- [법리 business_test] 영리 목적과 사업활동으로 볼 수 있는 계속성·반복성(2009. 12. 31. 개정 전 판례,
 2010년 이후 법 제19조 제1항 제20호의 문언). 두 요건을 모두 요구한다. -/
 def BusinessActivity : Prop := Trade w ∧ w.profitPurpose ∧ w.continuity
 
-/-- [법리] 금융업을 영위하는 법인이 받는 채권·증권·예금의 이자는 사업소득이다
+/-- [법리 finance_interest] 금융업을 영위하는 법인이 받는 채권·증권·예금의 이자는 사업소득이다
 (구 법 제17조 제1항, 제20조 제1항 제8호, 구 시행령 제36조·제39조). -/
 def FinanceInterest : Prop := w.industry = some .finance ∧ w.payment = some .bondOrDepositInterest
 
-/-- [법리] 사업장 수용·폐업으로 받는 보상금 중 자산 대가가 아닌 손실보상금은 그 사업의 사업소득이다. -/
+/-- [법리 closure_compensation] 사업장 수용·폐업으로 받는 보상금 중 자산 대가가 아닌 손실보상금은 그 사업의 사업소득이다. -/
 def ClosureIncome : Prop := w.industry.isSome = true ∧ w.payment = some .closureCompensation
 
 /-- 거래상대방으로부터 받는 장려금 기타 이와 유사한 금액. 시행령 제51조 제3항 제2호.
@@ -228,7 +236,7 @@ def ClosureIncome : Prop := w.industry.isSome = true ∧ w.payment = some .closu
 def CounterpartyIncentive : Prop :=
   w.industry.isSome = true ∧ w.payment = some .purchaseReward ∧ w.providedByCounterparty
 
-/-- [법리] 2014두205 s16: 시행령 제51조 제3항 제2호는 사업과 관련된 수입금액(제5호)의 한 경우를 정한 것이므로,
+/-- [법리 indirect_incentive_scope] 2014두205 s16: 시행령 제51조 제3항 제2호는 사업과 관련된 수입금액(제5호)의 한 경우를 정한 것이므로,
 거래상대방에게서 직접 받는 장려금뿐 아니라 제3자를 통하여 간접으로 받는 것도 그 사업과 관련된 것인 이상 든다.
 "사업과 관련된 것"은 그 사업에서 파는 물건을 사들이면서 매입대금에 비례해 받은 때에만 인정한다. -/
 def IndirectIncentive : Prop :=
@@ -241,27 +249,30 @@ def BusinessIncome : Prop :=
 /-! ## 이자·배당·양도 -/
 
 /-- 구 제17조 제1항(~1995), 제16조 제1항. 금융업의 금융업 소득은 제외한다(`FinanceInterest`).
-[법리] 이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 지연손해금이 아니라 이자다.
+[법리 agreed_interest] 이자부 소비대차의 변제기 이내 약정이율에 의한 돈은 지연손해금이 아니라 이자다.
 약정이 가장행위이면 이 갈래는 서지 않는다. 가장행위는 그것을 주장하는 과세관청이 증명한다(99두11936).
 그래서 ¬가장행위를 사실로 받지 않고, 주장이 증명되지 않았다는 것을 받는다. -/
 def InterestIncome : Prop :=
   (w.payment = some .bondOrDepositInterest ∧ w.industry ≠ some .finance) ∨
   (w.payment = some .agreedInterestWithinMaturity ∧ w.shamNotProven = true)
 
-/-- [법리] 출자자가 사외유출된 법인 소득을 확정적으로 귀속시켰으면 특별한 사정이 없는 한 배당소득이다.
-단서는 `specialCircumstance`로 따로 둔다. 법인세법상 배당처분액(구 제18조, 제17조)도 포함한다. -/
+/-- [법리 outflow_dividend] 출자자가 사외유출된 법인 소득을 확정적으로 귀속시켰으면 특별한 사정이 없는 한
+배당소득으로 추인한다(2018두128). "특별한 사정"은 `specialCircumstance`이고, 없다는 말이 판결문에 없으면
+목표의 가정으로 드러낸다. 법인세법상 배당처분액(구 제18조, 제17조)도 포함한다. -/
 def DividendIncome : Prop :=
-  (w.shareholder = some true ∧ w.outflowAttributed = some true) ∨ w.disposition = some .dividend
+  (w.shareholder = some true ∧ w.outflowAttributed = some true ∧ ¬ w.specialCircumstance) ∨ w.disposition = some .dividend
 
 /-- 임지와 임목의 양도 전부가 양도소득인 경우. 법 제19조 제1항(임업), 시행령 제51조 제8항, 법 제94조 제1항.
-[법리] 사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다. -/
+[법리 timber_with_land] 사업성 있는 육림활동이 없고 임목이 별도 거래대상이 아니면 전부 양도소득이다. -/
 def CapitalGain : Prop :=
   w.transferred = some .landWithTimber ∧ ¬ w.silvicultureBusiness ∧ ¬ w.separateTradeObject
 
 /-! ## 기타소득 (구 제25조 제1항, 제21조 제1항) -/
 
-/-- 재산권에 관한 계약. [법리] 인격적·비재산적 이익이 아닌 금전채권(퇴직금, 매매대금)의 계약은 포함하고,
-소송상 화해는 재산권에 관한 계약을 원인으로 한 것이 아니면 포함하지 않는다. -/
+/-- 재산권에 관한 계약.
+[법리 property_claim] "재산권에 관한"은 생명·신체·가족권 같은 비재산적 이익의 배상을 빼려는 말이다. 그 자체가 과세되는
+금전채권(퇴직금, 매매대금)을 낳는 계약은 근로계약이라도 든다(2006다31672, 2026다202200).
+[법리 litigation_settlement] 소송상 화해는 재산권에 관한 계약을 원인으로 한 것이 아니면 포함하지 않는다(2012두3446). -/
 def PropertyContract : Prop :=
   (w.origin = some .contract ∧ w.claim.isSome = true) ∨
   (w.origin = some .litigationSettlement ∧ w.rootedInPropertyContract)
@@ -271,11 +282,18 @@ def PropertyContract : Prop :=
 def ReturnedWithinPaid : Prop :=
   w.era = some .y2001 ∧ ∃ r p, w.returned = some r ∧ w.paidInTotal = some p ∧ r ≤ p
 
+/-- [법리 actual_loss] 계약이 해제되어 받은 돈이 그 계약으로 현실적으로 입은 손해를 메우는 범위 안이면
+"지급 자체에 대한 손해를 넘는" 배상이 아니다(2017두48482, 2002두3942, 2006두12692). 잃은 것의 액수와 받은 액수를 견준다. -/
+def WithinActualLoss : Prop :=
+  ∃ l r, w.creditedLoss = some l ∧ w.received = some r ∧ r ≤ l
+
 /-- 본래의 계약 내용이 되는 지급 자체에 대한 손해를 넘는 손해의 배상.
-[법리] 금전채무의 지연손해금은 지급 자체에 대한 손해가 아니다(넘는 손해다). -/
+[법리 money_delay] 금전채무의 지연손해금은 지급 자체에 대한 손해가 아니다(넘는 손해다). 94다3070.
+해제로 받은 배상은 현실적 손해를 메우는 범위 안이면 들지 않는다(`WithinActualLoss`). -/
 def BeyondPerformance : Prop :=
   w.payment = some .delayDamages ∨
-  (w.payment = some .terminationSettlement ∧ w.beyondPerformanceLoss ∧ ¬ ReturnedWithinPaid w)
+  (w.payment = some .terminationSettlement ∧ w.beyondPerformanceLoss ∧ ¬ ReturnedWithinPaid w ∧
+    ¬ WithinActualLoss w)
 
 /-- 위약 또는 해약으로 받는 위약금·배상금. 구 법 제25조 제1항 제9호·구 시행령 제49조 제3항(1975~1995),
 법 제21조 제1항 제10호·시행령 제41조 제3항(이후 제7항·제8항). -/
@@ -289,7 +307,7 @@ def StockOptionOther : Prop :=
   w.exercisedAfterRetirement = some true
 
 /-- 사행행위 참가로 얻은 재산상 이익. 법 제21조 제1항 제3호.
-[법리] 투전기(슬롯머신)는 사행행위특례법의 행위이며 적법 여부·장소를 묻지 않는다. -/
+[법리 slot_machine] 투전기(슬롯머신)는 사행행위특례법의 행위이며 적법 여부·장소를 묻지 않는다. -/
 def GamblingGain : Prop := w.era.isSome = true ∧ w.payment = some (.gamblingGain .slotMachine)
 
 /-- 특수관계로 받는 경제적 이익. 구 법 제25조 제1항 제12호, 구 시행령 제49조 제4항:

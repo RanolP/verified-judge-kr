@@ -123,8 +123,8 @@ structure Findings (w : World) : Prop where
   /-- [s35] 원문: "선택적 복지제도를 시행하여 왔고 이에 따라 피고 소속 근로자들은 직종과 근무연수 및 가족관계에 따라 연도별로 복지포인트를 배정받았다" -/
   f1 : w.schedule = some .welfarePoints
 
-theorem holding (w : World) (hf : Findings w) : NotWage w := by
-  exact hf.f1
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr hf.f1))))
 
 #assert_no_extra_axioms holding
 

@@ -55,10 +55,12 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1984, 1985 사업연도의 이 사건 과세처분의 익금에서 공제를 구할 수 없다" -/
-  f1 : w.yName = some 1984
+  f1 : ∃ n, w.yName = some n ∧ 1984 ≤ n ∧ n ≤ 1985
 
 theorem holding (w : World) (hf : Findings w) : w.errorName = some 1983 → Outside w := by
-  exact fun h => Or.inr (.priorError _ _ h hf.f1 (by decide))
+  intro h
+  obtain ⟨n, hn, h1, _⟩ := hf.f1
+  exact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1))
 
 #assert_no_extra_axioms holding
 

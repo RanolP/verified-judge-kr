@@ -23,42 +23,36 @@ namespace I1
 [s37] 원문: "위 금액을 초과하여 반환을 명한 고용유지지원금 반환처분은 위법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "고용유지지원금으로 지급받았다" -/
   f1 : w.program = .subsidy
   /-- [s15] 원문: "2001년도 7, 8, 9월분으로 지급된 고용유지지원금 37,199,030원의 반환처분" -/
   f2 : w.measure = .refundFraud
-  /-- [s25] 원문: "소외 1, 소외 2를 원고의 근로자로 하여 고용보험피보험자 취득신고를 하고" -/
-  f3 : w.reqFact = some .other
+  /-- [s15] 원문: "소외 1, 소외 2는 원고의 근로자가 아님에도 허위로 고용보험에 가입시켜 휴직대상자에 포함시켰다는 이유로" -/
+  f3 : w.reqFact = some .listedOutsider
   /-- [s15] 원문: "2001년도 7, 8, 9월분으로 지급된 고용유지지원금 37,199,030원의 반환처분" -/
   f4 : w.ordered = some 37199030
   /-- [s29] 원문: "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다" -/
-  f5 : w.grossPaid = some 37199030
-  /-- [s29] 원문: "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다" -/
-  f6 : ∃ l, w.legitPaid = some l ∧ 31516285 ≤ l
+  f5 : w.grossPaid = some 5682745
 
 theorem holding (w : World) (hf : Findings w) : NoGround w := by
-  obtain ⟨l, h6, hl⟩ := hf.f6
   simp only [NoGround, hf.f2]
-  refine Or.inr ⟨37199030, 37199030 - l, hf.f4, ?_, ?_⟩
-  · simp only [RefundCap, hf.f1, hf.f3]
-    exact ⟨_, _, hf.f5, h6, rfl⟩
-  · have h : (0 : Int) < l := Int.lt_of_lt_of_le (by decide) hl
-    exact Int.sub_lt_self _ h
+  refine Or.inr ⟨37199030, 5682745, hf.f4, ?_, by decide⟩
+  simp only [RefundCap, hf.f1, hf.f3]
+  exact hf.f5
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reqFact := some .other
+    reqFact := some .listedOutsider
     ordered := some 37199030
-    grossPaid := some 37199030
-    legitPaid := some 31516285 }
+    grossPaid := some 5682745 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

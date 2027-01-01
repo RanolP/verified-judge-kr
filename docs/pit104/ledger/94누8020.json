@@ -144,7 +144,7 @@
     {
      "name": "f4",
      "src": "s12",
-     "quote": "원고 등이 이 사건 토지의 양도당시 그 취득에 관한 등기를 하지 못한데에",
+     "quote": "이 사건 토지에 관하여는 농지인 관계로 위 소유권이전등기를 마치지 못하고 소유권이전청구권보전의 가등기만을 마쳐 두었고",
      "prop": "w.reg = .absent"
     },
     {
@@ -152,35 +152,40 @@
      "src": "s12",
      "quote": "4필지의 토지를 매수하여 그 대금을 완불한 다음",
      "prop": "w.pricePaid = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "이 사건 토지가 같은법 시행령 제121조의2 제2호 소정의 “법률의 규정에 의하여 양도당시 그 자산의 취득에 관한 등기가 불가능한 자산”에 해당하지 아니함은 물론",
-     "prop": "¬ w.excludedBy .legalBar"
     },
     {
-     "name": "a2",
+     "name": "f6",
      "src": "s12",
-     "quote": "전매이득을 취득할 목적으로 이를 취득한 이상 그 취득에 있어서 투기목적이 없다고 인정되지 아니하고",
-     "prop": "¬ w.noEvasionPurpose"
+     "quote": "그 취득에 관한 등기가 불가능함을 처음부터 알고 전매이득을 취득할 목적으로 이를 취득한",
+     "prop": "w.resalePurpose = some true",
+     "note": "원심이 확정한 취득 목적이다. 단기간에 지가가 3배 이상 오를 전망이고 매도인이 전매를 책임진다는 말을 듣고 샀다(같은 문장)"
     },
     {
-     "name": "a3",
+     "name": "f7",
      "src": "s12",
-     "quote": "원고 등이 이 사건 토지의 양도당시 그 취득에 관한 등기를 하지 못한데에 부득이한 사정이 있는 경우에 해당한다고 볼 수 없다",
-     "prop": "¬ (w.noEvasionPurpose ∧ w.harshToBlame)"
+     "quote": "이 사건 토지에 관하여는 농지인 관계로 위 소유권이전등기를 마치지 못하고",
+     "prop": "w.farmlandBar = some true"
     }
    ],
-   "goal": "Applies w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "Applies w ∧ ¬ LegalBarExcepted w ∧ ¬ UnavoidableExcepted w",
+   "doctrines_used": [
+    "expropriation_is_transfer",
+    "relative_bar",
+    "unavoidable"
+   ],
    "status": "proved",
-   "proof": "rw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inl hf.f3, ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f4]\n· intro h\n  have h2 := h.2.1\n  rw [hf.f5] at h2\n  exact Bool.noConfusion h2",
-   "model": "transferDate := some 19901130\nasset := .realEstate",
-   "note": "f2(양도일): 판결문은 '양도일'이라는 말을 쓰지 않는다. 수용재결의 수용시기와 수용을 원인으로 한 등기의 원인일자가 1990.11.30.이고, 이 판결은 수용도 제70조 제7항의 '양도'라고 한다(s9). 이 법리는 규칙에 없어 수용 원인일자를 양도일로 옮긴 것이므로 검토자가 볼 곳이다. f4: 판단 구절 안의 사실 부분('양도당시 그 취득에 관한 등기를 하지 못한')을 집었다. 같은 문장 앞부분도 농지인 관계로 소유권이전등기를 마치지 못하고 가등기만 마쳤고 수용 절차가 매도인을 피수용자로 하여 진행되었다고 적는다. f5(대금 완불)로 RegImpossible이 부정된다. buyer는 옮기지 않았다(지위 양도 사안이 아님). a1~a3(단서·준용 예외의 부정)은 법원 판단을 옮긴 것이고 Applies w의 증명에는 쓰지 않았다. 법원은 나아가 '소득세법 제70조 제7항 단서 소정의 미등기양도자산에서 제외되는 자산으로 볼 수 없다'고도 했는데(¬ UnregExcepted w) 낮은 단계의 a1~a3만 옮겼다. 제2점(s16·s17, 세액이 양도가액을 넘는다는 주장은 원심에서 주장하지 않아 상고이유가 못 된다)은 세율 구분 쟁점이 아니라 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, fun h => h.2.2 hf.f7, fun h => h.2.2.1 hf.f6⟩\nrw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inl hf.f3, ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f4]\n· intro h\n  have h2 := h.2.1\n  rw [hf.f5] at h2\n  exact Bool.noConfusion h2",
+   "model": "transferDate := some 19901130\nasset := .realEstate\nresalePurpose := some true\nfarmlandBar := some true",
+   "note": "f2(양도일): 판결문은 '양도일'이라는 말을 쓰지 않는다. 수용재결의 수용시기와 수용을 원인으로 한 등기의 원인일자가 1990.11.30.이고, 이 판결은 수용도 제70조 제7항의 '양도'라고 한다(s9). 이 법리는 규칙에 없어 수용 원인일자를 양도일로 옮긴 것이므로 검토자가 볼 곳이다. f4: 판단 구절 안의 사실 부분('양도당시 그 취득에 관한 등기를 하지 못한')을 집었다. 같은 문장 앞부분도 농지인 관계로 소유권이전등기를 마치지 못하고 가등기만 마쳤고 수용 절차가 매도인을 피수용자로 하여 진행되었다고 적는다. f5(대금 완불)로 RegImpossible이 부정된다. buyer는 옮기지 않았다(지위 양도 사안이 아님). a1~a3(단서·준용 예외의 부정)은 법원 판단을 옮긴 것이고 Applies w의 증명에는 쓰지 않았다. 법원은 나아가 '소득세법 제70조 제7항 단서 소정의 미등기양도자산에서 제외되는 자산으로 볼 수 없다'고도 했는데(¬ UnregExcepted w) 낮은 단계의 a1~a3만 옮겼다. 제2점(s16·s17, 세액이 양도가액을 넘는다는 주장은 원심에서 주장하지 않아 상고이유가 못 된다)은 세율 구분 쟁점이 아니라 옮기지 않았다. [2027-01 점검] 쓰지 않던 판단 전제 a1~a3을 지우고, 제2호 예외와 부득이한 사정의 부정을 취득 목적(f6)과 등기를 못 한 까닭(f7)에서 끌어내 목표에 넣었다. 수용도 양도라는 법리는 규칙 주석과 doctrines_used에 드러냈다. 다른 각 호(할부·감면 농지 등)는 판결이 다루지 않아 목표에 없다.",
+   "same_case_doctrine": [
+    "expropriation_is_transfer",
+    "relative_bar",
+    "unavoidable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

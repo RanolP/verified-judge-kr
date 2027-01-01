@@ -25,14 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: drug_taken_from_other
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "마약류 관리에 관한 법률 제67조" -/
   f1 : w.basis = .drug67
-  /-- [s17] 원문: "피고인 1로부터 교부받아 소지하고 있다가 압수당한 필로폰 1.55g" -/
-  f2 : w.state = some .takenFromOther
   /-- [s18] 원문: "을 몰수하는 이상" -/
-  f3 : w.state = some .takenFromOther
+  f2 : w.state = some .takenFromOther
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
   apply not_collectible_of_state
@@ -47,7 +45,7 @@ def model : World :=
     state := some .takenFromOther }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

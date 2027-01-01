@@ -230,13 +230,16 @@
    "doctrines_used": [
     "contractor_not_target"
    ],
-   "note": "\"제재처분의 대상에 해당하지 않는다\"는 판단은 받지 않고, 위탁계약의 수탁자로서 훈련비용을 받았다는 사실에서 끌었다. 같은 날 선고된 2011두7175 s30이 같은 법리를 말한다. 두 판결은 서로를 인용하지 않는다.",
+   "note": "\"제재처분의 대상에 해당하지 않는다\"는 판단은 받지 않고, 위탁계약의 수탁자로서 훈련비용을 받았다는 사실에서 끌었다. 같은 날 선고된 2011두7175 s30이 같은 법리를 말한다. 같은 날 같은 이유로 선고된 판결이라 독립 근거로 세지 않았다.",
    "same_case_doctrine": [
     "contractor_not_target"
    ],
    "assessments": [],
    "goal": "NoGround w",
-   "proof": "simp only [NoGround, hf.f1]\nexact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f4⟩))))"
+   "proof": "simp only [NoGround, hf.f1]\nexact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f4⟩))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

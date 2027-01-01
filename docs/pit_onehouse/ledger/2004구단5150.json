@@ -425,13 +425,16 @@
    "goal": "OneHouse w",
    "doctrines_used": [
     "rebuild_right",
+    "standing_rebuild_not_counted",
     "right_not_counted"
    ],
    "status": "proved",
    "proof": "refine ⟨by simp [SubjectOk, hf.f2], Or.inl ?_, 20030618, ?_, ?_⟩\n· intro o ho hc\n  simp [hf.f5] at ho\n  subst ho\n  exact hc.2.1.1 ⟨20030208, 20030618, rfl, hf.f4, by decide, by decide⟩\n· exact Or.inl ⟨hf.f4, Or.inl (by simp [hf.f2])⟩\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f1, hf.f3, hf.f4]\n  exact Or.inl ⟨19980114, Or.inl rfl, by decide⟩",
    "model": "decreeBefore := some 18044\nacquired := some 19980114\ntransfer := some 20030618\nothers := [{ kind := .building, acquired := some 19911224, disposed := some 20040518, approval := some 20030208 }]",
-   "note": "재건축아파트는 2003. 2. 8. 구 주택건설촉진법의 사업계획승인으로 분양받을 권리로 바뀌어(2005두5369) 철거 전이어도 주택으로 세지 않고, 1998. 1. 14. 취득해 2003. 6. 18. 양도하여 3년 이상 보유했다. 다툰 점(철거 전 재건축아파트가 주택인지)을 전제로 받지 않는다. 양도일이 2003. 10. 2. 전이어서 서울 주택의 거주요건(영 제17751호 부칙)은 적용되지 않는다. 양도가액 5억 원은 고가주택 기준(6억 원 초과)에 미치지 않으나 OneHouse는 그것을 말하지 않는다.",
-   "same_case_doctrine": [],
+   "note": "재건축아파트는 2003. 2. 8. 구 주택건설촉진법의 사업계획승인으로 분양받을 권리로 바뀌어(2005두5369) 철거 전이어도 주택으로 세지 않고(standing_rebuild_not_counted), 1998. 1. 14. 취득해 2003. 6. 18. 양도하여 3년 이상 보유했다. 다툰 점(철거 전 재건축아파트가 주택인지)을 전제로 받지 않는다. 양도일이 2003. 10. 2. 전이어서 서울 주택의 거주요건(영 제17751호 부칙)은 적용되지 않는다. 양도가액 5억 원은 고가주택 기준(6억 원 초과)에 미치지 않으나 OneHouse는 그것을 말하지 않는다. 다만 아직 남아 주거에 쓰이는 재건축아파트를 가진 채 다른 주택을 판 경우에도 주택 수에서 뺀다는 마지막 걸음(다툰 점)은 이 판결이 양도의 경우에 견주어 끌어낸 것이라(s50~s51) 독립한 근거가 없다.",
+   "same_case_doctrine": [
+    "standing_rebuild_not_counted"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

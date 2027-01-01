@@ -138,7 +138,8 @@
    "goal": "¬ Transfer w",
    "proof": "intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1\nrcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩\n· exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩\n· simp [hf.f1] at hd; rcases h2 with h2 | ⟨_, h2⟩ <;> omega",
    "same_case_doctrine": [
-    "buyer_position"
+    "buyer_position",
+    "paid_part"
    ],
    "strength": {
     "reviewed": "2027-01"

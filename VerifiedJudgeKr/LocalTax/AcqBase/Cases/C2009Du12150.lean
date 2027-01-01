@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s11] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: for_sale
+이 판결이 스스로 세운 법리로 증명함: for_sale, presale_condition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것) 제111조 제5항 제3호" -/
   f1 : w.lawBefore = some 7843
@@ -33,16 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.decreeBefore = some 21975
   /-- [s10] 원문: "피고가 이를 이 사건 건축물의 취득가격에 산입하여 한 이 사건 처분" -/
   f3 : w.costInBase = some true
+  /-- [s10] 원문: "대한주택보증 주식회사와 주택분양보증계약을 체결한 후, 위 회사에게 이 사건 주택분양보증수수료를 지급한 사실" -/
+  f4 : w.presale = some .guarantee
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 주택분양보증수수료는 그 본질에 있어 주택 분양을 위한 비용이라 할 수 있는 점" -/
-  a1 : w.forSale
-  /-- [s10] 원문: "이 사건 건축물 자체의 가격은 물론 그 이외에 실제로 이 사건 건축물 자체의 가격으로 지급되었다고 볼 수 있거나 그에 준하는 취득절차비용 등 간접비용에도 포함된다고 할 수 없으므로" -/
-  a2 : ¬ w.ownPrice ∧ ¬ w.paidAsPrice ∧ ¬ w.procedureCost
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostUnlawful w := by
-  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl ha.a1))))
+theorem holding (w : World) (hf : Findings w) : CostUnlawful w := by
+  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr ⟨_, hf.f4⟩)))))
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +47,10 @@ def model : World :=
     lawBefore := some 7843
     decreeBefore := some 21975
     costInBase := some true
-    forSale := True }
+    presale := some .guarantee }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

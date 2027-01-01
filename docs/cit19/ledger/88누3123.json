@@ -128,31 +128,55 @@
      "src": "s11",
      "quote": "1985.사업년도의 과세표준신고시",
      "prop": "w.oldLaw = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s11",
-     "quote": "위 각 외상매출금과 약속어음은 1985.사업년도에 그 회수불능사실이 확정되었으므로",
-     "prop": "w.fixedThisYear",
-     "note": "원심 판단, s12에서 수긍"
+     "quote": "1985.사업년도의 과세표준신고시 대손금으로 계상하였다가",
+     "prop": "w.writeOff = true"
+    },
+    {
+     "name": "f7",
+     "src": "s11",
+     "quote": "1985.사업년도의 과세표준신고시 대손금으로 계상하였다가",
+     "prop": "w.claimYear = some 1985"
+    },
+    {
+     "name": "f8",
+     "src": "s11",
+     "quote": "1985.사업년도의 말까지 수차 위 확정판결에 기한 강제집행을 시도하였으나",
+     "prop": "w.executionFailedYear = some 1985"
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "1985.3.11. 및 1985.10.8. 각 그 시효기간이 경과되어",
+     "prop": "w.billExpiredYear = some 1985"
     }
    ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s12",
     "quote": "원심의 위 인정과 판단은 이를 수긍할 수 있고"
    },
    "doctrines_used": [
-    "any_ground"
+    "closed_debtor",
+    "loss_recorded",
+    "any_ground",
+    "expiry_year"
    ],
-   "goal": "Deductible w",
-   "proof": "exact .executionLoss (fun h => h.2.2.2 (Or.inl hf.f5)) hf.f1 hf.f2 hf.f3 ha.a1\n",
-   "model": "executionFailed := true\ndebtorClosed := true\ndebtorNoAssets := true\nbillLimitationExpired := true\nfixedThisYear := True\noldLaw := true",
+   "goal": "ExecutionLoss w ∧ BillLimitationLoss w ∧ Deductible w",
+   "proof": "have hx : ¬ ExcludedAdvance w := fun h => h.2.2.2 (Or.inl hf.f5)\nhave he : ExecutionLoss w := ⟨hx, hf.f6, hf.f1, hf.f2, hf.f3, 1985, hf.f8, hf.f7⟩\nexact ⟨he, ⟨hx, hf.f4, 1985, hf.f9, hf.f7⟩, .executionLoss he⟩\n",
+   "model": "executionFailed := true\ndebtorClosed := true\ndebtorNoAssets := true\nbillLimitationExpired := true\noldLaw := true\nwriteOff := true\nclaimYear := some 1985\nexecutionFailedYear := some 1985\nbillExpiredYear := some 1985",
    "same_case_doctrine": [
-    "any_ground"
-   ]
+    "any_ground",
+    "expiry_year"
+   ],
+   "note": "외상매출금(강제집행 불능)과 약속어음(시효 완성)을 함께 증명한다. 두 채권이 한 세계에 있으므로 writeOff·claimYear는 둘에 공통이다. 귀속 연도는 사실에서 끌어낸다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

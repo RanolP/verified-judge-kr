@@ -27,20 +27,15 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고 명의의 공유지분 4/11에 관하여" -/
   f1 : .holder ∈ w.titled
-  /-- [s8] 원문: "소외 1, 소외 6에게 각각 일부씩 양도한 후" -/
-  f2 : .behind ∈ w.disposed
+  /-- [s8] 원문: "위 교환계약에 따라 그들 앞으로 이전등기하기로 된 계쟁토지에 대한 원고 명의의 공유지분 4/11에 관하여 그들 앞으로의 이전등기를 거침이 없이 소외 1, 소외 6에게 각각 일부씩 양도한 후" -/
+  f3 : .behind ∈ w.soldOwn
   /-- [s8] 원문: "1976.9월" -/
   f4 : w.date = some 19760901
   /-- [s8] 원문: "원고에 대한 피고의 양도소득세 등 부과처분" -/
   f5 : w.taxed = some .holder
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "그 양도소득을 얻은 사람은 실질적 소유자인" -/
-  a1 : .behind ∈ w.received
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
+  exact ⟨hf.f1, .ownSale hf.f3, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,13 +43,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSe
 def model : World :=
   { World.base with
     titled := [.holder],
-    disposed := [.behind],
-    received := [.behind],
     date := some 19760901,
-    taxed := some .holder }
+    taxed := some .holder,
+    soldOwn := [.behind] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

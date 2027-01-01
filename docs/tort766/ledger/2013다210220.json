@@ -124,7 +124,7 @@
     "late_not_abuse"
    ],
    "status": "proved",
-   "note": "판결문에 희생일(불법행위를 한 날)이 없어 시효기간이 지났다는 것은 말하지 않는다. 법원이 판단한 것은 권리남용 재항변의 배척이다.",
+   "note": "판결문에 희생일(불법행위를 한 날)이 없어 시효기간이 지났다는 것은 말하지 않는다. 법원이 판단한 것은 권리남용 재항변의 배척이다. 법원은 진실규명결정이 2009. 1. 21.경 통지되었으니 그날부터 세어야 한다는 점도 판단해 물리쳤다(s10. 그날부터 세면 3년 안의 제소다). 목표의 조건 NoOtherBar는 결정일보다 늦은 신뢰·장애를 없다고 두어 이 판단을 빼놓으므로 약한 목표로 남긴다(2027-01 검토).",
    "proof": "exact not_barred_of_late hf.f1 hf.f2 (by decide)",
    "model": "truthFindingDate := some 20090105\nclaimDate := some 20120116",
    "same_case_doctrine": [
@@ -132,8 +132,7 @@
    ],
    "consistent_proof": "exact ⟨rfl, rfl⟩",
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "결론(s10)은 항변이 권리남용에 해당된다고 볼 수 없다는 것뿐이고, 진실규명결정에 따른 신뢰(s8~s12) 말고 다른 권리남용 사유는 주장도 판단도 없다"
+    "reviewed": "2027-01"
    }
   }
  ]

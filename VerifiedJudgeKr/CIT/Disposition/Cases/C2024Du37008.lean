@@ -35,8 +35,8 @@ structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "이 사건 지분의 가액이 이 사건 각 토지의 시가와 크게 다르지 않아" -/
   a1 : ¬ w.exchangeGain
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InKindRetention w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Upheld w := by
+  exact fun h => h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩))))
 
 #assert_no_extra_axioms holding
 

@@ -343,8 +343,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환. 다툰 점이 곧 보증인의 회생절차가 먼저 개시된 때에도 신용보증기금법 제30조의3에 따라 감면이 연대보증채무에 미치는지(w.fundReduction)이다. 이 평가를 사실에서 끌어내는 규칙이 없고, 채무자회생법 제126조·제127조(현존액주의)와의 관계도 규칙에 없다.",
    "partial": {
-    "goal": "w.fundReduction → CutReaches w",
-    "proof": "intro h\nrefine ⟨by rw [hf.f1]; decide, fun p => ?_⟩\nrcases p with p | p\n· rw [hf.f1] at p\n  cases p\n· exact p.2 ⟨hf.f2, by rw [hf.f5]; decide, h⟩"
+    "goal": "w.fundReduction → w.fullPromise ≠ some true → CutReaches w",
+    "proof": "intro h hp\nrefine ⟨by rw [hf.f1]; decide, fun p => ?_, Or.inr hp⟩\nrcases p with p | p\n· rw [hf.f1] at p\n  cases p\n· exact p.2 ⟨hf.f2, by rw [hf.f5]; decide, h⟩"
    },
    "model": "cut := .plan\nnationalFund := true\nprincipal := 173446031\nburden := 1199498155\nplanOn := 20210708",
    "note": "원고가 신용보증기금이라는 이름은 당사자 표시(s1)에 있고, 본문에서는 법원이 원고를 그 특칙의 채권자로 말한 구절을 출처로 했다. f3은 회생계획에 따라 현금으로 변제할 부분이고 나머지는 출자전환·면제되었다.",

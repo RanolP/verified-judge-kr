@@ -299,7 +299,10 @@
    "model": "basis := .pit5d\ntransferDate := some 19801217\nspells := [{ tiller := .unknown, start := 19671227, stop := 19801217 }]",
    "same_case_doctrine": [
     "burden"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

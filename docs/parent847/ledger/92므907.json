@@ -222,7 +222,7 @@
    "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
    "partial": {
     "goal": "GroundMet w ∧ NoPeriod w",
-    "proof": "exact ⟨Or.inl ⟨hf.f2, hf.f3⟩, Or.inr ⟨hf.f1, hf.f2⟩⟩"
+    "proof": "exact ⟨Or.inl ⟨hf.f2, Or.inl hf.f3⟩, Or.inr ⟨hf.f1, hf.f2⟩⟩"
    },
    "note": "결론은 청구 기각 사유(권리남용)라 가장 가까운 barred로 적었다. 원심의 소 각하는 불이익변경금지로 유지되었다(s28). 전혼(1955. 5. 18. 혼인신고, s10)이 이어진 사실은 E가 1987. 3. 29. 사망할 때까지 법률상 이혼이 아니라 사실상 이혼상태였다는 s15에서 옮겼다. 다투는 혼인의 신고는 1978. 9. 28.이다(s13). s23은 s22의 조문 표시가 잘린 조각이고, s24는 중혼의 취소권 소멸에 관한 판단이 중심이라 판단으로 분류했다.",
    "same_case_doctrine": [

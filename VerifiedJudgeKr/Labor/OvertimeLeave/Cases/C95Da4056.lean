@@ -28,8 +28,14 @@ structure Findings (w : World) : Prop where
   /-- [s24] 원문: "피고가 청원경찰에 대하여 근로기준법상의 근로시간 등의 적용배제에 관한 노동부장관의 인가를 받았음에 대한 아무런 주장·입증이 없으므로" -/
   f1 : w.approval ≠ some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ WatchExempt w := by
-  exact fun h => hf.f1 h.2
+theorem holding (w : World) (hf : Findings w) : ¬ (w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ SupervisorExempt w ∨ w.confidentialWork) → ¬ Exempt63 w := by
+  intro ho he
+  rcases he with h | h | h | h | h
+  · exact ho (Or.inl h)
+  · exact ho (Or.inr (Or.inl h))
+  · exact hf.f1 h.2
+  · exact ho (Or.inr (Or.inr (Or.inl h)))
+  · exact ho (Or.inr (Or.inr (Or.inr h)))
 
 #assert_no_extra_axioms holding
 

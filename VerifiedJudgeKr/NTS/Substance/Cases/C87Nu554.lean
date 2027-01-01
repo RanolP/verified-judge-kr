@@ -25,22 +25,17 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "원고와 소외 최관용 공동명의로" -/
+  /-- [s11] 원문: "편의상 원고와 위 최관용이 이 사건 대지 전체에 관하여 공동명의로 공유지분의 표시없이 등기를 경료하였고" -/
   f1 : .holder ∈ w.titled
-  /-- [s11] 원문: "1985.1.17 소외 김종남에게" -/
-  f2 : .behind ∈ w.disposed
+  /-- [s11] 원문: "위 최관용도 자신이 매수한 이 사건 대지부분 위에 주택을 신축하여 1985.1.17 소외 김종남에게 그 주책과 대지부분을 양도한" -/
+  f2 : .behind ∈ w.soldOwn
   /-- [s11] 원문: "1985.1.17" -/
   f4 : w.date = some 19850117
   /-- [s12] 원문: "원고에 대하여 양도소득세 등을 부과한 피고의 이 사건 과세처분" -/
   f5 : w.taxed = some .holder
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "이를 소외 김종남에게 양도하여 양도소득을 얻은 사람은" -/
-  a1 : .behind ∈ w.received
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
+  exact ⟨hf.f1, .ownSale hf.f2, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,13 +43,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TitledNonSe
 def model : World :=
   { World.base with
     titled := [.holder],
-    disposed := [.behind],
-    received := [.behind],
     date := some 19850117,
-    taxed := some .holder }
+    taxed := some .holder,
+    soldOwn := [.behind] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -285,7 +285,10 @@
     "era_limit"
    ],
    "goal": "¬ HoldsShares w",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nexact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f2 (by decide) h.2"
+   "proof": "exact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f2 (by decide) h.2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "87다카2316-2",
@@ -364,7 +367,10 @@
     "meeting_nonexistent"
    ],
    "goal": "FreeOfNullitySuit w",
-   "proof": "refine ⟨hf.f2, hf.f1, ⟨hf.f6, ?_⟩, hf.f7, hf.f8⟩\nexact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f3 (by decide) h.2"
+   "proof": "refine ⟨hf.f2, hf.f1, ⟨hf.f6, ?_⟩, hf.f7, hf.f8⟩\nexact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f3 (by decide) h.2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

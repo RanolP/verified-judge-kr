@@ -43,9 +43,11 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "영국의 유한 파트너십(limited partnership)인 원고들" -/
   a4 : w.ownerState = some .uk
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  simp [ha.a4]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w ∧ ProperTaxpayer w := by
+  refine ⟨not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_), ?_⟩
+  · simp [ha.a4]
+  · simp only [ProperTaxpayer, hf.f3]
+    exact ⟨ha.a1, ha.a2, ha.a3⟩
 
 #assert_no_extra_axioms holding
 

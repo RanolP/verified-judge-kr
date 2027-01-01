@@ -507,31 +507,43 @@
      "src": "s40",
      "quote": "피고 기아자동차가 이 사건 부지의 오염 및 폐기물 등 매립현황 전부에 관하여 알고 있었다는 점을 인정하기 부족하고 달리 이를 인정할 증거가 없으므로",
      "prop": "w.sellerKnew ≠ some true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s39",
-     "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
-     "prop": "w.sellerMerchant"
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s39",
      "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
-     "prop": "w.buyerMerchant"
+     "prop": "w.sellerCompany = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s39",
+     "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
+     "prop": "w.buyerCompany = some true"
     }
    ],
-   "goal": "Cut w",
+   "assessments": [],
+   "goal": "Cut w ∧ w.sellerKnew ≠ some true",
    "doctrines_used": [
     "six_months_absolute"
    ],
    "status": "proved",
-   "proof": "exact ⟨⟨ha.a1, ha.a2, Or.inl hf.f1, 19931221, Or.inl hf.f2, by decide⟩, Or.inr (Or.inl hf.f3)⟩",
-   "model": "basis := some .saleDefect\ncontracted := ⟨some 19931221, none⟩\nnoticedIn6 := some false\nsellerMerchant := True\nbuyerMerchant := True",
-   "note": "제1심은 서울중앙지방법원 2006가합7988(2008. 9. 3.)이다. 항소심은 상법 제69조에 관한 제1심의 판단을 유지하고, 매도인의 악의 주장을 증명 부족으로 배척했다(f4는 악의가 인정되지 않았다는 뜻일 뿐 악의가 없었다는 인정이 아니다). 다른 약정(absoluteWarranty)에 관한 말이 없어 ¬ Exempt69까지는 쓰지 않고 약한 목표를 썼다. 원고의 매수일은 제1심 이유를 인용한 부분(s22)에 있어 이 판결문에는 날이 없다. 원고는 피고 기아자동차가 매수한 뒤에 그로부터 매수했으므로(s30) 피고의 매수일 1993. 12. 21.을 notBefore로 적었다(제1심이 인정한 날은 2002. 2. 15.). 항소심이 바꾼 것은 피고 세아베스틸의 불법행위책임 인정, 손해액과 70% 책임 제한, 채무불이행책임의 시효를 10년에서 5년으로 본 점이다. 채무불이행책임은 유지했으나 제69조·제582조가 그 책임에 미치는지는 말하지 않아 쟁점으로 더하지 않았다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨⟨⟨Or.inr hf.f5, Or.inr hf.f6, Or.inl hf.f1, 19931221, Or.inl hf.f2, by decide⟩, Or.inr (Or.inl hf.f3)⟩, hf.f4⟩",
+   "model": "basis := some .saleDefect\ncontracted := ⟨some 19931221, none⟩\nnoticedIn6 := some false\nsellerCompany := some true\nbuyerCompany := some true",
+   "note": "제1심은 서울중앙지방법원 2006가합7988(2008. 9. 3.)이다. 항소심은 상법 제69조에 관한 제1심의 판단을 유지하고, 매도인의 악의 주장을 증명 부족으로 배척했다(f4는 악의가 인정되지 않았다는 뜻일 뿐 악의가 없었다는 인정이 아니다). 목표에 악의가 인정되지 않는다는 것까지 넣었다. 상인이라는 점은 두 회사라는 인정사실에서 상법 제5조 제2항으로 끌어냈다. 원고의 매수일은 제1심 이유를 인용한 부분(s22)에 있어 이 판결문에는 날이 없다. 원고는 피고 기아자동차가 매수한 뒤에 그로부터 매수했으므로(s30) 피고의 매수일 1993. 12. 21.을 notBefore로 적었다(제1심이 인정한 날은 2002. 2. 15.). 항소심이 바꾼 것은 피고 세아베스틸의 불법행위책임 인정, 손해액과 70% 책임 제한, 채무불이행책임의 시효를 10년에서 5년으로 본 점이다. 채무불이행책임은 유지했으나 제69조·제582조가 그 책임에 미치는지는 말하지 않아 쟁점으로 더하지 않았다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 제69조 항변을 받아들이고(s39) 악의라는 재항변을 배척한 것이다(s40). 달리 정한 약정은 주장도 판단도 없다. 제582조의 도과(s41)는 2008나92864-2가 따로 다룬다",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제5조 제2항",
+      "quote": "회사는 상행위를 하지 아니하더라도 전항과 같다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6086"
+     }
+    ]
+   }
   },
   {
    "id": "2008나92864-2",

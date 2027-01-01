@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s156] 원문: "이 사건 상여금은 재직조건에도 불구하고 소정근로의 대가로서 정기적, 일률적으로 지급하는 통상임금에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: extra_qualification, no_fixity_2024, over_sched_days, pure_performance, regular_bonus, statutory_allowance
+이 판결이 스스로 세운 법리로 증명함: no_fixity_2024, regular_bonus
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/

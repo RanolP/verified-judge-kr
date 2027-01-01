@@ -4,6 +4,7 @@ import VerifiedJudgeKr.LocalTax.PropertyTaxpayer.Rules
 # 대법원 2014-11-27 선고 2012두26852 (종합부동산세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2014-11-27_2012두26852.md` (sha256 `1853b5f19040e4ff…`).
+원심: 서울고등법원 2012-11-02 선고 2012누4670, precedent-kr `세무/하급심/서울고등법원_2012-11-02_2012누4670.md` (sha256 `031fb9d4b7396fc2…`).
 문장 대장: `docs/prop107/ledger/2012두26852.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -33,11 +34,12 @@ structure Findings (w : World) : Prop where
   f2 : w.holding = some .trustee
   /-- [s11] 원문: "신탁법에 의한 신탁등기가 마쳐지지는 않았던" -/
   f3 : w.trustRegistered = some false
-  /-- [s11] 원문: "대표조합인 134제일지역주택조합 명의로 소유권이전등기를 하였으나" -/
+  /-- [원심 서울고등법원 2012-11-02 선고 2012누4670 · a15] 원문: "원고의 전신인 134제일지역주택조합 명의로 소유권이전등기를 경료하였고, 그 후 원고 명의로 소유권변경등기를 경료"
+  상급심이 수긍함: [s16] "신탁법에 따른 신탁등기가 마쳐지지 아니한 이 사건 토지와 주택에 관한 종합부동산세의 납세의무자는 수탁자인 원고로 보아야 함에도" -/
   f4 : w.titleRegistered = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩
+  exact Or.inl ⟨Or.inl (Nat.le_trans (by decide) hf.f1.1), ActualOwner.trustee hf.f2 (Or.inl hf.f3) hf.f4⟩
 
 #assert_no_extra_axioms holding
 

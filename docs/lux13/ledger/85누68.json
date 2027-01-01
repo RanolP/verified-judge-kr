@@ -487,18 +487,6 @@
     },
     {
      "name": "f2",
-     "src": "s14",
-     "quote": "소외 윤영렬이 종전에 매도인으로부터 위 토지를 임차하여 설치한 골프연습장시설",
-     "prop": "w.venue = .golfRange"
-    },
-    {
-     "name": "f3",
-     "src": "s14",
-     "quote": "위 토지를 불법점유하면서 골프연습장을 계속 경영하고 있다는 것이니",
-     "prop": "w.operating = true"
-    },
-    {
-     "name": "f4",
      "src": "a14",
      "quote": "소정의 고급오락장용토지 즉 골프연습장용 건축물에 부속된 토지에 해당한다하여",
      "prop": "w.ground = .entertainment",
@@ -506,23 +494,51 @@
       "how": "undisturbed",
       "note": "처분의 근거로 당사자 사이에 다툼 없는 사실(a16)"
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
+     "src": "a16",
+     "quote": "그 추가취득세로서",
+     "prop": "w.tax = .acquisition",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 세목으로 당사자 사이에 다툼 없는 사실(a16)"
+     }
+    },
+    {
+     "name": "f4",
      "src": "s14",
-     "quote": "원고들은 골프연습장 부속토지를 매수한 것이 아니라 나대지를 매수한 것이라 할 것이고",
-     "prop": "¬ w.attachedLand"
+     "quote": "골프연습장시설은 매매목적 물에서 제외하여",
+     "prop": "w.buildingExcluded = true"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "매도인이 약 한달 후에 이를 철거하여 주기로 약정하였으나",
+     "prop": "w.demolitionAgreed = true"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "위 소외인이 위 시설의 철거를 거부하고 위 토지를 불법점유하면서 골프연습장을 계속 경영하고 있다는 것이니",
+     "prop": "w.occupantRefuses = true"
     }
    ],
-   "doctrines_used": [],
+   "assessments": [],
+   "doctrines_used": [
+    "bare_land"
+   ],
    "status": "proved",
-   "model": "object := .land\nvenue := .golfRange\noperating := true\nground := .entertainment",
-   "note": "취득일이 판결문에 없다. 시행규칙은 '내무부령 제393호'로만 특정되어 있어(개정되기 전의 것 표기가 아님) ruleBefore로 옮기지 못했다. s19의 원심 판단(간이시설이라 고급오락장이 아니다)은 대법원이 법리오해로 지적했으므로 쓰지 않았다.",
-   "same_case_doctrine": [],
-   "goal": "¬ Heavy w",
-   "proof": "unfold Heavy\nrw [hf.f4]\nrintro ⟨_, _, h, _⟩\nrcases h with h | h\n· exact h hf.f1\n· exact ha.a1 h"
+   "model": "object := .land\nground := .entertainment\ntax := .acquisition\nbuildingExcluded := true\ndemolitionAgreed := true\noccupantRefuses := true",
+   "note": "나대지를 샀다는 판단(결론과 같은 말)을 전제로 받던 것을 없애고, 시설을 목적물에서 빼고 철거를 약정했다는 사실에서 끌어냈다. 그 규칙을 말한 것은 이 판결뿐이다. s19의 원심 판단(간이시설이라 고급오락장이 아니다)은 대법원이 법리오해로 지적했으므로 쓰지 않았다.",
+   "same_case_doctrine": [
+    "bare_land"
+   ],
+   "goal": "Excepted w",
+   "proof": "exact .bareLand hf.f2 hf.f3 hf.f1 hf.f4 hf.f5 hf.f6",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

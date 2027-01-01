@@ -229,7 +229,7 @@
     {
      "name": "f2",
      "src": "s16",
-     "quote": "신탁등기 말소 및 신탁재산 귀속을 원인으로 한 위 원고들 명의의 각 소유권이전등기",
+     "quote": "2021. 5. 31. 신탁등기 말소 및 신탁재산 귀속을 원인으로 한 위 원고들 명의의 각 소유권이전등기가 이루어졌다",
      "prop": "w.holding = some .reRegisteredAfterTrust"
     }
    ],
@@ -239,7 +239,19 @@
    "goal": "Liable w",
    "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.reRegistered hf.f2⟩",
    "model": "taxDate := 20210601\nholding := some .reRegisteredAfterTrust",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제107조 제1항",
+      "quote": "재산세 과세기준일 현재 재산을 사실상 소유하고 있는 자는 재산세를 납부할 의무가 있다",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "17769"
+     }
+    ]
+   }
   }
  ]
 }

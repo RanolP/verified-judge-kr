@@ -104,12 +104,28 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "merger_new_owner"
+   ],
    "status": "proved",
    "goal": "¬ SepForest w",
    "proof": "intro ⟨_, _, h⟩\nrcases h with ⟨d, hd, hle⟩ | ⟨hm, _⟩ | ⟨_, h2⟩\n· rw [hf.f3] at hd; injection hd with hd; subst hd; exact absurd hle (by decide)\n· rw [hf.f2] at hm; simp at hm\n· exact absurd (Nat.le_trans h2 hf.f4.2) (by decide)",
    "model": "forest := some .waterSource\nacqMode := some .merger\nacqDate := some 19960127\ntaxDate := 19981231",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "merger_new_owner"
+   ],
+   "strength": {
+    "goal_matches": "s8이 판단한 것은 이 임야가 제194조의15 제5항의 소유 시기 요건을 갖추지 못해 제2항 제6호의 분리과세 임야가 아니라는 것뿐이다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제194조의15 제5항",
+      "quote": "제2항 제6호의 규정에 의한 임야는 1990. 5. 31. 이전부터 소유(1990. 6. 1. 이후에 당해 임야를 상속받아 소유하는 경우를 포함한다)하는 것에 한한다",
+      "via": "2000두5746 s7"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

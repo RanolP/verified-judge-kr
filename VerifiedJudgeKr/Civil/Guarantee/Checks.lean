@@ -75,7 +75,7 @@ example : CapVoid { World.base with openEnded := True } := by
 example : ¬ CapVoid World.base := by simp [CapVoid, World.base]
 -- 근보증이면 원본 금액만 적힌 것으로 제4조를 채우지 못한다.
 example : ¬ Article4Met { World.base with openEnded := True, principalStated := true, fixedDebt := False } := by
-  simp [Article4Met, CapSpecified, World.base]
+  simp [Article4Met, FixedDebt, CapSpecified, World.base]
 
 /-! ## 보증기간 3년 -/
 
@@ -150,6 +150,14 @@ example : Reduced { fund with principal := 100, uncutPrincipal := 300, burden :=
 example : ¬ Reduced { fund with principal := 100, uncutPrincipal := 100, burden := 100 } := by
   simp [Reduced, PlanException, fund, World.base, fundFrom]
 example : ¬ CutReaches { fund with cut := .reorgPlan } := not_cutReaches_of_reorg _ rfl
+-- 보증인이 원래의 채무 전액을 책임지기로 했으면 합의의 감면은 미치지 않지만, 변제로 줄어든 것은 미친다.
+example : ¬ CutReaches { World.base with cut := .agreement, fullPromise := some true } ∧
+    CutReaches { World.base with cut := .satisfied, fullPromise := some true } := by simp [CutReaches, PlanException, World.base]
+-- 보증인에 대한 판결이 선고되기 전에 생긴 감면은 확정판결 뒤에 주장하지 못한다.
+example : ¬ CutAfterJudgment { World.base with guarantorJudgedOn := some 20021002, cutOn := some 20021001 } := by
+  simp [CutAfterJudgment]
+-- 액만 알고 변제기를 모르면 확정채무인지 정해지지 않는다.
+example : ¬ FixedDebt { World.base with debtAmount := some 100 } := by simp [FixedDebt, World.base]
 
 /-! ## 2027-01에 더한 규칙 -/
 
@@ -176,7 +184,7 @@ example : RulingBinds { World.base with ruling := some .withGuarantor } := rfl
 example : ExtensionDischarges { World.base with maturityExtended := true, extensionNeedsConsent := true, fixedDebt := True } := by
   simp [ExtensionDischarges]
 example : ¬ ∀ w : World, w.extensionNeedsConsent = false → ¬ ExtensionDischarges w := fun h =>
-  h { World.base with maturityExtended := true, extensionRelieves := True } rfl ⟨rfl, Or.inr ⟨id, trivial⟩⟩
+  h { World.base with maturityExtended := true, extensionRelieves := True } rfl ⟨rfl, Or.inr ⟨by simp [FixedDebt, World.base], trivial⟩⟩
 -- 연장된 이행기: 보증기간 말일까지면 기간 안이다. 그런 약정이 없으면 이 법리가 아니다.
 example : ¬ ExtendedDueOutside { World.base with mutualGuarantee := true, periodAgreed := true, accidentInPeriod := true, periodEnd := 19980118, dueExtendedTo := some 19980118 } := by simp [ExtendedDueOutside]
 example : ¬ ExtendedDueOutside { World.base with mutualGuarantee := true, periodAgreed := true, periodEnd := 19980118, dueExtendedTo := some 19980520 } := by simp [ExtendedDueOutside, World.base]

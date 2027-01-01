@@ -87,7 +87,7 @@ theorem holding (w : World) (hf : Findings w) : GroundsFail w := by
   intro g hg
   simp [ht] at hg
   subst hg
-  refine ⟨Or.inl hf.f1, ?_⟩
+  refine ⟨hf.f1, ?_⟩
   cases t <;> simp [TieQualifies, Art19, Art2_2, hf.f3, StakeOk]
 
 #assert_no_extra_axioms holding

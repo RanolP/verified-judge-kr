@@ -141,7 +141,10 @@
    "same_case_doctrine": [],
    "doctrines_used": [
     "absent_cost"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

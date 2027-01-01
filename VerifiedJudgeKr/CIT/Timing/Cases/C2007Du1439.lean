@@ -21,27 +21,28 @@ namespace I2
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s18] 원문: "원심의 위와 같은 판단은 정당하고"
-
-이 판결이 스스로 세운 법리로 증명함: notSupplied
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "의류매입을 위하여 선급금을 지급하였다고 하더라도" -/
+  f1 : w.saleCost = some .goodsAdvance
   /-- [s18] 원문: "선급금 244,000,000원에 상당하는 의류를 공급받지 못한 이상" -/
-  f1 : w.notSupplied = true
+  f2 : w.notSupplied = true
 
 theorem holding (w : World) (hf : Findings w) : Outside w := by
-  exact Or.inr (.notSupplied hf.f1)
+  exact Or.inr (.notSupplied hf.f1 hf.f2)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    saleCost := some .goodsAdvance
     notSupplied := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

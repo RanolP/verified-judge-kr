@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
   /-- [s11] 원문: "소외 배진산업주식회사는 원래 소외 박창소와 김정태가 공동출자하여 설립한 회사로서" -/
   f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true
-  /-- [s11] 원문: "원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것" -/
+  /-- [s11] 원문: "소외 박창소와 김정태가 공동출자하여 설립한 회사로서 그 설립당시 상법상의 요건을 갖추기 위하여 동 소외인들 외에 원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것" -/
   f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false
   /-- [s11] 원문: "원고 이선화는 위 회사의 2차 증자시인 1979.2.5에 소외 박 원의 주식을 인수하여 새로 주주가 된 양 주주명부에 등재되어 있으나" -/
   f5 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e

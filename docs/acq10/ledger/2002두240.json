@@ -104,22 +104,33 @@
      "name": "f3",
      "src": "s8",
      "quote": "원고가 지방세감면신청서에 기재한 이 사건 부동산의 가액(장부가액)을 과세표준으로 삼아 이 사건 취득세 및 등록세 등을 부과한 사실",
-     "prop": "w.basis = some .actual",
-     "note": "처분이 과세표준으로 삼은 것은 원고의 장부가액이다. Basis.actual의 설명('장부상 취득가격 등')에 따라 actual로 옮겼다. 대법원도 s7에서 '법인장부에 기재된 과세물건의 가격을 사실상의 취득가액이라 하여 과세표준으로 삼을 수는 없다'는 법리를 들어 이 처분을 판단했다. 검토할 곳: 원심은 이 가액을 '신고가액이 될 수 없다'는 각도에서 보았다."
+     "prop": "w.basis = some .actual ∨ w.basis = some .reported",
+     "note": "처분이 과세표준으로 삼은 것은 감면신청서에 적힌 장부가액이다. 그것이 취득자가 신고한 가액인지, 장부상의 취득가격인지는 이 구절만으로 정해지지 않고 원심과 이 법원이 판단했다(a1)."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "원고가 지방세감면신청서에 기재한 가액은 취득세 및 등록세의 과세표준이 되는 신고가액이 될 수 없으므로",
+     "prop": "w.basis ≠ some .reported",
+     "disputed": true
+    }
+   ],
    "goal": "ActualBaseBarred w",
    "doctrines_used": [
     "gratuitous_standard"
    ],
    "status": "proved",
-   "note": "원심의 인정·판단(s8)을 대법원이 s9에서 수긍했다. 처분 중 시가표준액에 의한 세액을 넘는 부분이 위법하다는 결론이다. 증여(무상취득)라는 사실에서 제5항 괄호의 제외(Para5Excluded)를 끌어냈다. 판단 전제는 없다. 감면신청서 기재 가액이 신고가액이 될 수 없다는 원심 판단은 어휘가 없어 옮기지 않았다.",
-   "proof": "exact actualBaseBarred_of_excluded w (by simp [OldRegime, lawOff, hf.f1]) hf.f3 (Or.inl ⟨by simp [lawOn, hf.f1], Or.inl hf.f2.1⟩)",
+   "note": "원심의 인정·판단(s8)을 대법원이 s9에서 수긍했다. 처분 중 시가표준액에 의한 세액을 넘는 부분이 위법하다는 결론이다. 증여(무상취득)라는 사실에서 제5항 괄호의 제외(Para5Excluded)를 끌어냈다. 판단 전제는 없다. 감면신청서 기재 가액이 신고가액이 될 수 없다는 원심 판단은 어휘가 없어 옮기지 않았다. (2027-01 강도 점검) f3이 처분의 기준을 곧바로 actual로 적어 \"신고가액이 아니다\"라는 다툰 판단을 숨기고 있었다. 사실은 둘 가운데 하나라는 데까지만 옮기고, 신고가액이 될 수 없다는 판단은 a1로 드러냈다.",
+   "proof": "have hb : w.basis = some .actual := hf.f3.resolve_right ha.a1\nexact actualBaseBarred_of_excluded w (by simp [OldRegime, lawOff, hf.f1]) hb (Or.inl ⟨by simp [lawOn, hf.f1], Or.inl hf.f2.1⟩)",
    "model": "lawBefore := some 6260\ncause := some .gift\nacqDate := 19980629\nbasis := some .actual",
    "same_case_doctrine": [
     "gratuitous_standard"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

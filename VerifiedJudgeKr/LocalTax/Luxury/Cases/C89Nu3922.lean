@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s18] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고"
 
-이 판결이 스스로 세운 법리로 증명함: venue_substance
+이 판결이 스스로 세운 법리로 증명함: closed_kept
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "같은법시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제142조 제1항 제2호 (4)목" -/
   f1 : w.decreeBefore = some 12783
@@ -41,14 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.ground = .entertainment
   /-- [s14] 원문: "위 각 무도유흥음식점 영업장소인 건축물과 그 건물에 부속된 토지에 대하여는" -/
   f7 : w.object = .building
+  /-- [s9] 원문: "무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채" -/
+  f8 : w.facilitiesKept = true
+  /-- [s9] 원문: "기존의 영업허가를 유지하여 재개발이 완료된 후 신축되는 건물에 영업허가를 활용할 목적으로, 무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채 약 6개월마다 휴업신고를 계속하여 온 사실" -/
+  f9 : w.closureReported = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서" -/
-  a1 : w.inSubstance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
-  refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inl ?_) (Or.inr (Or.inl ?_))
+theorem holding (w : World) (hf : Findings w) : Heavy w := by
+  refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr (Or.inl ⟨hf.f8, hf.f9⟩)) (Or.inl ?_) (Or.inr (Or.inl ?_))
   · simp [DecreeV, inForce, hf.f1]
   · simp [RuleV, inForce, hf.f2]
   · simp [hf.f7]
@@ -64,10 +63,11 @@ def model : World :=
     lawBefore := some 3878
     venue := .danceBar
     tax := .property
-    inSubstance := True }
+    facilitiesKept := true
+    closureReported := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -81,10 +81,10 @@ namespace I2
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s23] 원문: "원심의 이와 같은 판단은 정당한 것으로 수긍이 되고, 원심판결에 세액을 잘못 산출한 위법이 있다고 볼 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: venue_substance
+이 판결이 스스로 세운 법리로 증명함: closed_kept
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (14개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "같은법시행령(1989.8.24. 대통령령 제12783호로 개정되기 전의 것) 제142조 제1항 제2호 (4)목" -/
   f1 : w.decreeBefore = some 12783
@@ -100,16 +100,24 @@ structure Findings (w : World) : Prop where
   f6 : w.ground = .entertainment
   /-- [s23] 원문: "그 건축물에 부속된 토지 862.8 평방미터중" -/
   f7 : w.object = .land
+  /-- [s9] 원문: "무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채" -/
+  f8 : w.facilitiesKept = true
+  /-- [s9] 원문: "기존의 영업허가를 유지하여 재개발이 완료된 후 신축되는 건물에 영업허가를 활용할 목적으로, 무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채 약 6개월마다 휴업신고를 계속하여 온 사실" -/
+  f9 : w.closureReported = true
+  /-- [s9] 원문: "서울 종로구 서린동 115의 1 및 112 양 지상건물" -/
+  f10 : w.siteOfBuilding = true
+  /-- [s23] 원문: "그 건축물에 부속된 토지 862.8 평방미터" -/
+  f11 : w.siteArea = some (.m2 8628000)
+  /-- [s23] 원문: "그 건축물의 연면적을 4361.39평방미터로" -/
+  f12 : w.buildingTotal = some (.m2 43613900)
+  /-- [s23] 원문: "고급오락장용 건축물의 면적을 1327.79평방미터로" -/
+  f13 : w.venueBuilding = some (.m2 13277900)
+  /-- [s23] 원문: "비율에 해당하는 토지를 262.67평방미터" -/
+  f14 : w.taxedSite = some (.m2 2626700)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서" -/
-  a1 : w.inSubstance
-  /-- [s23] 원문: "이것만을 고급오락장용 건축물에 부속된 토지로 보아 재산세의 세액을 산출하였는 바, 관계증거와 기록에 의하면 원심의 이와 같은 판단은 정당한 것으로 수긍이 되고" -/
-  a2 : w.attachedLand
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
-  refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inr ha.a2) (Or.inr (Or.inr (Or.inl ?_)))
+theorem holding (w : World) (hf : Findings w) : (Heavy w ∧ SiteShare w) := by
+  refine ⟨?_, _, _, _, _, hf.f11, hf.f12, hf.f13, hf.f14, by decide, by decide⟩
+  refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr (Or.inl ⟨hf.f8, hf.f9⟩)) (Or.inr (Or.inl hf.f10)) (Or.inr (Or.inr (Or.inl ?_)))
   · simp [DecreeV, inForce, hf.f1]
   · simp [RuleV, inForce, hf.f2]
   · simp [LawV, inForce, hf.f3]
@@ -125,11 +133,16 @@ def model : World :=
     venue := .danceBar
     tax := .property
     object := .land
-    inSubstance := True
-    attachedLand := True }
+    facilitiesKept := true
+    closureReported := true
+    siteOfBuilding := true
+    siteArea := some (.m2 8628000)
+    buildingTotal := some (.m2 43613900)
+    venueBuilding := some (.m2 13277900)
+    taxedSite := some (.m2 2626700) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

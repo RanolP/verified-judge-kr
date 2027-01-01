@@ -42,7 +42,7 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "중도금은 1994. 10. 25.부터 1996. 10. 25.까지 5회에 걸쳐 6개월마다 2,230,200,000원씩, 잔금 2,230,200,000원은 1997. 4. 25. 각 지급받고" -/
   f8 : w.nInst = some 6
   /-- [s11] 원문: "잔금 2,230,200,000원은 1997. 4. 25. 각 지급받고" -/
-  f9 : w.lastDue = some 19970425
+  f9 : w.lastDue = some (.on 19970425)
   /-- [s11] 원문: "잔금 2,230,200,000원은 1997. 4. 25. 각 지급받고" -/
   f10 : w.balanceDue = some 19970425
   /-- [s11] 원문: "제5회 중도금 및 잔금은 1996. 9. 5. 지급받은 사실" -/
@@ -50,10 +50,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 매매계약의 제1회 중도금 지급일인 1994. 10. 25.을 이 사건 부동산의 양도시기로 보아 한 피고의 이 사건 부과처분" -/
   f12 : w.premise = some (.on 19941025)
 
-theorem holding (w : World) (hf : Findings w) : Lawful w := by
+theorem holding (w : World) (hf : Findings w) : NoRegBefore w 19941025 → Lawful w := by
+  intro hr
   have hi : Installment w 19941025 := by
     refine ⟨newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide), Or.inr (Or.inl ⟨⟨by simp [decreeAllows, hf.f2], Or.inl (by decide)⟩, Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f8], Or.inl ⟨hf.f5, by simp [InstSpan, hf.f7, hf.f9]⟩⟩)⟩
-  exact (Timing.instFirst 19941025 (Or.inl (by simp [decreeLacks, hf.f2])) hi hf.f7).lawful hf.f12 (by simp [Premise.Fits])
+  exact (Timing.instFirst 19941025 (Or.inl (by simp [decreeLacks, hf.f2])) hi hf.f7 (fun _ => hr)).lawful hf.f12 (by simp [Premise.Fits])
 
 #assert_no_extra_axioms holding
 
@@ -65,7 +66,7 @@ def model : World :=
     contract := some 19940425
     firstPart := some 19941025
     nInst := some 6
-    lastDue := some 19970425
+    lastDue := some (.on 19970425)
     balanceDue := some 19970425
     paid := some 19960905
     premise := some (.on 19941025) }

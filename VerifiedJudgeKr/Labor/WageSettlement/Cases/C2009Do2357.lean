@@ -24,14 +24,12 @@ namespace I1
 [s11] 원문: "원심의 이러한 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 근로기준법(2007. 7. 27. 법률 제8561호로 개정되기 전의 것) 제36조" -/
   f1 : w.charge = .lsa
   /-- [s10] 원문: "이 사건 근로계약은 2007. 8. 22. 근로계약기간 만료로 종료되었으므로" -/
   f2 : w.endKind = some .retire
-  /-- [s10] 원문: "이 사건 근로계약은 2007. 8. 22. 근로계약기간 만료로 종료되었으므로" -/
-  f3 : w.endDate = some 20070822
   /-- [원심 수원지방법원 2009-02-10 선고 2008노4285 · a38] 원문: "기간을 2006. 8. 23.부터 2007. 8. 22.까지로 명시하여 근로계약을 체결한 사실"
   상급심이 수긍함: [s11] "기록에 비추어 보면 원심의 이러한 판단은 정당하고" -/
   f4 : w.hired = true
@@ -57,12 +55,17 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f12 : w.repExcluded = none
 
-theorem holding (w : World) (hf : Findings w) : Offense w ∧ ¬ Extended w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 근로계약은 2007. 8. 22. 근로계약기간 만료로 종료되었으므로" -/
+  a1 : w.endDate = some 20070822
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w ∧ ¬ Extended w := by
   have ht : Terminated w := by simp [Terminated, hf.f2]
   have hw : Worker w := Or.inr hf.f4
   refine ⟨offense_intro w hw (Or.inr (Or.inl (Or.inl ⟨hf.f7, by simp [hf.f12], Or.inl hf.f8⟩))) ht
-    (Or.inl ⟨hf.f6, hw, ht, by simp [hf.f11], 20060823, 20070822, hf.f5, hf.f3, by decide, by decide⟩)
-    (nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f9)) ?_, not_extended_of_no_agreement w hf.f10⟩
+    (Or.inl ⟨hf.f6, hw, ht, by simp [hf.f11], 20060823, 20070822, hf.f5, ha.a1, by decide, by decide⟩)
+    (nonPayment_since1981 w ha.a1 (by decide) (Or.inl hf.f9)) ?_, not_extended_of_no_agreement w hf.f10⟩
   intro h
   rw [hf.f1] at h
   cases h
@@ -82,8 +85,8 @@ def model : World :=
     paidWithin14 := some false
     extAgreed := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

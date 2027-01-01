@@ -221,14 +221,16 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "rehab_suspend"
+    "rehab_suspend",
+    "rehab_refiled"
    ],
    "model": "execAct := some true\nordered := some 20240607\nkind := some .wage\nfinal := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true\ninEstate := some true\nplanOtherwise := some false",
-   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 채무자는 즉시항고(s18)에 이어 재항고했다(s21). 2022개회 사건이 아니라 2024개회113466 사건의 개시·인가를 옮겼다. 피압류채권이 개인회생재단에 속하고 인가결정이 달리 정하지 않았다는 사실(s21)은 World에 칸이 없다. 인가로 압류명령까지 효력을 잃었다는 부분(s22)은 목표에 들어 있지 않다. 불복사유가 개인회생절차 개시·인가라는 점은 s21의 \"채무자가 이 사건 재항고를 하면서 제출한 변제계획인가결정\"에서도 확인된다.",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 채무자는 즉시항고(s18)에 이어 재항고했다(s21). 2022개회 사건이 아니라 2024개회113466 사건의 개시·인가를 옮겼다. 피압류채권이 개인회생재단에 속하고 인가결정이 달리 정하지 않았다는 사실(s21)은 World에 칸이 없다. 인가로 압류명령까지 효력을 잃었다는 부분(s22)은 목표에 들어 있지 않다. 불복사유가 개인회생절차 개시·인가라는 점은 s21의 \"채무자가 이 사건 재항고를 하면서 제출한 변제계획인가결정\"에서도 확인된다. 2027-01 검토: 즉시항고(2024. 6. 13.)는 개시결정(2024. 7. 26.) 전에 중지명령을 들어 한 것이고 개시된 것은 앞의 절차가 폐지된 뒤 새로 신청한 절차다. 2007마1679는 개시를 이유로 항고한 경우여서, 이 경우도 같다는 것은 이 판결의 법리(s12)뿐이다.",
    "status": "proved",
    "goal": "MustCancel w",
    "proof": "exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f9, hf.f8, by simp [hf.f10]⟩",
    "same_case_doctrine": [
+    "rehab_refiled",
     "rehab_suspend"
    ],
    "strength": {

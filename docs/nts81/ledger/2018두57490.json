@@ -442,7 +442,19 @@
    "status": "proved",
    "proof": "refine ⟨Or.inl ⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩, fun g hg he => ?_⟩\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nobtain ⟨⟨n, e, hn, hl, hle⟩, _⟩ := he\nrw [hf.f4] at hn\nrw [hf.f5] at hl\ncases hn\ncases hl\nexact absurd hle (by decide)",
    "model": "dispDate := some 20110322\nreviewStage := some .claimPending\nwaitRaised := some [.limitation]\nnoticeDate := some 20101130\nlimitationEnd := some 20110331",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제81조의15 제2항 제3호",
+      "quote": "통지를 하는 날부터 국세부과 제척기간의 만료일까지의 기간이 3개월 이하인 경우",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "10405"
+     }
+    ]
+   }
   }
  ]
 }

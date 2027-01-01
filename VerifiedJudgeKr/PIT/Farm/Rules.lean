@@ -66,7 +66,9 @@ inductive Tiller
   | clanMember
   /-- 피상속인이 취득하여 경작했다(상속 전 기간). -/
   | decedent
-  /-- 그 밖의 사람이 경작했다(임차인, 관리 대가로 간작한 사람, 무단 경작자 등). -/
+  /-- 양도자가 토지를 관리하게 하고 그 대가로 그 사람이 농작물을 가꾸게 했다. -/
+  | caretaker
+  /-- 그 밖의 사람이 경작했다(임차인, 무단 경작자 등). -/
   | other
   /-- 농지로 경작되었으나 누가 경작했는지는 인정되지 않았다. -/
   | unknown
@@ -153,6 +155,8 @@ structure World where
   provisional : Option Date
   -- 환지처분 전의 환지 관련 처분을 법원이 인정한 대로 모두 적은 것(어느 것이 "지정일"인지는 `FirstDesignated`가 정한다).
   replotActs : List ReplotAct := []
+  -- 그 토지가 속한 개발사업지역이 (예정지구 등으로) 처음 지정·고시된 날.
+  projectDesignated : Option Date
   -- 그 양도에 대한 세액이 처음 결정(부과처분)된 날. 조감령 제14869호 부칙 제3조 단서에만 쓴다.
   firstAssessed : Option Date
   -- 대토((차)목)
@@ -166,6 +170,8 @@ structure World where
   newValue : Option Int
   -- 새로 취득한 토지가 실제로 경작에 사용되는 토지다.
   newTilled : Option Bool
+  -- 종전 농지를 되팔아 양도차익을 얻으려고 취득하여 짧은 기간 안에 팔았다(취득 목적과 보유 경위에 관한 인정).
+  boughtToResell : Option Bool
   -- 평가적 원시 술어
   -- [평가][법리] `Tiller.hired`로 적은 고용 경작이 양도자의 책임과 계산 아래 이루어졌다. 86누204, 90누1168, 90누6064, 94누996.
   ownAccount : Prop
@@ -177,6 +183,8 @@ structure World where
   halfOwnLabor : Prop
   -- [평가] 경작상의 필요에 의하여 대토했다(구 소득세법 시행령 제14조 제7항).
   farmingNeed : Prop
+  -- [평가] 환지예정지의 당초 지정일을 쓰지 않을 특별한 사정이 있다(2005두3899의 "특별한 사정이 없는 한").
+  designationSpecial : Prop
   -- [평가][법리] 자경할 목적으로 새 토지를 취득했다. 90누639, 91누1806.
   intendsToTill : Prop
   -- 아래 여섯은 조특령 제66조 제4항 제1호 단서(가목·나목·다목)의 요건을 조문 구조대로 나눈 것이다.
@@ -292,13 +300,15 @@ def HomeOk (w : World) (h : Home) : Prop :=
 
 /-- "자기가 경작"으로 치는 경작자.
 * `owner`: 조문 그대로.
-* `hired`: [법리] (라)목의 "자기가 경작"과 (차)목의 자경에는 자기의 책임과 계산 아래 다른 사람을 고용하여 경작하는 경우도
+* `hired`: [법리 hired_labor] (라)목의 "자기가 경작"과 (차)목의 자경에는 자기의 책임과 계산 아래 다른 사람을 고용하여 경작하는 경우도
   포함된다(86누204, 90누1168, 90누6064, 94누996; 대토는 90누639, 91누1806). "책임과 계산 아래"는 평가(`ownAccount`)다.
 * `household`: [법리] 생계나 세대를 같이하는 가족으로 하여금 경작하게 한 경우도 자경이다(94누11859).
 * `clanMember`: [법리] 종중 소유 위토를 종중원 일부가 경작했으면 종중이 "자기가 경작한" 것이다(94누13213).
+* `caretaker`: [법리 caretaker_crop] 토지를 관리하는 대가로 다른 사람이 간작하게 한 것은 양도자의 책임과 계산 아래 고용하여
+  경작한 것이 아니다(87누402).
 * `decedent`: 구 소득세법 시행령 제14조 제3항 후단(피상속인이 취득하여 경작한 때부터 기산), 조특령 제66조(대통령령 제15976호)
   후단. 조특령은 제19329호(2006. 2. 9. 시행, 부칙 제10조: 시행 후 양도분)부터 조건이 붙었고 그 조건은 옮기지 않았다.
-* `other`, `unknown`: [법리] 토지가 농지로 이용된 사실이 인정된다고 양도자가 자경한 사실까지 추정되지는 않고, 자경 사실은
+* `other`, `unknown`: [법리 burden] 토지가 농지로 이용된 사실이 인정된다고 양도자가 자경한 사실까지 추정되지는 않고, 자경 사실은
   양도자가 입증해야 한다(85누722, 87누402, 90누639, 90누6293, 92누11893, 94누996). -/
 def TillerOk (w : World) : Tiller → Prop
   | .owner => True
@@ -306,6 +316,7 @@ def TillerOk (w : World) : Tiller → Prop
   | .household => w.basis = .pit5d
   | .clanMember => w.basis = .pit5d
   | .decedent => w.basis = .pit5d ∨ (w.basis = .stta69 ∧ TransferBefore w 20060209)
+  | .caretaker => False
   | .other => False
   | .unknown => False
 
@@ -316,6 +327,7 @@ def TillOk (w : World) (s : Spell) : Prop := TillerOk w s.tiller ∧ HomeOk w s.
 구 소득세법 시행령 제14조 제3항 본문(대통령령 제7458호), 조감령 제54조 제1항 본문 [판결문 인용: 96누18434],
 조특령 제66조 제4항 본문(1999~2001년 제1항). 법률의 "계속하여"(조특법은 법률 제7322호로 삭제)는 시행령이
 "사이에 8년 이상 경작한 사실"로 풀었으므로 통산으로 옮겼다.
+[법리 actual_acquisition] "취득한 때"는 등기부상의 소유일자가 아니라 사실상 취득하여 경작한 때다(84누423, 90누4082, 92누16775).
 같은 기간을 두 번 세지 않도록, 더하는 경작 사실은 시간 순서로 서로 겹치지 않아야 한다(앞의 끝 ≤ 뒤의 시작).
 경작 사실이 둘 이상이면 판례 파일에서 `[s₁, s₂].Sublist w.spells` 꼴의 인정사실로 적는다.
 경영이양 3년·농업진흥지역 5년 특례(조특법 제69조 제1항 괄호)와 근로·사업소득이 있는 과세기간의 제외(조특령 제66조 제14항)는
@@ -338,13 +350,14 @@ def ReplotWithinYear (w : World) : Prop :=
     ∃ n t, w.replotDate = some n ∧ w.transferDate = some t ∧ n ≤ t ∧ t ≤ n + 10000
 
 /-- 양도일 현재의 농지.
-* 양도일 현재 실제로 경작에 사용되는 토지(지목과 상관없다). 구 소득세법 시행령 제14조 제3항, 시행규칙 제5조 제1항
+* 양도일 현재 실제로 경작에 사용되는 토지(지목과 상관없다). [법리 actual_use] 구 소득세법 시행령 제14조 제3항, 시행규칙 제5조 제1항
   [판결문 인용: 88누6252], 조특령 제66조 제5항 본문.
-* 매매계약 체결 당시 농지였다. [법리] (라)목의 "양도일 현재의 농지"와 구 법인세법 제59조의3의 "양도할 때"는 양도계약 체결
-  당시를 기준으로 하고, 계약 뒤 매수인이 대지로 바꾸었어도 같다(90누4662는 (라)목, 92누18849는 법인세법). 이 법리는 두 조문에만 쓴다.
+* 매매계약 체결 당시 농지였다. (라)목의 "양도일 현재의 농지"([법리 contract_date_pit] 84누16, 90누4662)와 구 법인세법
+  제59조의3의 "양도할 때"([법리 contract_date_cit] 92누18849)는 양도계약 체결 당시를 기준으로 하고, 계약 뒤 매수인이 대지로
+  바꾸었어도 같다. 이 법리는 두 조문에만 쓴다.
   조특법에서는 조특령 제66조 제5항 제1호(양도일 전에 매매계약조건에 따라 매수자가 형질변경, 건축착공 등을 한 경우
   매매계약일 현재의 농지 기준)의 요건이 있을 때만 계약일을 기준으로 한다. 조감법은 판결문에 문언이 없어 옮기지 않았다.
-* [법리] 일시적 휴경 상태에서 양도되었다(97누706, (라)목 사건). (라)목에만 쓴다.
+* [법리 temporary_fallow] 일시적 휴경 상태에서 양도되었다(97누706, (라)목 사건). (라)목에만 쓴다.
 * 환지처분 공고일부터 1년 안의 양도(`ReplotWithinYear`). -/
 def FarmlandAt (w : World) : Prop :=
   w.tilledAtTransfer = some true
@@ -356,7 +369,7 @@ def FarmlandAt (w : World) : Prop :=
 /-- 농지세(농업소득세)의 과세대상이 되는 토지(비과세·감면·소액부징수 포함).
 구 소득세법 제5조 제6호 (라)목, 구 법인세법 제59조의3 제1항 제4호, 구 조감법 제55조 제1항, 조특법 제69조 제1항
 (법률 제6312호부터 "농업소득세").
-[법리] 농작물을 재배하는 토지는 지목과 상관없이 농지세 부과대상이므로 실제로 부과되었는지는 묻지 않는다(92누18849, 90누6064).
+[법리 farm_taxable] 농작물을 재배하는 토지는 지목과 상관없이 농지세 부과대상이므로 실제로 부과되었는지는 묻지 않는다(92누18849, 90누6064).
 이 법리는 농지세(지방세법 제197조)에 관한 것이어서 농업소득세로 바뀐 2001. 1. 1. 이후의 조특법 양도분에는 쓰지 않는다
 (그때는 부과·납부 사실 `farmTaxPaid`가 있어야 한다). -/
 def FarmTaxable (w : World) : Prop :=
@@ -396,15 +409,19 @@ def SwapSize (w : World) : Prop :=
   (∃ o n, w.oldArea = some o ∧ w.newArea = some n ∧ o ≤ n)
     ∨ (∃ o n, w.oldValue = some o ∧ w.newValue = some n ∧ o ≤ 2 * n)
 
+/-- 경작상의 필요에 의한 대토다(구 소득세법 시행령 제14조 제7항). 필요가 있었는지는 판단(`farmingNeed`)으로 받되,
+[법리 swap_resale] 단기 양도차익을 노려 일시 취득하였다가 판 농지의 양도는 경작상의 필요에 의한 대토가 아니다(90누639, 95누3695). -/
+def FarmingNeed (w : World) : Prop := w.farmingNeed ∧ w.boughtToResell ≠ some true
+
 /-- [법리] 종전 토지의 양도 당시 양도인이 그 토지를 자경하고 있었다(90누639, 91누1806). -/
 def TillingAtTransfer (w : World) : Prop :=
   ∃ s, s ∈ w.spells ∧ TillOk w s ∧ ∃ t, w.transferDate = some t ∧ s.start ≤ t ∧ t ≤ s.stop
 
 /-- 대토 비과세의 요건. 구 소득세법 제5조 제6호 (차)목, 시행령 제14조 제7항(대통령령 제12564호 전).
-[법리] 종전 토지와 새로 취득하는 토지가 농지여야 하고, 종전 토지의 양도 당시 양도인이 자경하고 있어야 하며,
+[법리 swap_tilling] 종전 토지와 새로 취득하는 토지가 농지여야 하고, 종전 토지의 양도 당시 양도인이 자경하고 있어야 하며,
 자경할 목적으로 새 토지를 취득해야 한다(90누639, 91누1806). -/
 def Swap (w : World) : Prop :=
-  SwapVersion w ∧ w.farmingNeed ∧ SwapTiming w ∧ SwapSize w ∧ FarmlandAt w ∧ TillingAtTransfer w
+  SwapVersion w ∧ FarmingNeed w ∧ SwapTiming w ∧ SwapSize w ∧ FarmlandAt w ∧ TillingAtTransfer w
     ∧ w.newTilled = some true ∧ w.intendsToTill
 
 /-! ## 본문 요건 -/
@@ -432,7 +449,7 @@ def Requisite (w : World) : Prop :=
 [법리] 편입된 날은 도시계획결정(산업입지 및 개발에 관한 법률에 따라 이에 갈음하는 실시계획 승인 포함)과 그 고시가 있은 때이고,
 지적고시 승인일이 아니다(96누18434, 2003두4034).
 * `pit5d`: 구 소득세법 시행령 제14조 제3항 제1호(대통령령 제12564호). 부칙 제3조 제1항: 1990. 1. 1. 이후 최초 양도분부터.
-  편입일부터 1년. 제13194호(1991. 1. 1. 이후 양도분)부터는 양도일 현재 특별시·직할시·시에 있는 농지만.
+  편입일부터 1년. 이 사유는 제12564호가 처음 넣었으므로 그 전의 시행령이 적용되는 사건(`DecreeLacks w 12564`)에는 없다. 제13194호(1991. 1. 1. 이후 양도분)부터는 양도일 현재 특별시·직할시·시에 있는 농지만.
 * `rsta55`: 조감령 제54조 제1항 제1호 [판결문 인용: 96누18434, 2003두4034]. 특별시·직할시·시에 있는 농지, 편입일부터 1년.
   대통령령 제14869호(1996. 1. 1. 시행)로 3년이 되었고 부칙 제3조 단서: 시행 후 최초로 결정하는 분부터.
   3년이 지났으면 어느 쪽이든 제외된다. 1995년 뒤 판본이 도농복합시의 읍·면이나 광역시의 군을 뺐는지는 문언을 확인하지 못해
@@ -443,7 +460,7 @@ def Requisite (w : World) : Prop :=
 def ZoneExcluded (w : World) : Prop :=
   ∃ z t, w.zonedOn = some z ∧ w.transferDate = some t ∧
     match w.basis with
-    | .pit5d => 19900101 ≤ t ∧ z + 10000 < t ∧ (t < 19910101 ∨ ∃ c, w.locale = some c ∧ c ≠ .county)
+    | .pit5d => ¬ DecreeLacks w 12564 ∧ 19900101 ≤ t ∧ z + 10000 < t ∧ (t < 19910101 ∨ ∃ c, w.locale = some c ∧ c ≠ .county)
     | .rsta55 =>
         w.locale = some .city ∧
           (z + 30000 < t ∨
@@ -451,30 +468,34 @@ def ZoneExcluded (w : World) : Prop :=
     | .stta69 => w.locale = some .city ∧ z + 30000 < t
     | _ => False
 
-/-- 환지처분 전에 농지 외의 토지로 환지예정지가 지정된 날부터 일정 기간이 지난 농지(제외).
-[법리] 지정일은 농지 외의 토지로 환지예정지 지정이 이루어진 당초의 지정일이고, 환지계획 변경인가일이 아니다(2005두3899).
+/-- [법리 provisional_date] `d`가 환지예정지의 당초 지정일이다: 환지 관련 처분 가운데 농지 외의 토지로 환지예정지를 지정한
+처분의 날이고, 그런 처분이 여럿이면 가장 이른 것이다. 환지계획 변경인가일은 지정일이 아니다(2005두3899 s8). -/
+def FirstDesignated (w : World) (d : Date) : Prop :=
+  .designated d ∈ w.replotActs ∧ ∀ e, .designated e ∈ w.replotActs → d ≤ e
+
+/-- 환지예정지 지정일이 `d`다: 법원이 그 날을 지정일로 적었거나, 환지 관련 처분들 가운데 당초의 지정일이고
+그 날을 쓰지 않을 특별한 사정이 없다(2005두3899의 "특별한 사정이 없는 한"). -/
+def DesignationDate (w : World) (d : Date) : Prop :=
+  w.provisional = some d ∨ (FirstDesignated w d ∧ ¬ w.designationSpecial)
+
+/-- 환지처분 전에 농지 외의 토지로 환지예정지가 지정된 날(`DesignationDate`)부터 일정 기간이 지난 농지(제외).
 * `pit5d`: 구 소득세법 시행령 제14조 제3항 제2호(대통령령 제12564호). 부칙 제3조 제3항: 시행(1989. 1. 1.) 후 최초로
-  환지예정지 지정을 받아 양도하는 분부터. 1년.
+  환지예정지 지정을 받아 양도하는 분부터. 1년. 제12564호 전의 시행령이 적용되는 사건에는 없다.
 * `stta69`: 조특령 제66조 제4항 제2호(1999~2001년 제1항 제2호, 2002년 제2항 제2호). 3년.
   환지청산금 부분(대통령령 제22953호 단서)은 옮기지 않았다.
 * `rsta55`: 판결문에 문언이 없어 옮기지 않았다. -/
 def ProvisionalExcluded (w : World) : Prop :=
-  ∃ p t, w.provisional = some p ∧ w.transferDate = some t ∧
+  ∃ p t, DesignationDate w p ∧ w.transferDate = some t ∧
     match w.basis with
-    | .pit5d => 19890101 ≤ p ∧ p + 10000 < t
+    | .pit5d => ¬ DecreeLacks w 12564 ∧ 19890101 ≤ p ∧ p + 10000 < t
     | .stta69 => p + 30000 < t
     | _ => False
 
-/-- [법리: provisional_date] `d`가 환지예정지 지정일이다: 환지 관련 처분 가운데 농지 외의 토지로 환지예정지를 지정한
-처분의 날이고, 그런 처분이 여럿이면 가장 이른(당초의) 것이다. 환지계획 변경인가일은 지정일이 아니다(2005두3899 s8.
-판결은 "특별한 사정이 없는 한"이라고 했는데 그런 사정이 인정된 판결은 이 영역에 없어 요건으로 두지 않았다). -/
-def FirstDesignated (w : World) (d : Date) : Prop :=
-  .designated d ∈ w.replotActs ∧ ∀ e, .designated e ∈ w.replotActs → d ≤ e
-
-/-- 환지 관련 처분들에서 지정일을 골라 `ProvisionalExcluded`의 기간(조특법 3년, 구 소득세법 1년)을 센 제외 사유.
-당초의 지정일을 쓰지 않을 특별한 사정이 없다는 것까지는 말하지 않는 약한 목표다. -/
-def ExcludedByFirstDesignation (w : World) : Prop :=
-  ∃ p, FirstDesignated w p ∧ ProvisionalExcluded { w with provisional := some p }
+/-- 개발사업의 시행으로 인하여 주거지역 등에 편입되었다(조특령 제66조 제4항 제1호 가목·나목).
+[법리 zoned_before_project] 개발사업지역이 지정·고시되기 전에 이미 주거지역 등에 편입된 농지는 그 개발사업의 시행으로 인하여
+편입된 농지가 아니다(2013두9410). 그 밖의 경우는 판단(`zonedByProject`)으로 받는다. -/
+def ByProject (w : World) : Prop :=
+  w.zonedByProject ∧ ¬ ∃ z p, w.zonedOn = some z ∧ w.projectDesignated = some p ∧ z < p
 
 /-- 편입 제외(`ZoneExcluded`)의 단서. 조특령 제66조 제4항 제1호 단서("다만, 다음 각 목의 어느 하나에 해당하는 경우는 제외한다").
 * 가목: 대규모개발사업지역 안에서 대규모개발사업의 시행으로 인하여 편입된 농지로서 사업시행자의 단계적 사업시행 또는
@@ -486,8 +507,8 @@ def ExcludedByFirstDesignation (w : World) : Prop :=
 요건이 모두 평가적이어서 판단을 전제로 받는다. 기획재정부령(시행규칙)의 면적 기준·공공기관·부득이한 사유는 확인하지 않았다. -/
 def Relieved (w : World) : Prop :=
   w.basis = .stta69 ∧
-    ((w.largeProject ∧ w.zonedByProject ∧ w.phasedOrDelayed)
-      ∨ (TransferFrom w 20080222 ∧ w.publicDeveloper ∧ w.zonedByProject ∧ w.unavoidable)
+    ((w.largeProject ∧ ByProject w ∧ w.phasedOrDelayed)
+      ∨ (TransferFrom w 20080222 ∧ w.publicDeveloper ∧ ByProject w ∧ w.unavoidable)
       ∨ (TransferFrom w 20130215 ∧ w.largeProject ∧ w.projectWithinThree ∧ w.phasedOrDelayed))
 
 /-- 시행령이 비과세·감면 대상에서 뺀 농지. 편입 제외는 단서(`Relieved`)에 해당하지 않아야 한다.
@@ -588,7 +609,7 @@ theorem not_from_of_before (w : World) (d e : Date) (h : TransferBefore w d) (hd
 
 /-- 개발사업의 시행으로 인하여 편입된 농지가 아니고 양도일이 2013. 2. 15. 전이면 편입 제외의 단서에 해당하지 않는다
 (가목·나목은 "개발사업의 시행으로 인하여 편입된 농지"를 요건으로 하고, 다목은 2013. 2. 15. 이후 양도분부터다). -/
-theorem not_relieved_of_not_by_project (w : World) (h : ¬ w.zonedByProject) (hd : TransferBefore w 20130215) :
+theorem not_relieved_of_not_by_project (w : World) (h : ¬ ByProject w) (hd : TransferBefore w 20130215) :
     ¬ Relieved w := by
   intro ⟨_, hr⟩
   rcases hr with ⟨_, hz, _⟩ | ⟨_, _, hz, _⟩ | ⟨hf, _⟩
@@ -606,12 +627,18 @@ theorem not_excluded_of_before_1990 (w : World) (hb : w.basis = .pit5d) (h : Tra
   · simp only [hb] at hm
     rw [ht] at ht'
     cases ht'
-    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hm.1)
+    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hm.2.1)
   · simp only [hb] at hm
     rw [ht] at ht'
     cases ht'
-    have h1 : (19890101 : Nat) + 10000 ≤ p + 10000 := Nat.add_le_add_right hm.1 10000
-    exact Nat.lt_irrefl _ (Nat.lt_of_le_of_lt h1 (Nat.lt_trans hm.2 hlt))
+    have h1 : (19890101 : Nat) + 10000 ≤ p + 10000 := Nat.add_le_add_right hm.2.1 10000
+    exact Nat.lt_irrefl _ (Nat.lt_of_le_of_lt h1 (Nat.lt_trans hm.2.2 hlt))
+
+/-- (라)목 사건에서 적용되는 시행령이 대통령령 제12564호 전의 것이면 제외 사유가 없다(편입·환지예정지 제외는 제12564호가
+구 소득세법 시행령 제14조 제3항에 처음 넣었다). -/
+theorem not_excluded_of_decree (w : World) (hb : w.basis = .pit5d) (h : DecreeLacks w 12564) : ¬ Excluded w := by
+  intro he
+  rcases he with ⟨⟨z, t', hz, ht', hm⟩, _⟩ | ⟨p, t', hp, ht', hm⟩ <;> simp only [hb] at hm <;> exact hm.1 h
 
 /-- 대토((차)목)와 구 법인세법 제59조의3에는 이 파일이 옮긴 제외 사유가 없다. -/
 theorem not_excluded_of_basis (w : World) (hb : w.basis = .pit5swap ∨ w.basis = .cit59) : ¬ Excluded w := by
@@ -640,11 +667,14 @@ def World.base : World where
   oldValue := none
   newValue := none
   newTilled := none
+  boughtToResell := none
+  projectDesignated := none
   ownAccount := False
   temporaryFallow := False
   fullTime := False
   halfOwnLabor := False
   farmingNeed := False
+  designationSpecial := False
   intendsToTill := False
   largeProject := False
   zonedByProject := False
@@ -660,27 +690,34 @@ def World.base : World where
 theorem firstDesignated_unique (w : World) (d e : Date) (h : FirstDesignated w d) (h' : FirstDesignated w e) : d = e :=
   Nat.le_antisymm (h.2 e h'.1) (h'.2 d h.1)
 
-/-- `provisional`에 그 지정일을 적은 세계에서는 `Excluded`와 어긋나지 않는다. -/
-theorem excluded_of_firstDesignation (w : World) (p : Date) (hp : w.provisional = some p) (hf : FirstDesignated w p)
-    (h : ExcludedByFirstDesignation w) : Excluded w := by
-  obtain ⟨q, hq, q', t, hq', ht, hm⟩ := h
-  cases hq'
-  cases firstDesignated_unique w _ _ hq hf
-  exact Or.inr ⟨_, t, hp, ht, hm⟩
-
 /-- 변경인가만 있고 지정이 없으면 이 사유가 서지 않는다. -/
-example : ¬ ExcludedByFirstDesignation { World.base with
+example : ¬ Excluded { World.base with
     basis := .stta69, transferDate := some 20100101, replotActs := [.planAmended 19990430] } := by
-  rintro ⟨p, ⟨h, _⟩, _⟩
-  simp at h
+  rintro (⟨⟨z, t, hz, _⟩, _⟩ | ⟨p, t, h | ⟨⟨h, _⟩, _⟩, _⟩)
+  · cases hz
+  · cases h
+  · simp at h
 
-/-- 당초의 지정일부터 3년이 되는 날까지의 양도에는 서지 않는다. -/
-example : ¬ ExcludedByFirstDesignation { World.base with
-    basis := .stta69, transferDate := some 20010413, replotActs := [.designated 19980413, .planAmended 19990430] } := by
-  rintro ⟨p, ⟨h, _⟩, q, t, hq, ht, hm⟩
-  simp at h
-  subst h
-  cases hq; cases ht
-  exact absurd hm (by decide)
+/-- 당초의 지정일부터 3년이 되는 날까지의 양도에는 서지 않고, 그 다음 날부터 선다(특별한 사정이 없을 때). -/
+private def replotted (t : Date) (sp : Prop) : World :=
+  { World.base with basis := .stta69, transferDate := some t, designationSpecial := sp,
+                    replotActs := [.designated 19980413, .planAmended 19990430] }
+example : ¬ Excluded (replotted 20010413 False) := by
+  rintro (⟨⟨z, t, hz, _⟩, _⟩ | ⟨p, t, h | ⟨⟨h, _⟩, _⟩, ht, hm⟩)
+  · cases hz
+  · cases h
+  · simp [replotted] at h
+    subst h
+    cases ht
+    exact absurd (show (19980413 : Nat) + 30000 < 20010413 from hm) (by decide)
+example : Excluded (replotted 20010414 False) :=
+  Or.inr ⟨19980413, 20010414, Or.inr ⟨⟨by simp [replotted], by simp [replotted]⟩, id⟩, rfl, by
+    show 19980413 + 30000 < 20010414; decide⟩
+/-- 특별한 사정이 있으면 당초의 지정일로는 정해지지 않는다. -/
+example : ¬ Excluded (replotted 20010414 True) := by
+  rintro (⟨⟨z, t, hz, _⟩, _⟩ | ⟨p, t, h | ⟨_, h⟩, _⟩)
+  · cases hz
+  · cases h
+  · exact h trivial
 
 end VJK.PIT.Farm

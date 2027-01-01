@@ -202,7 +202,7 @@
     "src": "s21",
     "quote": "위 양도가액은 법 제34조의2 제2항의 '현저히 높은 가액'에 해당되지 않는다고 할 것이므로"
    },
-   "note": "법원은 시가를 특정하지 않고 하한만 판단했다(1주당 9,000원의 130분의 100 이상). 그 판단을 '시가인 가액은 모두 그 하한 이상'이라는 전제로 받았다. 규칙의 130% 기준은 '이상'(m × 130 ≤ 대가 × 100)이어서 시가가 정확히 9,000 × 100/130원이면 기준에 걸리지만, 그 값은 정수(원 단위)가 아니어서 증명에서 배제된다. 1995. 3. 20. 거래(7,500원)는 사실로만 옮겼고 그것이 시가라는 판단은 판결문에 없어 넣지 않았다.",
+   "note": "법원은 시가를 특정하지 않고 하한만 판단했다(1주당 9,000원의 130분의 100 이상). 그 판단을 '시가인 가액은 모두 그 하한 이상'이라는 전제로 받았다. 규칙의 130% 기준은 '이상'(m × 130 ≤ 대가 × 100)이어서 시가가 정확히 9,000 × 100/130원이면 기준에 걸리지만, 그 값은 정수(원 단위)가 아니어서 증명에서 배제된다. 1995. 3. 20. 거래(7,500원)는 사실로만 옮겼고 그것이 시가라는 판단은 판결문에 없어 넣지 않았다. 비상장주식의 매매 실례를 시가로 보는 법리는 증명에 쓰이지 않아 뺐다.",
    "findings": [
     {
      "name": "f1",
@@ -236,20 +236,28 @@
      "name": "a1",
      "src": "s21",
      "quote": "이 사건 주식의 시가는 적어도 이 사건 주식의 양도가액인 1주당 9,000원의 130분의 100에 해당하는 금액(약 6,923원) 이상이라고 봄이 상당하고",
-     "prop": "∀ m, Market w m → w.price * 100 ≤ m * 130"
+     "prop": "∀ m, Market w m → w.price * 100 ≤ m * 130",
+     "disputed": true
     }
    ],
    "goal": "¬ Taxable w",
-   "doctrines_used": [
-    "comparable_market"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "refine not_taxable_old_of_not_gap w hf.f1 ?_\nsimp only [OldGap, hf.f2.1, OldHighGap]\nrintro ⟨m, hm, hg⟩\nhave h := ha.a1 m hm\nrw [hf.f3] at h hg\nomega",
    "model": "article := .ita34_2\ndirection := .highSale\ndealDate := some 19941206\nprice := 9000\ncomparables := [7500]\ncomparableFit := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, ⟨rfl, rfl⟩, rfl, by simp [model]⟩, ⟨?_⟩⟩\nintro m h\ncases h with\n| comparable hc _ => simp [model] at hc; subst hc; simp [model]\n| appraisal hv _ => simp [model, World.base] at hv\n| supplementary hv _ => simp [model, World.base] at hv",
-   "same_case_doctrine": [
-    "comparable_market"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제41조 제4항",
+      "quote": "평가한 가액의 100분의 130 이상의 가액을 말하는데",
+      "via": "2003두4447 s10"
+     }
+    ]
+   }
   }
  ]
 }

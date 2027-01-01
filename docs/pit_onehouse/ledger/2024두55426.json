@@ -184,7 +184,7 @@
    "status": "proved",
    "proof": "have ho := hf.f6\napply not_oneHouse_of_not_single\napply not_single_of_only w { acquired := some 20190419 }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' hc\n    simp [ho] at ho'\n    rcases ho' with rfl | rfl\n    · simp [Counts, Holding.heldAt, hf.f3] at hc\n    · rfl\n· rintro (⟨_, a, t, ha, _, _, hs, _⟩ | ⟨h, _⟩ | ⟨_, h | h⟩)\n  · simp at ha\n    subst ha\n    have h1 := hs { acquired := some 20151207, disposed := some 20210113 } (by simp [ho])\n    simp [InHousehold, IsHouse, Holding.heldAt] at h1\n  · simp at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
    "model": "lawBefore := some 18578\ndecreeBefore := some 32654\ntransfer := some 20211126\nacquired := some 20170420\nothers := [{ acquired := some 20151207, disposed := some 20210113 }, { acquired := some 20190419 }]",
-   "note": "양도일(2021. 11. 26.) 현재 세대의 다른 주택은 ㉢주택 하나이고(㉠주택은 2021. 1. 13. 처분), ㉢주택 취득일(2019. 4. 19.)에 세대가 ㉠주택도 가지고 있었으므로 \"1주택을 소유한 1세대가 신규 주택을 취득함으로써 일시적으로 2주택이 된 경우\"(SoleAt)가 아니다. 상속·혼인·합가 특례에 해당하는 사실도 없다. 제2 상고이유(신뢰보호)는 가정적 판단이어서 쟁점에 넣지 않았다.",
+   "note": "양도일(2021. 11. 26.) 현재 세대의 다른 주택은 ㉢주택 하나이고(㉠주택은 2021. 1. 13. 처분), ㉢주택 취득일(2019. 4. 19.)에 세대가 ㉠주택도 가지고 있었으므로 \"1주택을 소유한 1세대가 신규 주택을 취득함으로써 일시적으로 2주택이 된 경우\"(SoleAt)가 아니다. 상속·혼인·합가 특례에 해당하는 사실도 없다. 제2 상고이유(신뢰보호)는 가정적 판단이어서 쟁점에 넣지 않았다. [검토] 신규 주택 취득 당시 이미 2주택이던 세대가 뒤에 하나를 처분한 경우에도 특례가 없다는 마지막 걸음은 이 사건(2024누20314·2024두55426)에만 있다. 2007두26544는 양도 당시 4주택인 경우라 일부 근거다.",
    "same_case_doctrine": [
     "temp_one_house_text"
    ],

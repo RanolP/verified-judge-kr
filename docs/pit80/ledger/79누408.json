@@ -107,26 +107,22 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "막연한 이유만으로 아무런 근거도 없이",
-     "prop": "w.futilityNotShown",
-     "note": "원심 판단, s10에서 정당하다고 함. 94누15202 예외의 배제."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
-   "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
-   "note": "s10의 원심 판단 안의 사실 구절을 썼고 상고심이 정당하다고 했다. 결정할 수 없음이 명백한 경우의 예외(뒤의 판례)는 옮기지 않았다.",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
+   "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inl hf.f3, h⟩",
+   "note": "s10의 원심 판단 안의 사실 구절을 썼고 상고심이 정당하다고 했다. 결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다.",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
    "same_case_doctrine": [
     "procedure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10은 자료조사 없이 추계한 것이 위법하다고만 했다. 조사해도 결정할 수 없음이 명백하다는 예외 사정은 주장도 판단도 없다(s9~s10)."
+   }
   }
  ]
 }

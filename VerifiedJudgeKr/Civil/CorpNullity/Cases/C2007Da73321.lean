@@ -37,7 +37,6 @@ structure Findings (w : World) : Prop where
   f4 : w.basisBefore = some true
 
 theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
-  have _ := hf.f3
   exact liable_of_not_limited w _ hf.f2 (Or.inr (Or.inl hf.f4)) (not_limited_of_absent w hf.f1)
 
 #assert_no_extra_axioms holding

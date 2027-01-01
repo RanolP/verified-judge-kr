@@ -121,7 +121,11 @@
    "model": "buildingUse := some .autoRepairOnly\ntaxDate := 20060601",
    "same_case_doctrine": [
     "repair_not_factory"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "별도합산과세대상(영 제131조의2 제3항 제6호)에 해당한다는 부분은 등록·시설기준 면적이 판결에 없어 증명하지 않는다(약한 목표). 처분일의 사업은 자동차종합수리업뿐이었다(개조·재생업은 2008. 11. 17.부터)."
   }
  ]
 }

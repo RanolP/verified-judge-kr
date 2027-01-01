@@ -22,28 +22,27 @@ namespace I1
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s14] 원문: "이에 대하여는 구 소득세법 제104조 제1항 제3호 소정의 미등기 양도자산에 관한 중과세율을 적용하여야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: buyer_position
+이 판결이 스스로 세운 법리로 증명함: buyer_kept
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "구 소득세법 제104조 제1항 제3호 소정의 미등기 양도자산에 관한 중과세율을 적용할 수 없다는 이유로 이 사건 처분의 양도소득세 본세에 관한 부분 중 구 소득세법 제104조 제1항 제2호 소정의 보유기간 1년 미만인 자산에 대한 양도소득세율 36%를 적용하여 산정한 세액의 범위를 초과하는 부분이 위법하다고 판단하였으니" -/
   f1 : w.applied = .unregistered
   /-- [s13] 원문: "원고는 2002. 8. 2. 소외 1과 소외 3이 있는 자리에서 소외 3으로부터 잔금 21억 원을 지급받아" -/
   f2 : w.transferDate = some 20020802
-  /-- [s14] 원문: "원고 명의의 소유권이전등기를 하지 아니한 채 곧바로 소외 3에게 소유권이전등기를 마쳐 주었으므로" -/
+  /-- [s13] 원문: "소외 1로부터 소외 3에게 직접 소유권이전등기를 경료하기 위하여" -/
   f3 : w.reg = .absent
-  /-- [s14] 원문: "소외 1에게 잔금을 완납함으로써" -/
+  /-- [s13] 원문: "소외 1에게 그중 7억 원을 제1 매매계약에 기한 잔금으로 지급하였고" -/
   f4 : w.pricePaid = true
+  /-- [s13] 원문: "소외 2와 사이에 이 사건 토지를 대금 24억 원에 매도한다는 내용의 부동산 매매계약을 체결하고" -/
+  f5 : w.resoldAsSeller = some true
+  /-- [s13] 원문: "소외 1에게 그중 7억 원을 제1 매매계약에 기한 잔금으로 지급하였고" -/
+  f6 : w.paidOwnSeller = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던 이상" -/
-  a1 : w.buyer = .kept
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by
+theorem holding (w : World) (hf : Findings w) : Applies w := by
   rw [applies_unregistered hf.f1]
-  refine ⟨?_, Or.inr (Or.inr (Or.inr (Or.inl ha.a1))), ?_, ?_⟩
+  refine ⟨?_, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f5, hf.f6⟩)))), ?_, ?_⟩
   · simp [Since, hf.f2]
   · simp [Registered, hf.f3]
   · simp [RegImpossible, hf.f4]
@@ -54,10 +53,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w :
 def model : World :=
   { World.base with
     transferDate := some 20020802
-    buyer := .kept }
+    resoldAsSeller := some true
+    paidOwnSeller := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

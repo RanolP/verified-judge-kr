@@ -88,8 +88,13 @@ example : ¬ MustRevoke (rev 20000111 19990101 false .suspended) := by
 example : ¬ RevokeGround (rev 20000112 19990101 false .suspended) := by
   simp [RevokeGround, MustRevoke, MayRevoke, Disqualified, DisqByCrime, DisqByBankruptcy, ImprisonmentGiven, Known,
     FinalBy, rev, World.base]
-example : MustRevoke (rev 20000112 19990101 true .suspended) :=
+example : MustRevoke (rev 20000112 20000112 true .suspended) :=
   mustRevoke_of_crime _ rfl (by decide) rfl (by decide) rfl (Or.inl rfl)
+/-- 사유가 개정 전에 생겼으면 옛 법에 대한 신뢰가 더 보호가치 있다고 볼 때 필요적 취소가 서지 않고, 아니면 선다(97누13818). -/
+example : ¬ MustRevoke { rev 20000112 19990101 true .suspended with relianceOutweighs := True } := by
+  simp [MustRevoke, NewLawApplies, DisqByBankruptcy, Known, rev, World.base]
+example : MustRevoke (rev 20000112 19990101 true .suspended) :=
+  ⟨_, rfl, Or.inl ⟨by decide, Or.inl ⟨⟨⟨_, rfl, by decide⟩, Or.inr (Or.inl ⟨by decide, rfl, Or.inl rfl⟩)⟩, Or.inr id⟩⟩⟩
 /-- 벌금은 결격이 아니다. 확정 전의 처분도 안 된다. -/
 example : ¬ RevokeGround (rev 20180101 20170101 true .fine) := by
   simp [RevokeGround, MustRevoke, MayRevoke, Disqualified, DisqByCrime, DisqByBankruptcy, ImprisonmentGiven, Known,
@@ -101,7 +106,8 @@ example : ¬ RevokeGround (rev 20180101 20180102 true .served) := by
 def newCrime (c : Date) (neg : Bool) : World :=
   { rev 20250101 20241201 false .deferred with crimeDate := some c, medNegligence := some neg }
 example : MustRevoke (newCrime 20231120 false) :=
-  ⟨_, rfl, Or.inl ⟨by decide, Or.inl ⟨⟨_, rfl, by decide⟩, Or.inr (Or.inr ⟨by decide, ⟨_, rfl, by decide⟩, rfl, Or.inr rfl⟩)⟩⟩⟩
+  ⟨_, rfl, Or.inl ⟨by decide, Or.inl ⟨⟨⟨_, rfl, by decide⟩, Or.inr (Or.inr ⟨by decide, ⟨_, rfl, by decide⟩, rfl, Or.inr rfl⟩)⟩,
+    Or.inl ⟨_, rfl, by decide⟩⟩⟩⟩
 example : ¬ RevokeGround (newCrime 20231119 false) := by
   simp [RevokeGround, MustRevoke, MayRevoke, Disqualified, DisqByCrime, DisqByBankruptcy, ImprisonmentGiven, Known,
     FinalBy, newCrime, rev, World.base]
@@ -192,8 +198,11 @@ example : ¬ DupClinic { dom 20200101 with secondCorp := some true } := by
 /-- 다른 의사 이름으로 연 의료기관에서 직접 의료행위를 하면 중복 개설이다(2003도256). 의료법인 이름이거나 누구 이름인지
 모르면 서지 않는다(2020도949). 고치기 전에는 이름을 묻지 않고 섰다. -/
 def opn (c : Option Bool) : World :=
-  { World.base with ownClinic := some true, secondClinic := some true, practicedSecond := some true, secondCorp := c }
+  { World.base with ownClinic := some true, openedSecond := some true, practicedSecond := some true, secondCorp := c }
 example : DupClinic (opn (some false)) := Or.inl ⟨rfl, rfl, rfl, Or.inl rfl⟩
+/-- 자신이 개설했다는 인정 없이 남의 의료기관의 경영에 관여하며 진료한 것만으로는 서지 않는다. -/
+example : ¬ DupClinic { opn (some false) with openedSecond := none, secondClinic := some true } := by
+  simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, opn, World.base]
 example : ¬ DupClinic (opn (some true)) := by simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, opn, World.base]
 example : ¬ DupClinic (opn none) := by simp [DupClinic, DupOpen, DupOwn, DupOperate, Known, opn, World.base]
 /-- 복수면허자가 한 장소에 함께 연 것은 2009. 1. 30.부터 위반이 아니다. -/

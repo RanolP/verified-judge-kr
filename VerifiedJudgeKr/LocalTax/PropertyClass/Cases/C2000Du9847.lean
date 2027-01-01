@@ -30,7 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "과세기준일 현재 실제 경작에 사용하지 않고 있는 이 사건 토지" -/
   f1 : w.cultivated = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ SepFarm w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherClass → GeneralAgg [.farm] w := by
+  refine generalAgg_one ?_
   intro ⟨h, _⟩
   rw [hf.f1] at h; simp at h
 

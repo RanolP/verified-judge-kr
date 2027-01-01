@@ -91,7 +91,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "사망하기 3일 전에 그를 대리한 원고 4에게 지급",
+     "quote": "중도금은 약정대로 지급하였으나 잔금은 아파트건축을 거의 완공할 무렵 인근 주민의 민원으로 준공검사필증을 교부받지 못하는 등 그 판시와 같은 사유로 제때에 지급하지 못하고 있다가 피상속인이 사망하기 3일 전에 그를 대리한 원고 4에게 지급",
      "prop": "w.paidInFullBeforeDeath"
     },
     {
@@ -99,20 +99,30 @@
      "src": "s9",
      "quote": "1983.3.5.",
      "prop": "w.date = some 19830305"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "피상속인이 사망하기 1년 9개월여 전인 1983.3.5. 이 사건 부동산을 소외인에게 대금 117,660,000원으로 정하여 매도하기로 약정",
+     "prop": "w.contractMonthsBeforeDeath = some 21",
+     "note": "1년 9개월 = 21개월(넘는 날은 버림)."
     }
    ],
    "assessments": [],
-   "model": "paidInFullBeforeDeath := True,\ndate := some 19830305",
+   "model": "paidInFullBeforeDeath := True,\ndate := some 19830305,\ncontractMonthsBeforeDeath := some 21",
    "status": "proved",
    "goal": "PaidSaleNotInEstate w",
-   "proof": "exact hf.f1",
+   "proof": "exact ⟨⟨21, hf.f3, by decide⟩, hf.f1⟩",
    "doctrines_used": [
     "paid_sale_estate"
    ],
    "note": "같은 사건 법리(s8, 90누3393 인용)로 증명. 대금 완납을 실질적 처분으로 보았다.",
    "same_case_doctrine": [
     "paid_sale_estate"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

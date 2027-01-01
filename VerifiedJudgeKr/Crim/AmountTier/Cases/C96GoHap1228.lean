@@ -52,7 +52,7 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "판시 각 업무상횡령의 점" -/
   a1 : w.baseCrime
-  /-- [s11] 원문: "조세를 포탈하기로 결의하고" -/
+  /-- [s11] 원문: "수표 뭉치를 빼내어 비자금을 조성하는 방법으로 이를 횡령하는 한편" -/
   a2 : w.singleIntent
   /-- [s15] 원문: "위와 같은 방법으로 드롭박스에서" -/
   a3 : w.sameMethod

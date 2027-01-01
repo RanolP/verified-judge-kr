@@ -242,35 +242,32 @@
      "src": "s20",
      "quote": "그 시가표준액 1,193,293,017원을 과세표준으로 하여 취득세 등을 신고·납부하였다",
      "prop": "w.filed = some true ∧ w.reportedAmt = some 1193293017 ∧ w.standardAmt = some 1193293017"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s27",
-     "quote": "이 사건 지분참여약정은 원고가 보유한 이 사건 대지지분과 소외 회사가 보유한 이 사건 각 부동산을 교환하되 원고가 소외 회사에게 그 차액에 해당하는 정산금을 지급하기로 하는 교환계약에 해당한다고 봄이 상당하다",
-     "prop": "w.cause = some .exchange"
     },
     {
-     "name": "a2",
-     "src": "s31",
-     "quote": "원고의 이 사건 각 부동산 취득을 ‘판결문에 의하여 취득가격이 입증되는 취득’이라고 할 수 없다",
-     "prop": "¬ w.judgmentProves"
+     "name": "f6",
+     "src": "s13",
+     "quote": "신축상가’라고 한다)를 소외 회사로부터 분양받되, 이 사건 대지지분의 출자에 추가하여 투입된 공사원가 및 추가 평수에 관한 정산금도 부담하는 방식으로 이 사건 사업에 지분참여하기로 하는 약정",
+     "prop": "w.cause = some .mutualTransfer",
+     "note": "원고는 대지지분을 소외 회사에 이전하고(s14, s15) 신축상가를 이전받으며 정산금을 보탠다. 당초의 매매계약은 이 약정으로 대신했고 받은 15억 원은 상가 등기와 동시에 반환하기로 했다(s14). 약정의 내용만 옮기고 교환이라는 성질 결정(s27)은 규칙(민법 제596조·제597조)이 한다."
     }
    ],
+   "assessments": [],
    "goal": "ActualBaseBarred w",
    "doctrines_used": [
     "simple_exchange",
-    "proven_actual"
+    "exchange_def"
    ],
    "status": "proved",
-   "note": "파기환송 판결이지만 판결문상 금액을 사실상의 취득가격으로 삼을 수 없다는 판단은 대법원이 직접 했다(s28, s31). 증명은 단순교환(a1 + f4, [법리] simple_exchange)으로 했고 a2는 쓰지 않았다. 취득 원인이 교환이라는 것은 약정의 법적 성질에 관한 법원의 판단(s27)이라 assessments에 두었다. f3의 구절에는 과세관청의 평가('입증되었다고 보아')가 섞여 있으나, 옮긴 것은 처분이 판결문상 취득가격(사실상의 취득가격)이라고 본 금액을 과세표준으로 삼았다는 처분 내용뿐이다. 취득일을 말하는 문장은 없다(2008. 7. 1.은 등기일). 확정판결이 의제자백에 의한 것이 아닌지는 문장이 없어 judgmentKind는 옮기지 않았다.",
-   "proof": "refine ⟨?_, hf.f3.1, Or.inr (Or.inr (Or.inl ⟨ha.a1, hf.f4⟩))⟩\nsimp [OldRegime, lawOff, hf.f1]",
-   "model": "lawBefore := some 9302\ndecreeBefore := some 21217\nbasis := some .actual\nbasisAmount := some 2223134087\nexchangeAppraised := some false\nfiled := some true\nreportedAmt := some 1193293017\nstandardAmt := some 1193293017\ncause := some .exchange",
+   "note": "파기환송 판결이지만 판결문상 금액을 사실상의 취득가격으로 삼을 수 없다는 판단은 대법원이 직접 했다(s28, s31). 증명은 단순교환(f6 + f4, [법리] simple_exchange)으로 했다. f3의 구절에는 과세관청의 평가('입증되었다고 보아')가 섞여 있으나, 옮긴 것은 처분이 판결문상 취득가격(사실상의 취득가격)이라고 본 금액을 과세표준으로 삼았다는 처분 내용뿐이다. 취득일을 말하는 문장은 없다(2008. 7. 1.은 등기일). 확정판결이 의제자백에 의한 것이 아닌지는 문장이 없어 judgmentKind는 옮기지 않았다. (2027-01 강도 점검) 교환이라는 판단 전제를 약정 내용(f6)과 민법 제596조·제597조로 바꾸고, 쓰지 않던 a2를 지웠다.",
+   "proof": "refine ⟨?_, hf.f3.1, Or.inr (Or.inr (Or.inl ⟨Or.inr hf.f6, hf.f4⟩))⟩\nsimp [OldRegime, lawOff, hf.f1]",
+   "model": "lawBefore := some 9302\ndecreeBefore := some 21217\nbasis := some .actual\nbasisAmount := some 2223134087\nexchangeAppraised := some false\nfiled := some true\nreportedAmt := some 1193293017\nstandardAmt := some 1193293017\ncause := some .mutualTransfer",
    "same_case_doctrine": [
-    "proven_actual",
+    "exchange_def",
     "simple_exchange"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

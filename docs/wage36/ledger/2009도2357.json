@@ -751,12 +751,6 @@
      "prop": "w.endKind = some .retire"
     },
     {
-     "name": "f3",
-     "src": "s10",
-     "quote": "이 사건 근로계약은 2007. 8. 22. 근로계약기간 만료로 종료되었으므로",
-     "prop": "w.endDate = some 20070822"
-    },
-    {
      "name": "f4",
      "src": "a38",
      "quote": "기간을 2006. 8. 23.부터 2007. 8. 22.까지로 명시하여 근로계약을 체결한 사실",
@@ -837,15 +831,24 @@
      "prop": "w.repExcluded = none"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 근로계약은 2007. 8. 22. 근로계약기간 만료로 종료되었으므로",
+     "prop": "w.endDate = some 20070822",
+     "disputed": true,
+     "note": "날짜이지만, 피고인이 1년이 되기 전에 스스로 퇴사했다고 다툰 점(a15)에 관한 판단(s10, a47~a49)을 거친 값이라 판단으로 받는다. 실제 근무는 2007. 8. 18.까지였다(a68)."
+    }
+   ],
    "goal": "Offense w ∧ ¬ Extended w",
    "doctrines_used": [
     "rep_is_manager"
    ],
    "status": "proved",
-   "proof": "have ht : Terminated w := by simp [Terminated, hf.f2]\nhave hw : Worker w := Or.inr hf.f4\nrefine ⟨offense_intro w hw (Or.inr (Or.inl (Or.inl ⟨hf.f7, by simp [hf.f12], Or.inl hf.f8⟩))) ht\n  (Or.inl ⟨hf.f6, hw, ht, by simp [hf.f11], 20060823, 20070822, hf.f5, hf.f3, by decide, by decide⟩)\n  (nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f9)) ?_, not_extended_of_no_agreement w hf.f10⟩\nintro h\nrw [hf.f1] at h\ncases h",
+   "proof": "have ht : Terminated w := by simp [Terminated, hf.f2]\nhave hw : Worker w := Or.inr hf.f4\nrefine ⟨offense_intro w hw (Or.inr (Or.inl (Or.inl ⟨hf.f7, by simp [hf.f12], Or.inl hf.f8⟩))) ht\n  (Or.inl ⟨hf.f6, hw, ht, by simp [hf.f11], 20060823, 20070822, hf.f5, ha.a1, by decide, by decide⟩)\n  (nonPayment_since1981 w ha.a1 (by decide) (Or.inl hf.f9)) ?_, not_extended_of_no_agreement w hf.f10⟩\nintro h\nrw [hf.f1] at h\ncases h",
    "model": "endKind := some .retire\nendDate := some 20070822\nhired := true\nhiredOn := some 20060823\nclaimIsSeverance := true\nrole := some .corpRep\nownStaff := true\npaidWithin14 := some false\nextAgreed := some false",
-   "note": "퇴직금 부분의 유죄가 확정된 쟁점이다. 전에는 대법원 판결문만 보고 퇴직(Terminated w)만 증명했다. 2027-01에 원심(수원지방법원 2008노4285) 판결문을 붙여 본문 요건 전체와 연장 합의가 없었다는 것까지 증명했다. 다툰 점은 근로계약기간 1년을 채우고 끝났는가, 그 전에 스스로 사직했거나 합의해지했는가였고, 원심이 기간 만료로 끝났다고 인정해 대법원이 수긍했다(s10, s11, s22). 1년을 채웠으므로 퇴직금이 생긴다는 것은 판단으로 받지 않고 날짜 계산(2006. 8. 23.~2007. 8. 22.)과 근로자퇴직급여 보장법 제4조·제8조로 끌어냈다. 적용 법조는 참조조문(m1)과 원심 법령의 적용(a92, a93)에 근로기준법 제36조만 있어 .lsa로 옮겼다. 고의·책임조각은 다투지 않아 목표에 넣지 않았다.",
+   "note": "퇴직금 부분의 유죄가 확정된 쟁점이다. 전에는 대법원 판결문만 보고 퇴직(Terminated w)만 증명했다. 2027-01에 원심(수원지방법원 2008노4285) 판결문을 붙여 본문 요건 전체와 연장 합의가 없었다는 것까지 증명했다. 다툰 점은 근로계약기간 1년을 채우고 끝났는가, 그 전에 스스로 사직했거나 합의해지했는가였고, 원심이 기간 만료로 끝났다고 인정해 대법원이 수긍했다(s10, s11, s22). 그래서 종료일 2007. 8. 22.(a1)은 다툰 점의 답이라 판단 전제로 받는다(검토에서 고침). 1년을 채웠으므로 퇴직금이 생긴다는 것은 판단으로 받지 않고 날짜 계산(2006. 8. 23.~2007. 8. 22.)과 근로자퇴직급여 보장법 제4조·제8조로 끌어냈다. 적용 법조는 참조조문(m1)과 원심 법령의 적용(a92, a93)에 근로기준법 제36조만 있어 .lsa로 옮겼다. 고의·책임조각은 다투지 않아 목표에 넣지 않았다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",

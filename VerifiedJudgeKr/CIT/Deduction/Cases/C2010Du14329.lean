@@ -23,26 +23,29 @@ namespace I1
 [s13] 원문: "앞서 본 법리에 비추어 기록을 살펴보면, 원심의 위와 같은 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
+  /-- [s12] 원문: ""그 외에 추가로 지급된 노무비는 없음을 확인한다"는 내용을 덧붙인 확인서를 제출하였을 뿐이고" -/
+  f3 : w.reportedFalse = true
   /-- [s12] 원문: "원고가 추가로 지급하였다고 이 사건 소송에서 주장하는 특별상여금 등" -/
   f1 : w.claimsExtraCost = true
   /-- [s12] 원문: "실제의 지출사실을 인정할 증거가 없어" -/
   f2 : w.noEvidence = true
 
 theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .unprovedExtra hf.f1 hf.f2
+  exact .shamCost hf.f3 hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    reportedFalse := true
     claimsExtraCost := true
     noEvidence := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -65,10 +65,12 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: named_borrower
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 사건 제3 채무의 대출명의자는 망인이고" -/
   f1 : w.item = .bankLoan true
+  /-- [s18] 원문: "망인 명의로 대출받은 300,000,000원 중 미상환금 140,000,000원의 채무" -/
+  f2 : w.loanUnpaid = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -77,17 +79,18 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ResidentDeduction w := by
   simp only [ResidentDeduction, hf.f1]
-  exact Or.inl ⟨trivial, ha.a1⟩
+  exact Or.inl ⟨trivial, ha.a1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .bankLoan true }
+    item := .bankLoan true
+    loanUnpaid := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

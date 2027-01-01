@@ -327,7 +327,7 @@
     {
      "name": "f2",
      "src": "s13",
-     "quote": "세무조사를 통하여 압박하는 방법으로 소외 1로 하여금 토지 소유권을 반환하게 하기 위하여",
+     "quote": "그는 세무조사를 통하여 압박하는 방법으로 소외 1로 하여금 토지 소유권을 반환하게 하기 위하여 2012년 1월경 소외 1 및 소외 4에 대한 부동산 탈세제보서를 직접 작성한 후",
      "prop": "w.privatePurpose = true"
     },
     {
@@ -335,6 +335,12 @@
      "src": "s8",
      "quote": "법인세통합조사를 실시하여 소외 1이 2004. 12. 31. 그 소유의 이 사건 회사 주식 1,009주를 원고에게 명의신탁한 사실을 확인하고, 피고에게 과세자료를 통보하였다",
      "prop": "w.basedOnAudit = true"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "이 사건 탈세제보서 및 세무조사 관할 조정승인에 근거하여 소외 1 및 이 사건 회사를 비롯하여 소외 1과 관련이 있는 회사들을 세무조사 대상자로 선정하고",
+     "prop": "w.auditLaunchedByIt = true"
     }
    ],
    "assessments": [],
@@ -343,11 +349,15 @@
     "abuse"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, Or.inl hf.f2, hf.f3⟩\nobtain ⟨d, hd, h⟩ := hf.f1\nexact ⟨d, hd, Nat.le_trans (by decide) h⟩",
-   "model": "auditStart := some 20120906\nprivatePurpose := true\nbasedOnAudit := true",
+   "proof": "refine ⟨?_, Or.inl ⟨hf.f2, hf.f4⟩, hf.f3⟩\nobtain ⟨d, hd, h⟩ := hf.f1\nexact ⟨d, hd, Nat.le_trans (by decide) h⟩",
+   "model": "auditStart := some 20120906\nprivatePurpose := true\nbasedOnAudit := true\nauditLaunchedByIt := true",
    "same_case_doctrine": [
     "abuse"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "(2027-01 강도 점검) f2가 \"사적 목적으로 조사가 시작되었다\"까지 말하던 것을 세무공무원의 행위와 그에 근거한 선정이라는 두 사실로 나눴다. 세무공무원이라는 것은 s12에 있다."
   },
   {
    "id": "2016두47659-2",

@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : OwnerAuctionIsTransfer w := by
-  exact ⟨hf.f2, hf.f1, hf.f3⟩
+  exact ⟨hf.f2, .owned hf.f1, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

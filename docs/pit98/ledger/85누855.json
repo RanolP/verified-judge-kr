@@ -134,13 +134,25 @@
     }
    ],
    "assessments": [],
-   "goal": "At w .firstPart",
+   "goal": "Timing w .firstPart 19770510",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact (Timing.oldFirstPart 19770510 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f5).toAt",
+   "proof": "exact .oldFirstPart 19770510 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f5",
    "model": "contract := some 19770422\nfirstPart := some 19770510\npaid := some 19781230\nregCause := some 19781215",
-   "note": "처분이 전제한 시기를 말하는 구절이 없어 약한 목표(시기가 계약금 외 대가의 일부를 영수한 날로 정해진다)만 증명했다. 구법 체계(구 법 제27조)는 후보일(1977. 5. 10.)이 1983. 1. 1. 전이라는 것으로 정했다. 결론 unlawful은 피고의 상고를 기각하고 중도금 지급시기를 기준으로 조세채권이 시효소멸했다는 원심을 정당하다고 한 데서 읽었다. 사실은 원심 인정을 대법원이 '정당하게 수긍'한 것이다(s8).",
-   "same_case_doctrine": []
+   "note": "처분이 전제한 시기를 말하는 구절이 없어 약한 목표(시기가 계약금 외 대가의 일부를 영수한 날로 정해진다)만 증명했다. 구법 체계(구 법 제27조)는 후보일(1977. 5. 10.)이 1983. 1. 1. 전이라는 것으로 정했다. 결론 unlawful은 피고의 상고를 기각하고 중도금 지급시기를 기준으로 조세채권이 시효소멸했다는 원심을 정당하다고 한 데서 읽었다. 사실은 원심 인정을 대법원이 '정당하게 수긍'한 것이다(s8). [2027-01] 결론 문장(s9)은 그 시기를 기준으로 조세채권이 시효로 소멸했다는 데까지 말하므로 목표는 그보다 약하다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제27조 제1항",
+      "quote": "그 계약금 이외의 대가의 일부를 영수할 날 또는 영수한 날로 한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "2705"
+     }
+    ]
+   }
   }
  ]
 }

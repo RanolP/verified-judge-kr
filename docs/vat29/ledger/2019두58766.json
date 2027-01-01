@@ -258,7 +258,10 @@
    "same_case_doctrine": [],
    "goal": "¬ Included w",
    "note": "1차 거래에서 적립해 준 점수인지(accruedInFirstTrade)를 사실로 두어 쟁점 3의 복지포인트와 갈랐다. 제휴사가 원고에게 그 금액을 현금으로 준 사정(s15)은 2015두58959의 법리상 결론을 바꾸지 않는다.",
-   "proof": "simp only [Included, hf.f1]\nintro h\nexact h.1 ⟨hf.f2, Nat.lt_of_le_of_lt hf.f3.2 (by decide)⟩"
+   "proof": "simp only [Included, hf.f1]\nintro h\nexact h.1 ⟨hf.f2, Nat.lt_of_le_of_lt hf.f3.2 (by decide)⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2019두58766-3",

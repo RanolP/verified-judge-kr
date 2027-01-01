@@ -106,16 +106,19 @@
     }
    ],
    "assessments": [],
-   "goal": "Excluded w",
+   "goal": "¬ Upheld w",
    "doctrines_used": [
     "nominal_representative"
    ],
    "status": "proved",
-   "proof": "exact Or.inl hf.f1",
+   "proof": "exact fun h => h.2 (Or.inl (Or.inl hf.f1))",
    "model": "performed := some false",
    "same_case_doctrine": [
     "nominal_representative"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

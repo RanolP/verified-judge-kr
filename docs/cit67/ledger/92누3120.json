@@ -101,16 +101,20 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Representative w",
+   "goal": "¬ w.leftTrusteeRole → ¬ DeemedRep w",
    "doctrines_used": [
     "receiver_exception"
    ],
    "status": "proved",
-   "proof": "simp [Representative, hf.f1]",
+   "proof": "simp [DeemedRep, Representative, ReceiverRep, hf.f1]",
    "model": "position := some .receiver",
    "same_case_doctrine": [
     "receiver_exception"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 관리인이었던 원고가 인정상여 대상인 대표자가 아니라는 것이고 목표도 같다. 목표 앞의 가정은 법리(s8)의 유보이고, 수탁자 지위에서 벗어났다는 사정은 주장도 판단도 없다(s9~s11)."
+   }
   }
  ]
 }

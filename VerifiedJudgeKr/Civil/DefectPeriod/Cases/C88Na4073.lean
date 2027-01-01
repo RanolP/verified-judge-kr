@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : MerchantSale w ∧ w.hidden = some false := by
-  exact ⟨⟨ha.a1, ha.a2, hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h)), 19870528, Or.inr (by simp [hf.f2, onDay]), by decide⟩, ha.a4⟩
+  exact ⟨⟨Or.inl ha.a1, Or.inl ha.a2, hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h)), 19870528, Or.inr (by simp [hf.f2, onDay]), by decide⟩, ha.a4⟩
 
 #assert_no_extra_axioms partial_holding
 

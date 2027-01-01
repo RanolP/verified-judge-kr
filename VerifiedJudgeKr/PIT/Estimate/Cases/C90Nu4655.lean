@@ -30,10 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "추계조사방법에 의하여 결정한 것" -/
   f1 : w.estimated = true
   /-- [s8] 원문: "분양계약서, 전세계약서, 공과금영수증들을 빠짐없이 가지고 있고" -/
-  f2 : w.completeDocuments = true
+  f2 : w.otherDocuments = true
 
-theorem holding (w : World) (hf : Findings w) : DocumentsSuffice w := by
-  exact ⟨hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "이들 증빙서류에 의하여 이 사건 과세표준이 되는 소득을 계산할 수 있었던 사실" -/
+  a1 : w.computable
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DocumentsSuffice w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) : DocumentsSuffice w := by
 def model : World :=
   { World.base with
     estimated := true
-    completeDocuments := true }
+    otherDocuments := true
+    computable := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -140,7 +140,10 @@
    "model": "lawBefore := some 8828\ndirection := .highSale\nshareSwap := true",
    "same_case_doctrine": [
     "share_swap"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

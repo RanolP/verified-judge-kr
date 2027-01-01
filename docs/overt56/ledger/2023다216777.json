@@ -2622,10 +2622,10 @@
     },
     {
      "name": "f3",
-     "src": "s4",
-     "quote": "2023. 1. 13. 선고",
+     "src": "s27",
+     "quote": "원심이 고정성을 통상임금의 개념적 징표로 전제하여 재직조건이 무효라고 판단한 부분은 적절하지 아니하나",
      "prop": "w.parallel = some true",
-     "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s24), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s19) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
+     "note": "고정성의 요부가 재판의 전제였고, 2023. 1. 13. 선고된 원심(s4)을 대법원이 2024. 12. 19. 판결의 법리(s19)로 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다."
     },
     {
      "name": "f4",
@@ -2681,18 +2681,17 @@
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "no_fixity_2024",
-    "over_sched_days",
-    "pure_performance",
-    "extra_qualification",
-    "statutory_allowance"
+    "no_fixity_2024"
    ],
    "status": "proved",
    "model": "schedule := some .periodic\nemployedCond := some true\nparallel := some true\nrecipients := some .all\nbasePayShare := some true\nperformance := some false",
    "same_case_doctrine": [],
    "goal": "Ordinary w",
    "proof": "refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f4, Or.inl (Or.inr hf.f3)⟩\nsimp [NotForWork, OverSchedDays, PurePerformance, hf.f7, hf.f8, hf.f9, hf.f10]",
-   "note": "원심 a95가 지급 대상(recipients)을 채워 일률성이 섰다. 원심 a70이 평가·성과 조건이 없음을 채웠다. 소정근로 대가성은 정기상여금의 법리(RegularBonus)로 풀었고 판단 전제는 없다."
+   "note": "원심 a95가 지급 대상(recipients)을 채워 일률성이 섰다. 원심 a70이 평가·성과 조건이 없음을 채웠다. 소정근로 대가성은 정기상여금의 법리(RegularBonus)로 풀었고 판단 전제는 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2023다216777-2",
@@ -2776,7 +2775,10 @@
    "proof": "exact Or.inl (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
    "model": "performance := some true\nguaranteed := some false",
    "same_case_doctrine": [],
-   "note": "하한 0%는 정부 지침의 수치이고(s39) 피고가 그 제도를 도입했다는 인정(s40)으로 이었다. 증명된 쟁점 가운데 근거가 약한 편이다. 전년도 실적에 대한 임금이지만 새 법리에서도 성과급은 소정근로의 대가가 아니다."
+   "note": "하한 0%는 정부 지침의 수치이고(s39) 피고가 그 제도를 도입했다는 인정(s40)으로 이었다. 증명된 쟁점 가운데 근거가 약한 편이다. 전년도 실적에 대한 임금이지만 새 법리에서도 성과급은 소정근로의 대가가 아니다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2023다216777-4",

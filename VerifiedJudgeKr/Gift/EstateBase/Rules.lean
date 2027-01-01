@@ -18,7 +18,7 @@ import VerifiedJudgeKr.Basic
 
 구 상속세법(1996. 12. 30. 법률 제5193호 전부개정 전) 제4조·제7조의2는 법령 저장소에 원문이 없다.
 그 부분은 이 영역 판결문이 조문 내용으로 인용한 것만 옮기고 `[판결문 인용]`과 사건번호를 적었다(조문 대조 전).
-인용이 없는 부분(1990년 개정 전 사전증여 합산기간 등)은 계산하지 않고 판단 전제(`inStatutoryPeriod`)로 받는다.
+인용이 없는 부분(법률 제4283호 개정 바로 앞 판이 아닌 1990년 전 사전증여 합산기간 등)은 계산하지 않고 판단 전제(`inStatutoryPeriod`)로 받는다.
 
 세 갈래의 결론:
 * 제13조 사전증여재산 가산: `GiftAdded w` / `¬ GiftAdded w` / `GiftExcluded w` / `ExcessIgnoredWrongly w`
@@ -66,6 +66,17 @@ inductive Source
   | borrowing
   deriving Repr, DecidableEq
 
+/-- 다툰 처분대금·인출금·차용금이 어디에 쓰였는지에 관해 법원이 인정한 사실. -/
+inductive Spent
+  /-- 판결문에 따로 인정한 사실이 없다. -/
+  | unknown
+  /-- 그 돈 전부가 피상속인이 실제로 지고 있던 채무(차용금·대출금)의 변제에 쓰였다.
+  남의 채무를 대신 갚은 것은 아니다(95누15285는 그런 경우 출연의 원인관계가 밝혀져야 한다고 했다). -/
+  | debtRepaid
+  /-- 제3자에게 입금·교부된 사실만 인정되고, 그 제3자에 대한 채무가 있었는지는 확인되지 않는다. -/
+  | debtUnconfirmed
+  deriving Repr, DecidableEq
+
 /-- 제14조의 공제 항목(무엇을 공제해 달라는 것인지). -/
 inductive Item
   /-- 공과금(제1항 제1호). -/
@@ -82,6 +93,8 @@ inductive Item
   | coGuarantyShare
   /-- 증여채무(증여계약에 따른 이행의무). -/
   | giftDebt
+  /-- 피상속인 업체 근로자에 대한 법정 퇴직금 채무. `oneYear`는 상속개시 당시 근속기간이 1년 이상인지다. -/
+  | severance (oneYear : Bool)
   deriving Repr, DecidableEq
 
 /-- 채무를 담보·보전하는 수단(제14조 제2항 제2호). -/
@@ -143,6 +156,10 @@ structure World where
   owed : Bool
   -- (보증) 상속개시 뒤 채권자가 상속인을 상대로 낸 이행소송의 승소판결이 확정되었다.
   creditorJudgmentFinal : Bool
+  -- (보증) 당초 상속세 부과처분에서 그 보증채무를 공제했는가. 판결문에 없으면 none.
+  deductedAtFirst : Option Bool := none
+  -- (금융기관 대출) 갚지 않고 남은 대출금이 있다(잔액이 얼마인지는 따지지 않는다).
+  loanUnpaid : Bool := false
   -- (비거주자) 해당 상속재산을 목적으로 그 채무를 담보·보전하는 수단. 판결문에 없으면 none.
   security : Option Security
   -- (비거주자) 국내 사업장에 갖춰 둔 장부로 확인되는 사업상 공과금·채무다.
@@ -158,6 +175,8 @@ structure World where
   inStatutoryPeriod : Prop
   -- [평가] 처분대금·인출금·차용금의 용도가 객관적으로 명백하지 않다(제15조 제1항, 시행령 제11조 제2항 각 호).
   usageUnclear : Prop
+  -- 다툰 금액이 어디에 쓰였는지에 관해 법원이 인정한 사실.
+  spent : Spent := .unknown
   -- [평가] 처분대금·인출금·차용금 가운데 용도가 객관적으로 명백하지 않은(용도가 입증되지 않은) 금액이 `u`다
   -- (시행령 제11조 제4항의 "입증되지 아니한 금액"). 용도가 명백한지의 판단이 들어 있어 값 필드로 두지 않는다.
   unexplained : Won → Prop
@@ -214,7 +233,8 @@ def ActWithin (w : World) (t : Timing) (y : Nat) : Prop :=
 /-! ## 제13조: 사전증여재산의 가산 (구 상속세법 제4조 제1항) -/
 
 /-- 상속개시 당시 상속인인가.
-[법리] 상속개시 당시 대습상속의 요건을 갖춰 상속인이 된 자는 증여 당시 지위와 관계없이 제1호의 상속인이다(2016두54275).
+[법리 heir_at_death] 여기의 상속인은 상속이 개시될 당시에 상속인의 지위에 있던 자다(93누8092. 2016두54275도 같다).
+[법리 sub_heir] 상속인에는 대습상속인도 들어간다(상속세 및 증여세법 제3조 제1항이 민법 제1001조를 든다. 2016두54275).
 증여 당시 배우자였더라도 상속개시 전에 이혼했으면 상속개시 당시 배우자가 아니어서 상속인이 아니다(민법 제1003조).
 2012두720은 이런 수증자에게 한 증여에 제13조 제1항 제2호(상속인이 아닌 자)를 적용했다("상속개시 당시에는 이혼으로
 상속인이 아니어서"). -/
@@ -231,7 +251,12 @@ def oldYears (heir : Bool) : Nat := if heir then 5 else 3
 (부칙 ②: 1999. 1. 1. 이후 상속개시분). -/
 def newYears (heir : Bool) : Nat := if heir then 10 else 5
 
-/-- 구 상속세법 제4조 제1항, 법률 제4283호 개정 전. 합산기간 원문을 확보하지 못했다. -/
+/-- 구 상속세법 제4조 제1항, 법률 제4283호 개정 바로 앞 판의 합산기간: 상속인 3년, 상속인 아닌 자 1년.
+[법리 old_gift_years] 조문 원문이 없어 92누1230, 93누8092가 옮긴 조문 내용에 따른다. -/
+def years31 (heir : Bool) : Nat := if heir then 3 else 1
+
+/-- 구 상속세법 제4조 제1항, 법률 제4283호 개정 전. 판이 여럿이라(77누304는 "1년"을 말한다) 판결문이 "법률 제4283호로
+개정되기 전의 것"이라고 적어 바로 앞 판임이 분명할 때만 `years31`로 계산하고, 그 밖에는 법원의 판단을 받는다. -/
 def GiftOld0 (w : World) : Prop := verIn w 0 19910101 0 4283
 
 /-- 합산기간 5년·3년이 적용되는 판(법률 제4283호 이후 ~ 법률 제5582호 전). -/
@@ -256,7 +281,9 @@ def InYears (w : World) (t : Timing) (short long : Nat) : Prop :=
 제14조 제1항 제3호 괄호(증여채무)도 같은 기간을 쓴다. -/
 def GiftInPeriod (w : World) : Prop :=
   ∃ dn, w.donee = some dn ∧
-    ((GiftOld0 w ∧ w.inStatutoryPeriod) ∨
+    ((GiftOld0 w ∧
+        ((w.lawBefore = some 4283 ∧ InYears w w.giftTiming (years31 dn.isHeir) (years31 dn.isHeir)) ∨
+          (w.lawBefore ≠ some 4283 ∧ w.inStatutoryPeriod))) ∨
      (Gift53 w ∧ InYears w w.giftTiming (oldYears dn.isHeir) (oldYears dn.isHeir)) ∨
      (Gift105 w ∧ InYears w w.giftTiming (oldYears dn.isHeir) (newYears dn.isHeir)))
 
@@ -265,6 +292,10 @@ def GiftInPeriod (w : World) : Prop :=
 전제할 수 없기 때문이다. -/
 def GiftAdded (w : World) : Prop :=
   w.giftMade = true ∧ GiftInPeriod w
+
+/-- 제13조 제1항의 가산 요건만 말하는 약한 결론. 법원이 그 가산과 함께 다른 것(예: 증여한 토지를 수증 법인의 주식 가액에
+다시 넣어 평가한 것이 중복과세가 아니라는 것, 2004두14373)까지 판단한 쟁점에 쓴다. -/
+def GiftAddedPart (w : World) : Prop := GiftAdded w
 
 /-- 상속세 및 증여세법(법률 제5193호 전부개정, 1997. 1. 1. 이후 상속개시분)이 적용된다. -/
 def Since5193 (w : World) : Prop := verIn w 19970101 99999999 5193 999999999
@@ -285,8 +316,8 @@ def GiftExcluded (w : World) : Prop :=
   (Gift105 w ∧ w.untaxedContribution) ∨
   (Since7010 w ∧ w.aggregationExcludedGift)
 
-/-- 가산할 금액은 증여 당시의 증여재산가액 전부다.
-[법리] 수증자가 증여 당시 배우자증여공제를 받았더라도 공제액을 빼지 않는다(2012두720). -/
+/-- 가산할 금액은 증여 당시의 증여재산가액 전부다(제13조 제1항 각 호의 "증여한 재산가액", 제60조 제4항).
+[법리 gift_full_value] 수증자가 증여 당시 배우자증여공제를 받았더라도 공제액을 빼지 않는다(2012두720). -/
 def AddedValue (w : World) (n : Won) : Prop :=
   GiftAdded w ∧ w.giftValue = some n
 
@@ -306,11 +337,11 @@ def ExcessIgnoredWrongly (w : World) : Prop :=
 /-! ## 제15조 제1항: 처분재산·인출금·부담채무의 상속 추정 (구 상속세법 제7조의2 제1항) -/
 
 /-- 구 상속세법 제7조의2 제1항, 법률 제4283호 개정 전: 1년 이내, 5천만 원 이상.
-[판결문 인용] 88누3185, 89누3311, 92누4413(조문 대조 전). -/
+[법리 old_law_1y50m] [판결문 인용] 88누3185, 89누3311, 92누4413(조문 대조 전). -/
 def Old0 (w : World) : Prop := verIn w 0 19910101 0 4283
 
 /-- 구 상속세법 제7조의2 제1항, 법률 제4283호 이후: 2년 이내, 1억 원 이상.
-[판결문 인용] 94누9719, 97누5480(조문 대조 전). -/
+[법리 old_law_2y100m] [판결문 인용] 94누9719, 97누5480(조문 대조 전). -/
 def Old1 (w : World) : Prop := verIn w 19910101 19970101 4283 5193
 
 /-- 법률 제5193호 제15조 제1항(1997. 1. 1.~1999. 12. 31. 상속개시분): 1년 이내 2억 원 이상. -/
@@ -321,7 +352,7 @@ def Act2000 (w : World) : Prop := verIn w 20000101 99999999 6048 999999999
 
 /-- 기준금액과 견줄 금액. 인출은 같은 기간 예입액을 뺀 금액이다(시행령 제11조 제1항 제2호. 그 계좌에서 인출한
 금전이 아닌 예입분은 빼지 않는다). 처분·채무부담은 그 금액 그대로다(같은 항 제1호, 법 제15조 제1항 제2호).
-[법리] 구법에서도 인출금 합계에서 인출 후 입금액 합계를 뺀 금액이 처분가액이다(97누5480). -/
+[법리 redeposit] 구법에서도 인출금 합계에서 인출 후 입금액 합계를 뺀 금액이 처분가액이다(97누5480). -/
 def Net (w : World) (amt redeposit : Option Won) (n : Won) : Prop :=
   match w.source with
   | .withdrawal => ∃ a r, amt = some a ∧ redeposit = some r ∧ n = a - r
@@ -332,7 +363,7 @@ def Net2 (w : World) (n : Won) : Prop := Net w w.amt2y w.redeposit2y n
 
 /-- 기간·금액 기준을 채운다.
 * 구법: 그 기간 안에 처분·채무부담을 했어야 한다.
-  [법리] 처분행위를 한 때가 기준이고 매매는 매매계약일이다. 계약일이 기간 밖이면 중도금·잔금을 기간 안에 받았어도
+  [법리 disposal_date] 처분행위를 한 때가 기준이고 매매는 매매계약일이다. 계약일이 기간 밖이면 중도금·잔금을 기간 안에 받았어도
   산입하지 않는다(88누3185, 94누9719, 96누7441).
 * 1997년 이후: 기간 안에 실제 수입·인출한 금액, 부담한 채무 합계로 본다(시행령 제11조 제1항). -/
 def ThresholdMet (w : World) : Prop :=
@@ -348,10 +379,23 @@ def GrossWithdrawalOvercounts (w : World) : Prop :=
   Old1 w ∧ w.source = .withdrawal ∧ ActWithin w w.actTiming 2 ∧
     ∃ a n, w.amt2y = some a ∧ Net2 w n ∧ n < a
 
-/-- 제15조 제1항 본문: 기준을 채우고 용도가 객관적으로 명백하지 않으면 상속받은 것으로 추정해 과세가액에 산입한다.
-시행령 제11조 제4항의 미달 사유(`SmallShortfall`)는 여기에 넣지 않는다. -/
+/-- 용도가 객관적으로 명백하지 않다.
+* [법리 usage_debt_repaid] 그 돈이 피상속인이 실제로 지고 있던 채무의 변제에 쓰인 사실이 인정되면 용도는 객관적으로 명백하다
+  (94누8402, 97누20335, 89누3311).
+* [법리 usage_debt_unconfirmed] 제3자에게 입금·교부된 사실이 밝혀졌더라도 그 제3자에 대한 채무의 존재가 확인되지 않으면 진정한
+  채무의 변제에 충당된 것으로 볼 수 없어 용도가 객관적으로 명백하지 않다(97누3651, 92누10197, 89누1490).
+* 그 밖에는 법원의 판단을 받는다. -/
+def UsageUnclear (w : World) : Prop :=
+  match w.spent with
+  | .debtRepaid => False
+  | .debtUnconfirmed => True
+  | .unknown => w.usageUnclear
+
+/-- 제15조 제1항 본문(구 상속세법 제7조의2 제1항): 기준을 채우고 용도가 객관적으로 명백하지 않으면 상속받은 것으로 추정해 과세가액에 산입한다.
+시행령 제11조 제4항의 미달 사유(`SmallShortfall`)는 여기에 넣지 않는다.
+[법리 unexplained_only] 기준금액 이상이어도 용도가 명백한 부분은 산입하지 않는다(89누3311, 89누1490). -/
 def Presumed (w : World) : Prop :=
-  ThresholdMet w ∧ w.usageUnclear
+  ThresholdMet w ∧ UsageUnclear w
 
 /-- 시행령 제11조 제4항의 기준금액: 처분·인출·채무부담 금액의 20%와 2억 원 중 적은 금액.
 대통령령 제15193호는 10억 원 초과분에 5%를 썼으나(제15509호에서 삭제) 20%가 2억 원을 넘는 구간뿐이어서 값이 같다. -/
@@ -388,24 +432,29 @@ def PresumedAmount (w : World) (x : Won) : Prop :=
 제4항·시행령 제10조: 채무는 상속개시 당시 피상속인의 채무로서 증명된 것이어야 한다(`owed`).
 * 공과금: 상속개시일 현재 피상속인이 납부할 의무가 있는 것(시행령 제9조 제1항).
 * 장례비용: 지출했고 공제되는 범위에 든다.
-* 채무: [법리] 상속개시 당시 피상속인이 종국적으로 부담하여 이행하여야 할 것이 확실한 채무다(2003두9886, 97누5367).
-* 금융기관 대출: [법리] 통정허위표시 등 특별한 사정이 없으면 계약상 대출명의자가 채무자다(2008두13569).
+* 채무: [법리 certain_debt] 상속개시 당시 피상속인이 종국적으로 부담하여 이행하여야 할 것이 확실한 채무다(2003두9886, 97누5367).
+* 금융기관 대출: 갚지 않고 남은 대출금이 있고, [법리 named_borrower] 통정허위표시 등 특별한 사정이 없으면 계약상 대출명의자가 채무자다(2008두13569).
   명의자가 피상속인이 아니면 특별한 사정과 채무 부담 사실이 함께 인정되어야 한다.
-* 보증채무: [법리] 주채무자가 변제불능이어서 구상해도 변제받을 가능성이 없다고 인정될 때만 공제한다
+* 보증채무: [법리 guaranty] 주채무자가 변제불능이어서 구상해도 변제받을 가능성이 없다고 인정될 때만 공제한다
   (2003두9886, 2005두5604, 97누5367, 85누760).
-* 다른 연대보증인의 부담 부분: [법리] 그 연대보증인도 변제불능이어서 구상해 변제받을 가능성이 없으면 그 부분도
+* 다른 연대보증인의 부담 부분: [법리 co_guarantor] 그 연대보증인도 변제불능이어서 구상해 변제받을 가능성이 없으면 그 부분도
   공제한다(97누5367).
 * 증여채무: 채무다. 다만 제1항 제3호 괄호가 합산기간 안에 상속인(10년)·상속인 아닌 자(5년)에게 진 증여채무를
-  채무에서 뺀다("이하 이 조에서 같다"). 기간과 경과조치는 제13조와 같다(법률 제5582호 부칙 ④). -/
+  채무에서 뺀다("이하 이 조에서 같다"). 기간과 경과조치는 제13조와 같다(법률 제5582호 부칙 ④).
+* 퇴직금: 근로연수가 1년 미만이면 퇴직금 지급 의무가 없다(구 근로기준법 제28조 단서). 상속개시 당시 근속기간이 1년 미만이면
+  그때 현존하거나 확정될 수 있는 채무가 아니다. 법정 퇴직금만 말하고, 단체협약·취업규칙이 따로 정한 퇴직금은 다루지 않는다.
+구 상속세법(법률 제5193호 전부개정 전)에서는 제4조 제1항 제3호가 채무를 공제 항목으로 들고, 제10조 제2항이 "정부가 확실하다고
+인정하는" 채무로 한정했다(91누1455, 89누3311). -/
 def ResidentDeduction (w : World) : Prop :=
   match w.item with
   | .publicCharge => w.owed = true
   | .funeral => w.owed = true ∧ w.funeralInScope
   | .debt => w.owed = true
-  | .bankLoan named => (named = true ∧ ¬ w.sideDeal) ∨ (named = false ∧ w.sideDeal ∧ w.owed = true)
+  | .bankLoan named => (named = true ∧ ¬ w.sideDeal ∧ w.loanUnpaid = true) ∨ (named = false ∧ w.sideDeal ∧ w.owed = true)
   | .guaranty => w.owed = true ∧ w.principalInsolvent
   | .coGuarantyShare => w.owed = true ∧ w.principalInsolvent ∧ w.coGuarantorInsolvent
   | .giftDebt => w.owed = true ∧ ¬ GiftInPeriod w
+  | .severance oneYear => oneYear = true ∧ w.owed = true
 
 /-- 「동산·채권 등의 담보에 관한 법률」에 따른 담보권이 들어간 판(법률 제10366호 타법개정, 2010. 6. 10. 공포,
 2012. 6. 11. 시행. 적용례가 없어 시행일 이후 상속개시분으로 보았다).
@@ -435,11 +484,11 @@ def NonResidentDeduction (w : World) : Prop :=
 def Deductible (w : World) : Prop :=
   (w.resident = some true ∧ ResidentDeduction w) ∨ (w.resident = some false ∧ NonResidentDeduction w)
 
-/-- [법리] 상속개시 당시에는 주채무자에게 자력이 있어 공제되지 않은 연대보증채무라도, 그 뒤 채권자의 이행청구
+/-- [법리 later_correction] 상속개시 당시에는 주채무자에게 자력이 있어 당초 부과처분에서 공제되지 않은 연대보증채무라도, 그 뒤 채권자의 이행청구
 승소판결이 확정되고 상속인이 구상권을 행사해도 변제받을 가능성이 없다고 인정되면, 그 확정은 후발적 경정청구
 사유(구 국세기본법 제45조의2 제2항 제1호)다. 경정을 거부한 처분은 위법하다(2008두10133). -/
 def LaterCorrection (w : World) : Prop :=
-  w.item = .guaranty ∧ w.owed = true ∧ w.creditorJudgmentFinal = true ∧ w.laterNoRecourse
+  w.item = .guaranty ∧ w.owed = true ∧ w.deductedAtFirst = some false ∧ w.creditorJudgmentFinal = true ∧ w.laterNoRecourse
 
 /-- 장례비용으로 뺄 금액(시행령 제9조 제2항, 1997. 1. 1. 이후 상속개시분): 직접 든 금액은 500만 원 미만이면
 500만 원, 1천만 원을 넘으면 1천만 원. 대통령령 제17459호(2002. 1. 1. 이후 상속개시분)부터 봉안시설 등 사용료를
@@ -460,7 +509,7 @@ theorem not_giftAdded_of_not_inPeriod (w : World) (h : ¬ GiftInPeriod w) : ¬ G
   fun g => h g.2
 
 /-- 용도가 객관적으로 명백하면 추정하지 않는다. -/
-theorem not_presumed_of_clear (w : World) (h : ¬ w.usageUnclear) : ¬ Presumed w :=
+theorem not_presumed_of_clear (w : World) (h : ¬ UsageUnclear w) : ¬ Presumed w :=
   fun p => h p.2
 
 /-- 기간·금액 기준을 채우지 못하면 추정하지 않는다. -/

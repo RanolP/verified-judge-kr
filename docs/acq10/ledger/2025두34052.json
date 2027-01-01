@@ -528,7 +528,7 @@
    "unproved_reason": "순환: 이 조합운영비가 판매비용 또는 그에 준하는 비용인지가 상고심에서 다툰 바로 그 점이다(피고의 상고이유, s18). 원심의 \"…비용으로 봄이 타당하다\"(s16)를 forSale ∨ equivOut으로 받으면 결론을 그대로 받는 것이 된다. 지출의 사실(a40의 임금·회의비 등)에서 그 성격을 끌어내는 규칙이 없다. 신고가 이 비용을 과세표준에 넣었다는 사실에서, 판매비용이거나 그에 준하는 비용이라면 위법하다는 조건문까지만 부분 증명했다.",
    "partial": {
     "goal": "(w.forSale ∨ w.equivOut) → CostUnlawful w",
-    "proof": "intro h\nhave hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]\nrefine costUnlawful_of_out w hf.f3 ?_\ncases h with\n| inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))\n| inr h => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hd, h⟩)))"
+    "proof": "intro h\nhave hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]\nrefine costUnlawful_of_out w hf.f3 ?_\ncases h with\n| inl h => exact Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))\n| inr h => exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hd, h⟩))))"
    }
   },
   {
@@ -576,7 +576,7 @@
    "unproved_reason": "순환: 이 판매비가 시행령 제18조 제2항 제1호·제5호의 비용이어서 취득가격에서 빠지는지가 상고심에서 다툰 점이다(s16, s18). \"아파트 분양을 위해 … 지출한 판시 판매비\"를 forSale로 받으면 그 요건을 법원의 평가로 그대로 받는 것이 되고, 신문광고·광고대행 지출이라는 사실에서 forSale을 끌어내는 규칙이 없다. 판매를 위한 비용이라면 위법하다는 조건문까지만 부분 증명했다.",
    "partial": {
     "goal": "w.forSale → CostUnlawful w",
-    "proof": "intro h\nexact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl h))))"
+    "proof": "intro h\nexact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))"
    }
   },
   {

@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 88므85-1 — 보정용
 
 법원의 결론: 친생부인의 소를 거치지 않고 다툴 수 있다
-[s22] 원문: "이 사건 인지청구에 이른 것은 적법하다"
+[s29] 원문: "청구인이 이사건 인지청구를 할 수 있다고 본 원심의 조치는 정당하고"
 
 이 판결이 스스로 세운 법리로 증명함: presumption_scope
 -/
@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 사건 인지청구" -/
   f1 : w.suit = some .recognition
-  /-- [s19] 원문: "사실상 이혼에 합의하고 장기간 별거 중에" -/
+  /-- [s33] 원문: "실제로는 그 이전인 1952.8.경부터 이혼하기로 합의하여 서로 별거하던 중 1955.8.경부터 피청구인과 정교관계를 맺어 1956.10.6 그 사이에서 청구인을 출산한 사실" -/
   f2 : w.living = some .deFactoDivorced
 
 theorem holding (w : World) (hf : Findings w) : OpenAction w := by

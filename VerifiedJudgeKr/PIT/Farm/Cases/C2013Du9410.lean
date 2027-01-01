@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 비과세·감면 요건을 갖추지 못했다(제외 사유 해당 포함)
 [s11] 원문: "원심의 위와 같은 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: zoned_before_project
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 조세특례제한법(2010. 1. 1. 법률 제9921호로 개정되기 전의 것) 제69조 제1항" -/
   f1 : w.basis = .stta69
@@ -35,14 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.transferDate = some 20090306
   /-- [s10] 원문: "이 사건 토지가 속한 성남시 수정구" -/
   f5 : w.locale = some .city
+  /-- [s10] 원문: "건설교통부장관은 2006. 7. 21. 사업시행자를 한국토지공사로 하여 이 사건 토지가 속한 성남시 수정구 (주소 생략) 일대를 택지개발예정지구로 지정·고시한 사실" -/
+  f6 : w.projectDesignated = some 20060721
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "개발사업의 시행으로 인하여 주거지역에 편입된 농지에 해당하지 아니하므로" -/
-  a1 : ¬ w.zonedByProject
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded w := by
-  refine Or.inl ⟨⟨20050627, 20090306, hf.f3, hf.f4, ?_⟩, not_relieved_of_not_by_project w ha.a1 ⟨_, hf.f4, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : Excluded w := by
+  have hp : ¬ ByProject w := fun h => h.2 ⟨20050627, 20060721, hf.f3, hf.f6, by decide⟩
+  refine Or.inl ⟨⟨20050627, 20090306, hf.f3, hf.f4, ?_⟩, not_relieved_of_not_by_project w hp ⟨_, hf.f4, by decide⟩⟩
   simp [hf.f1, hf.f5]
 
 #assert_no_extra_axioms holding
@@ -54,10 +54,11 @@ def model : World :=
     decreeBefore := some 21565
     zonedOn := some 20050627
     transferDate := some 20090306
-    locale := some .city }
+    locale := some .city
+    projectDesignated := some 20060721 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

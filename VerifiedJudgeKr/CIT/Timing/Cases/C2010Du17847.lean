@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "잔금 102억 5,000만 원)에 매수하는 계약을 체결" -/
   f4 : w.priceFixed = some 10250000000
 
-theorem holding (w : World) (hf : Findings w) : StruckX w := by
-  exact Or.inr ⟨hf.f1, Or.inr (.realEstateCost hf.f2 hf.f3 ⟨_, hf.f4⟩)⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialReason → StruckX w := by
+  exact fun hx => Or.inr ⟨hf.f1, Or.inr (.realEstateCost hf.f2 hf.f3 ⟨_, hf.f4⟩ hx)⟩
 
 #assert_no_extra_axioms holding
 

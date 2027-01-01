@@ -66,10 +66,12 @@ structure Findings (w : World) : Prop where
   /-- [s35] 원문: "해당 과세기준일인 2022. 6. 1." -/
   f2 : w.taxDate = 20220601
 
-theorem holding (w : World) (hf : Findings w) : ¬ PermittedConstruction w := by
-  intro ⟨⟨p, hp, hle⟩, _⟩
-  rw [hf.f1] at hp; injection hp with hp; subst hp
-  rw [hf.f2] at hle; exact absurd hle (by decide)
+theorem holding (w : World) (hf : Findings w) : ¬ w.completed → ¬ BuildingExists w := by
+  intro hc h
+  rcases h with h | ⟨⟨p, hp, hle⟩, _⟩
+  · exact hc h
+  · rw [hf.f1] at hp; injection hp with hp; subst hp
+    rw [hf.f2] at hle; exact absurd hle (by decide)
 
 #assert_no_extra_axioms holding
 

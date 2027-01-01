@@ -23,20 +23,23 @@ namespace I2
 [s26] 원문: "사실상 취득하였다고 판단한 것은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "소외 주식회사의 임원인 원고에 대하여" -/
   f1 : w.position = some .officer
-  /-- [s26] 원문: "근로의 제공이나 다른 대가 없이 사실상 취득하였다" -/
-  f2 : w.gain = some .freeAsset
   /-- [s17] 원문: "상여로 소득처분" -/
-  f3 : w.disposed = some .bonus
+  f2 : w.disposed = some .bonus
 
-theorem holding (w : World) (hf : Findings w) : Chargeable w := by
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩⟩
-  · simp [Outflowed, Insider, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s26] 원문: "근로의 제공이나 다른 대가 없이 사실상 취득하였다고 판단한 것은 정당하고" -/
+  a1 : w.gain = some .freeAsset
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w := by
+  refine Or.inr ⟨?_, Or.inl ⟨hf.f2, Or.inl ⟨?_, ?_⟩⟩⟩
+  · simp [Outflowed, Insider, hf.f1, ha.a1]
   · simp [Insider, hf.f1]
-  · simp [Received, hf.f2]
+  · simp [Received, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +50,8 @@ def model : World :=
     gain := some .freeAsset
     disposed := some .bonus }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

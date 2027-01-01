@@ -202,7 +202,10 @@
    "model": "disposition := .auditDecision\ndispTax := .corp\nauditStart := some 20120321\npriorCollected := some true\npriorFormalAudit := true\npriorScope := [(.corp, 2010)]\nlaterScope := [(.corp, 2010)]",
    "same_case_doctrine": [
     "same_items"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -135,24 +135,30 @@
      "src": "m1",
      "quote": "구 소득세법시행령 (1988.12.31. 대통령령 제12564호로 개정되기 전의 것) 제14조 제7항",
      "prop": "w.decreeBefore = some 12564"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "자경농가로서 소유하던 농지를 경작상의 필요에 의하여 대토하기 위하여 매각, 양도한 것이라고 볼 수 없고",
-     "prop": "¬ w.farmingNeed",
-     "note": "시행령 제14조 제7항의 '경작상의 필요에 의하여 대토하는' 요건에 관한 법원의 판단이다. 결론(조문 불해당)보다 낮은 단계의 요건 판단이다."
+     "name": "f3",
+     "src": "s9",
+     "quote": "(1) 내지 (8) 농지 등을 매입함으로써 그 뒷편에 위치한 위(9) 내지 (20) 농지 등이 한 묶음이 되게 하여 매각하는 것이 높은 대가를 받는 데 유리하다고 보고 1986.6.16과 같은 해 9.3.의 두차례에 걸쳐 (1) 내지 (8)의 농지 등을 매수 취득하였다가 같은 해 7.23.부터 같은 해 10.23. 사이에 4차례에 걸쳐 예상했던대로 많은 양도차익을 남기며",
+     "prop": "w.boughtToResell = some true",
+     "note": "원심이 확정한 사실이고 이 법원이 s9에서 수긍했다. 종전 농지((1) 내지 (8))를 왜 사서 언제 팔았는지를 말한다. 경작상의 필요에 의한 대토가 아니라는 판단(s11)은 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Requisite w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "swap_resale"
+   ],
    "status": "proved",
-   "proof": "simp only [Requisite, hf.f1]\nexact fun h => ha.a1 h.2.1",
-   "model": "basis := .pit5swap\ndecreeBefore := some 12564",
-   "note": "(1) 내지 (8) 농지는 1986.6.16.과 9.3. 두 차례에 취득되어 1986.7.23.부터 10.23. 사이 네 차례에 양도되었다. 필지별 날짜가 갈리지 않아 transferDate로 옮기지 않았다. 원고가 부산에서 가족과 생활하며 여러 사업을 경영했다는 사실, 공업지역 고시 뒤 묶음 매각을 위해 샀다는 사실은 World에 자리가 없다.",
-   "same_case_doctrine": []
+   "proof": "simp only [Requisite, hf.f1]\nexact fun h => h.2.1.2 hf.f3",
+   "model": "basis := .pit5swap\ndecreeBefore := some 12564\nboughtToResell := some true",
+   "note": "경작상의 필요에 의한 대토가 아니라는 다툰 판단(s11)을 전제로 받던 것을, 되팔아 차익을 얻으려고 사서 몇 달 안에 판 사실에서 규칙(FarmingNeed)으로 끌어낸다. (1) 내지 (8) 농지는 1986.6.16.과 9.3. 두 차례에 취득되어 1986.7.23.부터 10.23. 사이 네 차례에 양도되었다. 필지별 날짜가 갈리지 않아 transferDate로 옮기지 않았다.",
+   "same_case_doctrine": [
+    "swap_resale"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

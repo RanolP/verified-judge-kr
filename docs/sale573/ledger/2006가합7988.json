@@ -570,31 +570,43 @@
      "src": "s60",
      "quote": "원고가 위 피고로부터 이 사건 매매 부지를 인도받은 후 즉시 또는 6월 이내에 하자를 발견하여 통지하지 아니한 사실을 인정할 수 있으므로",
      "prop": "w.noticedIn6 = some false"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s60",
-     "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
-     "prop": "w.sellerMerchant"
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s60",
      "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
-     "prop": "w.buyerMerchant"
+     "prop": "w.sellerCompany = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s60",
+     "quote": "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고",
+     "prop": "w.buyerCompany = some true"
     }
    ],
+   "assessments": [],
    "goal": "Cut w",
    "doctrines_used": [
     "six_months_absolute"
    ],
    "status": "proved",
-   "proof": "exact ⟨⟨ha.a1, ha.a2, Or.inl hf.f1, 20020215, Or.inl (by simp [hf.f2, onDay]), by decide⟩, Or.inr (Or.inl hf.f3)⟩",
-   "model": "basis := some .saleDefect\ncontracted := onDay 20020215\nnoticedIn6 := some false\nsellerMerchant := True\nbuyerMerchant := True",
-   "note": "항소심은 서울고등법원 2008나92864(2009. 7. 16.)이다. 항소심은 이 쟁점의 판단(상법 제69조로 하자담보책임을 묻지 못함)을 같은 이유로 유지하고, 매도인의 악의 주장을 배척하며 민법 제582조의 도과를 덧붙였다. 하자담보의 청구원인(민법 제580조)은 s59에 있다. 매도인의 악의나 다른 약정에 관한 말이 없어 ¬ Exempt69는 쓰지 않고 약한 목표를 썼다. 상인이라는 판단은 두 회사의 매매라는 인정에서 받았고 다툼이 없었다. 법원은 같은 하자에 대한 채무불이행책임을 인정했으나(s63), 제69조나 제582조가 그 책임에 미치는지는 말하지 않고 소멸시효 주장만 배척했으므로 쟁점으로 더하지 않았다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨⟨Or.inr hf.f5, Or.inr hf.f6, Or.inl hf.f1, 20020215, Or.inl (by simp [hf.f2, onDay]), by decide⟩, Or.inr (Or.inl hf.f3)⟩",
+   "model": "basis := some .saleDefect\ncontracted := onDay 20020215\nnoticedIn6 := some false\nsellerCompany := some true\nbuyerCompany := some true",
+   "note": "항소심은 서울고등법원 2008나92864(2009. 7. 16.)이다. 항소심은 이 쟁점의 판단(상법 제69조로 하자담보책임을 묻지 못함)을 같은 이유로 유지하고, 매도인의 악의 주장을 배척하며 민법 제582조의 도과를 덧붙였다. 하자담보의 청구원인(민법 제580조)은 s59에 있다. 매도인의 악의나 다른 약정에 관한 말이 없어 ¬ Exempt69는 쓰지 않고 약한 목표를 썼다. 상인이라는 점은 두 회사라는 인정사실에서 상법 제5조 제2항으로 끌어냈다. 법원은 같은 하자에 대한 채무불이행책임을 인정했으나(s63), 제69조나 제582조가 그 책임에 미치는지는 말하지 않고 소멸시효 주장만 배척했으므로 쟁점으로 더하지 않았다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 제69조 항변(s60)을 받아들인 것이 결론이다. 매도인의 악의나 달리 정한 약정은 이 제1심에서 주장도 판단도 없다(s59, s60)",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제5조 제2항",
+      "quote": "회사는 상행위를 하지 아니하더라도 전항과 같다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6086"
+     }
+    ]
+   }
   }
  ]
 }

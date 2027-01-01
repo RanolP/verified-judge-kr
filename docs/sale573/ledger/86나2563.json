@@ -92,26 +92,43 @@
     "src": "s11",
     "quote": "위 제척기간의 적용이 없다 할 것이므로 피고들의 위 항변은 더 나아가 살펴볼 필요없이 이유없다"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "이 건은 원고가 위 가처분권자에게 대항할 수 없음으로 인하여 위 경락허가 결정으로 취득한 소유권 전부를 상실한 경우이어서",
-     "prop": "w.basis = some .wholeRight"
+     "name": "f1",
+     "src": "s9",
+     "quote": "경락인인 원고가 위 경락허가 결정에 의한 소유권취득으로써 가처분권리자인 소외 3에게 대항할 수 없어 그 소유권을 상실하게 되자",
+     "prop": "w.basis = some .wholeRight",
+     "note": "경락받은 부동산의 소유권을 모두 잃었다는 인정사실이다(s11도 \"소유권 전부를 상실한 경우\"라고 한다). 제570조와 제576조 가운데 어느 것인지는 가리지 않는다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Lapsed w",
-   "doctrines_used": [
-    "whole_right_no_period"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "exact not_lapsed_of_noPeriod w (Or.inl ha.a1)",
+   "proof": "exact not_lapsed_of_noPeriod w (Or.inl hf.f1)",
    "model": "basis := some .wholeRight",
-   "note": "경매(민법 제578조)에서 가처분권리자에게 대항하지 못해 소유권 전부를 잃은 사안이다. 이것을 권리 전부가 타인에게 속한 매매로 본 것은 법원의 법적 평가이므로 인정사실이 아니라 판단 전제로 받았다. 그 갈래에 1년의 기간이 없다는 부분은 규칙에서 끌어냈다(이 판결이 출처인 법리다).",
-   "same_case_doctrine": [
-    "whole_right_no_period"
-   ]
+   "note": "경매(민법 제578조)에서 가처분권리자에게 대항하지 못해 소유권 전부를 잃은 사안이다. 산 권리 전부를 잃은 때의 권리에는 기간을 정한 조문이 없고 1년의 기간은 제573조·제575조 제3항이 말하는 권리에만 있다는 조문 문언으로 증명했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고들의 항변(s11)은 1년의 제척기간이 지났다는 것뿐이고, 결론은 그 기간의 적용이 없어 항변이 이유 없다는 것이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제573조",
+      "quote": "전조의 권리는 매수인이 선의인 경우에는 사실을 안 날로부터, 악의인 경우에는 계약한 날로부터 1년내에 행사하여야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     },
+     {
+      "law": "민법",
+      "article": "제575조 제3항",
+      "quote": "전2항의 권리는 매수인이 그 사실을 안 날로부터 1년내에 행사하여야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     }
+    ]
+   }
   }
  ]
 }

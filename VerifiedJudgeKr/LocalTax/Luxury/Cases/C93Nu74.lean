@@ -73,7 +73,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: dance_old, venue_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -97,14 +97,23 @@ structure Findings (w : World) : Prop where
   f10 : w.danceSpace = true
   /-- [s8] 원문: "1990.10.16.부터 위 장소에서 영업을 함에 있어서" -/
   f11 : w.operating = true
+  /-- [s8] 원문: "이 사건 부동산(대지 735㎡, 지상 7층 지하 2층 건물 4,076.11㎡)" -/
+  f12 : w.siteOfBuilding = true
 
-theorem holding (w : World) (hf : Findings w) : Recaptured w := by
-  have hl : VenueListed w := by
-    refine Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inr ⟨hf.f9, hf.f10⟩)))
-    · simp [DecreeV, inForce, hf.f2, hf.f4]
-    · simp [RuleV, inForce, hf.f3, hf.f4]
-  refine ⟨heavy_venue_intro w hf.f7 hl (Or.inl hf.f11) (Or.inl (by simp [hf.f8])) (Or.inl hf.f6), hf.f6, by simp [hf.f7], by simp [hf.f8], 19900830, 19901016, hf.f5, hf.f4, by decide, Or.inr ⟨?_, by decide⟩⟩
-  simp [LawV, inForce, hf.f1, hf.f4]
+theorem holding (w : World) (hf : Findings w) : (Recaptured w ∧ Recaptured { w with object := .land }) := by
+  have hr : ∀ o, o = Obj.building ∨ o = Obj.land → Recaptured { w with object := o } := by
+    intro o ho
+    have hl : VenueListed { w with object := o } := by
+      refine Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inr ⟨hf.f9, hf.f10⟩)))
+      · simp [DecreeV, inForce, hf.f2, hf.f4]
+      · simp [RuleV, inForce, hf.f3, hf.f4]
+    refine ⟨heavy_venue_intro _ hf.f7 hl (Or.inl hf.f11) (Or.inr (Or.inl hf.f12)) (Or.inl hf.f6), hf.f6, by simp [hf.f7], ?_, 19900830, 19901016, hf.f5, hf.f4, by decide, Or.inr ⟨?_, by decide⟩⟩
+    · rcases ho with rfl | rfl <;> simp
+    · simp [LawV, inForce, hf.f1, hf.f4]
+  refine ⟨?_, hr _ (Or.inr rfl)⟩
+  have h := hr _ (Or.inl rfl)
+  rw [← hf.f8] at h
+  exact h
 
 #assert_no_extra_axioms holding
 
@@ -115,10 +124,11 @@ def model : World :=
     priorAcq := some 19900830
     venue := .bar
     danceSpace := true
-    operating := true }
+    operating := true
+    siteOfBuilding := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

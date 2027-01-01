@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 과세할 수 없다(처분이 위법하다)
 [s12] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
-
-이 판결이 스스로 세운 법리로 증명함: justification_burden, supplementary_burden
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -38,19 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "주식의 포괄적 교환에 따라 완전모회사의 주식을 배정받은 원고" -/
   f5 : w.shareSwap = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이 사건 교환계약에 따라 엠넷미디어에 지엠기획의 주식을 이전한 지엠기획의 주주는 모두 엠넷미디어와 ‘특수관계에 있는 자’에 해당하지 않고" -/
-  a1 : ¬ Related w
-  /-- [s11] 원문: "거래의 관행상 정당한 사유 없이 시가보다 현저히 높은 가액으로 재산을 양도한 경우에 해당한다고 볼 수 없으므로" -/
-  a2 : ¬ (w.noJustification ∧ UnrelatedGap w)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
-  rintro (⟨_, h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, (⟨h, _⟩ | ⟨_, hu, hg⟩)⟩)
-  · exact ha.a1 h
-  · exact ha.a1 h
-  · exact ha.a1 h
-  · exact ha.a2 ⟨hu.1, hg⟩
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f5⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -64,8 +51,8 @@ def model : World :=
     nonCashConsideration := true
     shareSwap := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, rfl⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Related]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

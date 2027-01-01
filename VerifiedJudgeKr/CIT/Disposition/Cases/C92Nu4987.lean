@@ -25,23 +25,31 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: no_dividend_under_management
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "보전관리인이 선임된 1987.2.11. 이후로는" -/
   f1 : w.managementOrder = some true
+  /-- [s10] 원문: "위 소외 회사의 주주이고 임원이 아니었음이 기록상 명백하므로" -/
+  f2 : w.position = some .shareholder
 
-theorem holding (w : World) (hf : Findings w) : ¬ DividendAllowed w := by
-  simp [DividendAllowed, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ∀ k, ¬ Upheld { w with disposed := some k } := by
+  intro k h
+  obtain ⟨hc, hb⟩ := h
+  have hp := hf.f2
+  have hk : k = .dividend := by
+    cases k <;> first | rfl | (exfalso; simp [Chargeable, Insider, Representative, hp] at hc)
+  exact hb (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩)))))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    managementOrder := some true }
+    managementOrder := some true
+    position := some .shareholder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -136,12 +136,18 @@
    "goal": "TrusteeFilingNotCounted w",
    "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f6⟩, hf.f4⟩",
    "doctrines_used": [
-    "truster_own_sale"
+    "truster_own_sale",
+    "trustee_filing"
    ],
    "note": "같은 사건 법리(s8, s9)와 앞 판결(88누10329) 법리로 증명.",
    "same_case_doctrine": [
+    "trustee_filing",
     "truster_own_sale"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단(s8~s10)은 수탁자 이름으로 한 예정신고·납부를 납세의무자인 신탁자의 것으로 볼 수 있는지뿐이다. 가산세를 면할 정당한 사유나 세액 계산은 주장도 판단도 없다."
+   }
   }
  ]
 }

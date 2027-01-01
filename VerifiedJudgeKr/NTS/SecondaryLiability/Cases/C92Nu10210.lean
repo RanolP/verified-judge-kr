@@ -67,18 +67,20 @@ structure Findings (w : World) : Prop where
   f1 : w.taxKind = .officialAssessed ∨ w.taxKind = .surcharge
   /-- [s13] 원문: "1988년도 제2기분 부가가치세는 1989.2.16.이후에 납부고지된 것임이 분명하므로" -/
   f2 : ∃ d, w.assessDate = some d ∧ 19890216 ≤ d
-  /-- [s13] 원문: "위 부가가치세는 사업의 양도·양수가 있은 후에 양도인에게 부과된 것이어서" -/
-  f3 : ∀ d, w.assessDate = some d → w.transferDate < d
+  /-- [s13] 원문: "원심이 피고가 주장하는 대로 사실을 확정한 바와 같이 세홍연마가 1989.1.경에 청우연마로부터 사업을 양수하였다면" -/
+  f3 : w.transferDate < 19890201
 
 theorem holding (w : World) (hf : Findings w) : ¬ LiableVia41 w := by
   refine fun hv => not_liable41_of_not_timing w ?_ hv.1
-  obtain ⟨a, ha, _⟩ := hf.f2
-  have hlt := hf.f3 a ha
+  obtain ⟨a, ha, hge⟩ := hf.f2
+  have hlt : w.transferDate < a := Nat.lt_of_lt_of_le hf.f3 (Nat.le_trans (by decide) hge)
   rintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)
-  · exact absurd hle (Nat.not_le.mpr (hf.f3 d hd))
+  · rw [ha] at hd; cases hd
+    exact absurd hle (Nat.not_le.mpr hlt)
   · rcases hf.f1 with hk | hk <;> simp only [FixedBy, hk] at hfx
     · obtain ⟨d, hd, hle⟩ := hfx
-      exact absurd hle (Nat.not_le.mpr (hf.f3 d hd))
+      rw [ha] at hd; cases hd
+      exact absurd hle (Nat.not_le.mpr hlt)
     · obtain ⟨d, _, hd, hle⟩ := hfx
       exact absurd (Nat.lt_trans (Nat.lt_of_le_of_lt (hle a ha) hd) hlt) (Nat.lt_irrefl _)
 

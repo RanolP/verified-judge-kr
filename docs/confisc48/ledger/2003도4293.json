@@ -138,12 +138,15 @@
     "value_lowest"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
+   "proof": "exact Or.inr (Or.inl hf.f1)",
    "model": "valuedAt := some .lowestUnknownSale\nstate := some .gone",
    "note": "처분가액을 정확히 산정할 수 없다는 것은 여러 차례 나누어 팔고 무상증자분·재매입분과 섞어 판 사실에서 나온 원심의 인정이다. 이 판결은 주식 취득의 대가를 추징액에서 빼지 않는다고도 했으나(s15) 이 쟁점에는 쓰지 않았다.",
    "same_case_doctrine": [
     "value_lowest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s81] 원문: "소외인은 생계를 같이 한다고 볼 수 없어 독립된 세대로 보아야 할 것이므로 이와 다른 전제에서 한 피고의 이 사건 처분은 위법하다"
+
+**미증명** (circular): 결론 문장(s81) "생계를 같이 한다고 볼 수 없어 독립된 세대"를 그대로 전제(¬ coLiving)로 받아야만 Single w가 나온다. 다툰 점이 바로 그것이고 그 뒤에 규칙이 하는 일은 세대 밖 사람의 주택을 세지 않는다는 것뿐이다. 법원의 주된 이유(시행령 제154조 제2항 제1호: 30세 이상이면 각각 독립된 세대, s67)는 규칙에 없고, 이 판단은 가정적 이유다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -48,21 +50,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s76] 원문: "소외인이 비록 동일한 이 사건 아파트에서 거주하였다고 하더라도 생계를 달리하는 것으로 각각 독립된 세대를 구성하는 것으로 보아야 할 것이다" -/
   a1 : ∀ o, o ∈ w.others → ¬ w.coLiving o
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Single w := by
-  obtain ⟨a, ow, ho, _, _⟩ := hf.f8
-  apply single_of_alone
-  intro o hmem hc
-  have h9 := hf.f9 o hmem
-  have h1 := ha.a1 o hmem
-  rcases hc.1 with h | h | h
-  · rw [h9] at h
-    cases h
-  · rw [h9] at h
-    cases h
-  · exact h1 h.2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: peer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "동업자권형의 방법에 의하여 원고의 이 사건 과세소득을 추계한 것" -/
   f1 : w.usedPeer = true
-  /-- [s10] 원문: "원고와 대비한 동업자의 소득금액이 실지조사에 의하여 제대로 산정되었다거나 그밖에 합리적이고 타당성 있는 근거에 의하여 산정되었음에 대한 주장입증이 없다" -/
-  f2 : w.peerBasisUnproven = true
 
-theorem holding (w : World) (hf : Findings w) : PeerUnverified w := by
-  exact ⟨hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "원고와 대비한 동업자의 소득금액이 실지조사에 의하여 제대로 산정되었다거나 그밖에 합리적이고 타당성 있는 근거에 의하여 산정되었음에 대한 주장입증이 없다" -/
+  a1 : w.peerBasisUnproven = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PeerUnverified w := by
+  exact ⟨hf.f1, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +46,8 @@ def model : World :=
     usedPeer := true
     peerBasisUnproven := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

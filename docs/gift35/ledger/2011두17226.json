@@ -112,7 +112,7 @@
     "src": "s13",
     "quote": "이와 다른 전제에서 한 피고의 이 사건 증여세 부과처분은 위법하다고 할 것이다"
    },
-   "note": "법원은 과세관청이 든 특수관계의 근거(원고가 양도인 소외 2의 사용인)가 서지 않는다는 것만 판단했다. 다른 관계가 없다고는 말하지 않으므로 약한 목표 GroundsFail로 옮겼다.",
+   "note": "법원은 과세관청이 든 특수관계의 근거(원고가 양도인 소외 2의 사용인)가 서지 않는다는 것만 판단했다. 그 근거로 한 처분이 위법하다(Unlawful)는 것까지 목표로 했다.",
    "findings": [
     {
      "name": "f1",
@@ -147,16 +147,28 @@
      "note": "과세관청이 처분사유로 든 근거가 무엇인지(처분의 내용)만 옮겼다. 납세의무자(양수자)인 원고가 상대방 소외 2의 사용인이라는 근거이므로 reverse. 근거가 이것뿐이라는 점은 s12·s13·s15가 다른 근거를 말하지 않는 데서 본 것이다."
     }
    ],
-   "goal": "GroundsFail w",
+   "goal": "Unlawful w",
    "doctrines_used": [
-    "taxpayer_basis"
+    "taxpayer_basis",
+    "burden_on_tax_office"
    ],
    "status": "proved",
-   "proof": "refine ⟨by simp [hf.f5], ?_⟩\nintro g hg\nsimp [hf.f5] at hg\nsubst hg\nsimp [GroundRefuted, NewAct, hf.f1, Art19, hf.f3]",
+   "proof": "refine ⟨Or.inr ⟨hf.f1, by simp [Pre2004, hf.f2]⟩, ?_⟩\nrefine ⟨by simp [hf.f5], ?_⟩\nintro g hg\nsimp [hf.f5] at hg\nsubst hg\nsimp [GroundRefuted, NewAct, hf.f1, Art19, hf.f3]",
    "model": "lawBefore := some 7010\ndecreeBefore := some 18177\ndealDate := some 20031110\nprice := 25000000\ngrounds := [.reverse .employee]",
    "same_case_doctrine": [
     "taxpayer_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 상속세 및 증여세법",
+      "article": "제35조 제1항",
+      "quote": "특수관계에 있는 자로부터 시가보다 낮은 가액으로 재산을 양수하는 경우에는 그 재산의 양수자",
+      "via": "2011두17226 s8"
+     }
+    ]
+   }
   }
  ]
 }

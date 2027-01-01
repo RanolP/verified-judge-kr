@@ -146,7 +146,9 @@
    "assessments": [],
    "status": "unproved",
    "model": "setting := .nonMoneyConsideration",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "constructionValue"
+   ],
    "unproved_kind": "no_facts",
    "unproved_reason": "빠진 사실: 과세관청이 용역의 시가를 어떤 금액·방법으로 산정했는지. 판결문의 \"공사비 총액\"은 \"과세표준은 용역의 시가, 즉 공사비 총액이 된다\"는 법원의 법 해석뿐이어서, basis로 적으면 결론을 사실로 받는다(90누2017-2와 같다)."
   }

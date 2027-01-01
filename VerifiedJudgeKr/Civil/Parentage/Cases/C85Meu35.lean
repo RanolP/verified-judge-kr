@@ -30,13 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "이 사건 혼인의 취소청구" -/
   f1 : w.suit = some .marriageCancel
   /-- [s16] 원문: "82드198 사건의 심판을 취소하고" -/
-  f3 : w.priorMarriageSubsisting = some true
+  f3 : w.priorDivorceUndone = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     suit := some .marriageCancel
-    priorMarriageSubsisting := some true }
+    priorDivorceUndone := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

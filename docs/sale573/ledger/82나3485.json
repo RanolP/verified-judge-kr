@@ -150,7 +150,7 @@
    "unproved_reason": "법정기간 안의 행사(Timely)는 증명되나, 계약이 담보기간도 1년으로 정했다. 그 약정기간의 도과를 배제하려면 필요한 인도일의 관계, 하자를 숨겼는지 등의 인정이 없어 법원의 결론 전체(책임을 면할 수 없다)까지는 나오지 않는다.",
    "partial": {
     "goal": "NoRuin w ∧ StartFrom w 19791101 ∧ ExercisedBy w 19800620 ∧ Within 19791101 19800620 12",
-    "proof": "have _ := hf.f2\nexact ⟨fun _ => Or.inr hf.f5, Or.inr (Or.inr (Or.inr ⟨hf.f1, Or.inr hf.f3⟩)), Or.inr (by simp [hf.f4, onDay]), by decide⟩"
+    "proof": "exact ⟨fun _ => Or.inr hf.f5, Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inr hf.f3⟩))), Or.inr (by simp [hf.f4, onDay]), by decide⟩"
    }
   }
  ]

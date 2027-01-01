@@ -49,7 +49,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : GroundMet w .state ∧ (w.paidAsPrice → CostLawful w) := by
-  refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 h ?_⟩
+  refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 (Or.inl h) ?_⟩
   · simp [lawOn, hf.f1, hf.f3]
   · simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]
 

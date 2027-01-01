@@ -34,14 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "상속개시 전 3년 이내에 망 소외 2가 원고에게 증여한 재산" -/
   f4 : w.giftTiming = .within 3
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "상속개시 전 3년 이내에 망 소외 2가 원고에게 증여한 재산을 상속세법(1990. 12. 31. 법률 제4283호로 개정되기 전의 것, 이하 같다) 제4조 제1항에 의하여" -/
-  a1 : w.inStatutoryPeriod
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : GiftAdded w := by
-  refine ⟨hf.f1, .heir, hf.f2, Or.inl ⟨?_, ha.a1⟩⟩
-  simp [GiftOld0, verIn, hf.f3]
+theorem holding (w : World) (hf : Findings w) : GiftAdded w := by
+  refine ⟨hf.f1, .heir, hf.f2, Or.inl ⟨by simp [GiftOld0, verIn, hf.f3], Or.inl ⟨hf.f3, ?_⟩⟩⟩
+  simp [InYears, hf.f4, years31, Donee.isHeir]
 
 #assert_no_extra_axioms holding
 
@@ -51,11 +46,10 @@ def model : World :=
     giftMade := true
     donee := some .heir
     lawBefore := some 4283
-    giftTiming := .within 3
-    inStatutoryPeriod := True }
+    giftTiming := .within 3 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

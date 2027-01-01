@@ -226,7 +226,19 @@
    "goal": "NotDeductible w",
    "proof": "exact .dischargedLoan hf.f1 hf.f2\n",
    "model": "dischargedPrivateLoan := true\nrepaidAfterDischarge := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "경제의안정과성장에관한긴급명령",
+      "article": "제25조 제7항",
+      "quote": "동 긴급명령 제18조에 의하여 면책된 사채를 변제한 경우에는 그 변제한 금액은 그 기업의 소득계산상 손금으로 보지 않는다",
+      "via": "76누114 s19"
+     }
+    ]
+   }
   }
  ]
 }

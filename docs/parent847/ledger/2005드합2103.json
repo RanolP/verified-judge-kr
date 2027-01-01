@@ -1177,7 +1177,19 @@
    "status": "proved",
    "proof": "refine Or.inr (Or.inl ⟨.fraud, 20031231, 20050319, _, ?_, ⟨20031231, hf.f3, ?_⟩, hf.f4.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp\n· split <;> decide",
    "model": "suit := some .marriageCancel\nground := some .fraud\nknownBy := some 20031231\nfiledFrom := some 20050319\nfiledBy := some 20050319",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제823조",
+      "quote": "사기를 안 날 또는 강박을 면한 날로부터 3월을 경과한 때에는 그 취소를 청구하지 못한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "6591"
+     }
+    ]
+   }
   }
  ]
 }
